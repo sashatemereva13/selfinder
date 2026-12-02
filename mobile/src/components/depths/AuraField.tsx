@@ -128,7 +128,8 @@ export function AuraField({
       pointerEvents="none"
     >
       {RING_ORDER.map((key, i) => {
-        const emphasis = !selectedSphere || selectedSphere === key ? 1 : 0.25;
+        // Quiet at rest; a selected sphere's ring lights up, the others fade.
+        const emphasis = !selectedSphere ? 1 : selectedSphere === key ? 2 : 0.4;
         const rx = rxFor(i);
         const ry = ryFor(i);
         return (
@@ -174,7 +175,9 @@ function AuraFieldRing({
     emphasisValue.value = withTiming(emphasis, { duration: EMPHASIS_DURATION_MS, easing: SOFT_EASE });
   }, [emphasis]);
   const animatedProps = useAnimatedProps(() => ({
-    opacity: 0.55 * emphasisValue.value,
+    // 2026-11-30 — lighter: light on the floor, not four big ellipses
+    // outweighing the figure standing in them.
+    opacity: 0.3 * emphasisValue.value,
   }));
   return (
     <AnimatedSvgEllipse
@@ -184,7 +187,7 @@ function AuraFieldRing({
       ry={ry}
       fill="none"
       stroke={color}
-      strokeWidth={1}
+      strokeWidth={0.8}
       animatedProps={animatedProps}
     />
   );

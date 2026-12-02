@@ -42,7 +42,7 @@ export interface BreathingPattern {
   // id/color/rounds stay fixed regardless of locale (id is used in
   // track('breathing_started'/'breathing_completed', { patternId: ... }),
   // so it must stay a stable English identifier).
-  translations?: { ru: BreathingPatternVoice };
+  translations?: Partial<Record<'ru' | 'fr', BreathingPatternVoice>>;
 }
 
 export const BREATHING_PATTERNS: BreathingPattern[] = [
@@ -73,6 +73,19 @@ export const BREATHING_PATTERNS: BreathingPattern[] = [
         phases: [
           { label: 'Вдох', seconds: 4, scale: 1.15 },
           { label: 'Выдох', seconds: 8, scale: 0.85 },
+        ],
+      },
+      fr: {
+        name: 'Expiration prolongée',
+        subtitle: '4 temps d’inspiration, 8 d’expiration',
+        useFor: 'Pour un calme stable, au quotidien.',
+        intent:
+          'Une expiration deux fois plus longue que l’inspiration, c’est précisément ce qui signale à votre système nerveux qu’il peut se relâcher. Une bonne pratique quotidienne, pas seulement pour les moments difficiles.',
+        howTo:
+          'Inspirez par le nez en laissant le ventre se soulever — pas la poitrine. Expirez lentement par la bouche, comme un long soupir doux.',
+        phases: [
+          { label: 'Inspirez', seconds: 4, scale: 1.15 },
+          { label: 'Expirez', seconds: 8, scale: 0.85 },
         ],
       },
     },
@@ -108,12 +121,26 @@ export const BREATHING_PATTERNS: BreathingPattern[] = [
           { label: 'Отпустите', seconds: 6, scale: 0.85 },
         ],
       },
+      fr: {
+        name: 'Soupir physiologique',
+        subtitle: 'Deux inspirations, une longue expiration',
+        useFor: 'Pour un soulagement rapide, sur le moment.',
+        intent:
+          'Le moyen le plus rapide connu de faire redescendre un corps activé — une seconde courte inspiration par-dessus la première, puis un relâchement lent. À choisir quand vous avez besoin de soulagement tout de suite.',
+        howTo:
+          'Les deux inspirations par le nez, le ventre d’abord — puis laissez l’expiration sortir par la bouche, lente et complète.',
+        phases: [
+          { label: 'Inspirez', seconds: 2, scale: 1.1 },
+          { label: 'Inspirez encore', seconds: 1, scale: 1.25 },
+          { label: 'Relâchez', seconds: 6, scale: 0.85 },
+        ],
+      },
     },
   },
 ];
 
 export function getLocalizedBreathingPattern(pattern: BreathingPattern, locale: Locale): BreathingPattern {
-  const translation = locale === 'ru' ? pattern.translations?.ru : undefined;
+  const translation = locale !== 'en' ? pattern.translations?.[locale] : undefined;
   return translation ? { ...pattern, ...translation } : pattern;
 }
 
@@ -142,6 +169,14 @@ const BREATHING_COMPLETION_LINES: Record<Locale, string[]> = {
     'Хорошо получилось. Это уже немало.',
     'Хорошая работа. Будьте помягче к себе до конца сегодняшнего дня.',
     'Готово — вы для этого показались. Хорошего вам дня.',
+  ],
+  fr: [
+    'Bien joué. Belle journée à vous.',
+    'Beau travail — quoi que vous ressentiez maintenant, vous y êtes arrivé avec votre propre souffle.',
+    'C’était une séance complète. Emportez ce calme avec vous.',
+    'Bien fait. Ce n’est pas rien.',
+    'Beau travail. Soyez doux avec vous-même pour le reste de la journée.',
+    'Terminé — vous étiez au rendez-vous. Belle journée à vous.',
   ],
 };
 
@@ -176,6 +211,19 @@ export const BREATHING_INTROS_RU: Record<string, string> = {
     'Это практика, а не теория — несколько честных вдохов, повторённых снова, — вот как тело на самом деле учится спокойствию.',
 };
 
+const BREATHING_INTROS_FR: Record<string, string> = {
+  socrates:
+    'Inutile de réfléchir pour vous en sortir. Respirez simplement, et remarquez ce qui reste vrai ensuite.',
+  stoics:
+    'Votre souffle est le seul levier toujours en votre pouvoir, même quand rien d’autre ne l’est. Servez-vous-en.',
+  kierkegaard:
+    'Vous n’avez pas besoin de comprendre l’angoisse pour respirer à travers elle. Commencez quand même.',
+  camus:
+    'Le corps n’attend pas la permission d’aller mieux. Vous non plus. Respirez.',
+  aristotle:
+    'C’est une pratique, pas une théorie — quelques respirations honnêtes, répétées, voilà comment le corps apprend vraiment le calme.',
+};
+
 export function getLocalizedBreathingIntro(philosopherId: string, locale: Locale): string | undefined {
-  return locale === 'ru' ? BREATHING_INTROS_RU[philosopherId] : BREATHING_INTROS[philosopherId];
+  return locale === 'ru' ? BREATHING_INTROS_RU[philosopherId] : locale === 'fr' ? BREATHING_INTROS_FR[philosopherId] : BREATHING_INTROS[philosopherId];
 }

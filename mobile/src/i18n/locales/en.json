@@ -42,7 +42,8 @@
     "theme": "Appearance",
     "themeSystem": "System",
     "themeLight": "Light",
-    "themeDark": "Dark"
+    "themeDark": "Dark",
+    "languageFrench": "Français"
   },
   "account": {
     "kicker": "Account",
@@ -133,7 +134,8 @@
     "backToWholeReading": "Tap yourself to see the whole reading again",
     "askPhilosopher": "Ask {{name}}",
     "todayShifted": "Today, you shifted toward love.",
-    "todayUsed": "Today, you put {{level}} to use."
+    "todayUsed": "Today, you put {{level}} to use.",
+    "keepReading": "Create an account to keep this reading"
   },
   "cards": {
     "backLabel": "Draw again",
@@ -596,5 +598,20 @@
     "patternLabel": "A pattern",
     "shiftLabel": "Shift toward love",
     "shiftDescription": "Starts from today’s reading"
+  },
+  "factory": {
+    "title": "The factory",
+    "question": "What result do you want to see?",
+    "placeholder": "In a few words",
+    "send": "Put it in the box",
+    "sent": "Sent to the factory.",
+    "restIsUpToTheFactory": "The rest is up to the factory.",
+    "another": "Another wish",
+    "makeAWish": "Make a wish",
+    "keepSignedOut": "Sign in to keep your wishes",
+    "keepConsent": "Turn on “Save my readings to my account” to keep your wishes",
+    "inTheFactory": "In the factory",
+    "markCameTrue": "It came true",
+    "cameTrue": "Came true ✓"
   }
 }

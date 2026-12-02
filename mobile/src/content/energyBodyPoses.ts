@@ -13,14 +13,30 @@ import { makeRng } from '../utils/auraDots';
 // Everything here is in one 240x420 drawing space, the same box
 // AuraFigure's metrics describe (getAuraFigureMetrics), so a pose drops
 // into any place that used to show the aura image. `burst` is where the
-// light sits in the pose's own coordinates; EnergyBody moves the whole
-// pose so the burst lands on AuraFigure's chest point — Depths' rings and
-// spiral are centred on that point, so a seated or kneeling pose floats
-// inside the rings rather than dragging them along.
+// light sits in the pose's own coordinates.
+//
+// Every pose stands on the ground (2026-11-30): EnergyBody moves the pose
+// so its lowest point — feet, a seat's feet, a curled body — lands on one
+// floor line, and the light lands wherever it falls in that pose. It used
+// to be the other way round (the light pinned to the chest point and the
+// body hanging from it), which left the low poses floating up to 43% of
+// the figure's height above the floor. Today's spiral follows the light
+// down (getPosePlacement's lightOffset). Poses that sit, sit on a seat
+// (`seat`): the place draws its own seat there — a stone bench, a reading
+// chair, a rock — at one shared height, so every sitting pose fits every
+// place.
 
 export const ENERGY_BODY_VIEWBOX = { width: 240, height: 420 };
 // AuraFigure's chest in the same box: (100 + PAD_SIDE, 148 + PAD_TOP).
 export const ENERGY_BODY_CHEST = { x: 120, y: 178 };
+// The floor in the same box: where a standing pose's feet land when its
+// light is on the chest (feet at 372, light at 140 in the pose's own
+// coordinates). Every pose's lowest point is moved onto this line.
+export const ENERGY_BODY_FLOOR_Y = ENERGY_BODY_CHEST.y + (372 - 140);
+// The floor and the seat in the poses' own coordinates — every sitting pose
+// is drawn with its hips on SEAT_Y and its feet on POSE_FLOOR_Y.
+export const POSE_FLOOR_Y = 372;
+export const SEAT_Y = 302;
 
 export interface EnergyRay {
   d: string;
@@ -42,6 +58,14 @@ export interface EnergyPose {
   // Small marks in the light's colour (rain drops, stars, a waterline).
   dots?: { x: number; y: number; r: number; opacity: number }[];
   lines?: { d: string; opacity: number }[];
+  // The lowest point of the body — what stands on the floor.
+  ground: number;
+  // Where the body touches the ground, left to right — for the soft glow
+  // on the floor under it.
+  contact: { x0: number; x1: number };
+  // Sitting poses: the seat under the hips, from its back edge to its
+  // front edge, at SEAT_Y. The place draws the seat itself.
+  seat?: { backX: number; frontX: number };
 }
 
 type Pt = { x: number; y: number };
@@ -185,6 +209,7 @@ interface PoseSource {
   rays: () => EnergyRay[];
   dots?: () => EnergyPose['dots'];
   lines?: EnergyPose['lines'];
+  seat?: { backX: number; frontX: number };
 }
 
 const SOURCES: Record<string, PoseSource> = {
@@ -209,20 +234,33 @@ const SOURCES: Record<string, PoseSource> = {
     burst: [118, 150],
     rays: () => curveRays(16, 8, (a) => 12 + 42 * pos(-right(a)) ** 1.5, (_a, L) => [0, L * 0.12], 'guilt', { jitter: 0.1, op: [0.45, 0.85] }),
   },
+  // Slumped back on the seat (2026-11-30 — used to sit on the floor):
+  // the head dropped forward, legs pushed out long, one arm hanging past
+  // the seat's edge.
   apathy: {
-    head: [98, 236],
-    strokes: [['M70,360 Q66,300 84,262', 22], ['M86,262 L93,250', 10], ['M74,362 L190,366', 12], ['M78,356 L184,356', 11],
-      ['M84,272 Q74,322 94,358', 9]],
-    burst: [78, 312],
+    head: [100, 212],
+    strokes: [['M84,232 L95,223', 10], ['M98,300 Q78,266 84,232', 22],
+      ['M100,302 L146,310', 12], ['M146,310 L160,366', 11], ['M160,366 L170,372', 9],
+      ['M96,304 L138,316', 12], ['M138,316 L146,368', 11], ['M146,368 L156,372', 9],
+      ['M86,242 Q80,286 78,326', 9], ['M90,244 Q104,276 122,300', 9]],
+    burst: [86, 262],
+    seat: { backX: 70, frontX: 148 },
     rays: () => curveRays(10, 8, (a) => 26 * Math.abs(right(a)) ** 3, flat, 'apathy', { jitter: 0.02, op: [0.35, 0.6] }),
   },
+  // Bent forward on the seat, elbows on the knees, head in the hands
+  // (2026-11-30 — used to sit on the floor). Its rain still falls to the
+  // floor.
   grief: {
-    head: [124, 214],
-    strokes: [['M110,240 L118,228', 10], ['M92,354 Q84,300 106,246', 22], ['M96,356 L160,292', 12], ['M160,292 L176,368', 11],
-      ['M176,368 L196,372', 9], ['M108,258 Q138,300 164,296', 9]],
-    burst: [98, 292],
+    head: [142, 224],
+    strokes: [['M128,238 L135,234', 10], ['M98,300 Q112,262 128,238', 22],
+      ['M100,300 L146,302', 12], ['M146,302 L150,368', 11], ['M150,368 L162,372', 9],
+      ['M96,304 L138,308', 12], ['M138,308 L134,368', 11], ['M134,368 L144,372', 9],
+      ['M124,246 L144,294', 9], ['M144,294 L140,240', 9],
+      ['M122,250 L134,296', 9], ['M134,296 L136,242', 9]],
+    burst: [112, 268],
+    seat: { backX: 70, frontX: 148 },
     rays: () => curveRays(16, 9, (a) => 14 + 56 * pos(down(a)) ** 1.6 + 6 * pos(up(a)), (_a, L) => [L * 0.08, L * 0.06], 'grief', { jitter: 0.12 }),
-    dots: () => [{ x: 107, y: 366, r: 1.4, opacity: 0.7 }, { x: 128, y: 364, r: 1.1, opacity: 0.5 }],
+    dots: () => [{ x: 116, y: 368, r: 1.4, opacity: 0.7 }, { x: 124, y: 364, r: 1.1, opacity: 0.5 }],
   },
   fear: {
     head: [108, 70],
@@ -273,15 +311,21 @@ const SOURCES: Record<string, PoseSource> = {
   willingness: {
     head: [118, 190],
     strokes: [['M112,214 L116,204', 10], ['M100,300 Q104,250 112,214', 22], ['M104,300 L150,300', 12], ['M150,300 L156,368', 11], ['M156,368 L170,372', 9],
-      ['M98,302 L84,362', 12], ['M84,362 L46,368', 11], ['M114,224 Q132,180 140,140', 9], ['M108,228 Q96,262 100,292', 9]],
+      ['M98,302 L84,362', 12], ['M84,362 L46,368', 11], ['M116,224 Q146,206 156,160', 9], ['M108,228 Q96,262 100,292', 9]],
     burst: [106, 256],
+    seat: { backX: 70, frontX: 150 },
     rays: () => curveRays(12, 8, (a) => 6 + 58 * pos(up(a)) ** 2, (a, L) => [-L * 0.15 * Math.cos(a), -L * 0.1], 'willingness', { jitter: 0.1 }),
   },
+  // Leaning back on the seat at ease, one arm over its back, a hand in
+  // the lap, legs loose (2026-11-30 — used to sit on the floor).
   acceptance: {
-    head: [124, 234],
-    strokes: [['M112,262 L119,249', 10], ['M84,356 Q96,300 112,262', 22], ['M88,360 L200,366', 12], ['M92,354 L150,316', 12], ['M150,316 L182,366', 11],
-      ['M100,280 Q74,320 60,364', 9]],
-    burst: [100, 302],
+    head: [84, 208],
+    strokes: [['M86,234 L85,222', 10], ['M98,300 Q86,264 86,234', 22],
+      ['M100,300 L148,300', 12], ['M148,300 L158,366', 11], ['M158,366 L170,372', 9],
+      ['M98,302 L142,308', 12], ['M142,308 L144,368', 11], ['M144,368 L156,372', 9],
+      ['M84,242 Q66,250 62,276', 9], ['M90,246 Q104,282 132,296', 9]],
+    burst: [92, 264],
+    seat: { backX: 70, frontX: 148 },
     rays: () => wavyRays(14, 8, (a) => 18 + 34 * pos(down(a) + 0.4), 'acceptance', 4, 1.5),
   },
   reason: {
@@ -311,7 +355,6 @@ const SOURCES: Record<string, PoseSource> = {
       ['M60,348 Q100,368 136,358', 11], ['M180,348 Q140,368 104,358', 11], ['M114,244 Q90,290 72,334', 9], ['M126,244 Q150,290 168,334', 9]],
     burst: [120, 276],
     rays: () => curveRays(20, 9, () => 26, flat, 'peace', { jitter: 0, op: [0.55, 0.55], w: [1.2, 1.2] }),
-    lines: [{ d: 'M40,382 L200,382', opacity: 0.35 }],
   },
   enlightenment: {
     head: [120, 58],
@@ -357,6 +400,12 @@ export function getEnergyPose(slug: string | null | undefined): EnergyPose {
     }
   }
   joints.sort((a, b) => Math.hypot(a.x - burst.x, a.y - burst.y) - Math.hypot(b.x - burst.x, b.y - burst.y));
+  const all = bones.flat();
+  const ground = Math.max(...all.map((p) => p.y));
+  const touching = all.filter((p) => p.y >= ground - 8).map((p) => p.x);
+  const contact = s.seat
+    ? { x0: Math.min(s.seat.backX, ...touching), x1: Math.max(s.seat.frontX, ...touching) }
+    : { x0: Math.min(...touching), x1: Math.max(...touching) };
   const pose: EnergyPose = {
     head: { x: s.head[0], y: s.head[1], r: 13 },
     strokes: bones.map((pts) => ({ d: polyD(pts), length: polyLength(pts) })),
@@ -365,7 +414,22 @@ export function getEnergyPose(slug: string | null | undefined): EnergyPose {
     rays: s.rays(),
     dots: s.dots?.(),
     lines: s.lines,
+    ground,
+    contact,
+    seat: s.seat,
   };
   cache.set(key, pose);
   return pose;
+}
+
+// Where a pose is drawn in the 240x420 box (2026-11-30): moved so its
+// lowest point stands on the floor, its light centred left to right.
+// `lightOffset` is how far below the chest point the light then lands —
+// Today stretches the bottom of its spiral down by that much, so the
+// spiral still ends in the light.
+export function getPosePlacement(slug: string | null | undefined) {
+  const pose = getEnergyPose(slug);
+  const dx = ENERGY_BODY_CHEST.x - pose.burst.x;
+  const dy = ENERGY_BODY_FLOOR_Y - pose.ground;
+  return { dx, dy, lightOffset: pose.burst.y + dy - ENERGY_BODY_CHEST.y };
 }

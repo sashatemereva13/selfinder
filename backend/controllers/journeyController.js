@@ -1,4 +1,5 @@
 import Groq from "groq-sdk";
+import { localizedSystemPrompt } from "../utils/replyLanguage.js";
 import mongoose from "mongoose";
 import { logger } from "../logger.js";
 import { UNIVERSAL_RULES } from "../data/universalAIrules.js";
@@ -40,12 +41,7 @@ function resolveModelParams(locale, fallbackModel, fallbackMaxTokens) {
   };
 }
 
-const RUSSIAN_REPLY_INSTRUCTION =
-  "\n\nRespond in Russian. Write naturally as a fluent Russian speaker would — do not translate word-for-word from English; express the same voice and meaning in idiomatic Russian.";
 
-function localizedSystemPrompt(basePrompt, locale) {
-  return locale === "ru" ? basePrompt + RUSSIAN_REPLY_INSTRUCTION : basePrompt;
-}
 
 // Journey-family-generic — not per-philosopher (Journeys are
 // philosopher-agnostic, see docs/journeys-concept.md) and not

@@ -15,16 +15,36 @@ already experienced.
 
 ---
 
+## The lead (2026-11-30)
+
+> **Master your energy state.**
+
+This is what Selfinder leads with — the headline, the first line of any
+pitch, deck or ad. It replaces "shift toward love" as the promise that
+brings people in. Right under it, say what it means in plain words, so
+nobody has to believe anything to follow it:
+
+> Find out which state you're in, and what it's asking for. When it gets
+> what it asks for, it passes — and what comes next comes by itself.
+
+"Master" here means *knowing and using* your state, never forcing it
+somewhere else: nobody has to move to any state (`RULES.md`, "Every state
+is good for something"). "Energy state" is the headline's word only —
+inside the app, copy keeps saying "state" (`RULES.md`, "Selfinder sounds
+rational", which records this exception).
+
 ## The 10-word version
 
-> A journal that asks questions back — and shows you where you stand.
+> Master your energy state: know where you are, and use it.
 
 ## The 30-second version (dinner party, stranger, your dad)
 
-> You know how, when a big decision is in front of you, you can't hear what
-> you actually think until someone asks the right question? Selfinder asks
-> those questions — the kind an old philosopher would ask — and shows you
-> where you stand today. And the things that have been quietly sitting on
+> You know how some days you're full of anger with nowhere to put it, and
+> other days you're calm enough to decide anything — but in the moment you
+> can't tell which day it is? Selfinder helps you master your energy state.
+> Four questions, the kind an old philosopher would ask, show you where you
+> stand today — and then what that state is good for: anger can power a
+> workout, a calm day is a good time to make a wish. And the things that have been quietly sitting on
 > you? This is where they finally get said out loud. Do it for a month and
 > you can see your inner weather change over time. It's the oldest practice
 > in the world — the examined life — in your pocket.
@@ -149,12 +169,12 @@ StoreKit/IAP integration exists as of this writing, see
 `mobile/docs/shipping.md`).
 
 **What's free and what's Selfinder+ (2026-10-10).** The daily ritual is
-free forever — measuring, understanding your state, choosing, and both
-practices, *including shifting toward love*, every day, with every
-philosopher. People come for "shift toward love"; they have to feel it to
+free forever — measuring, understanding your state, what it's good for
+(Use it), Shift toward love, and the factory, every day, with every
+philosopher. People come to master their state; they have to feel it to
 believe it, and nobody should meet a paywall between them and relief.
 Selfinder+ is everything that grows over time: your whole Arc (the free
-tier keeps the last 14 days), your intentions, all twelve Journeys (the
+tier keeps your last 14 readings), all twelve Journeys (the
 first is free), unlimited conversation with your philosopher, and a
 pattern from your history. One subscription, no separate purchases. Full
 detail: `RULES.md`, "The free/paid line".
@@ -228,7 +248,9 @@ page doesn't ask anything, it waits. People need something that actually asks
 — that moves attention out of the loop and into the experience underneath it
 — and a way to see what that reveals change over time.
 
-**Product.** Selfinder: self-reflection as dialogue. Five philosophers —
+**Product.** Selfinder helps you master your energy state: know which
+state you're in, understand it, and use it — every state is good for
+something. Self-reflection as dialogue: five philosophers —
 Socrates, Marcus Aurelius, Kierkegaard, Camus, Aristotle — each with a
 hand-written voice. Four questions become a reading: where you stand today on
 a 17-level map of emotional states. Around that core: open conversation,

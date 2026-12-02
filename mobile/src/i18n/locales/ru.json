@@ -42,7 +42,8 @@
     "theme": "Оформление",
     "themeSystem": "Системная",
     "themeLight": "Светлая",
-    "themeDark": "Тёмная"
+    "themeDark": "Тёмная",
+    "languageFrench": "Français"
   },
   "account": {
     "kicker": "Аккаунт",
@@ -132,7 +133,8 @@
     "backToWholeReading": "Нажмите на себя, чтобы снова увидеть всё прочтение",
     "askPhilosopher": "Спросить: {{name}}",
     "todayShifted": "Сегодня вы сдвинулись к любви.",
-    "todayUsed": "Сегодня вы пустили «{{level}}» в дело."
+    "todayUsed": "Сегодня вы пустили «{{level}}» в дело.",
+    "keepReading": "Создайте аккаунт, чтобы сохранить это измерение"
   },
   "cards": {
     "backLabel": "Вытянуть снова",
@@ -602,5 +604,20 @@
     "patternLabel": "Узор",
     "shiftLabel": "Сдвинуться к любви",
     "shiftDescription": "Начинается с сегодняшнего измерения"
+  },
+  "factory": {
+    "title": "Фабрика",
+    "question": "Какой результат вы хотите увидеть?",
+    "placeholder": "В нескольких словах",
+    "send": "Положить в коробку",
+    "sent": "Отправлено на фабрику.",
+    "restIsUpToTheFactory": "Остальное — дело фабрики.",
+    "another": "Ещё одно желание",
+    "makeAWish": "Загадать желание",
+    "keepSignedOut": "Войдите, чтобы сохранять желания",
+    "keepConsent": "Включите «Сохранять мои состояния в аккаунте», чтобы сохранять желания",
+    "inTheFactory": "На фабрике",
+    "markCameTrue": "Сбылось",
+    "cameTrue": "Сбылось ✓"
   }
 }

@@ -3,6 +3,7 @@ import * as SecureStore from 'expo-secure-store';
 import { MeasureResult, ChatMessage, QAPair, SavedMeasureResult } from '../types';
 import { usePhilosopherStore } from './philosopherStore';
 import { getMe, getMeasureHistory } from '../api/user';
+import { keepReading } from '../api/measure';
 
 const KEY_CURRENT  = 'selfinder_measure_current';
 const KEY_PREVIOUS = 'selfinder_measure_previous';
@@ -39,7 +40,13 @@ interface MeasureStore {
   justCompleted: boolean;
 
   hydrate: () => Promise<void>;
-  saveResult: (result: MeasureResult) => Promise<void>;
+  // keep: whether this reading joins the record (Your Arc). Since
+  // 2026-11-29 a reading is kept only with an account — signed out, it
+  // stays as today's reading on Today, and keepCurrent() can add it to
+  // the record once an account exists.
+  saveResult: (result: MeasureResult, opts?: { keep?: boolean }) => Promise<void>;
+  isCurrentKept: () => boolean;
+  keepCurrent: (token: string) => Promise<void>;
   addMessage: (msg: ChatMessage) => void;
   addQAPair:  (pair: QAPair) => void;
   advanceSphere: () => void;
@@ -121,15 +128,18 @@ export const useMeasureStore = create<MeasureStore>((set, get) => ({
     });
   },
 
-  saveResult: async (result) => {
+  saveResult: async (result, opts) => {
     const prev = get().currentResult;
+    const keep = opts?.keep ?? true;
     const entry: ReadingLogEntry = {
-      ts: Date.now(),
+      // The reading's own moment, so the entry can be matched to it later
+      // (isCurrentKept).
+      ts: Date.parse(result.savedAt) || Date.now(),
       score: result.vibrationScore,
       levelSlug: result.vibrationLevel.slug,
       philosopherId: usePhilosopherStore.getState().philosopher?.id,
     };
-    const log = [...get().readingLog, entry].slice(-LOG_CAP);
+    const log = keep ? [...get().readingLog, entry].slice(-LOG_CAP) : get().readingLog;
     try {
       if (prev) {
         await SecureStore.setItemAsync(KEY_PREVIOUS, JSON.stringify(prev));
@@ -176,6 +186,44 @@ export const useMeasureStore = create<MeasureStore>((set, get) => ({
     } catch {
       // SecureStore is unavailable — in-memory reset above already applied.
     }
+  },
+
+  isCurrentKept: () => {
+    const current = get().currentResult;
+    if (!current) return true;
+    if (current.measureResultId) return true;
+    const ts = Date.parse(current.savedAt);
+    return get().readingLog.some((e) => e.ts === ts);
+  },
+
+  // Adds today's reading to the record once there's an account — called
+  // right after signing up or in. On the account if "save my readings" is
+  // on (the server keeps it), and in the record on this phone either way,
+  // since the person is now signed in. Best-effort and silent.
+  keepCurrent: async (token) => {
+    const current = get().currentResult;
+    if (!current || get().isCurrentKept()) return;
+    const id = current.measureResultId ? null : await keepReading(current, token);
+    const kept: MeasureResult = id ? { ...current, measureResultId: id } : current;
+    const ts = Date.parse(current.savedAt);
+    const entry: ReadingLogEntry = {
+      ts,
+      score: current.vibrationScore,
+      levelSlug: current.vibrationLevel.slug,
+      philosopherId: usePhilosopherStore.getState().philosopher?.id,
+    };
+    const log = get().readingLog.some((e) => e.ts === ts)
+      ? get().readingLog
+      : [...get().readingLog, entry].sort((a, b) => a.ts - b.ts).slice(-LOG_CAP);
+    try {
+      await Promise.all([
+        SecureStore.setItemAsync(KEY_CURRENT, JSON.stringify(kept)),
+        SecureStore.setItemAsync(KEY_LOG, JSON.stringify(log)),
+      ]);
+    } catch {
+      // SecureStore unavailable — in-memory set below still applies.
+    }
+    set({ currentResult: kept, readingLog: log });
   },
 
   consumeJustCompleted: () => {

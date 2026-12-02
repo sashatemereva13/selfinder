@@ -1,6 +1,7 @@
-import { useEffect } from 'react';
+import { memo, useEffect, useRef } from 'react';
+import { useIsFocused } from 'expo-router';
 import { View } from 'react-native';
-import Svg, { G, Circle, Path } from 'react-native-svg';
+import Svg, { G, Circle, Path, Ellipse, Defs, RadialGradient, Stop } from 'react-native-svg';
 import Animated, {
   cancelAnimation,
   Easing,
@@ -17,10 +18,13 @@ import { useThemeColors } from '../../theme/useThemeColors';
 import { useLevelColors } from '../../content/measureConfig';
 import { heartbeat, startHeartbeat, HEARTBEAT_BODY_END } from '../../utils/heartbeat';
 import {
-  ENERGY_BODY_CHEST,
   ENERGY_BODY_VIEWBOX,
+  POSE_FLOOR_Y,
+  SEAT_Y,
   getEnergyPose,
+  getPosePlacement,
 } from '../../content/energyBodyPoses';
+import { usePlaceId } from '../../dev/posePreview'; // TEMP — the review switch's place
 
 // The energy body (2026-10-27, replacing the pre-rendered AuraFigure images
 // on Depths) — a constellation carrying a burst of light in its chest:
@@ -65,7 +69,11 @@ const BREATH_MS = 4500;
 const WAVE_SPREAD = HEARTBEAT_BODY_END - 0.12;
 const WAVE_WIDTH = 0.12;
 
-export function EnergyBody({
+// Memoized (2026-11-30) — its props are plain values, so a change elsewhere
+// on Today no longer redraws the whole figure.
+export const EnergyBody = memo(EnergyBodyRoot);
+
+function EnergyBodyRoot({
   slug,
   width,
   height,
@@ -96,10 +104,15 @@ function EnergyBodyFigure({ slug, width, height }: { slug: string | null; width:
   // 240-unit space, so the lines stay crisp at any size the figure is drawn.
   const px = ENERGY_BODY_VIEWBOX.width / width;
 
-  // Moves the pose so its light sits on the chest point Depths' rings and
-  // spiral are centred on.
-  const dx = ENERGY_BODY_CHEST.x - pose.burst.x;
-  const dy = ENERGY_BODY_CHEST.y - pose.burst.y;
+  // Stands the pose on the floor (2026-11-30) — its lowest point on the
+  // floor line, its light centred; Today moves its spiral to meet the
+  // light (getPosePlacement).
+  const { dx, dy } = getPosePlacement(slug);
+  const philosopherId = usePlaceId();
+  // The place's own things (the seat, the floor's glow) are drawn in the
+  // place's colour, not the figure's — the figure stays the one coloured
+  // presence.
+  const placeColor = colors.text.primary;
 
   const spark = useSharedValue(reduceMotion ? 1 : 0);
   const breath = useSharedValue(0.5);
@@ -108,14 +121,26 @@ function EnergyBodyFigure({ slug, width, height }: { slug: string | null; width:
   useEffect(() => {
     if (reduceMotion) return;
     spark.value = withTiming(1, { duration: SPARK_MS, easing: SOFT_EASE });
-    breath.value = withDelay(
-      SETTLED_MS,
-      withRepeat(withTiming(1, { duration: BREATH_MS, easing: Easing.inOut(Easing.sin) }), -1, true),
-    );
     startHeartbeat(SETTLED_MS);
-    return () => cancelAnimation(breath);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reduceMotion]);
+  // The light breathes only while its screen is in view (2026-11-30) — an
+  // endless breath kept redrawing the figure behind other tabs.
+  const focused = useIsFocused();
+  const firstBreath = useRef(true);
+  useEffect(() => {
+    if (reduceMotion || !focused) {
+      cancelAnimation(breath);
+      return;
+    }
+    breath.value = withDelay(
+      firstBreath.current ? SETTLED_MS : 0,
+      withRepeat(withTiming(1, { duration: BREATH_MS, easing: Easing.inOut(Easing.sin) }), -1, true),
+    );
+    firstBreath.current = false;
+    return () => cancelAnimation(breath);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reduceMotion, focused]);
 
   const sparkProps = useAnimatedProps(() => ({
     opacity: spark.value,
@@ -127,7 +152,32 @@ function EnergyBodyFigure({ slug, width, height }: { slug: string | null; width:
   return (
     <View style={{ width, height }} pointerEvents="none">
       <Svg width={width} height={height} viewBox={viewBox}>
+        <Defs>
+          <RadialGradient id="floorGlow" cx="50%" cy="50%" rx="50%" ry="50%">
+            <Stop offset="0" stopColor={colors.accent.ivory} stopOpacity={0.22} />
+            <Stop offset="1" stopColor={colors.accent.ivory} stopOpacity={0} />
+          </RadialGradient>
+        </Defs>
         <G transform={`translate(${dx}, ${dy})`}>
+          {/* Where the body meets the ground: a soft glow on the floor,
+              not a hard shadow — it's what makes a pose rest on something
+              instead of hovering. */}
+          <Ellipse
+            cx={(pose.contact.x0 + pose.contact.x1) / 2}
+            cy={POSE_FLOOR_Y}
+            rx={(pose.contact.x1 - pose.contact.x0) / 2 + 22}
+            ry={9}
+            fill="url(#floorGlow)"
+          />
+          {pose.seat && (
+            <Seat
+              place={philosopherId ?? null}
+              backX={pose.seat.backX}
+              frontX={pose.seat.frontX}
+              color={placeColor}
+              width={1 * px}
+            />
+          )}
           {pose.strokes.map((s, i) => (
             <DrawStroke
               key={`b${i}`}
@@ -340,5 +390,61 @@ function Star({
         animatedProps={coreProps}
       />
     </>
+  );
+}
+
+// The seat a sitting pose sits on (2026-11-30) — the place's own: Marcus
+// Aurelius' stone bench, a marble bench in Socrates' portico, a reading
+// chair in Aristotle's library, a rock on Camus' hillside, a plain wooden
+// chair between Kierkegaard's doors. Drawn in the place's faint lines, in
+// the pose's own coordinates, so it is always exactly under the hips: seat
+// top at SEAT_Y, feet on the floor, back edge at backX, front at frontX.
+function Seat({
+  place,
+  backX,
+  frontX,
+  color,
+  width,
+}: {
+  place: string | null;
+  backX: number;
+  frontX: number;
+  color: string;
+  width: number;
+}) {
+  const S = SEAT_Y;
+  const F = POSE_FLOOR_Y;
+  const b = backX;
+  const f = frontX;
+  let d: string;
+  let faint = '';
+  switch (place) {
+    case 'stoics': // a stone bench: a slab on a solid block
+      d = `M${b - 6},${S} L${f + 6},${S} L${f + 6},${S + 8} L${b - 6},${S + 8} Z M${b},${S + 8} L${b},${F} M${f},${S + 8} L${f},${F}`;
+      faint = `M${b},${S + 30} L${f},${S + 30} M${(b + f) / 2},${S + 8} L${(b + f) / 2},${S + 30} M${b + 20},${S + 30} L${b + 20},${F}`;
+      break;
+    case 'socrates': // a marble bench on two short columns
+      d = `M${b - 10},${S} L${f + 8},${S} M${b - 10},${S + 7} L${f + 8},${S + 7} M${b - 10},${S} L${b - 10},${S + 7} M${f + 8},${S} L${f + 8},${S + 7}`
+        + ` M${b - 2},${S + 7} L${b - 2},${F - 6} M${b + 10},${S + 7} L${b + 10},${F - 6} M${b - 6},${F - 6} L${b + 14},${F - 6} L${b + 14},${F} M${b - 6},${F - 6} L${b - 6},${F}`
+        + ` M${f - 10},${S + 7} L${f - 10},${F - 6} M${f + 2},${S + 7} L${f + 2},${F - 6} M${f - 14},${F - 6} L${f + 6},${F - 6} L${f + 6},${F} M${f - 14},${F - 6} L${f - 14},${F}`;
+      faint = `M${b + 4},${S + 7} L${b + 4},${F - 6} M${f - 4},${S + 7} L${f - 4},${F - 6}`;
+      break;
+    case 'aristotle': // a reading chair with a tall back
+      d = `M${b - 2},${S} L${f + 2},${S} M${b},${S} L${b - 4},${S - 92} L${b + 10},${S - 92} M${b + 2},${S} L${b + 2},${F} M${f},${S} L${f + 2},${F}`;
+      faint = `M${b - 1},${S - 30} L${b + 9},${S - 30} M${b - 2},${S - 60} L${b + 9},${S - 60} M${b + 2},${S + 36} L${f + 1},${S + 36}`;
+      break;
+    case 'camus': // a rock on the hillside
+      d = `M${b - 14},${F} Q${b - 16},${S + 26} ${b + 2},${S + 6} Q${(b + f) / 2},${S - 6} ${f + 2},${S + 2} Q${f + 18},${S + 20} ${f + 16},${F}`;
+      faint = `M${b + 18},${S + 30} Q${b + 40},${S + 24} ${b + 56},${S + 40} M${f - 20},${F - 14} Q${f - 4},${F - 24} ${f + 6},${F - 10}`;
+      break;
+    default: // Kierkegaard — a plain wooden chair
+      d = `M${b},${F} L${b},${S - 70} M${b + 8},${S - 66} L${b + 8},${S} M${b},${S - 70} L${b + 8},${S - 66} M${b},${S} L${f},${S} M${f},${S} L${f},${F}`;
+      faint = `M${b},${S - 52} L${b + 8},${S - 49} M${b},${S - 30} L${b + 8},${S - 27} M${b + 14},${S} L${b + 14},${F - 6}`;
+  }
+  return (
+    <G fill="none" stroke={color} strokeLinecap="round" strokeLinejoin="round">
+      <Path d={d} strokeOpacity={0.34} strokeWidth={width} />
+      <Path d={faint} strokeOpacity={0.18} strokeWidth={width * 0.9} />
+    </G>
   );
 }

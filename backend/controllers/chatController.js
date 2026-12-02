@@ -1,4 +1,5 @@
 import Groq from "groq-sdk";
+import { localizedSystemPrompt } from "../utils/replyLanguage.js";
 import { logger } from "../logger.js";
 import { UNIVERSAL_RULES } from "../data/universalAIrules.js";
 import { BADGE_COMMENT_PROMPTS } from "../data/badgeCommentPrompts.js";
@@ -139,12 +140,7 @@ function resolveModelParams(locale, fallbackModel, fallbackMaxTokens) {
 // build. Kept as a short trailing instruction rather than translating the
 // prompts themselves — the persona/rules content stays the single English
 // source of truth; only the output language changes per request.
-const RUSSIAN_REPLY_INSTRUCTION =
-  "\n\nRespond in Russian. Write naturally as a fluent Russian speaker would — do not translate word-for-word from English; express the same voice and meaning in idiomatic Russian.";
 
-function localizedSystemPrompt(basePrompt, locale) {
-  return locale === "ru" ? basePrompt + RUSSIAN_REPLY_INSTRUCTION : basePrompt;
-}
 const BADGE_COMMENT_CACHE_TTL_MS = 1000 * 60 * 60 * 12;
 const badgeCommentCache = new Map();
 
@@ -797,6 +793,116 @@ marks.`;
   } catch (err) {
     logger.error({ err }, "Combination message generation failed");
     return null;
+  }
+}
+
+// Keeps a reading taken before the person had an account (2026-11-29 —
+// "want to keep a reading? create an account"). The reading was already
+// scored by /measure/interview while signed out; once they sign up (or
+// sign in) with "save my readings" consent, the phone sends it here so
+// it joins their record. Same consent gate as saveMeasureResultIfConsented.
+//
+// Nothing the phone sends is trusted as-is: scores are clamped, every
+// level, band and dominant axis is recomputed from the scores with the
+// same helpers the interview uses, and text is length-checked — so a
+// kept reading is always one the interview could have produced. Only the
+// person's own words (their answers, the reflection they were shown) are
+// stored as sent, within limits.
+const KEEP_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
+
+function optionalText(value, max) {
+  if (value == null) return null;
+  return typeof value === "string" && value.length <= max ? value : undefined;
+}
+
+export async function postMeasureKeep(req, res) {
+  const reading = req.body?.reading;
+  if (!reading || typeof reading !== "object") {
+    return res.status(400).json({ error: "Missing reading" });
+  }
+
+  const savedAtMs = Date.parse(reading.savedAt);
+  const now = Date.now();
+  if (!Number.isFinite(savedAtMs) || savedAtMs > now + 5 * 60 * 1000 || now - savedAtMs > KEEP_MAX_AGE_MS) {
+    return res.status(400).json({ error: "Invalid reading time" });
+  }
+
+  const user = await User.findOne({ id: req.user.id });
+  if (!user?.consent?.psychologicalData?.given) {
+    return res.status(403).json({ error: "Consent required" });
+  }
+
+  const sphereKeys = ["body", "mind", "heart", "spirit"];
+  const rawLines = Array.isArray(reading.lines) ? reading.lines : [];
+  if (rawLines.length !== sphereKeys.length) {
+    return res.status(400).json({ error: "Invalid reading" });
+  }
+
+  const overallScores = clampScores(reading.scores ?? {});
+  const rawVibration = clampInt(reading.rawVibrationScore ?? 250, 20, 700);
+  const vibrationScore = clampInt(reading.vibrationScore ?? rawVibration, 20, 700);
+  const dominantAxis = dominantAxisOf(overallScores);
+
+  const lines = sphereKeys.map((key) => {
+    const raw = rawLines.find((line) => line?.key === key) ?? {};
+    const scores = clampScores(raw.scores ?? {});
+    const lineVibScore = clampInt(raw.vibrationScore ?? vibrationScore, 20, 700);
+    return {
+      key,
+      label: key,
+      helper: SPHERE_HELPERS[key],
+      scores,
+      dominantAxis: dominantAxisOf(scores),
+      band: getFrequencyBand(scores),
+      rawVibrationScore: clampInt(raw.rawVibrationScore ?? lineVibScore, 20, 700),
+      vibrationScore: lineVibScore,
+      vibrationLevel: getNearestVibrationLevel(lineVibScore),
+    };
+  });
+
+  const combinationMessage = optionalText(reading.combinationMessage, 1000);
+  if (combinationMessage === undefined) {
+    return res.status(400).json({ error: "Invalid reading" });
+  }
+
+  const rawPairs = Array.isArray(reading.qaPairs) ? reading.qaPairs : [];
+  if (rawPairs.length > 12) {
+    return res.status(400).json({ error: "Invalid reading" });
+  }
+  const qaPairs = [];
+  for (const pair of rawPairs) {
+    if (!textWithin(pair?.sphere, 40) || !textWithin(pair?.question, 1000) || !textWithin(pair?.answer, 4000)) {
+      return res.status(400).json({ error: "Invalid reading" });
+    }
+    qaPairs.push({ sphere: pair.sphere, question: pair.question, answer: pair.answer });
+  }
+
+  const savedAt = new Date(savedAtMs).toISOString();
+  try {
+    // Sent twice (a retry, or two sign-ins) — keep it once.
+    const existing = await MeasureResult.findOne({ userId: req.user.id, savedAt });
+    if (existing) return res.json({ id: existing.id });
+
+    const saved = await MeasureResult.create({
+      userId: req.user.id,
+      vibrationScore,
+      rawVibrationScore: rawVibration,
+      vibrationLevel: getNearestVibrationLevel(vibrationScore),
+      band: getFrequencyBand(overallScores),
+      dominantAxis,
+      scores: overallScores,
+      lines,
+      microPractice: MICRO_PRACTICES[dominantAxis] ?? MICRO_PRACTICES.clarity,
+      affirmation: AFFIRMATIONS[dominantAxis] ?? AFFIRMATIONS.clarity,
+      combinationMessage,
+      recommendedPhilosopher: recommendPhilosopher(vibrationScore),
+      qaPairs,
+      savedAt,
+    });
+    res.status(201).json({ id: saved.id });
+  } catch (err) {
+    logger.error({ err }, "Failed to keep a held reading");
+    res.status(500).json({ error: "Could not keep the reading" });
   }
 }
 

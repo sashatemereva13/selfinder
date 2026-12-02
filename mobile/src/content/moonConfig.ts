@@ -115,6 +115,61 @@ const MOON_PHASE_NAME_RU: Record<MoonPhaseName, string> = {
   'Waning Crescent': 'Убывающий серп',
 };
 
+// French (2026-12-01).
+const MOON_PHASE_NAME_FR: Record<MoonPhaseName, string> = {
+  'New Moon': 'Nouvelle lune',
+  'Waxing Crescent': 'Premier croissant',
+  'First Quarter': 'Premier quartier',
+  'Waxing Gibbous': 'Lune gibbeuse croissante',
+  'Full Moon': 'Pleine lune',
+  'Waning Gibbous': 'Lune gibbeuse décroissante',
+  'Last Quarter': 'Dernier quartier',
+  'Waning Crescent': 'Dernier croissant',
+};
+
+const MOON_PHASE_CONTENT_FR: Record<MoonPhaseName, MoonPhaseContent> = {
+  'New Moon': {
+    nature: 'Le ciel n’a pas de lune. Les graines reposent sous terre, invisibles, déjà vivantes.',
+    reflection: 'Remarquez si quelque chose veut bouger, avant même que vous puissiez dire vers quoi. Quel est l’élan — pas encore le plan ?',
+    practice: 'Nommez une direction — pas un plan, juste une direction — et laissez-la sans effort aujourd’hui.',
+  },
+  'Waxing Crescent': {
+    nature: 'Un mince filet de lumière revient. Rien n’est encore certain, mais l’obscurité n’est plus totale.',
+    reflection: 'Quelle étincelle naissante faut-il protéger de votre propre impatience en ce moment ?',
+    practice: 'Choisissez une petite action répétable et faites-la une fois — pas tout le plan, juste une fois.',
+  },
+  'First Quarter': {
+    nature: 'La lumière et l’ombre se partagent le ciel à parts égales. Aucune n’a encore gagné.',
+    reflection: 'Y a-t-il une vieille façon de faire qui a déjà cessé de fonctionner ?',
+    practice: 'Nommez une décision que vous évitez, et retirez une chose qui vous permet de continuer à l’éviter.',
+  },
+  'Waxing Gibbous': {
+    nature: 'Presque pleine, presque entière, mais pas encore — l’attente a sa propre tension.',
+    reflection: 'Qu’est-ce qui est presque prêt ? Quel ajustement le rendrait vrai plutôt que presque vrai ?',
+    practice: 'Affinez un détail de ce que vous construisez plutôt que de commencer autre chose.',
+  },
+  'Full Moon': {
+    nature: 'Toute la face est éclairée. Rien ne se cache ce soir.',
+    reflection: 'Qu’est-ce qui est devenu visible maintenant, alors qu’il était facile de l’éviter plus tôt dans ce cycle ?',
+    practice: 'Dites à voix haute, ou écrivez, ce que vous savez maintenant et que vous ne saviez pas à la nouvelle lune.',
+  },
+  'Waning Gibbous': {
+    nature: 'La lumière commence à reculer, mais lentement — l’essentiel est encore là.',
+    reflection: 'Qu’est-ce que ce cycle vous a appris, qui devient plus réel une fois transmis ou utilisé ?',
+    practice: 'Partagez une chose que vous avez apprise — avec quelqu’un, ou avec vous-même, par écrit.',
+  },
+  'Last Quarter': {
+    nature: 'De nouveau la moitié du ciel, mais dans l’autre sens — vers l’obscurité, et non plus en s’en éloignant.',
+    reflection: 'Qu’est-ce qui est terminé mais occupe encore de la place en vous — une habitude, une histoire, une obligation ?',
+    practice: 'Retirez une chose — un objet, un engagement, une croyance — qui a déjà rempli son rôle.',
+  },
+  'Waning Crescent': {
+    nature: 'Un dernier mince filet avant que le ciel redevienne sombre.',
+    reflection: 'Qu’est-ce qui changerait si le repos faisait partie du chemin, plutôt que de le retarder ?',
+    practice: 'Protégez aujourd’hui un moment pour rien — rien à recevoir, rien à produire.',
+  },
+};
+
 const MOON_PHASE_CONTENT_RU: Record<MoonPhaseName, MoonPhaseContent> = {
   'New Moon': {
     nature: 'Луны на небе нет. Семена лежат под землёй, невидимые, но уже живые.',
@@ -158,12 +213,12 @@ const MOON_PHASE_CONTENT_RU: Record<MoonPhaseName, MoonPhaseContent> = {
   },
 };
 
-export function getMoonPhaseName(name: MoonPhaseName, locale: 'en' | 'ru'): string {
-  return locale === 'ru' ? MOON_PHASE_NAME_RU[name] : name;
+export function getMoonPhaseName(name: MoonPhaseName, locale: 'en' | 'fr' | 'ru'): string {
+  return locale === 'ru' ? MOON_PHASE_NAME_RU[name] : locale === 'fr' ? MOON_PHASE_NAME_FR[name] : name;
 }
 
-export function getMoonPhaseContent(name: MoonPhaseName, locale: 'en' | 'ru'): MoonPhaseContent {
-  return locale === 'ru' ? MOON_PHASE_CONTENT_RU[name] : MOON_PHASE_CONTENT[name];
+export function getMoonPhaseContent(name: MoonPhaseName, locale: 'en' | 'fr' | 'ru'): MoonPhaseContent {
+  return locale === 'ru' ? MOON_PHASE_CONTENT_RU[name] : locale === 'fr' ? MOON_PHASE_CONTENT_FR[name] : MOON_PHASE_CONTENT[name];
 }
 
 export type MeasureBand = 'low' | 'mid' | 'high';

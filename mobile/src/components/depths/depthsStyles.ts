@@ -366,6 +366,12 @@ export function makeStyles(colors: Colors, geometry: DepthsGeometry) {
       fontFamily: fonts.medium,
       fontSize: fontSizes.xs,
     },
+    // "Create an account to keep this reading" — quiet, a link not a button.
+    keepReading: {
+      color: colors.text.muted,
+      fontFamily: fonts.medium,
+      fontSize: fontSizes.xs,
+    },
     // Today's headline: the overall state's name, read first (2026-10-12).
     headline: {
       fontFamily: fonts.medium,

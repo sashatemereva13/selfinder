@@ -19,6 +19,10 @@ import type { Colors } from '../../theme/colors';
 import { fonts } from '../../theme/typography';
 import { spacing } from '../../theme/spacing';
 import { usePhilosopherStep } from '../../utils/usePhilosopherStep';
+import { useMeasureStore } from '../../store/measureStore';
+import { useShiftStore } from '../../store/shiftStore';
+import { useLocaleStore } from '../../store/localeStore';
+import { getLocalizedLevelName } from '../../content/measureConfig';
 import { useAppAccentRgb } from '../../utils/appAccent';
 import { track } from '../../utils/analytics';
 import { DepthsTabIcon, PracticeTabIcon, YourArcTabIcon } from '../shared/TabIcons';
@@ -66,6 +70,20 @@ export function MapBar({ state, navigation, insets }: MapBarProps) {
   const handleLabel = step.state === 'firstMeasure' ? t('map.handleFirst') : step.actionLabel;
   const [width, setWidth] = useState(0);
   const pathname = usePathname();
+  // What was walked from today's reading — a plain sentence that sits just
+  // above the next step on Today (moved here from under Today's headline,
+  // 2026-11-30: it's about what you did, so it belongs with what's next).
+  const currentResult = useMeasureStore((s) => s.currentResult);
+  const sessions = useShiftStore((s) => s.sessions);
+  const locale = useLocaleStore((s) => s.locale);
+  const walked = currentResult
+    ? [...sessions].reverse().find((x) => x.readingAt === currentResult.savedAt)
+    : undefined;
+  const walkedLine = walked
+    ? walked.door === 'love'
+      ? t('depths.todayShifted')
+      : t('depths.todayUsed', { level: getLocalizedLevelName(currentResult!.vibrationLevel, locale).toLowerCase() })
+    : null;
 
   const stations = state.routes
     .filter((r) => stationForRoute(r.name))
@@ -106,6 +124,11 @@ export function MapBar({ state, navigation, insets }: MapBarProps) {
       {/* The philosopher's one step, done on tap. At rest it has nothing
           to do, so it's just words. */}
       <View style={styles.handle}>
+        {walkedLine && stationForRoute(focusedName ?? '') === 'today' && (
+          <Text style={styles.walkedText} numberOfLines={1}>
+            {walkedLine}
+          </Text>
+        )}
         <Pressable
           disabled={!step.hasAction}
           onPress={() => {
@@ -238,6 +261,13 @@ function makeStyles(colors: Colors) {
       fontFamily: fonts.medium,
       fontSize: 11,
       letterSpacing: 0.3,
+    },
+    walkedText: {
+      color: colors.text.muted,
+      fontFamily: fonts.medium,
+      fontSize: 11,
+      textAlign: 'center',
+      marginBottom: 2,
     },
     restText: {
       color: colors.text.muted,

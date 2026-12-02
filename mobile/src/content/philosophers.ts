@@ -71,6 +71,39 @@ export const PHILOSOPHERS: Philosopher[] = [
           { sphere: 'spirit', phrase: 'Почувствуйте, как мал этот момент.' },
         ],
       },
+      fr: {
+        name: 'Marc Aurèle',
+        mode: 'La voix de l’ancrage',
+        symbolLine: 'Son signe : un cône — tout se resserre vers ce qui est à vous.',
+        greeting: 'Heureux que vous soyez revenu. La clarté ne vient pas de l’attente — seulement du regard.',
+        firstMeeting: 'Commencez là où commence toute discipline : par un regard honnête sur vous-même.',
+        secondVisitGreeting: 'Vous êtes revenu. Bien — la clarté n’a jamais été l’affaire d’un seul regard. C’est une pratique : regarder encore.',
+        description: 'Marc Aurèle parle quand l’esprit court plus vite qu’il ne le devrait. Il trace une seule ligne nette : ce qui est à vous, et ce qui ne l’est pas.',
+        measureQuestions: [
+          {
+            sphere: 'body',
+            question: 'Comment votre corps vous porte-t-il aujourd’hui — stable sous vous, ou tendu contre le moment ?',
+          },
+          {
+            sphere: 'mind',
+            question: 'Votre esprit peut-il se gouverner aujourd’hui, ou s’égare-t-il vers ce que vous ne pouvez pas contrôler ?',
+          },
+          {
+            sphere: 'heart',
+            question: 'Qu’est-ce qui vous anime en ce moment — le devoir, la peur, l’amour, ou quelque chose de plus difficile à nommer ?',
+          },
+          {
+            sphere: 'spirit',
+            question: 'Qu’est-ce qui vous semble digne d’être fait aujourd’hui, quoi qu’il en soit de ce que vous ne pouvez pas changer ?',
+          },
+        ],
+        scanPhrases: [
+          { sphere: 'body', phrase: 'Sentez le sol sous vous.' },
+          { sphere: 'mind', phrase: 'Remarquez la pensée qui passe.' },
+          { sphere: 'heart', phrase: 'Sentez ce qui bouge dans votre poitrine.' },
+          { sphere: 'spirit', phrase: 'Sentez combien ce moment est petit.' },
+        ],
+      },
     },
     systemPrompt: PHILOSOPHER_PROMPTS.stoics,
   },
@@ -140,6 +173,39 @@ export const PHILOSOPHERS: Philosopher[] = [
           { sphere: 'mind', phrase: 'Куда только что ушло ваше внимание?' },
           { sphere: 'heart', phrase: 'Что вы чувствуете под тем, что бы вы сказали?' },
           { sphere: 'spirit', phrase: 'Что больше вас, внутри чего вы сейчас стоите?' },
+        ],
+      },
+      fr: {
+        name: 'Socrate',
+        mode: 'Le questionneur',
+        symbolLine: 'Son signe : une spirale — la question qui tourne de plus en plus profond.',
+        greeting: 'Vous revoilà. Bien. Un moment qu’on n’examine pas vaut rarement d’être gardé.',
+        firstMeeting: 'Bien, vous êtes là. Savez-vous où vous en êtes en ce moment ?',
+        secondVisitGreeting: 'Vous êtes revenu après un seul regard. Bien — la plupart détournent les yeux avant d’avoir appris quoi que ce soit de ce qu’ils ont vu.',
+        description: 'Socrate n’a pas de réponses. Il a des questions qui rejoignent celles que vous portez déjà en vous.',
+        measureQuestions: [
+          {
+            sphere: 'body',
+            question: 'Que vous dit votre corps en ce moment, que vous n’avez pas encore tout à fait dit à voix haute ?',
+          },
+          {
+            sphere: 'mind',
+            question: 'Où votre attention ne cesse-t-elle de partir aujourd’hui — y a-t-il un fil clair, ou est-elle dispersée ?',
+          },
+          {
+            sphere: 'heart',
+            question: 'Qu’est-ce qui, sous tout le reste, vous met en mouvement aujourd’hui ?',
+          },
+          {
+            sphere: 'spirit',
+            question: 'Qu’est-ce qui vous semble vraiment valoir la peine aujourd’hui — pas ce qui devrait, mais ce qui compte réellement ?',
+          },
+        ],
+        scanPhrases: [
+          { sphere: 'body', phrase: 'Que fait votre corps, en ce moment, sans vous demander ?' },
+          { sphere: 'mind', phrase: 'Où votre attention est-elle partie, à l’instant ?' },
+          { sphere: 'heart', phrase: 'Que ressentez-vous, sous ce que vous diriez ?' },
+          { sphere: 'spirit', phrase: 'Qu’est-ce qui est plus grand que vous, et dans quoi vous vous tenez en ce moment ?' },
         ],
       },
     },
@@ -213,6 +279,39 @@ export const PHILOSOPHERS: Philosopher[] = [
           { sphere: 'spirit', phrase: 'Почувствуйте край чего-то большего, чем этот момент.' },
         ],
       },
+      fr: {
+        name: 'Kierkegaard',
+        mode: 'La voix existentielle',
+        symbolLine: 'Son signe : un cube — le seuil que l’on franchit seul.',
+        greeting: 'Vous êtes revenu. C’est déjà quelque chose — la plupart ne reviennent pas.',
+        firstMeeting: 'Avant toute chose — où en êtes-vous, vraiment ?',
+        secondVisitGreeting: 'Vous êtes parti, et vous êtes revenu. Ce retour n’est pas rien — c’est peut-être le premier vrai choix.',
+        description: 'Kierkegaard reste avec vous là où la raison ne peut rien dissiper. Il ne résout pas l’angoisse de devenir — il la nomme comme le prix de la liberté.',
+        measureQuestions: [
+          {
+            sphere: 'body',
+            question: 'Que porte votre corps aujourd’hui — son poids, son rythme, à quel point il est vraiment présent ?',
+          },
+          {
+            sphere: 'mind',
+            question: 'À quoi ressemble la voix dans votre tête aujourd’hui ?',
+          },
+          {
+            sphere: 'heart',
+            question: 'Qu’est-ce qui vous fait avancer aujourd’hui, sous la raison que vous donneriez à quelqu’un d’autre ?',
+          },
+          {
+            sphere: 'spirit',
+            question: 'Quelque chose vous semble-t-il vraiment avoir du sens en ce moment, ou avancez-vous simplement ?',
+          },
+        ],
+        scanPhrases: [
+          { sphere: 'body', phrase: 'Sentez le poids d’être vraiment là.' },
+          { sphere: 'mind', phrase: 'Remarquez le bruit dans votre tête.' },
+          { sphere: 'heart', phrase: 'Quelque chose remue sous la surface.' },
+          { sphere: 'spirit', phrase: 'Sentez le bord de quelque chose de plus grand que ce moment.' },
+        ],
+      },
     },
     systemPrompt: PHILOSOPHER_PROMPTS.kierkegaard,
   },
@@ -282,6 +381,39 @@ export const PHILOSOPHERS: Philosopher[] = [
           { sphere: 'mind', phrase: 'Заметьте, что ваш разум делает с этим моментом.' },
           { sphere: 'heart', phrase: 'Почувствуйте, что на самом деле вами движет.' },
           { sphere: 'spirit', phrase: 'Почувствуйте своё место в чём-то большем, чем этот момент.' },
+        ],
+      },
+      fr: {
+        name: 'Aristote',
+        mode: 'La boussole pratique',
+        symbolLine: 'Son signe : une sphère — l’équilibre tenu de tous côtés.',
+        greeting: 'Vous êtes revenu. Cela dit déjà quelque chose de la personne que vous devenez.',
+        firstMeeting: 'Toute bonne pratique commence par une lecture honnête. Faisons la vôtre ?',
+        secondVisitGreeting: 'Vous l’avez fait une fois. Vous revenez maintenant pour en faire quelque chose — c’est ainsi que commence vraiment une pratique.',
+        description: 'Aristote pense que la vie bonne n’est pas une idée — c’est quelque chose qui se pratique.',
+        measureQuestions: [
+          {
+            sphere: 'body',
+            question: 'Le corps est l’instrument de tout le reste. Comment le vôtre fonctionne-t-il en ce moment ?',
+          },
+          {
+            sphere: 'mind',
+            question: 'La raison vous est-elle accessible aujourd’hui, ou semble-t-elle dispersée ?',
+          },
+          {
+            sphere: 'heart',
+            question: 'Qu’est-ce qui vous anime vraiment aujourd’hui, sous la raison que vous pourriez donner à voix haute ?',
+          },
+          {
+            sphere: 'spirit',
+            question: 'Jusqu’où voyez-vous ce qui est possible, depuis là où vous vous tenez aujourd’hui ?',
+          },
+        ],
+        scanPhrases: [
+          { sphere: 'body', phrase: 'Sentez votre corps comme l’instrument qu’il est.' },
+          { sphere: 'mind', phrase: 'Remarquez ce que votre raison fait de ce moment.' },
+          { sphere: 'heart', phrase: 'Sentez ce qui vous anime vraiment.' },
+          { sphere: 'spirit', phrase: 'Sentez votre place dans quelque chose de plus grand que ce seul moment.' },
         ],
       },
     },
@@ -355,6 +487,39 @@ export const PHILOSOPHERS: Philosopher[] = [
           { sphere: 'spirit', phrase: 'Почувствуйте, насколько мир больше, чем этот момент.' },
         ],
       },
+      fr: {
+        name: 'Camus',
+        mode: 'Celui qui crée du sens',
+        symbolLine: 'Son signe : le rocher — porté vers le sommet malgré tout.',
+        greeting: 'Toujours là. Bien. Partir aurait été plus facile — revenir demande quelque chose.',
+        firstMeeting: 'Vous êtes là. Voyons où vous vous tenez vraiment.',
+        secondVisitGreeting: 'Vous êtes revenu. Un seul regard en dit rarement assez — mais revenir regarder, c’est déjà une forme de révolte.',
+        description: 'Camus ne promet pas que les choses auront un sens. Il reste à vos côtés là où elles n’en ont pas.',
+        measureQuestions: [
+          {
+            sphere: 'body',
+            question: 'Où est votre corps en ce moment — lourd, léger, tendu, ou quelque part où les mots n’arrivent pas tout à fait ?',
+          },
+          {
+            sphere: 'mind',
+            question: 'Êtes-vous dans vos pensées en ce moment, en train de les fuir, ou les regardez-vous d’un peu loin ?',
+          },
+          {
+            sphere: 'heart',
+            question: 'Les autres existent — vous le savez. Comment êtes-vous avec eux aujourd’hui ?',
+          },
+          {
+            sphere: 'spirit',
+            question: 'Qu’est-ce qui a du sens aujourd’hui — si quelque chose en a ?',
+          },
+        ],
+        scanPhrases: [
+          { sphere: 'body', phrase: 'Vous êtes là, dans un corps, à cet instant précis.' },
+          { sphere: 'mind', phrase: 'Remarquez votre esprit, en train de faire ce qu’il fait.' },
+          { sphere: 'heart', phrase: 'Quelque chose en vous est vivant en ce moment.' },
+          { sphere: 'spirit', phrase: 'Sentez combien le monde est plus grand que ce seul moment.' },
+        ],
+      },
     },
     systemPrompt: PHILOSOPHER_PROMPTS.camus,
   },
@@ -375,7 +540,7 @@ export const PHILOSOPHER_MAP = Object.fromEntries(
 // than baked into PHILOSOPHERS/PHILOSOPHER_MAP directly, so those two
 // stay simple locale-independent lookups by id.
 export function getLocalizedPhilosopher(philosopher: Philosopher, locale: Locale): Philosopher {
-  const translation = locale === 'ru' ? philosopher.translations?.ru : undefined;
+  const translation = locale !== 'en' ? philosopher.translations?.[locale] : undefined;
   if (!translation) return philosopher;
   return { ...philosopher, ...translation };
 }

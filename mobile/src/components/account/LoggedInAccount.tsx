@@ -1,3 +1,5 @@
+import type { Locale } from '../../store/localeStore';
+import { DATE_LOCALE_TAG } from '../../utils/localeTags';
 import { useEffect, useMemo, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { View, Text, TextInput, Pressable, Share, Linking } from 'react-native';
@@ -17,9 +19,8 @@ import { errorText } from '../../api/client';
 // format regardless of the app's own language, the one date-formatting
 // site in the app that didn't already defer to device/app locale
 // automatically. Maps to a real BCP-47 tag per the current app locale.
-const DATE_LOCALE_TAG: Record<'en' | 'ru', string> = { en: 'en-GB', ru: 'ru-RU' };
 
-function formatDate(iso: string, locale: 'en' | 'ru') {
+function formatDate(iso: string, locale: Locale) {
   try {
     return new Date(iso).toLocaleDateString(DATE_LOCALE_TAG[locale], { day: 'numeric', month: 'short', year: 'numeric' });
   } catch {

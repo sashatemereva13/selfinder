@@ -47,7 +47,7 @@ export interface LevelContent {
   // "Going deeper" block so the main read stays short: feel it, what it's
   // for, what to do now, what happens if it stays stuck.
   deepDive?: LevelSection[];
-  translations?: { ru?: LevelTranslation };
+  translations?: { ru?: LevelTranslation; fr?: LevelTranslation };
 }
 
 export const LEVELS: LevelContent[] = [
@@ -112,6 +112,76 @@ export const LEVELS: LevelContent[] = [
       },
     ],
     translations: {
+      fr: {
+        "title": "L’illumination",
+        "frame": "Plus rien à défendre.",
+        "personalFrame": "Vous ne courez pas après une réussite en ce moment — c’est simplement ce qui reste quand rien n’a besoin d’être défendu.",
+        "signals": [
+          {
+            "label": "Ce que l’on ressent",
+            "value": "aucun écart entre ce qui se passe et la conscience qu’on en a — plus rien au-dehors à quoi résister."
+          },
+          {
+            "label": "Personnalité",
+            "value": "sans défense, rarement réactif, n’a pas besoin d’être vu d’une certaine façon."
+          },
+          {
+            "label": "Usage dans la société",
+            "value": "reconnue plus souvent après coup, ou chez des maîtres et des mystiques, que revendiquée par quiconque sur le moment."
+          },
+          {
+            "label": "Tendance à",
+            "value": "être prise pour du détachement par ceux qui attendent une réaction qui ne vient pas."
+          }
+        ],
+        "sections": [
+          {
+            "heading": "Ce que l’on ressent",
+            "paragraphs": [
+              "Aucune séparation entre ce qui se passe et la conscience que cela se passe. Il n’y a plus de « moi » en retrait de l’expérience pour l’approuver ou y résister — ce qui est là est simplement accueilli, entièrement. Cela s’annonce rarement comme un sentiment ; c’est plus souvent reconnu après coup, ou par quelqu’un d’autre, que vécu comme un événement."
+            ]
+          },
+          {
+            "heading": "À quoi elle sert",
+            "paragraphs": [
+              "Le récit qu’Eckhart Tolle fait de son effondrement à 29 ans est le témoignage le plus précis que nous ayons de cet état : non pas une lente accumulation de bonté, mais une nuit où la pensée « je ne peux plus vivre avec moi-même » lui fit comprendre qu’il y avait deux lui — celui qui vivait, et celui qui ne pouvait plus vivre avec lui. Quand ce soi a cessé d’être défendu, ce qui est resté n’était pas le vide. C’était ceci.",
+              "Nisargadatta Maharaj l’a dit plus simplement : « Vous n’avez pas à l’atteindre, car vous l’êtes. C’est cela qui vous atteindra, si vous lui en laissez la chance. » Ce qui veut dire que le vrai travail, ici, n’est pas plus d’effort. C’est moins de murs."
+            ]
+          },
+          {
+            "heading": "À essayer maintenant",
+            "paragraphs": [
+              "Aucune technique ne produit cela sur commande — cela fait partie de ce que c’est. Le geste plus petit et bien réel : cessez de défendre ce que vous défendez en ce moment, juste une minute, et remarquez ce qui est encore là une fois que vous l’avez fait."
+            ]
+          },
+          {
+            "heading": "Là où l’on se trompe",
+            "paragraphs": [
+              "Le vrai risque ici n’est pas de l’éviter — c’est de le jouer. Prendre l’idée de l’illumination pour la chose elle-même construit un ego plus subtil et plus difficile à repérer, autour du fait d’« être celui qui est arrivé » — exactement le genre de défense dont cet état est censé être libre."
+            ]
+          },
+          {
+            "heading": "Pourquoi ici",
+            "paragraphs": [
+              "L’illumination se trouve entre la paix et la honte — c’est là que le cercle se referme. La paix ressent tout sans résister à rien ; la honte, de l’autre côté, est l’endroit où le cercle de cette carte commence. Aucun état ne reste, pas même celui-ci, et aucune extrémité du cercle n’est le dernier arrêt. Ce que l’illumination a et que ses voisins n’ont pas, c’est le sentiment qu’aucun soi séparé ne ressent."
+            ]
+          }
+        ],
+        "deepDive": [
+          {
+            "heading": "À propos de cette section",
+            "paragraphs": [
+              "La suite de cette lecture approfondie suit le récit que David R. Hawkins fait de cet état dans son livre *Pouvoir contre force* — son cadre et son langage, pas une science vérifiée de façon indépendante. Voir « D’où cela vient » pour en savoir plus sur sa méthode et ses limites."
+            ]
+          },
+          {
+            "heading": "La description traditionnelle",
+            "paragraphs": [
+              "L’illumination, la réalisation de soi et l’éveil désignent les états divins qui ont, au cours de l’histoire, manifesté les plus hauts niveaux de conscience. Ces états représentent le dépassement des limites et des contraintes de la linéarité de l’ego, et l’émergence du rayonnement de la réalité infinie, source de l’existence."
+            ]
+          }
+        ]
+      },
       ru: {
         title: "Просветление",
         frame: `Защищать больше нечего.`,
@@ -253,6 +323,96 @@ export const LEVELS: LevelContent[] = [
       },
     ],
     translations: {
+      fr: {
+        "title": "La paix, la félicité et l’illumination",
+        "frame": "Tout ressentir, ne résister à rien.",
+        "personalFrame": "Ce calme n’est pas l’absence de ressenti — c’est vous qui ressentez tout, sans plus rien à quoi résister.",
+        "signals": [
+          {
+            "label": "Ce que l’on ressent",
+            "value": "de l’espace, sans hâte — plus rien d’urgent à résoudre."
+          },
+          {
+            "label": "Personnalité",
+            "value": "rarement réactif, à l’aise avec le silence, difficile à provoquer."
+          },
+          {
+            "label": "Usage dans la société",
+            "value": "la qualité que l’on désigne quand on dit que quelqu’un est apaisant à côtoyer."
+          },
+          {
+            "label": "Tendance à",
+            "value": "être confondue avec l’engourdissement par ceux qui assimilent la paix au fait de ne plus se soucier de rien."
+          }
+        ],
+        "sections": [
+          {
+            "heading": "Ce que l’on ressent",
+            "paragraphs": [
+              "Une sorte d’espace où rien n’a besoin d’être réparé en ce moment — non pas parce que chaque problème est résolu, mais parce que le besoin qu’il le soit s’est apaisé. Le temps cesse de presser comme il le fait d’habitude."
+            ]
+          },
+          {
+            "heading": "À quoi elle sert",
+            "paragraphs": [
+              "Thich Nhat Hanh a passé sa vie à répéter que la paix n’est jamais ailleurs : « La paix est présente ici et maintenant, en nous-mêmes et dans tout ce que nous faisons et voyons. Il suffit d’être éveillé. » Ce n’est pas un état auquel on arrive une fois chaque conflit résolu — la plupart des conflits ne se résolvent jamais complètement.",
+              "Eckhart Tolle en nomme le mécanisme : « Pardonnez-vous de ne pas être en paix. Dès l’instant où vous acceptez complètement votre absence de paix, elle se transmue en paix. » Le chemin qui y mène passe directement par ce qui ressemble à son contraire, pas autour."
+            ]
+          },
+          {
+            "heading": "À essayer maintenant",
+            "paragraphs": [
+              "Cessez d’essayer d’atteindre la paix en résolvant d’abord ce qui vous dérange. Restez quelques minutes avec l’inconfort exactement tel qu’il est, sans le retoucher — selon Tolle, c’est cela, la vraie porte d’entrée, et non une récompense pour l’avoir trouvée."
+            ]
+          },
+          {
+            "heading": "Là où l’on se trompe",
+            "paragraphs": [
+              "Une paix jouée devant un public n’est pas la paix — c’est un visage calme posé sur un sentiment non résolu, qui a tendance à fuir de côté plus tard. La vraie n’a besoin de personne pour la remarquer."
+            ]
+          },
+          {
+            "heading": "Pourquoi ici",
+            "paragraphs": [
+              "La paix se trouve entre l’amour inconditionnel et l’illumination. L’amour inconditionnel est une chaleur qui va vers l’extérieur ; l’illumination est l’endroit où le cercle revient vers son début. La paix est ce qui est là quand il ne reste plus rien à quoi résister — tout ressenti, rien de repoussé. Ce qu’elle a et que ses voisins n’ont pas, c’est le calme."
+            ]
+          }
+        ],
+        "deepDive": [
+          {
+            "heading": "À propos de cette section",
+            "paragraphs": [
+              "La suite de cette lecture approfondie suit le récit que David R. Hawkins fait de cet état dans son livre *Pouvoir contre force* — son cadre et son langage, pas une science vérifiée de façon indépendante. Voir « D’où cela vient » pour en savoir plus sur sa méthode et ses limites."
+            ]
+          },
+          {
+            "heading": "La description traditionnelle",
+            "paragraphs": [
+              "Ce champ énergétique est associé à l’expérience de la conscience de Dieu. La distinction entre le sujet et l’objet disparaît, et il n’y a plus de point focal particulier de la perception.",
+              "L’action, au niveau 600 et au-delà, est perçue comme se déroulant au ralenti, suspendue dans le temps et l’espace. Tout est vivant, rayonnant et en mouvement continu — se déployant dans une danse évolutive d’une coordination exquise, où le sens et la source sont bouleversants. Cette révélation se produit sans pensée ni conception, si bien qu’il règne un silence infini dans le mental, qui a cessé de conceptualiser.",
+              "Ce qui témoigne et ce qui est témoigné sont une seule et même identité. L’observateur se dissout et devient l’observation.",
+              "Les grandes œuvres d’art, de musique et d’architecture qui se calibrent entre 600 et 700 peuvent nous transporter temporairement vers des niveaux de conscience plus élevés, et sont universellement reconnues comme inspirantes et intemporelles.",
+              "Dans le calme, tout se produit de soi-même — de façon autonome et spontanée. Le son n’a aucun effet sur le silence, qui persiste jusque dans le son."
+            ]
+          },
+          {
+            "heading": "Déjà complet, pas en amélioration",
+            "paragraphs": [
+              "La Création est vue comme le déploiement et la révélation de l’émergence d’une potentialité infinie en tant que création. Il n’y a donc pas de dualité entre un « ceci » (le créateur) qui crée un « cela » (la création), car créateur et création ne font qu’un.",
+              "Tout ce qui existe est parfait et complet. La Création ne va pas de l’imperfection à la perfection, comme le voit l’ego, mais de perfection en perfection. L’illusion d’un passage de l’imperfection à la perfection est une mentalisation.",
+              "Un bouton de rose n’est pas une rose imparfaite, mais un bouton de rose parfait. À demi ouvert, c’est une fleur parfaite en train de s’ouvrir, et complètement ouvert, une fleur ouverte parfaite. En se fanant, c’est une fleur fanée parfaite, puis une plante flétrie parfaite, qui devient ensuite parfaitement dormante. Chacun est donc parfait à chaque étape de son expression, comme émergence et déploiement de l’évolution de la création.",
+              "L’illusion du « changement » est remplacée par le fait de voir le processus par lequel la réalité se manifeste à partir de la potentialité."
+            ]
+          },
+          {
+            "heading": "Au-delà du soi personnel",
+            "paragraphs": [
+              "Que le corps continue et survive ou non n’a pas d’intérêt et n’a en réalité aucun sens. C’est une question sans importance, qu’il revient à l’Univers de diriger. Si les propensions karmiques vont dans le sens de la continuité physique, le corps survit. Sinon, le corps est simplement abandonné, car il est venu de la terre et retourne à la terre une fois qu’il a servi le dessein de l’esprit.",
+              "À l’égal de tout le reste, le corps est lui aussi autonome et se meut de lui-même. Au niveau des 600, il n’y a pas de lieu causal volontaire — comme un soi personnel, un « moi » ou un « je » — que l’on imaginerait être l’agent causal ou celui qui « décide » de l’action."
+            ]
+          }
+        ]
+      },
       ru: {
         title: "Покой, Блаженство и Озарение",
         frame: `Чувствуешь всё, ничему не сопротивляешься.`,
@@ -413,6 +573,95 @@ export const LEVELS: LevelContent[] = [
       },
     ],
     translations: {
+      fr: {
+        "title": "L’amour inconditionnel, la joie, l’extase",
+        "frame": "L’amour sans conditions.",
+        "personalFrame": "Ce n’est pas de la volonté — c’est ce qui reste maintenant que votre amour n’a plus besoin d’une condition pour tenir.",
+        "signals": [
+          {
+            "label": "Ce que l’on ressent",
+            "value": "une chaleur qui n’attend rien en retour."
+          },
+          {
+            "label": "Personnalité",
+            "value": "patient, stable, d’une rare difficulté à vexer ou à décourager."
+          },
+          {
+            "label": "Usage dans la société",
+            "value": "ce que l’on entend par un soutien « inconditionnel » — un parent, un mentor, un soignant dévoué."
+          },
+          {
+            "label": "Tendance à",
+            "value": "être exploité par ceux qui le confondent avec une absence totale de limites."
+          }
+        ],
+        "sections": [
+          {
+            "heading": "Ce que l’on ressent",
+            "paragraphs": [
+              "Une chaleur qui ne vérifie pas si elle est rendue. Elle se manifeste par une patience qui ne s’épuise pas, et une attention qui ne demande rien à la personne qui la reçoit."
+            ]
+          },
+          {
+            "heading": "À quoi il sert",
+            "paragraphs": [
+              "Mère Teresa : « Ce n’est pas l’importance de nos actes qui compte, mais la quantité d’amour que nous y mettons. » La différence avec l’amour ordinaire n’est pas l’échelle. C’est que cela cesse de porter sur la taille du geste pour porter sur la qualité de l’attention qui est derrière.",
+              "Le dalaï-lama trace la même ligne autrement : il distingue l’amour qui dépend de ce que l’autre vous rend d’une bienveillance qui tient quelle que soit la relation. L’un a besoin que l’autre continue de vous être utile. L’autre non."
+            ]
+          },
+          {
+            "heading": "À essayer maintenant",
+            "paragraphs": [
+              "Choisissez une relation où vous tenez les comptes, même discrètement, et faites-y aujourd’hui une chose sans attendre qu’elle soit remarquée ou rendue. Pas un grand geste — l’essentiel est l’absence de calcul, pas la taille de l’acte."
+            ]
+          },
+          {
+            "heading": "Là où l’on se trompe",
+            "paragraphs": [
+              "Inconditionnel ne veut pas dire illimité — ce n’est pas la même chose que n’avoir aucune limite ou encaisser indéfiniment. L’amour de Mère Teresa avait une structure et une discipline. Sans cela, ce qui ressemble à de l’amour inconditionnel n’est souvent qu’un effacement de soi."
+            ]
+          },
+          {
+            "heading": "Pourquoi ici",
+            "paragraphs": [
+              "L’amour inconditionnel se trouve entre l’amour et la paix. L’amour est une chaleur tournée vers quelqu’un ou quelque chose ; la paix est ce qui est là quand rien ne résiste plus. L’amour inconditionnel est une chaleur qui n’a pas besoin d’objet — il ne s’attache pas, et il n’a nulle part où aller. Sa qualité propre est l’ampleur : il accueille tout ce qui se trouve devant lui."
+            ]
+          }
+        ],
+        "deepDive": [
+          {
+            "heading": "À propos de cette section",
+            "paragraphs": [
+              "La suite de cette lecture approfondie suit le récit que David R. Hawkins fait de cet état dans son livre *Pouvoir contre force* — son cadre et son langage, pas une science vérifiée de façon indépendante. Voir « D’où cela vient » pour en savoir plus sur sa méthode et ses limites."
+            ]
+          },
+          {
+            "heading": "La forme de cette joie",
+            "paragraphs": [
+              "À mesure que l’amour devient de plus en plus inconditionnel, il commence à être vécu comme une joie intérieure. Non pas la joie soudaine d’un heureux retournement de situation, mais un accompagnement constant de toutes les activités.",
+              "La joie naît de l’intérieur de chaque instant d’existence plutôt que d’une source extérieure. C’est aussi le niveau de la guérison.",
+              "Ce champ énergétique se caractérise par une capacité d’immense patience et par la persistance d’une attitude positive face à l’adversité prolongée. La marque de cet état est la compassion. Les personnes qui ont atteint ce niveau ont un effet notable sur les autres.",
+              "Le monde que l’on voit est illuminé par la beauté exquise et la perfection de la création. Tout arrive sans effort, par synchronicité, et l’on voit le monde et tout ce qu’il contient comme une expression de l’Amour et du Divin."
+            ]
+          },
+          {
+            "heading": "Quand le sentiment d’un acteur séparé se dissout",
+            "paragraphs": [
+              "La volonté individuelle se fond dans la volonté divine. On sent la puissance de la Présence, qui permet des phénomènes hors des attentes conventionnelles de la réalité — qualifiés de « miraculeux » par l’observateur ordinaire. Ces phénomènes représentent la puissance du champ énergétique, non celle de l’individu. Autrement dit, c’est le champ énergétique, l’âme — une part du Divin — qui fait que tout arrive, et non l’individu particulier dans une forme physique humaine. L’âme est toute-puissante parce qu’elle est une part de Dieu.",
+              "L’émergence de niveaux de conscience de plus en plus élevés demande des périodes d’ajustement, un peu comme lorsqu’on s’habitue à une nouvelle paire de lunettes. Pendant ce processus, le fonctionnement dans le monde peut être perturbé par moments, du fait de changements d’orientation. On découvre que les phénomènes se produisent spontanément, plutôt que selon le principe linéaire supposé de cause à effet.",
+              "On découvre aussi peu à peu qu’il n’y a pas d’« acteur » des actions, et l’on assiste au déploiement autonome de la potentialité karmique depuis un nouveau paradigme de la réalité — un paradigme qui dépasse le principe dualiste supposé de la causalité. La vie devient ainsi une suite sans fin de révélations d’un charme et d’un ravissement intrinsèques, qui semblent d’abord miraculeuses. Vient ensuite la prise de conscience que ce qui semble miraculeux n’est que le déploiement constant de la potentialité de la Création, dans lequel l’expérience subjective du temps se dissout."
+            ]
+          },
+          {
+            "heading": "Le temps relâche son emprise",
+            "paragraphs": [
+              "De même, la perception du « changement » est remplacée par l’émergence progressive de la continuité de la Création, comme accomplissement de la potentialité qui s’actualise en manifestation.",
+              "Sans passé ni futur, il n’y a pas non plus de « maintenant » — et l’on comprend que passé, présent et futur sont tous des contextualisations illusoires, issues des limites d’un paradigme linéaire.",
+              "Le pas en avant demande seulement d’abandonner tous les systèmes de croyances, et de comprendre que toute peur est illusion. Rien n’est réellement tel que l’ego l’a perçu, car la dimension linéaire n’est qu’une présomption. L’absolu non linéaire est un paradigme très différent, qui fonctionne selon des principes entièrement autres — des principes qui se révèlent d’eux-mêmes plutôt qu’ils ne reposent sur une compréhension séquentielle."
+            ]
+          }
+        ]
+      },
       ru: {
         title: "Безусловная любовь, Радость, Экстаз",
         frame: `Любовь без условий.`,
@@ -581,6 +830,104 @@ export const LEVELS: LevelContent[] = [
       },
     ],
     translations: {
+      fr: {
+        "title": "L’amour",
+        "frame": "Une chaleur qui ne va nulle part en particulier.",
+        "personalFrame": "Il ne se mérite pas et il n’est pas dû — c’est une énergie en vous qui a cessé d’avoir besoin d’aller quelque part.",
+        "signals": [
+          {
+            "label": "Ce que l’on ressent",
+            "value": "chaleureux et ouvert, moins soucieux d’avoir raison que de rester en lien."
+          },
+          {
+            "label": "Personnalité",
+            "value": "prompt à pardonner, généreux dans le bénéfice du doute, plus enclin à inclure qu’à se défendre."
+          },
+          {
+            "label": "Usage dans la société",
+            "value": "la qualité derrière les longs mariages, les amitiés fidèles, le travail auquel on reste dévoué."
+          },
+          {
+            "label": "Tendance à",
+            "value": "être confondu avec l’attachement ou l’engouement, qui s’effacent dès que leur objet change."
+          }
+        ],
+        "sections": [
+          {
+            "heading": "Ce que l’on ressent",
+            "paragraphs": [
+              "Chaleureux et ouvert plutôt que pressant. Moins soucieux de gagner un échange que de rester en lien à travers lui. Il n’a pas besoin que le moment tourne d’une certaine façon pour continuer de fonctionner."
+            ]
+          },
+          {
+            "heading": "À quoi il sert",
+            "paragraphs": [
+              "Tout amour tourné vers quelque chose hors de vous — une personne, un résultat, une version de vous-même — bouge quand cette chose bouge. Ce n’est pas sa faiblesse ; c’est ce que signifie avoir une direction. L’amour, c’est la manière dont la chaleur trouve son chemin vers quelqu’un en particulier.",
+              "Nisargadatta Maharaj : « La sagesse est de savoir que je ne suis rien, l’amour est de savoir que je suis tout, et entre les deux ma vie s’écoule. » Cela vaut d’être médité tel quel — non pas une formule, mais la description de là d’où vient l’amour quand il ne court plus après rien."
+            ]
+          },
+          {
+            "heading": "À essayer maintenant",
+            "paragraphs": [
+              "Remarquez la prochaine fois que vous rendez l’amour conditionnel — « je serai chaleureux quand il se sera excusé » — et essayez d’abandonner la condition pendant cinq minutes, juste pour voir ce qu’il y a vraiment sous la retenue."
+            ]
+          },
+          {
+            "heading": "Là où l’on se trompe",
+            "paragraphs": [
+              "Ce qu’on appelle souvent amour est en réalité de l’attachement — l’éblouissement, la possession, le caractère unique d’une personne ou d’un résultat. C’est intense, et cela s’efface dès que l’objet change, parce que cela n’a jamais vraiment porté sur lui."
+            ]
+          },
+          {
+            "heading": "Pourquoi ici",
+            "paragraphs": [
+              "L’amour se trouve entre la raison et l’amour inconditionnel. La raison organise l’expérience en l’expliquant ; l’amour inconditionnel est une chaleur qui ne va nulle part en particulier. L’amour est une chaleur qui va quelque part — vers une personne, un lieu, une chose. Ce qu’il a et que ses voisins n’ont pas, c’est une direction : quelqu’un vers qui il est chaleureux."
+            ]
+          }
+        ],
+        "deepDive": [
+          {
+            "heading": "À propos de cette section",
+            "paragraphs": [
+              "La suite de cette lecture approfondie suit le récit que David R. Hawkins fait de cet état dans son livre *Pouvoir contre force* — son cadre et son langage, pas une science vérifiée de façon indépendante. Voir « D’où cela vient » pour en savoir plus sur sa méthode et ses limites."
+            ]
+          },
+          {
+            "heading": "Ce qu’est cet amour",
+            "paragraphs": [
+              "Il se caractérise par le développement d’un champ énergétique de plus en plus inconditionnel, constant et permanent. Il ne fluctue pas, car sa source est en la personne qui aime et ne dépend pas de facteurs extérieurs.",
+              "Aimer est une façon d’être au monde et d’être en relation avec lui. C’est une façon qui pardonne, qui nourrit et qui soutient.",
+              "L’amour n’est pas intellectuel et ne procède pas du mental. L’amour émane du cœur. Il a la capacité d’élever les autres et d’accomplir de grandes choses grâce à la pureté de son intention.",
+              "Le champ énergétique de la vie est, par sa qualité même, intrinsèquement gratifiant."
+            ]
+          },
+          {
+            "heading": "Comment il est en lien plutôt qu’il ne réagit",
+            "paragraphs": [
+              "Quand la raison est dépassée, apparaît la capacité de reconnaître instantanément la totalité d’un problème, et un élargissement majeur du contexte. La raison traite des parties, tandis que l’amour traite des ensembles.",
+              "L’amour ne prend pas position ; il est donc global, et s’élève au-dessus de la séparation des positionnalités. Il devient alors possible d’être « un avec l’autre », puisqu’il n’y a plus de barrières.",
+              "L’amour dissout la négativité en la recontextualisant plutôt qu’en l’attaquant. À ce titre, il est bienveillant, soutenant, et il nourrit la vie. C’est le niveau du vrai bonheur.",
+              "Du point de vue de l’évolution de la conscience, ce niveau reflète le dépassement de l’identification au domaine linéaire limitant et à ses positionnalités, et la conscience de la subjectivité comme état premier qui sous-tend toute expérience."
+            ]
+          },
+          {
+            "heading": "Comment il grandit",
+            "paragraphs": [
+              "L’amour est disponible partout, et même s’il commence parfois conditionnel, avec le temps et l’intention, il devient un mode de vie et une manière d’être en relation avec la vie sous toutes ses formes.",
+              "En progressant, l’amour ne cherche ni retour ni gain, car il se récompense lui-même par sa plénitude, puisqu’il n’a besoin de rien.",
+              "La capacité d’aimer grandit : plus on aime, plus on peut aimer — il n’y a ni fin ni limite.",
+              "Être aimant, c’est aussi être aimable, parce que le monde en est le reflet."
+            ]
+          },
+          {
+            "heading": "Là où il apprend encore",
+            "paragraphs": [
+              "Aux niveaux de conscience inférieurs, ce que l’on perçoit comme de l’amour est conditionnel et identifié à la possession, à la passion, à la romance et au désir, projetés sur des personnes ou des objets pour leur donner un caractère particulier et un éclat excitants, qui tendent à s’effacer une fois l’objet ou la relation obtenus. Les engouements tendent à être frénétiques, avec une peur de perdre qui mène au désespoir.",
+              "Les limites de l’amour tiennent aux qualités et aux différences perçues. Par l’honnêteté et l’examen intérieurs, ces zones de limite se révèlent — généralement sous forme de jugements résiduels ou de l’empreinte d’expériences passées."
+            ]
+          }
+        ]
+      },
       ru: {
         title: "Любовь",
         frame: `Тепло, которому куда-то спешить не нужно.`,
@@ -757,6 +1104,103 @@ export const LEVELS: LevelContent[] = [
       },
     ],
     translations: {
+      fr: {
+        "title": "La raison",
+        "frame": "Une clarté qui ne se prend pas pour la vérité.",
+        "personalFrame": "Votre esprit organise l’expérience en ce moment — c’est utile, tant qu’il ne confond pas la carte avec le territoire.",
+        "signals": [
+          {
+            "label": "Ce que l’on ressent",
+            "value": "clair, ordonné, sûr de pouvoir expliquer pourquoi."
+          },
+          {
+            "label": "Personnalité",
+            "value": "analytique, méthodique, préfère les preuves à l’intuition."
+          },
+          {
+            "label": "Usage dans la société",
+            "value": "le mode derrière la science, le droit et l’ingénierie — partout où une décision doit pouvoir se justifier."
+          },
+          {
+            "label": "Tendance à",
+            "value": "prendre une bonne explication pour toute la vérité, ou se servir de la logique pour éviter de ressentir quelque chose."
+          }
+        ],
+        "sections": [
+          {
+            "heading": "Ce que l’on ressent",
+            "paragraphs": [
+              "Clair et ordonné — vous pouvez expliquer pourquoi, et l’explication tient. La complexité semble maîtrisable plutôt qu’écrasante, parce qu’il existe une méthode pour la trier."
+            ]
+          },
+          {
+            "heading": "À quoi elle sert",
+            "paragraphs": [
+              "Le vrai usage de la raison n’est pas de produire des sentiments, c’est de bâtir un sol fiable — toute la méthode de Carl Sagan tient en une phrase : des affirmations extraordinaires exigent des preuves extraordinaires. Cette seule habitude, appliquée honnêtement, sépare l’essentiel de ce qui est vraiment vrai dans votre vie de ce que vous ne faites que répéter.",
+              "Mais même Einstein, dont la carrière fut la démonstration même de la raison, en a décrit la limite sans détour : « L’esprit ne peut avancer que jusqu’à un certain point avec ce qu’il sait et peut prouver. Vient un moment où il fait un saut… sans jamais pouvoir prouver comment il y est arrivé. » La raison vous mène jusqu’au bord. Elle ne le franchit pas."
+            ]
+          },
+          {
+            "heading": "À essayer maintenant",
+            "paragraphs": [
+              "Prenez une croyance dont vous êtes certain en ce moment et demandez-vous quelle preuve vous ferait changer d’avis. Si la réponse honnête est « rien », ce n’est plus de la raison — c’est une conviction déguisée en raison."
+            ]
+          },
+          {
+            "heading": "Là où l’on se trompe",
+            "paragraphs": [
+              "La raison est brillante pour traiter des données et mauvaise pour savoir quand elle n’est pas le bon outil — le chagrin, l’amour et le sens ne se résolvent pas en étant expliqués. Utilisée pour éviter de ressentir plutôt que pour comprendre, la raison devient une forme très sophistiquée de cachette."
+            ]
+          },
+          {
+            "heading": "Pourquoi ici",
+            "paragraphs": [
+              "La raison se trouve entre l’acceptation et l’amour. L’acceptation cesse de se disputer avec le réel ; l’amour est une chaleur qui n’a besoin d’aucune raison pour se justifier. La raison reprend l’expérience et lui donne un sens. Son don propre, qu’aucun voisin n’offre, est une explication qui tient — un sol que l’on peut vérifier."
+            ]
+          }
+        ],
+        "deepDive": [
+          {
+            "heading": "À propos de cette section",
+            "paragraphs": [
+              "La suite de cette lecture approfondie suit le récit que David R. Hawkins fait de cet état dans son livre *Pouvoir contre force* — son cadre et son langage, pas une science vérifiée de façon indépendante. Voir « D’où cela vient » pour en savoir plus sur sa méthode et ses limites."
+            ]
+          },
+          {
+            "heading": "Ce que la raison fait bien",
+            "paragraphs": [
+              "L’intelligence et la rationalité passent au premier plan quand l’émotivité des niveaux inférieurs est dépassée.",
+              "La raison est capable de traiter de grandes quantités de données complexes et de prendre des décisions rapides et justes ; de comprendre la complexité des relations, des gradations et des distinctions fines ; et de manier avec expertise les symboles, à mesure que les concepts abstraits gagnent en importance.",
+              "La compréhension de l’information et la logique sont les principaux outils d’accomplissement qui caractérisent le niveau 400. C’est le niveau des lauréats du prix Nobel, des grands hommes d’État, des juges des cours suprêmes, d’Einstein, de Freud et de nombreuses autres figures importantes de l’histoire de la pensée."
+            ]
+          },
+          {
+            "heading": "Là où elle rencontre ses propres limites",
+            "paragraphs": [
+              "Les faiblesses de ce niveau sont de ne pas distinguer clairement les symboles de ce qu’ils représentent, et de confondre le monde objectif et le monde subjectif, ce qui limite la compréhension de la causalité.",
+              "L’intellectualisation peut devenir une fin en soi. La raison est limitée en ce qu’elle ne permet pas de discerner l’essence ou le « point critique » d’une question complexe.",
+              "La raison est disciplinée par la dialectique de la logique, nécessaire pour discerner la vérité linéaire des faits vérifiables. Elle produit d’énormes quantités d’informations et de documents, mais elle n’a pas la capacité de résoudre les contradictions entre les données et les conclusions.",
+              "Bien que la raison soit très efficace dans un monde technique dominé par les méthodes de la logique, elle est elle-même — paradoxalement — le principal obstacle aux niveaux de conscience supérieurs, parce qu’elle pousse à s’identifier au mental."
+            ]
+          },
+          {
+            "heading": "Le mental qui se parle à lui-même",
+            "paragraphs": [
+              "Le mental se satisfait d’acquérir des connaissances, puis découvre qu’à elles seules elles ne suffisent pas à produire une transformation, qui exige une étape de plus : convertir les données en une réalité vécue de l’intérieur.",
+              "L’intellect a l’habitude de se contenter d’entendre parler « d’un » sujet, et peut conclure naïvement que l’information elle-même devrait suffire. Si c’est souvent en partie vrai, le passage de l’information à l’expérience subjective se fait parfois par la pratique spirituelle, la méditation, la contemplation et la dévotion.",
+              "Un obstacle majeur au dépassement de l’identification au mental est le traitement des données, des symboles et des mots par une mentalisation aléatoire. Pendant la méditation, ce bavardage mental est frustrant et devient une source d’anxiété. Essayer de faire taire le mental par la volonté est inefficace, et les résultats sont limités et brefs. En comprenant la source du flux de mentalisation, on peut le dépasser.",
+              "La mentalisation est d’origine égocentrique, et sa fonction première est le commentaire. Sauf si elle est sollicitée, la pensée est une vanité — un défilé sans fin d’opinions, de rationalisations, de retraitements, d’évaluations et de jugements subtils par lesquels on donne aux pensées valeur ou importance, simplement parce qu’elles sont « miennes ».",
+              "L’« importance » des pensées est une vanité qu’elles s’attribuent elles-mêmes. L’ego présume avoir le « droit » de troubler la paix et le silence par un bavardage sans fin. Le mental a un public imaginaire et poursuit un monologue pour s’écouter lui-même. Le mental indiscipliné a un commentaire ou une opinion sur tout."
+            ]
+          },
+          {
+            "heading": "Ce qu’il y a de l’autre côté",
+            "paragraphs": [
+              "C’est un soulagement de laisser le mental se taire et simplement « être » avec ce qui l’entoure. La paix en résulte. Pour comprendre qu’un commentaire permanent n’est pas nécessaire — ni même autorisé — la volonté donne au mental la permission de se taire."
+            ]
+          }
+        ]
+      },
       ru: {
         title: "Разум",
         frame: `Ясность, которая не принимает себя за истину.`,
@@ -938,6 +1382,109 @@ export const LEVELS: LevelContent[] = [
       },
     ],
     translations: {
+      fr: {
+        "title": "L’acceptation",
+        "frame": "Ce qui est, sans la dispute.",
+        "personalFrame": "Vous n’abandonnez pas en ce moment — vous avez simplement cessé de vous disputer avec ce qui est déjà vrai.",
+        "signals": [
+          {
+            "label": "Ce que l’on ressent",
+            "value": "posé, sans le ressac d’une dispute contre ce qui est déjà vrai."
+          },
+          {
+            "label": "Personnalité",
+            "value": "égal d’humeur, difficile à entraîner dans une querelle sur la façon dont les choses « devraient » être."
+          },
+          {
+            "label": "Usage dans la société",
+            "value": "la posture derrière les programmes de rétablissement, la thérapie et la plupart des accords de paix durables."
+          },
+          {
+            "label": "Tendance à",
+            "value": "être confondue avec la résignation par ceux qui pensent qu’accepter une chose revient à l’approuver."
+          }
+        ],
+        "sections": [
+          {
+            "heading": "Ce que l’on ressent",
+            "paragraphs": [
+              "Posé, sans le bruit de fond d’une dispute affirmant que les choses devraient être autrement. Cela ne veut pas dire aimer la situation — cela veut dire que la lutte contre son existence s’est arrêtée."
+            ]
+          },
+          {
+            "heading": "À quoi elle sert",
+            "paragraphs": [
+              "Marsha Linehan, qui a créé la thérapie comportementale dialectique après avoir traversé une crise psychiatrique qu’elle a gardée secrète pendant des décennies, l’a réduite à une équation : la douleur est la douleur, mais la souffrance, c’est la douleur plus la non-acceptation. La souffrance n’est pas la situation — c’est la part de vous qui soutient encore que la situation ne devrait pas être la situation. (Voir « D’où cela vient » pour en savoir plus sur son travail.)",
+              "Épictète disait la même chose deux mille ans plus tôt : certaines choses dépendent de nous, d’autres non, et toute la difficulté d’une vie est de confondre les unes et les autres. Accepter, ce n’est pas renoncer à celles que l’on peut changer. C’est enfin voir juste sur lesquelles le sont."
+            ]
+          },
+          {
+            "heading": "À essayer maintenant",
+            "paragraphs": [
+              "Nommez une chose sur laquelle vous vous disputez encore avec la réalité. Essayez la phrase « cela arrive » au lieu de « cela ne devrait pas arriver », et remarquez si quelque chose se relâche dans votre corps."
+            ]
+          },
+          {
+            "heading": "Là où l’on se trompe",
+            "paragraphs": [
+              "On prend l’acceptation pour un renoncement. C’est l’inverse — tout le propos clinique de Linehan était que l’acceptation rend le changement possible, elle ne le remplace pas. On ne peut pas changer avec succès ce qu’on n’a pas d’abord admis comme réel."
+            ]
+          },
+          {
+            "heading": "Pourquoi ici",
+            "paragraphs": [
+              "L’acceptation se trouve entre la bonne volonté et la raison. La bonne volonté penche vers le changement ; la raison prend l’expérience et l’organise. L’acceptation, c’est là où s’arrête la dispute avec ce qui est déjà vrai. Ce qu’elle a et que ses voisins n’ont pas, c’est le repos dans les faits tels qu’ils sont — sans pencher, sans expliquer."
+            ]
+          }
+        ],
+        "deepDive": [
+          {
+            "heading": "À propos de cette section",
+            "paragraphs": [
+              "La suite de cette lecture approfondie suit le récit que David R. Hawkins fait de cet état dans son livre *Pouvoir contre force* — son cadre et son langage, pas une science vérifiée de façon indépendante. Voir « D’où cela vient » pour en savoir plus sur sa méthode et ses limites."
+            ]
+          },
+          {
+            "heading": "Reprendre la source de son bonheur",
+            "paragraphs": [
+              "À ce niveau de conscience, une transformation majeure se produit avec la compréhension que l’on est soi-même la source et le créateur de l’expérience de sa vie.",
+              "L’énorme saut qui consiste à reprendre son propre pouvoir (par rapport aux niveaux inférieurs à 200) s’achève à ce niveau avec la prise de conscience que la source de son bonheur est en soi. L’amour n’est pas quelque chose qu’un autre donne ou retire, mais quelque chose qui se crée de l’intérieur.",
+              "Le calme émotionnel s’installe, et la perception s’élargit à mesure que le déni est dépassé. La vie est vécue selon ses propres termes, sans chercher à la plier à son programme.",
+              "Le contexte de l’expérience s’élargit, si bien que l’on devient capable de « voir la situation dans son ensemble »."
+            ]
+          },
+          {
+            "heading": "À quoi ressemble cette maturité",
+            "paragraphs": [
+              "La personne à ce niveau donne la priorité aux objectifs à long terme et maîtrise l’autodiscipline.",
+              "La maturité de l’acceptation comprend la capacité d’accepter tranquillement ses limites personnelles et humaines sans perdre l’estime de soi, car les jugements de valeur ont perdu leur validité et apparaissent désormais comme des choix essentiellement arbitraires et personnels.",
+              "Les opinions personnelles sont détrônées et perdent leur tendance à dominer par la seule pression émotionnelle.",
+              "L’acceptation exclut le faux-semblant et permet une objectivité réaliste."
+            ]
+          },
+          {
+            "heading": "Lâcher le jugement",
+            "paragraphs": [
+              "La pluralité sociale commence à apparaître comme une façon de résoudre les problèmes. Ce niveau est donc exempt des extrêmes de discrimination ou d’intolérance. L’acceptation inclut plutôt qu’elle ne rejette.",
+              "L’acceptation est le fruit de la sagesse et de l’abandon des positionnalités : elle accepte que les expressions variées de la vie sont en accord avec la volonté divine, et que la Création est ainsi multiple dans ses expressions, comme évolution.",
+              "L’acceptation ne se laisse pas prendre dans la dualité du « noir ou blanc » et sait éviter la tentation du jugement.",
+              "Libéré du besoin d’approbation, on est délivré de la compulsion à rechercher et à désirer l’accord social.",
+              "L’acceptation s’applique au monde intérieur comme au monde extérieur. Avec le temps, il devient évident que l’ego, du fait de sa structure même, est sujet à l’erreur de perception, et qu’en acceptant d’abandonner une positionnalité (une perception particulière de ce qui est), ces distorsions sont dépassées.",
+              "S’il est évident que de nombreux éléments et forces du monde nuisent à la vie et au bonheur humains, il n’est pas nécessaire de les haïr ou de les diaboliser ; il suffit d’en tenir compte et de les éviter. Ce qui était autrefois diabolisé ressemble alors davantage au mauvais temps, à un raz-de-marée ou à une force de la nature avec laquelle il faut compter, mais qu’on ne hait pas.",
+              "Abandonner le jugement libère des émotions péjoratives et haineuses qui suscitent en elles-mêmes une culpabilité consciente ou inconsciente, ou des peurs inconscientes de représailles et une paranoïa.",
+              "Refuser le rôle d’arbitre moral permet de remettre cette fonction à Dieu — « À moi le jugement », dit le Seigneur — et détache des débats sans fin du monde sur les questions morales, éthiques, juridiques, politiques, religieuses, ethniques, judiciaires et sociales."
+            ]
+          },
+          {
+            "heading": "L’humilité comme force",
+            "paragraphs": [
+              "Avec l’humilité, la vie personnelle perd sa fausse valeur et accepte son vrai pouvoir et sa vraie fonction, ce qui accroît l’énergie et la puissance spirituelles, et influence ainsi le monde, notamment à travers la conscience collective de l’humanité.",
+              "L’ego narcissique, à certains niveaux inférieurs, manque d’humour et révèle sa vraie nature par sa « susceptibilité » et d’autres traits névrotiques. Il est incapable de rire de lui-même et des travers et paradoxes de la vie humaine. Développer le sens de l’humour aide donc l’évolution de la conscience, en dégonflant l’image de soi boursouflée par laquelle l’ego nourrit ses opinions passionnées et sa vanité.",
+              "L’humilité exclut de se donner en spectacle pour attirer l’attention ou contrôler les autres par des cris et des gesticulations grandiloquentes. L’acceptation refuse le drame et permet une pluralité calme, sans se laisser marginaliser par l’inflation de positionnalités gonflées qui, par leur gonflement même, attirent la dispute et l’attaque."
+            ]
+          }
+        ]
+      },
       ru: {
         title: "Принятие",
         frame: `Что есть, без спора.`,
@@ -1112,6 +1659,96 @@ export const LEVELS: LevelContent[] = [
       },
     ],
     translations: {
+      fr: {
+        "title": "La bonne volonté",
+        "frame": "La résistance s’use d’elle-même.",
+        "personalFrame": "Vous avez dépensé la friction de la résistance — vous êtes simplement d’accord maintenant, avant toute preuve que cela marchera.",
+        "signals": [
+          {
+            "label": "Ce que l’on ressent",
+            "value": "un « oui, d’accord, je vais essayer » tranquille, avant toute preuve que cela marchera."
+          },
+          {
+            "label": "Personnalité",
+            "value": "coopératif, prompt à se proposer, d’une facilité de travail inhabituelle."
+          },
+          {
+            "label": "Usage dans la société",
+            "value": "la première condition de tout programme de rétablissement et de la plupart des équipes qui réussissent."
+          },
+          {
+            "label": "Tendance à",
+            "value": "être sautée — on attend la motivation ou la certitude au lieu de simplement commencer."
+          }
+        ],
+        "sections": [
+          {
+            "heading": "Ce que l’on ressent",
+            "paragraphs": [
+              "Un « d’accord, je vais essayer » tranquille, avant qu’il y ait la moindre preuve que cela paiera. Pas exactement de l’enthousiasme — plutôt le fait d’avoir cessé d’exiger une garantie avant de bouger."
+            ]
+          },
+          {
+            "heading": "À quoi elle sert",
+            "paragraphs": [
+              "Celle-ci n’a pas de philosophe célèbre attaché à elle — elle apparaît plutôt dans le langage le plus simple qui soit, dans le livre sur lequel les Alcooliques anonymes ont bâti tout leur modèle de rétablissement : « La bonne volonté, l’honnêteté et l’ouverture d’esprit sont l’essentiel du rétablissement » et, plus crûment, « Les demi-mesures ne nous ont servi à rien. »",
+              "Ce que cela saisit est précis : la bonne volonté n’est pas le moment où l’on réussit à changer. C’est le moment d’avant, quand on accepte d’essayer quelque chose dont on ne peut pas encore prouver que cela marchera. Rien de ce qui suit n’arrive sans elle."
+            ]
+          },
+          {
+            "heading": "À essayer maintenant",
+            "paragraphs": [
+              "Choisissez la plus petite version possible de ce que vous repoussez, et faites cette version aujourd’hui — non pas parce que vous êtes prêt, mais justement parce que vous ne l’êtes pas, et que la bonne volonté est ce qui comble cet écart."
+            ]
+          },
+          {
+            "heading": "Là où l’on se trompe",
+            "paragraphs": [
+              "On attend de se sentir disposé avant d’agir, alors que c’est généralement l’inverse — la bonne volonté se présente une fois qu’on a déjà commencé la petite version. Attendre d’abord le sentiment n’est souvent qu’une façon plus lente de ne pas le faire."
+            ]
+          },
+          {
+            "heading": "Pourquoi ici",
+            "paragraphs": [
+              "La bonne volonté se trouve entre la neutralité et l’acceptation. La neutralité ne bouge pas ; l’acceptation a cessé de discuter avec le réel. La bonne volonté est l’inclinaison entre les deux — vers le changement, avant toute preuve que cela marchera, sans la friction qui fait d’habitude du changement un effort. Sa qualité propre est une ouverture à essayer."
+            ]
+          }
+        ],
+        "deepDive": [
+          {
+            "heading": "À propos de cette section",
+            "paragraphs": [
+              "La suite de cette lecture approfondie suit le récit que David R. Hawkins fait de cet état dans son livre *Pouvoir contre force* — son cadre et son langage, pas une science vérifiée de façon indépendante. Voir « D’où cela vient » pour en savoir plus sur sa méthode et ses limites."
+            ]
+          },
+          {
+            "heading": "Ce qui change",
+            "paragraphs": [
+              "À ce niveau, la croissance est rapide et la réussite fréquente dans toutes les entreprises.",
+              "La bonne volonté suppose d’avoir surmonté la résistance intérieure à la vie et de s’être engagé à y participer.",
+              "Les gens deviennent sincèrement aimables, et les réussites sociales et économiques semblent suivre d’elles-mêmes. Les personnes de bonne volonté ne sont pas troublées par le chômage ; elles prennent n’importe quel emploi s’il le faut, se créent une carrière ou se mettent à leur compte. Elles ne se sentent pas rabaissées par les emplois de service ni par le fait de commencer « en bas de l’échelle ».",
+              "L’estime de soi est élevée, et renforcée par les retours positifs de la société sous forme de reconnaissance, d’appréciation et de récompense. La bonne volonté est attentive et sensible aux besoins des autres."
+            ]
+          },
+          {
+            "heading": "Où va l’énergie",
+            "paragraphs": [
+              "La satisfaction spirituelle est une source de plaisir insoupçonnée, qui apporte un plus grand sentiment de bien-être, conséquence d’un flux accru d’énergie spirituelle.",
+              "On se sent plus vivant et l’on apprécie davantage la vie à mesure que sa qualité s’améliore. L’expérience est subjective, non linéaire et subtile — mais omniprésente. La confiance et l’optimisme remplacent le doute, la méfiance, la résistance et le cynisme. La lutte fait place à l’aisance.",
+              "En abandonnant la résistance, il faut moins d’effort pour agir dans le monde. Les récompenses intrinsèques de la croissance spirituelle deviennent une motivation autonome, qui se transforme en enthousiasme à mesure que l’on porte un regard plus positif sur soi et sur la vie.",
+              "La bonne volonté dispose de l’énergie en plus qui serait sinon gaspillée en résistance, en retard et en plaintes. Elle met de l’énergie à répondre aux besoins des autres, et son expression sociale est donc bienveillante et humanitaire."
+            ]
+          },
+          {
+            "heading": "Comment elle se manifeste avec les autres",
+            "paragraphs": [
+              "C’est le niveau de la règle d’or : « Fais aux autres ce que tu voudrais qu’on te fasse. » Dans les relations réussies, cela donne une réciprocité où les partenaires sont des soutiens et des compagnons. Cette réciprocité consiste à s’aligner sur le bien-être de l’autre, plutôt que sur une simple implication émotionnelle plus instinctive.",
+              "La bonne volonté soutient plutôt qu’elle ne rivalise pour le gain ou la domination, et les relations servent la croissance et les objectifs de chacun plutôt que les seuls siens.",
+              "La bonne volonté est harmonieuse et s’exprime par l’attitude « gagnant-gagnant »."
+            ]
+          }
+        ]
+      },
       ru: {
         title: "Готовность",
         frame: `Сопротивление само себя изнашивает.`,
@@ -1264,6 +1901,87 @@ export const LEVELS: LevelContent[] = [
       },
     ],
     translations: {
+      fr: {
+        "title": "La neutralité",
+        "frame": "Le calme, sans avoir besoin que rien soit différent.",
+        "personalFrame": "Vous n’êtes pas indifférent en ce moment — vous avez simplement cessé d’avoir besoin que les choses tournent d’une certaine façon.",
+        "signals": [
+          {
+            "label": "Ce que l’on ressent",
+            "value": "peu importe de quel côté les choses tournent, sans avoir cessé de s’en soucier."
+          },
+          {
+            "label": "Personnalité",
+            "value": "facile à vivre, difficile à entraîner dans un conflit, n’a pas besoin de dominer la pièce."
+          },
+          {
+            "label": "Usage dans la société",
+            "value": "le collègue ou l’ami calme dont personne ne craint qu’il s’emporte."
+          },
+          {
+            "label": "Tendance à",
+            "value": "être prise pour de l’apathie par ceux qui ne distinguent pas « ne pas avoir besoin d’un résultat » de « ne plus s’en soucier du tout »."
+          }
+        ],
+        "sections": [
+          {
+            "heading": "Ce que l’on ressent",
+            "paragraphs": [
+              "Peu importe de quel côté une chose tourne, sans avoir cessé de se soucier de la façon dont elle tourne. Perdre n’est pas vécu comme une défaite — seulement comme l’une des issues qui étaient toujours possibles."
+            ]
+          },
+          {
+            "heading": "À quoi elle sert",
+            "paragraphs": [
+              "Il n’y a pas une figure qui incarne celle-ci comme Frankl incarne le courage ou Linehan l’acceptation — ce qui vaut d’être remarqué, car on nomme rarement la neutralité comme une vertu en soi. Le langage le plus précis pour la dire est bien plus ancien : l’invitation de la Bhagavad-Gîtâ à agir sans attachement au résultat, « l’égalité d’âme s’appelle yoga ».",
+              "La distinction à garder : la neutralité n’est pas l’indifférence. L’indifférence a cessé de se soucier. La neutralité a simplement cessé d’avoir besoin que les choses tombent d’une certaine façon pour que tout aille bien."
+            ]
+          },
+          {
+            "heading": "À essayer maintenant",
+            "paragraphs": [
+              "Avant votre prochaine issue incertaine — un message que vous attendez, une décision en suspens — nommez à voix haute votre solution de repli : « si cela n’arrive pas, alors je ___ ». La neutralité est plus facile à atteindre une fois que vous avez trouvé le plancher."
+            ]
+          },
+          {
+            "heading": "Là où l’on se trompe",
+            "paragraphs": [
+              "Vue de l’extérieur, la neutralité ressemble à de l’apathie, et on les confond sans cesse. Le vrai critère : l’apathie a cessé de croire que quoi que ce soit aidera. La neutralité ne s’agrippe simplement pas au résultat — l’aide est toujours bienvenue, elle n’est juste pas nécessaire."
+            ]
+          },
+          {
+            "heading": "Pourquoi ici",
+            "paragraphs": [
+              "La neutralité se trouve entre le courage et la bonne volonté. Le courage affronte debout quelque chose de difficile ; la bonne volonté penche vers le changement sans la tension qui l’accompagne d’habitude. La neutralité est le calme entre les deux : rien d’urgent à affronter, rien à changer. Ce qu’elle a et que ses voisins n’ont pas, c’est l’aisance — nulle part où il faudrait être."
+            ]
+          }
+        ],
+        "deepDive": [
+          {
+            "heading": "À propos de cette section",
+            "paragraphs": [
+              "La suite de cette lecture approfondie suit le récit que David R. Hawkins fait de cet état dans son livre *Pouvoir contre force* — son cadre et son langage, pas une science vérifiée de façon indépendante. Voir « D’où cela vient » pour en savoir plus sur sa méthode et ses limites."
+            ]
+          },
+          {
+            "heading": "Ce que l’on ressent au quotidien",
+            "paragraphs": [
+              "Être neutre, c’est être relativement détaché des résultats. Ne pas obtenir ce que l’on veut n’est plus vécu comme une défaite, quelque chose d’effrayant ou de frustrant.",
+              "Au niveau de la neutralité, une personne peut dire : « Eh bien, si je n’obtiens pas ce poste, j’en trouverai un autre. » C’est le début de la confiance intérieure.",
+              "Les personnes neutres ont un sentiment de bien-être. C’est le niveau de la sécurité. Les personnes à ce niveau sont faciles à vivre et sûres à fréquenter, parce qu’elles ne s’intéressent ni au conflit, ni à la compétition, ni à la culpabilité. Elles sont à l’aise et, au fond, émotionnellement tranquilles. Cette attitude ne juge pas et n’entraîne aucun besoin de contrôler le comportement des autres.",
+              "Ce niveau apporte plus de liberté, pour soi et pour les autres. On est libéré du besoin de « prouver » quoi que ce soit sur soi-même.",
+              "Le niveau de la neutralité est relativement exempt d’anxiété, car il n’accorde pas de valeur de survie à des résultats préconçus. La source du bonheur n’est donc pas projetée à l’extérieur, sur les autres ou sur le monde."
+            ]
+          },
+          {
+            "heading": "Non-attachement, pas détachement",
+            "paragraphs": [
+              "**Non-attachement et détachement** — le détachement indique un retrait et une négation, qui mènent à l’indifférence, elle-même une défense contre la peur de l’attachement. Le chemin vers l’état d’Illumination passe par le non-attachement plutôt que par la négation. Le non-attachement signifie ne pas dépendre de la forme. Il libère de l’attrait des valeurs projetées et des attentes, comme le gain.",
+              "Sans peur de l’attraction ni de l’aversion, la neutralité permet de participer à la vie et d’en jouir, car la vie ressemble davantage à un jeu qu’à un enjeu à haut risque. C’est en accord avec les enseignements du Tao : le flux de la vie n’est ni recherché ni combattu. La vie devient alors sans effort, et l’existence elle-même est agréable, sans conditions — tranquille, comme un bouchon de liège sur la mer."
+            ]
+          }
+        ]
+      },
       ru: {
         title: "Нейтральность",
         frame: `Спокойствие без потребности, чтобы всё было иначе.`,
@@ -1436,6 +2154,116 @@ export const LEVELS: LevelContent[] = [
       },
     ],
     translations: {
+      fr: {
+        "title": "Le courage",
+        "frame": "La peur regardée en face.",
+        "personalFrame": "Vous n’êtes pas sans peur en ce moment — vous accueillez simplement la peur debout.",
+        "signals": [
+          {
+            "label": "Ce que l’on ressent",
+            "value": "avoir peur, et avancer quand même."
+          },
+          {
+            "label": "Personnalité",
+            "value": "prêt à tenter ce qui pourrait ne pas marcher, valorise l’effort plus que le résultat garanti."
+          },
+          {
+            "label": "Usage dans la société",
+            "value": "ce qui fait traverser un diagnostic, un licenciement, ou une première tentative de quelque chose de difficile."
+          },
+          {
+            "label": "Tendance à",
+            "value": "être confondu avec l’absence de peur — le vrai courage suppose que la peur soit encore là."
+          }
+        ],
+        "sections": [
+          {
+            "heading": "Ce que l’on ressent",
+            "paragraphs": [
+              "La peur est toujours là — le courage n’est pas son absence. Ce qui change, c’est la décision d’agir quand même, et le fait qu’agir malgré elle devient plus facile la fois suivante."
+            ]
+          },
+          {
+            "heading": "À quoi il sert",
+            "paragraphs": [
+              "Nelson Mandela, décrivant ses propres années de prison et de résistance plutôt qu’une théorie générale : « J’ai appris que le courage n’était pas l’absence de peur, mais la capacité de la vaincre. L’homme courageux n’est pas celui qui n’a pas peur, mais celui qui conquiert cette peur. » Il avait peur souvent, de son propre aveu. Il a agi quand même, encore et encore. Toute la définition est là.",
+              "Viktor Frankl, écrivant depuis Auschwitz, l’a élargie : le courage n’est pas seulement l’action audacieuse, c’est la capacité de supporter ce qui ne peut pas être changé et d’y trouver encore un sens. « Il n’y avait pas à avoir honte de ses larmes, car elles témoignaient qu’un homme avait le plus grand des courages — celui de souffrir. »"
+            ]
+          },
+          {
+            "heading": "À essayer maintenant",
+            "paragraphs": [
+              "Nommez la plus petite peur vraie derrière ce que vous évitez en ce moment, à voix haute ou par écrit. Puis faites quand même la plus petite version possible de la chose. La taille de l’action compte moins que le fait de la faire en ayant encore peur."
+            ]
+          },
+          {
+            "heading": "Là où l’on se trompe",
+            "paragraphs": [
+              "Attendre de ne plus avoir peur pour agir, c’est attendre toujours — l’absence de peur n’est pas une condition préalable, c’est ce que le courage produit parfois après, pas avant. Mandela avait peur tout du long. Ce n’est pas un détail disqualifiant, c’est la définition."
+            ]
+          },
+          {
+            "heading": "Pourquoi ici",
+            "paragraphs": [
+              "Le courage se trouve entre la fierté et la neutralité. La valeur de la fierté s’appuie sur la comparaison ; la neutralité n’a besoin de rien de différent. Le courage, c’est une valeur capable d’affronter quelque chose de difficile debout. Ce qu’il a et que ses voisins n’ont pas, c’est l’élan — l’envie d’aller au-devant de ce qui est difficile."
+            ]
+          }
+        ],
+        "deepDive": [
+          {
+            "heading": "À propos de cette section",
+            "paragraphs": [
+              "La suite de cette lecture approfondie suit le récit que David R. Hawkins fait de cet état dans son livre *Pouvoir contre force* — son cadre et son langage, pas une science vérifiée de façon indépendante. Voir « D’où cela vient » pour en savoir plus sur sa méthode et ses limites."
+            ]
+          },
+          {
+            "heading": "Franchir le seuil",
+            "paragraphs": [
+              "Niveau de l’autonomie. Zone d’exploration, d’accomplissement, de force d’âme, de détermination.",
+              "La vie est vue comme passionnante, exigeante et stimulante.",
+              "Le courage suppose la volonté d’essayer de nouvelles choses et de faire face aux vicissitudes de la vie. On est capable d’affronter les occasions de la vie et d’y répondre efficacement. On a la capacité de faire face à ses peurs et de grandir malgré ses défauts perçus. Les obstacles qui abattent les personnes dont le niveau de conscience est inférieur à 200 stimulent celles qui ont évolué jusqu’au courage.",
+              "Franchir le niveau 200 est l’étape la plus décisive de l’évolution de la conscience humaine. On accepte intuitivement la vérité de la responsabilité comme réalité spirituelle et sociale. La vérité est désormais vue comme une alliée plutôt qu’une ennemie. S’aligner sur la vérité plutôt que sur le gain apporte force, respect de soi et véritable autonomie, plutôt qu’un ego gonflé.",
+              "« Que servirait-il à un homme de gagner le monde entier, s’il perdait son âme ? »"
+            ]
+          },
+          {
+            "heading": "Ce que l’on ressent de l’intérieur",
+            "paragraphs": [
+              "Le courage apporte une confiance intérieure et un plus grand sentiment de pouvoir personnel, parce qu’il ne dépend pas de facteurs ou de résultats extérieurs. Choisir l’intégrité et l’honnêteté envers soi-même est gratifiant en soi et se renforce de lui-même.",
+              "On éprouve une plus grande liberté intérieure, soulagé de la culpabilité et de la peur. La constance et une conduite intègre procurent des satisfactions intérieures qui viennent du respect de ses propres exigences.",
+              "À ce niveau, ce sont l’effort et l’intention qui comptent, pas seulement le résultat.",
+              "Le but de la vie, à long terme, devient le développement de potentiels intérieurs, comme la force, plutôt que l’acquisition de choses extérieures.",
+              "Bien que le courage soit reconnu et récompensé par la société, l’approbation sociale devient secondaire. Les tentations de trahir son intégrité pour un gain sont reconnues et rejetées."
+            ]
+          },
+          {
+            "heading": "L’honnêteté envers soi et ce que le corps sait déjà",
+            "paragraphs": [
+              "Hawkins affirmait que chacun sait inconsciemment quand on lui ment, et que sa propre méthode de test musculaire pouvait le révéler directement dans la réponse du corps — l’esprit niant quelque chose que le corps enregistrait encore comme faux. C’est la théorie propre à Hawkins de la « calibration de la conscience », non une découverte acceptée par la science dominante ; le test musculaire n’a pas été validé par des études contrôlées. La version plus simple et non controversée de la même idée : la plupart des gens peuvent sentir dans leur corps quand ils ne sont pas honnêtes avec eux-mêmes, avant même de pouvoir dire pourquoi.",
+              "L’honnêteté envers soi soulage des émotions négatives des champs énergétiques inférieurs. Les émotions négatives deviennent malvenues et désagréables, en soi comme chez les autres. Les disputes, les conflits et la discorde n’attirent plus, parce qu’ils ont perdu leur attrait pour l’ego."
+            ]
+          },
+          {
+            "heading": "Comment les relations et les émotions changent",
+            "paragraphs": [
+              "Les difficultés passagères des réalités sociales sont acceptées comme faisant partie de la vie humaine plutôt que vécues comme des insultes personnelles. On se détourne progressivement de la violence et de la théâtralité de l’extrémisme politique et idéologique, préférant le confort du calme intérieur à l’excitation de l’adrénaline.",
+              "Avec la maturité se développe un sens de l’humour qui remplace les attaques hostiles et les éclats. La paix et le calme qui semblent ennuyeux aux niveaux de conscience inférieurs sont désormais préférés, tout comme les moments de calme pour penser et contempler.",
+              "La réflexion devient plus importante que la réactivité émotionnelle.",
+              "Les désirs sont moins exigeants, et la patience remplace la frénésie et l’intolérance au plaisir différé.",
+              "Le bonheur personnel devient un but atteignable, et la gratitude remplace le ressentiment, l’apitoiement sur soi et le fait de blâmer les autres.",
+              "L’expérience subjective du monde change en mieux, et les gens semblent plus aimables et accueillants."
+            ]
+          },
+          {
+            "heading": "Le geste décisif",
+            "paragraphs": [
+              "Le courage mène à l’exploration et au développement de soi, et il favorise la croissance personnelle et l’évolution de la conscience.",
+              "La clé décisive pour entrer dans la force du courage est d’accepter sa responsabilité personnelle. Ce grand pas exige de renoncer à l’erreur dualiste victime/bourreau, qui sape socialement l’intégrité par le blâme, en remplaçant une autonomie personnelle intègre et l’honnêteté envers soi par une « cause » extérieure ou une condition sociale.",
+              "Le courage n’est pas l’absence de peur, mais la volonté de la surmonter, ce qui — une fois accompli — révèle une force cachée et une capacité de résistance."
+            ]
+          }
+        ]
+      },
       ru: {
         title: "Смелость",
         frame: `Страх встречен прямо.`,
@@ -1616,6 +2444,95 @@ export const LEVELS: LevelContent[] = [
       },
     ],
     translations: {
+      fr: {
+        "title": "La fierté",
+        "frame": "Une estime de soi qui apprend encore à tenir seule.",
+        "personalFrame": "Ce n’est pas de la vanité — c’est votre estime de vous-même qui emprunte sa forme à la comparaison, avant d’avoir appris à tenir seule.",
+        "signals": [
+          {
+            "label": "Ce que l’on ressent",
+            "value": "un regain d’estime de soi, lié à quelque chose que vous avez fait ou que vous possédez."
+          },
+          {
+            "label": "Personnalité",
+            "value": "soucieux de son image, motivé par la reconnaissance, sensible au fait d’être ignoré."
+          },
+          {
+            "label": "Usage dans la société",
+            "value": "ce qui alimente la culture de la performance, l’affichage du statut et la plupart des domaines compétitifs."
+          },
+          {
+            "label": "Tendance à",
+            "value": "tourner à la défensive ou à l’arrogance quand la réussite est remise en cause."
+          }
+        ],
+        "sections": [
+          {
+            "heading": "Ce que l’on ressent",
+            "paragraphs": [
+              "Un regain d’estime de soi attaché à quelque chose de précis — une réussite, un bien, un statut. C’est agréable, mais nettement plus par contraste avec ce qui précédait que comme quelque chose de solide en soi."
+            ]
+          },
+          {
+            "heading": "À quoi elle sert",
+            "paragraphs": [
+              "Les recherches de la psychologue Jessica Tracy (UBC Emotion & Self Lab) ont mis au jour ce que le mot lui-même cache : il existe deux formes distinctes de fierté, pas une seule. La fierté authentique — méritée, fondée sur l’effort, liée à quelque chose que vous avez vraiment fait — stimule de façon mesurable la créativité et pousse à continuer. La fierté hubristique — grandiose, défensive, tournée vers la domination plutôt que la réussite — fait l’inverse. (Voir « D’où cela vient » pour en savoir plus sur ses recherches.)",
+              "Ce qui veut dire que la question à se poser quand la fierté se présente n’est pas de savoir s’il faut la ressentir. C’est de savoir dans laquelle des deux vous vous tenez vraiment."
+            ]
+          },
+          {
+            "heading": "À essayer maintenant",
+            "paragraphs": [
+              "La prochaine fois que vous êtes fier de quelque chose, essayez de voir si cela tient à l’effort que vous avez réellement fourni, ou à ce que cela permet aux autres de penser de vous. Aucune réponse n’est mauvaise — il vaut juste la peine de savoir dans laquelle vous vous tenez."
+            ]
+          },
+          {
+            "heading": "Là où l’on se trompe",
+            "paragraphs": [
+              "La fierté hubristique — défensive, menée par l’ego — se déclenche dès que la réussite est mise en question, parce que tout l’édifice soutenait quelque chose. La fierté authentique ne bronche pas de la même façon face à un défi, parce qu’elle n’a jamais été aussi fragile."
+            ]
+          },
+          {
+            "heading": "Pourquoi ici",
+            "paragraphs": [
+              "La fierté se trouve entre la colère et le courage. La colère défend une limite depuis l’extérieur ; le courage affronte quelque chose de difficile sans avoir à l’emporter sur personne. La fierté, c’est le soi qui construit sa valeur de l’intérieur, à l’aune des autres. Ce qu’elle a et que ses voisins n’ont pas, c’est le sentiment d’avoir une place — une place qui vaut d’être tenue."
+            ]
+          }
+        ],
+        "deepDive": [
+          {
+            "heading": "À propos de cette section",
+            "paragraphs": [
+              "La suite de cette lecture approfondie suit le récit que David R. Hawkins fait de cet état dans son livre *Pouvoir contre force* — son cadre et son langage, pas une science vérifiée de façon indépendante. Voir « D’où cela vient » pour en savoir plus sur sa méthode et ses limites."
+            ]
+          },
+          {
+            "heading": "D’où vient cette estime de soi",
+            "paragraphs": [
+              "Ce niveau se caractérise par une hausse de l’estime de soi, qui apaise toute la douleur vécue aux niveaux de conscience inférieurs. Mais il ne fait du bien que par contraste avec ces niveaux.",
+              "L’estime de soi de la fierté repose sur une opinion gonflée et exagérée plutôt que sur la réalité. L’ego cherche donc des confirmations, qui reposent sur les bases incertaines de l’opinion.",
+              "La fierté est utile en pratique comme récompense passagère d’un accomplissement réussi, mais l’erreur survient quand l’ego suppose que c’est le « moi » qui est récompensé, plutôt que le comportement lui-même. Cela conduit à rechercher la récompense de l’admiration, et les actes deviennent alors subordonnés au but d’obtenir l’approbation.",
+              "Ce schéma de motivation persiste à des degrés divers chez la plupart des adultes, mais avec la maturité, il s’intériorise, et l’on se récompense soi-même en vertu de l’autorité de figures parentales et de normes intériorisées."
+            ]
+          },
+          {
+            "heading": "Pourquoi elle reste fragile",
+            "paragraphs": [
+              "Le revers de la fierté, c’est l’arrogance et le déni, qui bloquent la croissance. Se rétablir d’une addiction est impossible, car les problèmes émotionnels sont niés.",
+              "La fierté, comme la colère et la peur, reste une posture défensive, du fait de sa vulnérabilité intrinsèque qui oblige à garder et à défendre ses positions. La fierté est gratifiante, mais elle empêche d’avancer vers le terrain solide du courage, qui se trouve au-delà de la peur et de la vulnérabilité."
+            ]
+          },
+          {
+            "heading": "Comment la société la façonne",
+            "paragraphs": [
+              "La fierté dépend souvent de l’image sociale et de ses expressions par les biens, la notoriété, les titres et la richesse. Le statut social et ses symboles motivent des sous-cultures, qui ont leurs propres marques de réussite.",
+              "Chaque sous-culture a son propre système de classement et ses strates. Ils apparaissent dans les nuances des rôles et des privilèges, des responsabilités et des attentes, avec les récompenses et obligations qui en découlent sous l’effet de mécanismes de motivation complexes. Certaines activités et qualités se voient automatiquement attribuer de la valeur, comme l’éducation, des traits de personnalité, des styles de comportement et de langage.",
+              "La pression sociale des sous-cultures est très forte et détermine souvent le contenu des schémas de comportement intériorisés qui définissent la réussite ou l’échec — et touchent la fierté, l’estime de soi et la valeur sociale perçue.",
+              "Le même style de comportement qui mène à l’approbation ou à la réussite dans une sous-culture peut signifier l’échec et le rejet dans une autre. « À Rome, fais comme les Romains. »"
+            ]
+          }
+        ]
+      },
       ru: {
         title: "Гордость",
         frame: `Самоценность ещё учится стоять одна.`,
@@ -1781,6 +2698,101 @@ export const LEVELS: LevelContent[] = [
       },
     ],
     translations: {
+      fr: {
+        "title": "La colère",
+        "frame": "Une limite a été franchie.",
+        "personalFrame": "Vous n’êtes pas cassé en ce moment — quelque chose a franchi une limite, et c’est le signal qui vous le dit.",
+        "signals": [
+          {
+            "label": "Ce que l’on ressent",
+            "value": "une chaleur qui monte vite, l’envie de repousser ou de forcer le passage, tout de suite."
+          },
+          {
+            "label": "Personnalité",
+            "value": "réagit vite, protège ses limites, supporte mal l’injustice."
+          },
+          {
+            "label": "Usage dans la société",
+            "value": "carburant de la contestation, de la légitime défense et du changement — ou instrument d’intimidation quand elle n’est pas examinée."
+          },
+          {
+            "label": "Tendance à",
+            "value": "exploser si elle n’a pas d’exutoire ; ressentiment ou agressivité passive si elle est ravalée."
+          }
+        ],
+        "sections": [
+          {
+            "heading": "Ce que l’on ressent",
+            "paragraphs": [
+              "Un afflux de chaleur, la poitrine ou la mâchoire qui se serre, l’envie de corriger quelque chose immédiatement. Elle est vive et liée à la situation, et elle sait généralement exactement de quoi il s’agit. Restée trop longtemps inexprimée, elle peut tourner en quelque chose de plus sourd et de plus durable — une liste de griefs rejouée en boucle, visant des gens qui ne sont même plus là."
+            ]
+          },
+          {
+            "heading": "À quoi elle sert",
+            "paragraphs": [
+              "La carrière de boxeur de Mohamed Ali a commencé, selon ses propres mots, par un vélo volé : un garçon de douze ans trop en colère pour laisser passer, emmené dans une salle de boxe par un policier qui lui dit qu’il ferait mieux d’apprendre à se battre avant d’aller chercher le voleur. La colère n’a pas disparu. Elle est devenue une carrière.",
+              "James Baldwin, en écrivain au travail, était plus direct : « Être noir dans ce pays et être relativement conscient, c’est être en état de rage presque tout le temps » — et il se servait de cette rage comme d’une matière, pas comme d’une chose à contourner. Une colère qui a une direction, c’est simplement une force qui sait où aller."
+            ]
+          },
+          {
+            "heading": "À essayer maintenant",
+            "paragraphs": [
+              "Donnez-lui un endroit physique où aller avant d’essayer de décider ce qu’elle signifie. Une marche rapide, un sac de frappe, vingt minutes d’effort réel — la colère traverse le corps plus vite que les pensées sur qui a raison."
+            ]
+          },
+          {
+            "heading": "Là où l’on se trompe",
+            "paragraphs": [
+              "Une colère jamais exprimée ne disparaît pas — elle a tendance à fuir de côté, vers la personne la plus proche plutôt que vers celle qui l’a causée, ou à se retourner vers l’intérieur en un ressentiment qui survit discrètement à sa raison d’origine. Des années de cela épuisent à leur manière : un corps maintenu à petit feu, qui n’arrive jamais à finir ce qu’il a commencé."
+            ]
+          },
+          {
+            "heading": "Pourquoi ici",
+            "paragraphs": [
+              "La colère se trouve entre le désir et la fierté. Le désir veut sans avoir où se tenir ; la fierté construit de l’intérieur un sentiment de valeur. La colère, c’est l’endroit où une envie rencontre quelque chose d’assez réel pour être défendu — une limite véritable, véritablement franchie. Son don propre, c’est la clarté sur la ligne : aucun voisin ne sait aussi précisément où elle passe."
+            ]
+          }
+        ],
+        "deepDive": [
+          {
+            "heading": "À propos de cette section",
+            "paragraphs": [
+              "La suite de cette lecture approfondie suit le récit que David R. Hawkins fait de cet état dans son livre *Pouvoir contre force* — son cadre et son langage, pas une science vérifiée de façon indépendante. Voir « D’où cela vient » pour en savoir plus sur sa méthode et ses limites."
+            ]
+          },
+          {
+            "heading": "Ce qu’elle peut faire",
+            "paragraphs": [
+              "La colère peut être un levier qui finit par catapulter les opprimés vers la liberté. La colère face à l’injustice sociale, à la victimisation et à l’inégalité a donné leur énergie à de grands mouvements qui ont profondément changé la structure de la société."
+            ]
+          },
+          {
+            "heading": "Ce qu’elle devient le plus souvent",
+            "paragraphs": [
+              "La colère s’exprime cependant le plus souvent sous forme de ressentiment, ou comme un mode de vie qu’illustrent des personnes irritables et explosives, hypersensibles aux affronts, qui deviennent des « collectionneurs d’injustices ».",
+              "La frustration naît de l’exagération de l’importance des désirs. La colère mène facilement à la haine, qui ronge tous les domaines de la vie d’une personne.",
+              "La colère comme émotion est très répandue dans la société en tant que réaction passagère, mais la colère comme niveau de conscience indique la domination d’un champ énergétique négatif et envahissant, reflet des perceptions déformées de l’ego."
+            ]
+          },
+          {
+            "heading": "L’ego qui est dessous",
+            "paragraphs": [
+              "Un aspect central de cette déformation est une vision du monde narcissique, qui attend que le monde réponde et se conforme à ses désirs et à ses perceptions. Il en résulte une frustration et un ressentiment chroniques.",
+              "L’ego narcissique est compétitif et prompt à se sentir offensé ou insulté à la moindre provocation, car le cœur de l’ego se voit comme une souveraineté qui attend priorité, accord ou obéissance à ses attentes, ainsi que la satisfaction de ses envies et de ses penchants.",
+              "Une défense majeure de l’ego consiste à projeter son surmoi sur le monde extérieur, puis à vivre dans la crainte de celui-ci sous forme de peur de la vengeance. Ainsi, l’ego en colère craint la vérité, l’honnêteté et l’équilibre, qui réduiraient sa domination.",
+              "L’ego de la personne en colère voit les relations comme un champ de bataille pour la domination, le contrôle, et des attitudes et actes primitifs. À ce niveau, l’ego tire du plaisir de la négativité.",
+              "Pour ceux qui se sentent intérieurement faibles et vulnérables, la colère ressemble à de la force, tandis que pour les personnes fortes, elle apparaît comme une faiblesse primitive et vulgaire, mal vue, jugée immature et embarrassante."
+            ]
+          },
+          {
+            "heading": "Ce qu’elle remplace",
+            "paragraphs": [
+              "En soi, la colère n’est qu’une émotion subjective qui n’accomplit rien dans le monde, contrairement à l’usage de la raison et de la retenue.",
+              "L’ego se sert de la colère comme d’un substitut au courage."
+            ]
+          }
+        ]
+      },
       ru: {
         title: "Гнев",
         frame: `Граница нарушена.`,
@@ -1947,6 +2959,96 @@ export const LEVELS: LevelContent[] = [
       },
     ],
     translations: {
+      fr: {
+        "title": "Le désir",
+        "frame": "Chercher dehors ce qui manque dedans.",
+        "personalFrame": "Ce n’est pas de l’avidité — c’est vous qui tendez la main vers l’extérieur, avant d’avoir situé le vrai manque en vous.",
+        "signals": [
+          {
+            "label": "Ce que l’on ressent",
+            "value": "attiré vers quelque chose, agité jusqu’à l’obtenir."
+          },
+          {
+            "label": "Personnalité",
+            "value": "motivé, ambitieux, a du mal à rester tranquille avec des envies non satisfaites."
+          },
+          {
+            "label": "Usage dans la société",
+            "value": "le moteur de l’entrepreneuriat, de l’invention et de la plupart de la publicité."
+          },
+          {
+            "label": "Tendance à",
+            "value": "dégénérer en manque, quand c’est l’envie elle-même qui devient l’addiction plutôt que la chose désirée."
+          }
+        ],
+        "sections": [
+          {
+            "heading": "Ce que l’on ressent",
+            "paragraphs": [
+              "Une attirance vers quelque chose de précis, avec une agitation en dessous jusqu’à ce que vous l’ayez. Plus aigu qu’une préférence — c’est une envie qui organise votre attention autour d’elle."
+            ]
+          },
+          {
+            "heading": "À quoi il sert",
+            "paragraphs": [
+              "Nikola Tesla décrivait son propre désir presque comme une force physique : « Quand l’inclination naturelle devient un désir passionné, on avance vers son but avec des bottes de sept lieues. » Il décrivait aussi ce que cela lui coûtait — un désir assez fort pour lui faire « oublier la nourriture, le sommeil, les amis, l’amour, tout ». Il faut être honnête là-dessus aussi : le désir est un moteur, et un moteur sans destination ne fait que brûler du carburant.",
+              "La différence entre le désir de Tesla et l’addiction n’est pas l’intensité. C’est de savoir si l’envie vise quelque chose qu’il vous revient vraiment de construire, ou quelque chose qui n’allait jamais faire qu’endormir l’envie elle-même pendant une heure."
+            ]
+          },
+          {
+            "heading": "À essayer maintenant",
+            "paragraphs": [
+              "Prenez le désir le plus fort en ce moment et demandez-vous à quoi il sert vraiment — est-ce à vous de le construire, ou remplace-t-il quelque chose que vous évitez de ressentir ? Les deux sont de vrais désirs. Un seul tend à satisfaire une fois obtenu."
+            ]
+          },
+          {
+            "heading": "Là où l’on se trompe",
+            "paragraphs": [
+              "Le désir devient addiction précisément au moment où le satisfaire cesse d’être le but, et où éviter l’inconfort de l’envie le devient à la place. Le désir de Tesla construisait des choses. Un désir qui ne cherche qu’à s’endormir lui-même a seulement besoin de plus de lui-même, sans fin."
+            ]
+          },
+          {
+            "heading": "Pourquoi ici",
+            "paragraphs": [
+              "Le désir se trouve entre la peur et la colère. La peur ne fait que guetter la menace ; la colère défend quelque chose de réel qui a été franchi. Le désir, c’est la même vigilance tournée vers quelque chose au lieu de s’en détourner — tendre, vouloir, être attiré en avant. Ce qu’il a et que ses voisins n’ont pas, c’est l’appétit : la force simple de vouloir."
+            ]
+          }
+        ],
+        "deepDive": [
+          {
+            "heading": "À propos de cette section",
+            "paragraphs": [
+              "La suite de cette lecture approfondie suit le récit que David R. Hawkins fait de cet état dans son livre *Pouvoir contre force* — son cadre et son langage, pas une science vérifiée de façon indépendante. Voir « D’où cela vient » pour en savoir plus sur sa méthode et ses limites."
+            ]
+          },
+          {
+            "heading": "Ce vers quoi il nous pousse",
+            "paragraphs": [
+              "Le désir motive de vastes pans de l’activité humaine, y compris l’économie. Les publicitaires jouent sur les désirs pour nous programmer des besoins liés aux pulsions instinctives. Il est lié à la jalousie et à l’avidité.",
+              "Le désir nous pousse à dépenser de grands efforts pour atteindre des objectifs ou obtenir des récompenses. Le désir d’argent, de prestige ou de pouvoir mène la vie de beaucoup de ceux qui ont dépassé la peur comme motivation principale.",
+              "Le désir de pouvoir et de contrôle sur les autres est une expression courante de ce niveau de conscience.",
+              "Le désir d’approbation sexuelle a produit les immenses industries de la cosmétique et de la mode, qui exaltent le glamour et la séduction."
+            ]
+          },
+          {
+            "heading": "Là où il devient manque",
+            "paragraphs": [
+              "Le désir est aussi le niveau des addictions, où l’envie devient un besoin impérieux plus important que la vie elle-même. Les victimes du désir peuvent même ignorer le fondement de leurs motivations.",
+              "Le désir a trait à l’acquisition et à l’accumulation, mais la satisfaction d’un désir est simplement remplacée par le désir insatisfait d’autre chose, si bien que l’acquisition est sans fin.",
+              "La conséquence d’une vie de poursuite sans fin et d’anxiété autour de sources de satisfaction extérieures et artificielles est une exposition accrue à la peur de perdre.",
+              "Le manque peut être continu, par défaillance du mécanisme intérieur de satisfaction : il ne semble jamais y en avoir assez, et l’acquisition devient un mode de vie de poursuite sans fin."
+            ]
+          },
+          {
+            "heading": "Ce dont il s’agit vraiment",
+            "paragraphs": [
+              "Le besoin social compense souvent le doute de soi et une faible estime de soi. Les expressions sociales du besoin et de l’envie peuvent s’attacher à des concepts extérieurs, à des positions politiques, et au besoin de contrôler les autres pour obtenir le sentiment d’importance et l’attention publique recherchés.",
+              "Le problème fondamental de ce niveau de conscience est le sentiment intérieur de manque, qui produit une insatisfaction chronique. L’ego s’éprend de ses propres projections d’attrait sur des objets extérieurs, sans reconnaître la valeur de ce qu’il possède déjà.",
+              "L’anxiété intérieure de l’ego quant à la satisfaction de ses besoins projetés conduit à une avidité insatiable de pouvoir et de contrôle sur les autres, qui se manifeste, dans sa forme la plus étendue, comme le désir de dominer le monde entier."
+            ]
+          }
+        ]
+      },
       ru: {
         title: "Желание",
         frame: `Ищешь снаружи, что потеряно внутри.`,
@@ -2106,6 +3208,94 @@ export const LEVELS: LevelContent[] = [
       },
     ],
     translations: {
+      fr: {
+        "title": "La peur",
+        "frame": "Votre esprit qui scrute la pièce à la recherche d’un danger.",
+        "personalFrame": "Vous n’êtes pas faible en ce moment — vous captez de vraies informations sur quelque chose d’incertain.",
+        "signals": [
+          {
+            "label": "Ce que l’on ressent",
+            "value": "tendu, en alerte, avec l’envie d’éviter ou de fuir quelque chose de précis."
+          },
+          {
+            "label": "Personnalité",
+            "value": "prudent, guette les risques, se prépare au pire avant de s’engager."
+          },
+          {
+            "label": "Usage dans la société",
+            "value": "ce qui éloigne les gens des situations réellement dangereuses — et ce qu’exploitent tous ceux qui vendent de la sécurité."
+          },
+          {
+            "label": "Tendance à",
+            "value": "enfler au-delà de la menace réelle, jusqu’à une anxiété généralisée ou à l’évitement."
+          }
+        ],
+        "sections": [
+          {
+            "heading": "Ce que l’on ressent",
+            "paragraphs": [
+              "Tendu et en alerte, concentré sur le fait d’éviter ou de fuir quelque chose de précis. La peur utile désigne clairement un risque réel. Celle qui n’aide pas se manifeste de la même façon, mais à propos de quelque chose qui n’est pas en train d’arriver."
+            ]
+          },
+          {
+            "heading": "À quoi elle sert",
+            "paragraphs": [
+              "Susan Jeffers a construit toute une pratique autour d’un seul recadrage : « Une part de la peur est instinctive et saine, et nous garde attentifs au danger. Le reste… est inapproprié et destructeur. » Son but n’était pas d’éliminer la peur — son livre s’intitule « Tremblez mais osez ! » pour une raison. C’était de cesser de traiter chacune de ses manifestations comme un panneau stop.",
+              "La vraie compétence, c’est le tri : cette peur vous dit-elle quelque chose de vrai sur la situation, ou n’est-ce qu’une vieille alarme qui se déclenche par habitude ? L’une vaut d’être écoutée. L’autre vaut d’être remarquée, puis traversée quand même."
+            ]
+          },
+          {
+            "heading": "À essayer maintenant",
+            "paragraphs": [
+              "Demandez-vous précisément : cette peur porte-t-elle sur quelque chose qui se passe maintenant, ou sur quelque chose qui pourrait arriver ? Si c’est la seconde, nommez la prochaine action physique que vous feriez de toute façon, et faites-la — comme dit Jeffers : tremblez, mais osez."
+            ]
+          },
+          {
+            "heading": "Là où l’on se trompe",
+            "paragraphs": [
+              "Traiter chaque peur comme un panneau stop, c’est éviter des choses qui n’étaient jamais dangereuses, seulement inconnues. La compétence n’est pas d’éliminer la peur — c’est de distinguer celle qui est utile de celle qui n’est qu’une vieille alarme qui sonne encore."
+            ]
+          },
+          {
+            "heading": "Pourquoi ici",
+            "paragraphs": [
+              "La peur se trouve entre le chagrin et le désir. Le chagrin regarde ce qui n’est plus ; le désir tend vers ce qu’il veut. La peur regarde devant, comme le désir, mais elle guette au lieu de tendre la main — attentive à ce qui pourrait être perdu, comme le chagrin connaît ce qui l’a été. Son don propre, qu’aucun voisin n’a de la même façon, c’est l’attention : rien ne lui échappe."
+            ]
+          }
+        ],
+        "deepDive": [
+          {
+            "heading": "À propos de cette section",
+            "paragraphs": [
+              "La suite de cette lecture approfondie suit le récit que David R. Hawkins fait de cet état dans son livre *Pouvoir contre force* — son cadre et son langage, pas une science vérifiée de façon indépendante. Voir « D’où cela vient » pour en savoir plus sur sa méthode et ses limites."
+            ]
+          },
+          {
+            "heading": "Comment elle mène la danse",
+            "paragraphs": [
+              "La peur du danger mène une grande partie du monde et alimente une activité sans fin. La peur des ennemis, de la vieillesse ou de la mort est un moteur fondamental dans la vie de la plupart des gens.",
+              "La peur engourdit et limite la capacité à penser et à agir rationnellement.",
+              "Le monde paraît dangereux, rempli de pièges. La peur est l’outil officiel de contrôle préféré des pouvoirs oppressifs. La prolifération des peurs est aussi illimitée que l’imagination humaine.",
+              "Une pensée craintive peut enfler jusqu’à la paranoïa ou engendrer des structures défensives névrotiques, et devenir une tendance sociale contagieuse.",
+              "La peur limite la croissance de la personnalité et conduit à l’inhibition.",
+              "Les personnes craintives cherchent des chefs forts, qui semblent avoir vaincu leur peur, pour les sortir de son esclavage."
+            ]
+          },
+          {
+            "heading": "Celle qui est utile, celle qui coûte",
+            "paragraphs": [
+              "La peur en tant que prudence sert la survie, contrairement aux peurs irrationnelles qui — devenues le mode de comportement dominant — deviennent inconfortables et abaissent le niveau de conscience."
+            ]
+          },
+          {
+            "heading": "Travailler avec elle",
+            "paragraphs": [
+              "Pour lâcher la peur, on peut commencer par regarder l’univers comme aimant plutôt que malveillant.",
+              "Une autre façon de vaincre la peur est de la laisser être, et de la sentir dans le corps. Demandez-vous : où se ressent-elle, et comment ?"
+            ]
+          }
+        ]
+      },
       ru: {
         title: "Страх",
         frame: `Твой ум читает комнату в поисках опасности.`,
@@ -2272,6 +3462,103 @@ export const LEVELS: LevelContent[] = [
       },
     ],
     translations: {
+      fr: {
+        "title": "Le chagrin",
+        "frame": "Vous l’avez aimé, alors vous le ressentez.",
+        "personalFrame": "Ce n’est pas de la faiblesse — c’est le prix honnête d’avoir tenu à quelque chose assez fort pour en ressentir la perte.",
+        "signals": [
+          {
+            "label": "Ce que l’on ressent",
+            "value": "lourd, au bord des larmes, tiré en arrière vers ce qui n’est plus."
+          },
+          {
+            "label": "Personnalité",
+            "value": "réfléchi, enclin au retrait, plus attentif à la perte qu’à ce qui est encore là."
+          },
+          {
+            "label": "Usage dans la société",
+            "value": "rarement accordé assez de temps — la plupart des lieux de travail, et même des familles, attendent qu’il passe plus vite qu’il ne passe."
+          },
+          {
+            "label": "Tendance à",
+            "value": "devenir chronique s’il n’y a aucun endroit sûr où le ressentir vraiment, et tourner en humeur basse permanente."
+          }
+        ],
+        "sections": [
+          {
+            "heading": "Ce que l’on ressent",
+            "paragraphs": [
+              "Lourd, souvent au bord des larmes, tiré en arrière vers ce qui n’est plus. Il n’avance pas en ligne droite — il vient par vagues qui ne suivent aucun horaire, même si vous aimeriez qu’elles en suivent un."
+            ]
+          },
+          {
+            "heading": "À quoi il sert",
+            "paragraphs": [
+              "C. S. Lewis, écrivant après la mort de sa femme, découvrit une chose à laquelle il ne s’attendait pas : « Le deuil n’est pas un état, mais un processus. » Ce n’était pas une plaie à refermer au plus vite — il continuait d’avancer, à son propre rythme, que Lewis coopère ou non.",
+              "Sa conclusion est celle qui vaut d’être gardée : « Le deuil fait partie, universellement et intégralement, de notre expérience de l’amour. » Le chagrin n’est pas la preuve que quelque chose ne va pas chez vous. Il a exactement la taille de ce à quoi vous avez accepté de tenir. Les étapes de Kübler-Ross existent pour la même raison — non pas une liste à cocher, mais une façon de nommer ce qui se passe vraiment, pour que cela ne semble pas arriver sans raison. (Voir « D’où cela vient » pour en savoir plus sur son travail.)"
+            ]
+          },
+          {
+            "heading": "À essayer maintenant",
+            "paragraphs": [
+              "Laissez cette vague durer exactement le temps qu’il lui faut, sans échéance. Si un souvenir précis remonte, laissez-le aller jusqu’au bout plutôt que de le repousser — Lewis a constaté que le processus avançait plus vite une fois qu’il a cessé de chercher des raccourcis."
+            ]
+          },
+          {
+            "heading": "Là où l’on se trompe",
+            "paragraphs": [
+              "Traiter le chagrin comme une panne à réparer vite ne fait généralement que le retarder — il a tendance à resurgir plus tard, souvent au pire moment, sous une forme moins reconnaissable. Le chagrin n’est pas la preuve que quelque chose ne va pas chez vous. Il a la taille exacte de ce à quoi vous avez accepté de tenir."
+            ]
+          },
+          {
+            "heading": "Pourquoi ici",
+            "paragraphs": [
+              "Le chagrin se trouve entre l’apathie et la peur. L’apathie est vide ; elle n’attend rien. La peur regarde devant, vers ce qui pourrait être perdu. Le chagrin regarde derrière, vers ce qui l’a déjà été, et lui donne un nom. Ce qu’il a et que ses voisins n’ont pas, c’est son objet : quelque chose de réel, d’aimé, et de parti."
+            ]
+          }
+        ],
+        "deepDive": [
+          {
+            "heading": "À propos de cette section",
+            "paragraphs": [
+              "La suite de cette lecture approfondie suit le récit que David R. Hawkins fait de cet état dans son livre *Pouvoir contre force* — son cadre et son langage, pas une science vérifiée de façon indépendante. Voir « D’où cela vient » pour en savoir plus sur sa méthode et ses limites."
+            ]
+          },
+          {
+            "heading": "Pourquoi il persiste",
+            "paragraphs": [
+              "La plupart des gens l’ont connu par périodes, mais ceux qui restent à ce niveau vivent une vie de regret et de dépression constants, qui leur donne le sentiment d’être des perdants et leur fait accepter l’échec comme partie de leur mode de vie. Cela entraîne souvent la perte d’un emploi, d’amis, de proches, d’occasions, ainsi que d’argent et de santé.",
+              "Dans le chagrin, on voit de la tristesse partout — tout semble misérable et sombre.",
+              "Le chagrin porte plus d’énergie que l’apathie, même si on ne le ressent pas ainsi. Dans les observations cliniques de Hawkins, une personne devenue engourdie et repliée commençait à renouer avec la vie à peu près au moment où elle parvenait de nouveau à pleurer — le chagrin qui traverse quelqu’un, au lieu de le contourner."
+            ]
+          },
+          {
+            "heading": "D’où vient vraiment le bonheur",
+            "paragraphs": [
+              "L’universalité de cette expérience tient à la structure et à la nature de l’ego, qui perçoit à tort la source du bonheur comme extérieure ou émotionnelle et lui attribue un caractère particulier. En réalité, la seule source du bonheur est intérieure, et son mécanisme est intrapsychique.",
+              "La société suppose collectivement que certaines conditions, certains objets ou certaines qualités ont de la valeur, alors qu’en réalité la valeur est toujours dans le regard de celui qui contemple, et n’est jamais intrinsèque à l’objet ou à la personne désirés.",
+              "Il est possible d’évoluer spirituellement au point de devenir relativement immunisé contre le chagrin — de comprendre que la source du bonheur naît de l’intérieur et ne dépend pas de l’extérieur.",
+              "Si la source du bonheur est obtenue par les mécanismes de l’ego, les objets, les qualités ou les relations sont surévalués par le mécanisme de l’attachement."
+            ]
+          },
+          {
+            "heading": "Les mécanismes de la perte",
+            "paragraphs": [
+              "La peur de perdre contribue aux attachements dépendants, ainsi qu’aux attributs matériels ou sociaux comme l’argent et la célébrité.",
+              "Une perte est d’abord un événement malvenu, parce qu’elle bouleverse et s’impose émotionnellement. La première réaction peut être le choc, le ressentiment, l’incrédulité. Traverser la crise est facilité en se concentrant sur certaines réalités intérieures et en dépassant leurs limites.",
+              "L’irruption de l’inattendu dans la vie crée aussi de l’anxiété face au réajustement forcé, qui peut exiger de grandes décisions. La souffrance et la douleur émotionnelle viennent en grande partie de la résistance à ce qui est et à ce qui pourrait être. Leur remède est l’abandon, l’acceptation, et la confiance que tout ce qui arrive est pour le plus grand bien.",
+              "La source de la douleur n’est pas le système de croyances lui-même, mais l’attachement qu’on lui porte et l’inflation de sa valeur imaginaire. Le travail intérieur sur les attachements dépend de l’exercice de la volonté, qui seule a le pouvoir de lâcher prise."
+            ]
+          },
+          {
+            "heading": "Laisser la possession se desserrer",
+            "paragraphs": [
+              "Le chagrin a trait à la perte, et la perte suppose une possession antérieure et une relation particulière. L’idée de « mien » ou de « mon » désigne une contextualisation unique, par laquelle un « je » séparé est magiquement lié, en imagination, à un « cela » ou à un « toi », et par là à une qualité, à un bien ou à une personne. Par exemple, une montre n’est qu’un objet, mais avec la revendication de propriété, elle se trouve investie d’une qualité unique et particulière appelée « la mienne ».",
+              "La charge émotionnelle peut se desserrer en comprenant que tout appartient en réalité à l’univers tout entier. La propriété, en termes humains, est un caractère particulier passager, et la valeur n’existe que dans la perception, la conceptualisation et le droit."
+            ]
+          }
+        ]
+      },
       ru: {
         title: "Горе",
         frame: `Любил, поэтому чувствуешь.`,
@@ -2430,6 +3717,86 @@ export const LEVELS: LevelContent[] = [
       },
     ],
     translations: {
+      fr: {
+        "title": "L’apathie, la haine",
+        "frame": "Trop fatigué pour attendre quoi que ce soit.",
+        "personalFrame": "Vous n’êtes pas paresseux en ce moment — vous êtes épuisé, et une part de vous a cessé d’attendre que l’aide arrive.",
+        "signals": [
+          {
+            "label": "Ce que l’on ressent",
+            "value": "plat, lointain, incapable de trouver l’énergie de vouloir quoi que ce soit."
+          },
+          {
+            "label": "Personnalité",
+            "value": "en retrait, peu d’initiative ; peut sembler paresseux vu de l’extérieur, mais le vit comme n’avoir plus rien."
+          },
+          {
+            "label": "Usage dans la société",
+            "value": "souvent prise pour de la paresse ou un défaut de caractère plutôt que pour un épuisement."
+          },
+          {
+            "label": "Tendance à",
+            "value": "durer bien plus longtemps que nécessaire si on la prend pour un trait de personnalité plutôt qu’un état passager."
+          }
+        ],
+        "sections": [
+          {
+            "heading": "Ce que l’on ressent",
+            "paragraphs": [
+              "Plat et lointain — l’énergie de vouloir quelque chose de précis n’est tout simplement pas disponible. Pas exactement triste ; plutôt comme si la machinerie qui produit l’intérêt s’était tue."
+            ]
+          },
+          {
+            "heading": "À quoi elle sert",
+            "paragraphs": [
+              "Kathleen Norris a ravivé un vieux mot monastique pour cet état précis : l’acédie, « l’incapacité de s’en soucier, au point de ne même plus se soucier de ne plus s’en soucier ». Sa distinction est précise : le désespoir croit que le soulagement est possible mais hors d’atteinte. L’acédie a cessé de croire que le soulagement vaille même d’être désiré.",
+              "Le récit qu’Eckhart Tolle fait de l’année précédant son éveil ressemble à un cas documenté de cet état — une « profonde aversion pour le monde » si totale qu’elle s’est vidée en quelque chose de plus proche du néant. Ce qui compte dans son histoire, ce n’est pas que c’était agréable. C’est que ce n’était pas permanent, et que le nommer avec justesse a été la première chose qui a bougé."
+            ]
+          },
+          {
+            "heading": "À essayer maintenant",
+            "paragraphs": [
+              "N’essayez pas encore de vouloir quelque chose de grand — ce n’est pas accessible d’ici. Choisissez une petite action physique, sans décision à prendre (vous lever, ouvrir une fenêtre, boire de l’eau), et faites seulement cela, sans attendre que cela efface la platitude."
+            ]
+          },
+          {
+            "heading": "Là où l’on se trompe",
+            "paragraphs": [
+              "On traite l’apathie comme de la paresse ou une faute morale, ce qui ne fait qu’ajouter de la honte à l’épuisement. La distinction de Norris est la plus utile : ce n’est pas un refus de se soucier, c’est un système qui a cessé d’attendre que l’aide arrive — et la sortie commence par le nommer avec justesse, pas par forcer davantage."
+            ]
+          },
+          {
+            "heading": "Pourquoi ici",
+            "paragraphs": [
+              "L’apathie se trouve entre la culpabilité et le chagrin. La culpabilité a l’énergie de juger ; le chagrin donne un nom à ce qui a été perdu. L’apathie est le silence entre les deux — plus rien à poursuivre, rien de nommé, un vide qui ne demande rien. Ce qu’elle a et que ses voisins n’ont pas, c’est un repos à la fois du verdict et de la douleur."
+            ]
+          }
+        ],
+        "deepDive": [
+          {
+            "heading": "À propos de cette section",
+            "paragraphs": [
+              "La suite de cette lecture approfondie suit le récit que David R. Hawkins fait de cet état dans son livre *Pouvoir contre force* — son cadre et son langage, pas une science vérifiée de façon indépendante. Voir « D’où cela vient » pour en savoir plus sur sa méthode et ses limites."
+            ]
+          },
+          {
+            "heading": "Comment le monde l’accueille",
+            "paragraphs": [
+              "La société manque souvent de motivation suffisante pour être d’une réelle aide aux cultures ou aux personnes à ce niveau, et les voit comme une charge pour ses ressources."
+            ]
+          },
+          {
+            "heading": "Ce qu’il y a dessous",
+            "paragraphs": [
+              "La paresse figure parmi les sept péchés capitaux parce qu’elle est un rejet du don de la vie fait par Dieu. Dans cet état, il n’y a aucun souci du bien-être des autres, ni même un souci approprié de la qualité de sa propre vie. La même attitude est alors projetée sur Dieu, perçu comme rejetant, indisponible et indifférent.",
+              "Le sentiment de n’avoir aucune valeur renforce des attitudes et des comportements sociaux négatifs, qui conduisent à la pauvreté et à une faible qualité de vie.",
+              "La responsabilité est rejetée et remplacée par une mentalité chronique de victime, qui cherche à éviter les vraies questions en projetant leur source supposée sur le monde extérieur, que l’on accuse alors confortablement d’en être la « cause ».",
+              "Des périodes d’apathie peuvent survenir temporairement dans la vie de presque tout le monde, tandis qu’en faire un mode de vie revient à nier la valeur de la vie.",
+              "Dans ce que l’on voit comme de l’apathie, il y a une forte résistance intérieure, souvent subtilement déguisée en orgueil et en égotisme, qui s’exprime par « je ne peux pas ». La persistance de l’ego est si forte qu’il faut souvent une catastrophe collective — une guerre, un tremblement de terre — pour la confronter au point qu’elle accepte de céder."
+            ]
+          }
+        ]
+      },
       ru: {
         title: "Апатия, Ненависть",
         frame: `Слишком устал, чтобы чего-то ждать.`,
@@ -2599,6 +3966,114 @@ export const LEVELS: LevelContent[] = [
       },
     ],
     translations: {
+      fr: {
+        "title": "La culpabilité et la haine vindicative",
+        "frame": "L’esprit qui se juge encore lui-même.",
+        "personalFrame": "Ce n’est pas la preuve que vous êtes mauvais — c’est une vieille exigence que vous ne vous êtes pas encore pardonné d’avoir manquée.",
+        "signals": [
+          {
+            "label": "Ce que l’on ressent",
+            "value": "un poids précis, nommable, à propos de quelque chose que vous avez fait."
+          },
+          {
+            "label": "Personnalité",
+            "value": "consciencieux, rejoue les actes passés, prompt à s’excuser."
+          },
+          {
+            "label": "Usage dans la société",
+            "value": "utilisée de façon constructive comme boussole morale — et détournée comme outil de manipulation et de contrôle."
+          },
+          {
+            "label": "Tendance à",
+            "value": "tourner à la honte si elle n’est pas résolue — « j’ai fait quelque chose de mal » glissant vers « je suis quelque chose de mal »."
+          }
+        ],
+        "sections": [
+          {
+            "heading": "Ce que l’on ressent",
+            "paragraphs": [
+              "Un poids précis, nommable, à propos d’une chose particulière que vous avez faite — pas un verdict sur tout votre caractère, seulement sur cet acte. Elle désigne un endroit exact, et c’est ce qui la distingue de la honte."
+            ]
+          },
+          {
+            "heading": "À quoi elle sert",
+            "paragraphs": [
+              "Tolstoï, au sommet de sa fortune et de sa gloire, fut arrêté net par sa propre culpabilité — il l’a recensée sans l’adoucir : mensonges, cruauté, années gâchées, torts commis et excusés. Pendant un temps, il cacha une corde à lui-même, de peur de ce qu’il pourrait en faire. Puis cette même culpabilité devint le moteur de toute la seconde moitié de sa vie et de son œuvre.",
+              "La distinction qui compte : la culpabilité dit « j’ai fait quelque chose qui ne correspondait pas à ce qui compte vraiment pour moi » — une information sur laquelle on peut agir. C’est différent de la honte, qui dit que quelque chose ne va pas chez vous en tant que personne. Prise au sérieux au lieu d’être fuie, la culpabilité n’est généralement que le début d’une correction."
+            ]
+          },
+          {
+            "heading": "À essayer maintenant",
+            "paragraphs": [
+              "Nommez la valeur que cet acte n’a pas respectée, à voix haute ou par écrit — pas « je suis mauvais », mais « je tiens à l’honnêteté et je n’ai pas été honnête là ». Puis faites une chose concrète que la culpabilité demande vraiment : des excuses, une réparation, une autre décision la prochaine fois."
+            ]
+          },
+          {
+            "heading": "Là où l’on se trompe",
+            "paragraphs": [
+              "Non résolue, la culpabilité a tendance à glisser vers la honte — « j’ai fait quelque chose de mal » devient « je suis mauvais », un endroit d’où il est bien plus difficile de penser clairement. Le remède n’est pas plus de culpabilité, c’est la correction précise qu’elle désignait."
+            ]
+          },
+          {
+            "heading": "Pourquoi ici",
+            "paragraphs": [
+              "La culpabilité se trouve entre la honte et l’apathie. La honte condamne tout le soi ; l’apathie a cessé de juger. La culpabilité est entre les deux : l’esprit à la fois juge et jugé, à propos de quelque chose que vous avez fait plutôt que de tout ce que vous êtes. Elle a ce que la honte n’a pas — une limite autour de l’accusation — et ce que l’apathie n’a pas : assez d’énergie pour que cela compte encore."
+            ]
+          }
+        ],
+        "deepDive": [
+          {
+            "heading": "À propos de cette section",
+            "paragraphs": [
+              "La suite de cette lecture approfondie suit le récit que David R. Hawkins fait de cet état dans son livre *Pouvoir contre force* — son cadre et son langage, pas une science vérifiée de façon indépendante. Voir « D’où cela vient » pour en savoir plus sur sa méthode et ses limites."
+            ]
+          },
+          {
+            "heading": "Ce qu’est vraiment la culpabilité",
+            "paragraphs": [
+              "La culpabilité est la conséquence du souvenir d’actes passés regrettés, tels qu’ils reviennent en mémoire. On peut la dépasser en la recontextualisant — les erreurs sont la conséquence naturelle et impersonnelle de l’apprentissage et du développement, et donc inévitables.",
+              "La culpabilité est un comportement appris, avec d’importantes composantes psychologiques.",
+              "L’enseignement religieux qui invite à « haïr le péché » représente un paradoxe spirituel : il ne fait qu’exprimer cela même qu’il déplore."
+            ]
+          },
+          {
+            "heading": "Comment travailler avec elle",
+            "paragraphs": [
+              "Pour contourner la culpabilité : ressentir de la compassion, pardonner, et comprendre que les êtres humains sont limités, ignorants, et ne comprennent pas toujours ce qu’ils font.",
+              "La culpabilité peut être une émotion éducative, qui surgit pour avertir de ne pas répéter la même erreur. On ne peut pas réécrire le passé, mais on peut le recontextualiser pour qu’il devienne la source d’un apprentissage constructif.",
+              "La définition littérale et absolue du mot « péché » est « erreur ».",
+              "Le pardon à soi-même est facilité par l’humilité et l’acceptation de ses limites."
+            ]
+          },
+          {
+            "heading": "Là où elle devient toxique",
+            "paragraphs": [
+              "La culpabilité et le remords excessifs sont une forme déguisée d’égotisme, dans laquelle le soi se gonfle, s’exagère, et devient le héros de la tragédie — une négativité qui nourrit l’ego. Se libérer de la culpabilité exige de renoncer à cet égotisme, car l’ego se recharge par la négativité.",
+              "« J’aurais dû savoir » est une autre position de l’ego, qui fait intervenir l’hypothétique, toujours fallacieux. Se complaire dans la culpabilité, c’est nourrir l’ego ; c’est une indulgence.",
+              "Un surmoi hypertrophié peut être la source d’une culpabilité excessive. Projeté sur les autres, il justifie la vindicte sous des formes extrêmes, comme une vengeance contre l’ennemi « maléfique ». Cela rationalise le meurtre d’autrui au motif qu’il « mériterait » la mort. Les pires ravages de l’humanité ont souvent été commis au nom de Dieu — l’inversion luciférienne classique du bien et du mal.",
+              "Dieu n’est pas sadique ; s’avilir ou se punir ne sert donc ni Dieu ni ses semblables."
+            ]
+          },
+          {
+            "heading": "Les mécanismes plus profonds",
+            "paragraphs": [
+              "En termes psychologiques, la source de la culpabilité est le surmoi, notion nommée par Freud (voir « D’où cela vient ») — la part de l’esprit constituée de jugements introjectés, de points de vue et de contenus appris.",
+              "La réticence à pardonner vient de l’illusion que les autres ne le « méritent » pas. En réalité, c’est celui qui pardonne — et non celui qui est pardonné — qui en bénéficie le plus.",
+              "Le pardon ne peut pas venir de l’ego ou du mental, car celui-ci manque de la puissance nécessaire quand il est pris dans le champ énergétique de la haine, qui ne se calibre qu’à 30. La source de puissance transformatrice ne peut pas provenir du mental ni de la personnalité qu’on appelle le « je » personnel. La puissance nécessaire réside dans la qualité non linéaire de la conscience appelée la « volonté ».",
+              "Les cultures rongées par la culpabilité ont souvent une vision négative de Dieu, perçu comme jugeant, vindicatif, colérique et punitif — à travers des catastrophes naturelles interprétées comme le châtiment de la méchanceté.",
+              "Le public s’inquiète souvent que les coupables puissent rester impunis. Quiconque connaît la réalité de la conscience sait que rien de tel n’est possible. Chacun rend des comptes à l’univers et relève de la Justice divine par la dynamique même de l’univers. Il n’y a pas de hasard dans l’univers."
+            ]
+          },
+          {
+            "heading": "Revenir au centre",
+            "paragraphs": [
+              "Son histoire personnelle représente le mieux que l’on pouvait faire alors, dans les circonstances données — qui comprenaient ses perceptions et ses états émotionnels et mentaux du moment. Chaque instant comporte des limites. Ce que nous étions n’est pas ce que nous sommes maintenant. Les erreurs font partie intégrante de l’apprentissage, qui est le lot même de la condition humaine.",
+              "À long terme, le simple fait d’être bon envers les autres et envers toute vie a des effets positifs bien plus grands que la réussite mondaine telle que l’ego la définit. Il est utile de réévaluer régulièrement ses objectifs et de se demander s’ils sont vraiment importants — ou simplement la conséquence de l’égotisme.",
+              "La vraie réussite est simplement la conséquence automatique du fait d’être le meilleur que l’on puisse être, comme mode de vie, sans rechercher de gain."
+            ]
+          }
+        ]
+      },
       ru: {
         title: "Вина и Мстительная ненависть",
         frame: `Ум всё ещё судит себя.`,
@@ -2768,6 +4243,89 @@ export const LEVELS: LevelContent[] = [
       },
     ],
     translations: {
+      fr: {
+        "title": "La honte : le désespoir",
+        "frame": "La blessure la plus profonde à l’image que vous avez de vous-même.",
+        "personalFrame": "Vous n’avez pas échoué en ce moment — vous sentez simplement à quel point vous êtes sensible à votre propre dignité.",
+        "signals": [
+          {
+            "label": "Ce que l’on ressent",
+            "value": "l’envie d’être invisible."
+          },
+          {
+            "label": "Personnalité",
+            "value": "timide, en retrait, introverti, prompt à se dévaloriser."
+          },
+          {
+            "label": "Usage dans la société",
+            "value": "comme peur de la désapprobation ; un instrument de cruauté."
+          },
+          {
+            "label": "Ce qui y mène",
+            "value": "la négligence, les violences physiques, émotionnelles ou sexuelles."
+          },
+          {
+            "label": "Tendance à",
+            "value": "vouloir se cacher de tous, et croire que les autres vous voient comme vous vous voyez."
+          }
+        ],
+        "sections": [
+          {
+            "heading": "Ce que l’on ressent",
+            "paragraphs": [
+              "Une envie de disparaître — de ne pas être vu, de prendre moins de place. Contrairement à la culpabilité, il ne s’agit pas d’un acte précis : c’est le sentiment que quelque chose en vous, de façon générale, ne va pas."
+            ]
+          },
+          {
+            "heading": "À quoi elle sert",
+            "paragraphs": [
+              "Les recherches de Brené Brown tracent la frontière avec précision : la culpabilité dit « j’ai fait quelque chose de mal », la honte dit « je suis mauvais » — et la seconde n’est presque jamais vraie, même quand elle semble totale. Ce qu’elle a constaté après des années d’entretiens : « La honte ne survit pas à la parole. Elle ne survit pas au fait d’être dite et accueillie avec empathie. » (Voir « D’où cela vient » pour en savoir plus sur ses recherches.)",
+              "C’est l’inverse de l’instinct que produit la honte — l’envie de se cacher, de se taire, de faire en sorte que personne ne voie. On n’en sort pas en prouvant que la honte a tort par toujours plus de réussite. On en sort en disant la chose elle-même, à voix haute, à une personne qui ne bronchera pas."
+            ]
+          },
+          {
+            "heading": "À essayer maintenant",
+            "paragraphs": [
+              "Dites à voix haute ce dont vous avez honte, précisément, à une personne en qui vous avez confiance pour ne pas broncher — pas toute l’histoire, seulement la chose elle-même. Le point de Brown est précis : la honte perd l’essentiel de son pouvoir dès qu’elle est dite et accueillie par autre chose qu’un jugement."
+            ]
+          },
+          {
+            "heading": "Là où l’on se trompe",
+            "paragraphs": [
+              "L’instinct que produit la honte — se cacher, se taire, faire en sorte que personne ne voie — va exactement dans le mauvais sens. Prouver que la honte a tort par plus de réussite ne la touche pas, parce que la réussite n’a jamais été la vraie question qu’elle posait."
+            ]
+          },
+          {
+            "heading": "Pourquoi ici",
+            "paragraphs": [
+              "La honte se trouve entre la culpabilité et l’illumination — c’est là que le cercle se referme. La culpabilité réduit la condamnation à une chose que vous avez faite plutôt qu’à tout ce que vous êtes. L’illumination, de l’autre côté, est l’état que l’on imagine souvent comme la fin, et elle ne dure pas non plus : aucun état ne reste. La honte est celle qui saisit tout le soi d’un coup. Aucun de ses voisins n’est l’endroit où vous devriez être à la place — là où vous êtes vraiment est déjà le réel."
+            ]
+          }
+        ],
+        "deepDive": [
+          {
+            "heading": "À propos de cette section",
+            "paragraphs": [
+              "La suite de cette lecture approfondie suit le récit que David R. Hawkins fait de cet état dans son livre *Pouvoir contre force* — son cadre et son langage, pas une science vérifiée de façon indépendante. Voir « D’où cela vient » pour en savoir plus sur sa méthode et ses limites."
+            ]
+          },
+          {
+            "heading": "Ce qu’elle peut devenir",
+            "paragraphs": [
+              "Le désespoir, c’est l’impuissance et l’absence d’espoir réunies — un état difficile, dans lequel même les choses du quotidien, comme manger ou prendre soin de soi, peuvent commencer à s’effacer. Si c’est là que vous en êtes, ou si l’envie même de vivre semble avoir disparu, adressez-vous à un médecin, à un professionnel de santé mentale ou à une ligne d’écoute près de chez vous — cette application est une pratique de réflexion personnelle, pas un substitut à ce type d’aide.",
+              "Laissée sans réponse pendant longtemps, une honte aussi lourde peut se retourner vers l’intérieur en haine de soi, ou, plus rarement, vers l’extérieur en colère contre les autres."
+            ]
+          },
+          {
+            "heading": "Travailler avec elle",
+            "paragraphs": [
+              "Pour s’élever : voir que toute peur est illusion, et qu’il est donc sans danger de lâcher les attachements de l’ego. L’ego n’est pas la source de la vie, aussi intense que l’expérience puisse paraître. Avec l’abandon de ce qui semble être la source même, le noyau irréductible et l’essence de sa vie — le « je » personnel — l’esprit se dissout dans le « Je » infini de l’Éternel, avec sa paix profonde et son état d’Unité au-delà du temps.",
+              "Cet état peut aussi être une phase transitoire, conséquence d’un travail spirituel intérieur intense. Une profonde dépression spirituelle — la « nuit obscure de l’âme » — peut représenter la dernière prise de l’ego qui lutte pour sa survie. L’illusion fondamentale de l’ego est d’être Dieu, et de croire que sans lui la mort surviendra. Ce que l’on décrit comme « la nuit obscure de l’âme » est en réalité la nuit obscure de l’ego. Ce n’est pas vraiment l’âme qui est dans l’obscurité, mais l’ego.",
+              "On peut trouver un certain réconfort en se rappelant l’adage spirituel selon lequel on ne peut monter aussi haut que l’on est descendu bas, ou que Jésus-Christ a sué du sang à Gethsémani, ou que le Bouddha a raconté avoir eu l’impression que ses os se brisaient et que des démons l’attaquaient."
+            ]
+          }
+        ]
+      },
       ru: {
         title: "Стыд: Отчаяние",
         frame: `Самая глубокая рана в том, кто ты, по твоему мнению.`,
@@ -2849,7 +4407,7 @@ export const getLevelBySlug = (slug: string): LevelContent | undefined =>
 // use (the level detail screen) rather than baked into LEVELS directly, so
 // getLevelBySlug stays a simple locale-independent lookup.
 export function getLocalizedLevel(level: LevelContent, locale: Locale): LevelContent {
-  const translation = locale === 'ru' ? level.translations?.ru : undefined;
+  const translation = locale !== 'en' ? level.translations?.[locale] : undefined;
   if (!translation) return level;
   return { ...level, ...translation };
 }

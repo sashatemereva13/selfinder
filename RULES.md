@@ -47,6 +47,23 @@ numeric score shown, the reason Selfinder explicitly isn't therapy (see
 description requires the words "better," "worse," "should," or "fix,"
 that's a signal something is off-brief, not a copy-editing problem.
 
+**Every state is asking for something. When it gets what it asks for,
+it passes — and what comes next comes by itself (2026-11-30 — the
+principle behind the daily walk; it sharpens "every state is good for
+something", 2026-11-29).** This is why nobody has to move to any state:
+Use it *is* the shift. The walk through Today ends on what the state you
+are in is asking for — in the day (Use it's own cues) and in the app (one
+experience that answers it: neutrality asks for a wish, anger asks to
+move and pour it out in Spill, grief asks to let go;
+`mobile/src/content/stateUses.ts`). It ends there on purpose: no fresh
+look afterwards, no promise of where the person will land — they are left
+with what their state is asking for. Copy says "asking for", never
+"higher", "better", "fix" or "get out of"; Selfinder never claims that
+love (or any state) is where a person should end up, even though it is
+often where they find themselves. Shift toward love is still there for
+anyone who wants it, from Explore, and the paragraph below still governs
+it.
+
 **Shift has destinations, not a summit (2026-09-26).** Shift moves someone
 toward a state *they choose* — and the only reason to shift is that they
 want to. Not because where they are is worse or where they're going is
@@ -170,7 +187,12 @@ wrong regardless of how clean it looks in isolation.
   Cyrillic glyphs and corrupted PostScript names in every weight file
   (literally the string "false", which also made it render bold on
   Android regardless of the weight requested); Etude Noire has full
-  Cyrillic coverage and correct metadata. See `docs/design/aesthetic.md`
+  Cyrillic coverage and correct metadata. **Our copies are patched
+  (2026-12-01):** the original files swap every grave/acute pair (é drawn
+  as è, à as á…), so `mobile/assets/fonts/` carries corrected character
+  mappings — see the README there (CC BY 4.0 requires noting the change).
+  Never replace those files with fresh downloads without re-applying the
+  fix; the font also has no œ/Œ (system fallback). See `docs/design/aesthetic.md`
   for the full reasoning. Web (`frontend/`) is a separate codebase and
   still uses Panchang — see `docs/roadmap.md`'s own typography item.
 - **Motion gathers, condenses, becomes — never slides or pops.** Causality
@@ -184,6 +206,16 @@ wrong regardless of how clean it looks in isolation.
   a thing, not a way of dividing a page. A thin divider line between
   sections (e.g. on the account screen) is not a border (2026-10-21) — it
   separates, it doesn't enclose; a line that closes around something is.
+- **The figure always rests on something (2026-11-30).** On Today every
+  pose stands, sits or lies on the floor — its lowest point on one floor
+  line, never hanging from its light — and the spiral follows the light
+  down. Poses that sit (willingness, apathy, grief, acceptance) sit on a
+  seat that belongs to the philosopher's place — Marcus Aurelius' stone
+  bench, a marble bench in the portico, a reading chair in the library, a
+  rock on the hillside, a plain chair between the doors — all at one
+  height, drawn in the place's faint lines, never the reading's colour.
+  The place's lines fade out around the figure so they never cross the
+  body at full strength. The figure is the one thing made of light.
 - **Never show a bare numeric score next to a level name** — position on
   a ring instead. This is a deliberate anti-judgment rule: Selfinder
   never implies a vibration is good or bad.
@@ -212,9 +244,11 @@ wrong regardless of how clean it looks in isolation.
   three places, each with one job:
   - **Today** (the `depths/` folder) — the daily chain, which leads
     itself: **see where you are** (Measure → Today) → **understand it**
-    (your state's page) → **Use it** (`depths/session`, door `use`) →
-    **Shift toward love**, if wanted (door `love`) → back to Today, which
-    records what was walked. One step per screen (2026-10-18 — the
+    (your state's page) → **Use it** (`depths/session`, door `use`),
+    which ends on what the state is good for in the app → back to Today,
+    which records what was walked. Shift toward love left the chain on
+    2026-11-29 (nobody has to move to any state); it stays in Explore.
+    One step per screen (2026-10-18 — the
     two-door Choose screen became this sequence); the pieces can be
     walked at different times of the day. Each screen's one action is the next step; the
     philosopher's step on the minimap's handle is the way back into the
@@ -327,7 +361,9 @@ Selfinder is or why it costs money.
   how-to-use overlay. Talking about a reading keeps its full weight as the
   first place in Explore (see "Talking about a reading is never a
   footnote").
-- **Shift is the flagship — what Selfinder will sell (2026-09-26).**
+- **Shift is the flagship — what Selfinder will sell (2026-09-26;
+  superseded as the lead 2026-11-30 — Selfinder now leads with "Master
+  your energy state", see below).**
   Measure tells you where you are; Shift, guided by your philosopher, is
   what you come back for; Your Arc shows it happened. Lead with "shift
   toward love"; build other destinations over time (see "Shift has
@@ -344,26 +380,51 @@ Selfinder is or why it costs money.
   just learned what their state is called and want to know what it means.
   Shift stays one tap away on the menu for anyone who wants it.
   **A sequence, not a choice (2026-10-18 — replaces "Two equal doors",
-  2026-10-08).** One step per screen: once someone has met their state
-  (read its page), the philosopher hands over to **Use it** — put the
-  state to work in their day (anger can power a workout); after it,
-  **Shift toward love** is offered as the next step, never pushed. Use it
-  comes first because it starts from where the person already is; Shift
-  is the next thing, not the better one. Stopping at any point is a
-  complete walk, and nothing says otherwise. Shift toward love is also
-  always reachable on its own from Explore. The pieces can be walked at
+  2026-10-08; revised 2026-11-29).** One step per screen: once someone
+  has met their state (read its page), the philosopher hands over to
+  **Use it** — put the state to work in their day (anger can power a
+  workout) — and Use it ends on the one experience in the app the state
+  is good for (see "Every state is good for something" above). Since
+  2026-11-29 **Shift toward love is no longer offered after Use it**: the
+  walk ends on where the person already is, because nobody has to move
+  to any state. Stopping at any point is a complete walk, and nothing
+  says otherwise. Shift toward love stays reachable on its own from
+  Explore. **The lead is now "Master your energy state" (decided
+  2026-11-30)** — it replaces "shift toward love" as the acquisition
+  promise (`docs/pitch.md`, "The lead"); Shift toward love is one
+  practice among the others, not the headline. `docs/store-listing.md`
+  still leads with "shift toward love" and needs the same rewrite. The pieces can be walked at
   different times of the day — that's how the app fits several short
   visits (`docs/persona.md`). There is one Measure and no shortcut
   alternative to it — Shift starts from the current reading. Full design:
   `docs/shift-concept.md`.
+- **The factory — Your Arc's future side (2026-11-29).** One question,
+  "What result do you want to see?", a box, a factory: the answer goes in
+  the box, rides the belt into the factory, the shutter drops, the
+  chimney puffs — "The rest is up to the factory." It replaces the staged
+  wish composer (WOOP), the Crossing and the closing page (their
+  components stay in the code, unlinked). It is deliberately a game: a
+  satisfying, visible way to send a wish off and let go of it (in truth
+  the rest is up to the person's own subconscious). The guardrails that
+  keep it honest: the factory is a picture, never a promise — no copy
+  says a wish *will* come true, how, or when, and nothing claims a
+  mechanism (the future is only what the person reached toward, never a
+  forecast; never ask anyone to believe anything). "It came true" is
+  only ever the person's own tap. Keeping a wish needs an account with
+  "save my readings" on; without one the factory still works and a quiet
+  line says how to keep the next one. A wish that mentions danger to life
+  goes to the crisis screen instead of the belt. **The factory is free,
+  always (decided 2026-11-30)** — it replaces "intentions" in
+  Selfinder+'s list; the wishes it keeps are part of the record like any
+  other words.
 - **The philosopher always points to exactly one next step (2026-09-26).**
   Gently, in their own voice, about what to *do in the app* — never about
   how to feel. One suggestion is guidance; two is a menu. The menu itself
   stays always available, so a suggestion can be ignored without
   friction: the philosopher is the guide, the menu is always there. By state:
   no reading → Measure; just measured → understand the state; then →
-  Use it; then → Shift toward love (not at love itself); once both are
-  walked → Measure again. **The day never ends** (2026-10-18): there is
+  Use it (which ends on what the state is good for); once it's walked →
+  Measure again (2026-11-29: Shift toward love left this list). **The day never ends** (2026-10-18): there is
   always a next step to come back to, because on a hard day she comes
   back several times; returning after days → Measure. Talking is never a
   gate between these (2026-10-08) — it stays the first place in Explore.
@@ -476,11 +537,21 @@ Selfinder is or why it costs money.
     not a feature); Explore's practices (Breathe, Tune In, Spill, the
     seventeen states, a message, a symbol, the moon); talking with your
     philosopher up to a generous daily limit (each message has a real
-    AI cost); the last 14 days of Your Arc; crisis support, export and
-    deletion — always, regardless of payment.
+    AI cost); your last 14 readings in Your Arc; crisis support, export
+    and deletion — always, regardless of payment.
+  - **Keeping a reading needs an account; keeping more than 14 needs
+    Selfinder+ (decided 2026-11-29 — replaces "the last 14 days").**
+    The account half is live: signed out, a reading is today's reading on
+    Today but isn't added to Your Arc, and one quiet line on Today says
+    "Create an account to keep this reading" — creating one (with "save
+    my readings", asked at sign-up and never pre-ticked) keeps that very
+    reading (`POST /measure/keep`). The 14-reading half is built together
+    with real payments, not before — no buy button can exist until
+    something can be bought. Past 14, older readings are never deleted:
+    they stay on the account, and the free tier shows the newest 14.
   - **Selfinder+ (one subscription):** your whole Arc — all your history
     in the cone, every moment with its full words, Shift sessions' before
-    and after over months; intentions (the future cone); all twelve
+    and after over months; all twelve
     Journeys, their results woven into your past — **the first Journey is
     free**, a taste; unlimited conversation; a pattern from your history
     (Center).
@@ -489,8 +560,8 @@ Selfinder is or why it costs money.
   - **Price:** €49.99/year or €7.99/month (as in `docs/pitch.md`), a
     7-day free trial on the yearly plan.
   - **When the offer appears:** only where the paid part is the natural
-    next thing — Your Arc reaching back past 14 days, the end of the first
-    Journey, wanting to set an intention. Never during or right after a
+    next thing — Your Arc reaching back past 14 readings, the end of the first
+    Journey. Never during or right after a
     heavy reading or a session, never on launch, no countdowns.
   - **Russia: free only.** Decided by the store account's country (the
     storefront), not the app's language — a Russian speaker living in
@@ -614,7 +685,13 @@ Selfinder is or why it costs money.
   identifiers (`vibrationLevel`, `VibrationSpectrum`) where renaming buys
   nothing, but never on screen. (The last known strings — Measure's
   title, `tuneIn.title`, `levels.wheelLabel` — were replaced by
-  2026-10-12.) **One deliberate exception: the message list**
+  2026-10-12.) **Exception: the headline (2026-11-30).** The pitch,
+  store listing and marketing lead with **"Master your energy state"**
+  (`docs/pitch.md`, "The lead") — the founder's choice. It stays a
+  headline: it's always followed by the plain meaning (know your state,
+  understand it, use it), "master" means knowing and using, never forcing
+  a state, and screens inside the app keep saying "state". **One more
+  deliberate exception: the message list**
   (`feelingLuckyList.json` and its Russian twin, behind "A message" in
   Explore and the daily reminder) is the founder's own writing and is
   **never changed** — no edits, removals, rewording or reordering, in
@@ -655,6 +732,15 @@ Selfinder is or why it costs money.
     at the bottom of the account screen.
   - **Nothing about a check is stored or logged** — only that the crisis
     screen was opened.
+- **Three languages: English, French, Russian (French added
+  2026-12-01).** Every authored string carries `en`, `fr` and `ru`; the
+  interface lives in `mobile/src/i18n/locales/`. French is written in
+  « vous », and the philosophers answer in French through a reply-language
+  instruction (`backend/utils/replyLanguage.js`) — the prompts themselves
+  stay in English. The daily message list stays English for French users
+  (the founder's writing exists in English and Russian only). The crisis
+  phrase list (`shared/crisisPhrases.mjs`) covers all three languages;
+  adding a language means adding its phrases there first.
 - **Selfinder is practice, not therapy, and says so.** Never use clinical
   or diagnostic language (symptoms, treatment, disorder) anywhere in the
   product. See `docs/pitch.md`, "Isn't this therapy?" — this is both the

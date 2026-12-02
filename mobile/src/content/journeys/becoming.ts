@@ -39,13 +39,13 @@ import { JourneyStage } from '../../types';
 // strengthen, reconsider, or simply observe); NAME IT absorbs NOW as the
 // closing stage.
 export const BECOMING_STAGES: JourneyStage[] = [
-  { id: 'change', openingQuestion: 'What feels different about you lately? What hasn\'t changed?' },
-  { id: 'evidence', openingQuestion: 'What have you actually done differently — not a feeling, an action? What choices have you been making repeatedly?' },
-  { id: 'practice', openingQuestion: 'What way of being do those repeated choices seem to be rehearsing? What are you becoming better at?' },
-  { id: 'normal', openingQuestion: 'What are you becoming accustomed to? What do you tolerate now that you didn\'t before — or what have you stopped tolerating?' },
-  { id: 'possible-selves', openingQuestion: 'Who do you hope you\'re becoming? Who are you afraid you\'re becoming? And who do you think you\'re supposed to become?' },
-  { id: 'trajectory', openingQuestion: 'Looking at your actual life right now, which of those does it resemble most? Which version of yourself are you becoming less like?' },
-  { id: 'feeling-real', openingQuestion: 'Where in your current life do you feel most like yourself?' },
-  { id: 'extrapolate', openingQuestion: 'If you continued exactly as you are, what might become stronger? Which of these directions do you want to strengthen, reconsider, or just keep watching?' },
-  { id: 'name-it-now', openingQuestion: 'Finish this sentence: "I am becoming someone who..." And what are you doing today that is already creating that person?' },
+  { id: 'change', openingQuestion: 'What feels different about you lately? What hasn\'t changed?', openingQuestionTranslations: { fr: 'Qu’est-ce qui vous semble différent chez vous ces derniers temps ? Qu’est-ce qui n’a pas changé ?' } },
+  { id: 'evidence', openingQuestion: 'What have you actually done differently — not a feeling, an action? What choices have you been making repeatedly?', openingQuestionTranslations: { fr: 'Qu’avez-vous réellement fait différemment — pas un ressenti, une action ? Quels choix faites-vous de façon répétée ?' } },
+  { id: 'practice', openingQuestion: 'What way of being do those repeated choices seem to be rehearsing? What are you becoming better at?', openingQuestionTranslations: { fr: 'Quelle manière d’être ces choix répétés semblent-ils répéter ? En quoi devenez-vous meilleur ?' } },
+  { id: 'normal', openingQuestion: 'What are you becoming accustomed to? What do you tolerate now that you didn\'t before — or what have you stopped tolerating?', openingQuestionTranslations: { fr: 'À quoi vous habituez-vous ? Que tolérez-vous maintenant que vous ne toleriez pas avant — ou qu’avez-vous cessé de tolérer ?' } },
+  { id: 'possible-selves', openingQuestion: 'Who do you hope you\'re becoming? Who are you afraid you\'re becoming? And who do you think you\'re supposed to become?', openingQuestionTranslations: { fr: 'Qui espérez-vous devenir ? Qui avez-vous peur de devenir ? Et qui pensez-vous être censé devenir ?' } },
+  { id: 'trajectory', openingQuestion: 'Looking at your actual life right now, which of those does it resemble most? Which version of yourself are you becoming less like?', openingQuestionTranslations: { fr: 'En regardant votre vie réelle en ce moment, à laquelle de ces versions ressemble-t-elle le plus ? De quelle version de vous-même vous éloignez-vous ?' } },
+  { id: 'feeling-real', openingQuestion: 'Where in your current life do you feel most like yourself?', openingQuestionTranslations: { fr: 'Où, dans votre vie actuelle, vous sentez-vous le plus vous-même ?' } },
+  { id: 'extrapolate', openingQuestion: 'If you continued exactly as you are, what might become stronger? Which of these directions do you want to strengthen, reconsider, or just keep watching?', openingQuestionTranslations: { fr: 'Si vous continuiez exactement ainsi, qu’est-ce qui pourrait se renforcer ? Lesquelles de ces directions voulez-vous renforcer, reconsidérer, ou simplement continuer d’observer ?' } },
+  { id: 'name-it-now', openingQuestion: 'Finish this sentence: "I am becoming someone who..." And what are you doing today that is already creating that person?', openingQuestionTranslations: { fr: 'Terminez cette phrase : « Je deviens quelqu’un qui… » Et que faites-vous aujourd’hui qui crée déjà cette personne ?' } },
 ];

@@ -8,7 +8,7 @@ import { spacing } from '../../theme/spacing';
 import { usePhilosopherStore } from '../../store/philosopherStore';
 import { useReminderStore } from '../../store/reminderStore';
 import { useAppAccentTextRgb } from '../../utils/appAccent';
-import { useLocaleStore } from '../../store/localeStore';
+import { useLocaleStore, type Locale } from '../../store/localeStore';
 
 // Deliberately simple: four fixed times, no custom picker. Tapping the
 // already-active preset turns the reminder off; tapping any other one
@@ -23,9 +23,10 @@ const PRESETS = [
 
 // Russian conventionally uses 24-hour time, not 12-hour AM/PM — this isn't
 // just a translated label, the actual time format differs by locale.
-function formatTime(hour: number, minute: number, locale: 'en' | 'ru'): string {
+function formatTime(hour: number, minute: number, locale: Locale): string {
   const displayMinute = minute.toString().padStart(2, '0');
-  if (locale === 'ru') {
+  // Russian and French both use the 24-hour clock.
+  if (locale === 'ru' || locale === 'fr') {
     return `${hour}:${displayMinute}`;
   }
   const period = hour >= 12 ? 'PM' : 'AM';

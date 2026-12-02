@@ -22,11 +22,12 @@ import { useMeasureStore } from '../../../src/store/measureStore';
 import { usePhilosopherStore } from '../../../src/store/philosopherStore';
 import { useLocaleStore } from '../../../src/store/localeStore';
 import { useShiftStore } from '../../../src/store/shiftStore';
-import { getLocalizedLevelName, useLevelColors } from '../../../src/content/measureConfig';
+import { getLocalizedLevelName, useLevelColors, useLevelTextColors } from '../../../src/content/measureConfig';
 import { buildSession } from '../../../src/content/shiftSession';
 import { getJourneyForState, getJourneyOfferLine, JOURNEY_OFFER_GAP_DAYS } from '../../../src/content/journeyForState';
 import { useEngagementStore } from '../../../src/store/engagementStore';
-import { getSeamLine } from '../../../src/content/depthsSeam';
+import { getStateUse, getStateUseLine, stateUseLabelKey, stateUseRoute } from '../../../src/content/stateUses';
+import { usePhilosopherStep } from '../../../src/utils/usePhilosopherStep';
 import { HEAVY_STATES, mentionsCrisisOnDevice } from '../../../src/utils/safety';
 import { CrisisLine } from '../../../src/components/shared/CrisisLine';
 import type { ShiftDoor } from '../../../src/content/shiftContent';
@@ -58,6 +59,7 @@ export default function ShiftSessionScreen() {
   const colors = useThemeColors();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const levelColors = useLevelColors();
+  const levelTextColors = useLevelTextColors();
   const { door: doorParam } = useLocalSearchParams<{ door?: string }>();
   const door: ShiftDoor = doorParam === 'use' ? 'use' : 'love';
   const currentResult = useMeasureStore((s) => s.currentResult);
@@ -83,20 +85,17 @@ export default function ShiftSessionScreen() {
   // The Journey that fits this state, offered under the closing line at
   // most once a week — decided once, when the session opens, so marking
   // it offered doesn't make it vanish while it's on screen.
-  // After Use it, the next step is Shift toward love (2026-10-18 — one
-  // step per screen; the doors became a sequence), offered as one quiet
-  // line on the closing screen — unless the reading is love itself, or a
-  // Shift was already walked from this reading. The Journey offer waits
-  // for a session with no next step, so only one quiet line ever shows.
-  const offerShiftNext =
-    door === 'use' &&
-    fromSlug !== 'love' &&
-    !useShiftStore
-      .getState()
-      .sessions.some((x) => x.readingAt === currentResult?.savedAt && x.door === 'love');
+  // Use it ends on what this state is good for in the app (2026-11-29 —
+  // nobody has to move to any state, so Shift toward love is no longer
+  // offered here; it lives in Explore). One quiet line: the state's own
+  // "good for" sentence and the one experience it suits best
+  // (stateUses.ts). The weekly Journey offer is only for a Shift toward
+  // love walked from Explore, so only one quiet line ever shows.
+  const stateUse = door === 'use' ? getStateUse(fromSlug) : null;
+  const { openConversation } = usePhilosopherStep();
   const journeyOffer = useRef(
     (() => {
-      if (offerShiftNext) return null;
+      if (door === 'use') return null;
       const last = useEngagementStore.getState().journeyOfferedAt;
       const due = !last || Date.now() - new Date(last).getTime() > JOURNEY_OFFER_GAP_DAYS * 86_400_000;
       return due ? getJourneyForState(fromSlug) : null;
@@ -257,18 +256,26 @@ export default function ShiftSessionScreen() {
           </View>
           {philosopher && <Text style={styles.name}>{philosopher.name}</Text>}
           <Text style={styles.cue}>{step.text}</Text>
-          {offerShiftNext && philosopher && (
+          {stateUse && (
             <View style={styles.journeyOffer}>
-              <Text style={styles.journeyLine}>{getSeamLine(philosopher.id, 'shift', locale)}</Text>
+              <Text style={styles.useLine}>{getStateUseLine(stateUse, locale)}</Text>
               <Pressable
                 onPress={() => {
-                  track('shift_next_taken', { level: fromSlug });
-                  router.replace({ pathname: '/(tabs)/depths/session', params: { door: 'love' } });
+                  track('state_use_taken', { level: fromSlug, action: stateUse.action.kind });
+                  const route = stateUseRoute(stateUse.action);
+                  router.dismissTo('/(tabs)/depths');
+                  if (route) router.push(route as never);
+                  else openConversation();
                 }}
                 accessibilityRole="link"
                 hitSlop={spacing[2]}
               >
-                <Text style={styles.journeyLink}>{t('shift.loveLabel')} →</Text>
+                <Text style={[styles.journeyLink, { color: `rgb(${levelTextColors[fromSlug] ?? rgb})` }]}>
+                  {t(stateUseLabelKey(stateUse.action), {
+                    name: philosopher?.nameInstrumental ?? philosopher?.name ?? '',
+                  })}{' '}
+                  →
+                </Text>
               </Pressable>
             </View>
           )}
@@ -390,6 +397,9 @@ function makeStyles(colors: Colors) {
     closingMark: { alignItems: 'center', marginBottom: spacing[6] },
     journeyOffer: { alignItems: 'center', gap: spacing[1], marginTop: spacing[4] },
     journeyLine: { color: colors.text.muted, fontFamily: fonts.voice, fontSize: fontSizes.sm, textAlign: 'center' },
+    // The plain layer (RULES.md, "Two layers") — what the state is good
+    // for, not the philosopher speaking.
+    useLine: { color: colors.text.secondary, fontFamily: fonts.medium, fontSize: fontSizes.sm, lineHeight: fontSizes.sm * 1.5, textAlign: 'center' },
     journeyLink: { color: colors.text.secondary, fontFamily: fonts.medium, fontSize: fontSizes.sm, textAlign: 'center' },
     name: { color: colors.text.muted, fontFamily: fonts.medium, fontSize: fontSizes.xs, textAlign: 'center' },
     button: {

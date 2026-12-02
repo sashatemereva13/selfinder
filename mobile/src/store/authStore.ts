@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import * as SecureStore from 'expo-secure-store';
 import { AuthSession } from '../types';
 import * as authApi from '../api/auth';
+import { grantConsent } from '../api/user';
 import { usePhilosopherStore } from './philosopherStore';
 import { useGuideChatStore } from './guideChatStore';
 import { useMeasureStore } from './measureStore';
@@ -19,7 +20,7 @@ interface AuthStore {
   session: AuthSession | null;
   hydrated: boolean;
   hydrate: () => Promise<void>;
-  register: (username: string, password: string, privacyPolicyAccepted: boolean, email?: string) => Promise<void>;
+  register: (username: string, password: string, privacyPolicyAccepted: boolean, email?: string, keepReadings?: boolean) => Promise<void>;
   login: (username: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
   refreshIfStale: () => Promise<void>;
@@ -57,10 +58,23 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
     set({ session, hydrated: true });
   },
 
-  register: async (username, password, privacyPolicyAccepted, email) => {
+  register: async (username, password, privacyPolicyAccepted, email, keepReadings) => {
     const session = { ...(await authApi.register(username, password, privacyPolicyAccepted, email)), refreshedAt: Date.now() };
     await persist(session);
     set({ session });
+    // "Save my readings to my account", if ticked at sign-up — then the
+    // reading taken just before (signed out, not yet kept) joins the new
+    // account's record (2026-11-29: keeping a reading needs an account).
+    // Best-effort: the account exists either way, and the consent can be
+    // turned on later from the account screen.
+    if (keepReadings) {
+      try {
+        await grantConsent(session.token);
+      } catch {
+        // Offline or failed — leave it for the account screen.
+      }
+    }
+    await useMeasureStore.getState().keepCurrent(session.token);
   },
 
   login: async (username, password) => {
@@ -80,6 +94,9 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
     // backfilled here — deliberately out of scope (Depths' empty-state
     // bug is driven by measureStore, not engagementStore). Revisit as a
     // separate follow-up if that staleness turns out to matter.
+    // A reading taken while signed out joins this account first, so the
+    // repopulation below brings it back rather than replacing it.
+    await useMeasureStore.getState().keepCurrent(session.token);
     await useMeasureStore.getState().repopulateFromServer(session.token);
   },
 

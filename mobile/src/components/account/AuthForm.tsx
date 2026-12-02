@@ -13,7 +13,7 @@ export function AuthForm({
   onRegister,
 }: {
   onLogin: (username: string, password: string) => Promise<void>;
-  onRegister: (username: string, password: string, privacyPolicyAccepted: boolean, email?: string) => Promise<void>;
+  onRegister: (username: string, password: string, privacyPolicyAccepted: boolean, email?: string, keepReadings?: boolean) => Promise<void>;
 }) {
   const { t } = useTranslation();
   const colors = useThemeColors();
@@ -23,6 +23,11 @@ export function AuthForm({
   const [password, setPassword] = useState('');
   const [email, setEmail] = useState('');
   const [accepted, setAccepted] = useState(false);
+  // "Save my readings to my account" — the special-category consent
+  // (GDPR Art. 9), asked separately from the privacy policy and never
+  // ticked for the person (2026-11-29: keeping a reading needs an
+  // account, so creating one is where it's naturally asked).
+  const [keepReadings, setKeepReadings] = useState(false);
   const [code, setCode] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -43,7 +48,7 @@ export function AuthForm({
       if (mode === 'login') {
         await onLogin(username.trim(), password);
       } else {
-        await onRegister(username.trim(), password, accepted, email.trim());
+        await onRegister(username.trim(), password, accepted, email.trim(), keepReadings);
       }
     } catch (err) {
       setError(errorText(err, t('account.somethingWentWrong')));
@@ -224,6 +229,11 @@ export function AuthForm({
           <Pressable onPress={() => Linking.openURL(PRIVACY_POLICY_URL)}>
             <Text style={styles.consentLinkText}>{t('account.readPrivacyPolicy')}</Text>
           </Pressable>
+          <Pressable style={styles.consentRow} onPress={() => setKeepReadings((k) => !k)}>
+            <View style={[styles.checkbox, keepReadings && { backgroundColor: colors.accent.ivory, borderColor: colors.accent.ivory }]} />
+            <Text style={styles.consentRowText}>{t('account.saveReadingsToAccount')}</Text>
+          </Pressable>
+          <Text style={styles.cardCopy}>{t('account.saveDataDescription')}</Text>
         </View>
       )}
 

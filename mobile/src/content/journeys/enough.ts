@@ -41,15 +41,15 @@ import { JourneyStage } from '../../types';
 // actually let those conditions count, if they existed); NOW absorbs
 // ANSWER as the single closing stage.
 export const ENOUGH_STAGES: JourneyStage[] = [
-  { id: 'more-threshold', openingQuestion: 'What don\'t you feel you have enough of? How would you actually know when you had enough of it?' },
-  { id: 'underneath', openingQuestion: 'What do you expect having enough of this would actually give you? What are you postponing until you reach it?' },
-  { id: 'history-adaptation', openingQuestion: 'What once would have felt like plenty to you? What did you eventually reach that became normal, expected, or unremarkable?' },
-  { id: 'authority', openingQuestion: 'Who or what determines whether you have enough? Enough compared with whom? And what changes if nobody could see what you have?' },
-  { id: 'purpose-levels', openingQuestion: 'Enough for what, exactly? What would be enough for survival, for safety, for the life you actually want — and where does it just become more?' },
-  { id: 'not-no-desire', openingQuestion: 'Even if you had enough of this, what would you still want?' },
-  { id: 'fear-motivation', openingQuestion: 'What feels threatening about saying "this is enough"? Do you believe you need some dissatisfaction to keep moving?' },
-  { id: 'maximizing', openingQuestion: 'Are you actually looking for enough — or for the maximum possible?' },
-  { id: 'recognition-condition', openingQuestion: 'Is there somewhere in your life where you already know what enough feels like? If it\'s not a number, what conditions would make this feel like enough?' },
-  { id: 'permission', openingQuestion: 'If those conditions actually existed, would you let yourself count them?' },
-  { id: 'now-answer', openingQuestion: 'How much of what you\'d call enough is already here? What would actually be enough for you?' },
+  { id: 'more-threshold', openingQuestion: 'What don\'t you feel you have enough of? How would you actually know when you had enough of it?', openingQuestionTranslations: { fr: 'De quoi n’avez-vous pas l’impression d’avoir assez ? À quoi sauriez-vous vraiment que vous en avez assez ?' } },
+  { id: 'underneath', openingQuestion: 'What do you expect having enough of this would actually give you? What are you postponing until you reach it?', openingQuestionTranslations: { fr: 'Qu’attendez-vous qu’en avoir assez vous apporte vraiment ? Qu’est-ce que vous repoussez jusqu’à ce que vous y arriviez ?' } },
+  { id: 'history-adaptation', openingQuestion: 'What once would have felt like plenty to you? What did you eventually reach that became normal, expected, or unremarkable?', openingQuestionTranslations: { fr: 'Qu’est-ce qui, autrefois, vous aurait semblé largement suffisant ? Qu’avez-vous fini par atteindre, et qui est devenu normal, attendu ou banal ?' } },
+  { id: 'authority', openingQuestion: 'Who or what determines whether you have enough? Enough compared with whom? And what changes if nobody could see what you have?', openingQuestionTranslations: { fr: 'Qui ou quoi décide si vous en avez assez ? Assez par rapport à qui ? Et qu’est-ce qui change si personne ne pouvait voir ce que vous avez ?' } },
+  { id: 'purpose-levels', openingQuestion: 'Enough for what, exactly? What would be enough for survival, for safety, for the life you actually want — and where does it just become more?', openingQuestionTranslations: { fr: 'Assez pour quoi, exactement ? Qu’est-ce qui suffirait pour survivre, pour être en sécurité, pour la vie que vous voulez vraiment — et où cela devient-il simplement plus ?' } },
+  { id: 'not-no-desire', openingQuestion: 'Even if you had enough of this, what would you still want?', openingQuestionTranslations: { fr: 'Même si vous en aviez assez, que voudriez-vous encore ?' } },
+  { id: 'fear-motivation', openingQuestion: 'What feels threatening about saying "this is enough"? Do you believe you need some dissatisfaction to keep moving?', openingQuestionTranslations: { fr: 'Qu’y a-t-il de menaçant à dire « c’est assez » ? Croyez-vous avoir besoin d’une part d’insatisfaction pour continuer d’avancer ?' } },
+  { id: 'maximizing', openingQuestion: 'Are you actually looking for enough — or for the maximum possible?', openingQuestionTranslations: { fr: 'Cherchez-vous vraiment ce qui suffit — ou le maximum possible ?' } },
+  { id: 'recognition-condition', openingQuestion: 'Is there somewhere in your life where you already know what enough feels like? If it\'s not a number, what conditions would make this feel like enough?', openingQuestionTranslations: { fr: 'Y a-t-il un endroit de votre vie où vous savez déjà ce que « assez » fait ressentir ? Si ce n’est pas un chiffre, quelles conditions feraient que cela vous suffise ?' } },
+  { id: 'permission', openingQuestion: 'If those conditions actually existed, would you let yourself count them?', openingQuestionTranslations: { fr: 'Si ces conditions existaient réellement, vous autoriseriez-vous à les compter ?' } },
+  { id: 'now-answer', openingQuestion: 'How much of what you\'d call enough is already here? What would actually be enough for you?', openingQuestionTranslations: { fr: 'Quelle part de ce que vous appelleriez « assez » est déjà là ? Qu’est-ce qui vous suffirait vraiment ?' } },
 ];

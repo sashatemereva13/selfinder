@@ -14,7 +14,7 @@ import { track } from '../../../../src/utils/analytics';
 import { usePhilosopherStore } from '../../../../src/store/philosopherStore';
 import { useGuideChatStore } from '../../../../src/store/guideChatStore';
 import { useEngagementStore } from '../../../../src/store/engagementStore';
-import { useLocaleStore } from '../../../../src/store/localeStore';
+import { useLocaleStore, type Locale } from '../../../../src/store/localeStore';
 import { BackLink } from '../../../../src/components/shared/BackLink';
 
 // Drawn once per visit, deliberately — no reroll button. The whole idea is
@@ -23,7 +23,9 @@ import { BackLink } from '../../../../src/components/shared/BackLink';
 // (not independently randomized per list) so the same random draw lands on
 // the same underlying message in either language, in case that ever
 // matters (e.g. analytics correlating which message id was shown).
-function pickMessage(locale: 'en' | 'ru'): string {
+// French users read the English list (2026-12-01, the founder's choice:
+// the messages are her own writing, in English and Russian only).
+function pickMessage(locale: Locale): string {
   const list = locale === 'ru' ? feelingLuckyListRu : feelingLuckyListEn;
   const entry = list[Math.floor(Math.random() * list.length)];
   return entry.message;

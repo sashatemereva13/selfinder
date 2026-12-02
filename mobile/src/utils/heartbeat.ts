@@ -1,4 +1,4 @@
-import { Easing, makeMutable, withDelay, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
+import { cancelAnimation, Easing, makeMutable, withDelay, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 
 // Today's heartbeat (2026-10-28) — one clock shared by everything that
 // pulses with it, so they stay in step however often they remount. Each
@@ -19,9 +19,12 @@ export const heartbeat = makeMutable(2);
 let started = false;
 
 // Starts the clock once, after `delay` (the figure's first draw-in).
-export function startHeartbeat(delay: number) {
-  if (started) return;
-  started = true;
+// Paused while Today isn't on screen (2026-11-30): the tabs keep Today
+// mounted, and an endless heartbeat redrew the figure's every joint and
+// the spiral's pulse each frame while someone was in Explore or a Journey.
+let paused = false;
+
+function loop(delay: number) {
   heartbeat.value = withDelay(
     delay,
     withRepeat(
@@ -30,4 +33,24 @@ export function startHeartbeat(delay: number) {
       false,
     ),
   );
+}
+
+export function startHeartbeat(delay: number) {
+  if (started) return;
+  started = true;
+  if (!paused) loop(delay);
+}
+
+// Stops the beat between waves (2 is past every joint's and the spiral's
+// window, so nothing is lit) — nothing animates until it resumes.
+export function pauseHeartbeat() {
+  paused = true;
+  cancelAnimation(heartbeat);
+  heartbeat.value = 2;
+}
+
+export function resumeHeartbeat() {
+  if (!paused) return;
+  paused = false;
+  if (started) loop(600);
 }

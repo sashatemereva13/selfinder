@@ -139,7 +139,9 @@ export default function InterviewScreen() {
       )) as Awaited<ReturnType<typeof submitInterview>> & { crisis?: boolean };
       const savedAt = new Date().toISOString();
       const saved = { ...result, qaPairs: pairs, savedAt };
-      await saveResult(saved);
+      // Kept in the record only with an account (2026-11-29); signed out,
+      // it's today's reading, and Today offers to keep it.
+      await saveResult(saved, { keep: !!authToken });
       // Measure happens inside the conversation with the philosopher (see
       // RULES.md, "constant presence") — their reflection on this reading
       // joins that conversation as their latest message, alongside the

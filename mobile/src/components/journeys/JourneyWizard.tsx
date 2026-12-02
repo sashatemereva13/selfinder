@@ -21,6 +21,7 @@ import { sendJourneyExchange, getJourneySession } from '../../api/journeys';
 import { checkTextForCrisis } from '../../utils/safety';
 import { CrisisLine } from '../shared/CrisisLine';
 import { ensureAIConsent } from '../../store/aiDisclosureStore';
+import { useLocaleStore } from '../../store/localeStore';
 import { JourneyKey, JourneyStage, JourneySessionDTO, AgencySortResult } from '../../types';
 import { TypingDots } from '../shared/TypingDots';
 import { AmbientGlow } from '../shared/AmbientGlow';
@@ -85,6 +86,11 @@ export function JourneyWizard({ journey, purchaseId, stages, renderStageInput, o
   const isLargeScreen = useIsLargeScreen();
 
   const totalStages = stages.length;
+  // A stage's opening question in the person's language (2026-12-01),
+  // falling back to English.
+  const locale = useLocaleStore((st) => st.locale);
+  const ask = (stage?: JourneyStage) =>
+    stage ? (locale !== 'en' ? stage.openingQuestionTranslations?.[locale] : undefined) ?? stage.openingQuestion : undefined;
   const [loadingSession, setLoadingSession] = useState(true);
   const [stageIndex, setStageIndex] = useState(0);
   // Completed STAGES only — {stageId, question (opening), answer
@@ -134,7 +140,7 @@ export function JourneyWizard({ journey, purchaseId, stages, renderStageInput, o
         setHistory(priorStages.map((s) => ({ stageId: s.stageId, question: s.openingQuestion, answer: s.finalAnswer! })));
         setStageIndex(session.currentStageIndex);
         const current = session.stages.find((s) => s.stageIndex === session.currentStageIndex);
-        setCurrentPhrasedQuestion(current?.openingQuestion ?? stages[session.currentStageIndex]?.openingQuestion ?? null);
+        setCurrentPhrasedQuestion(current?.openingQuestion ?? ask(stages[session.currentStageIndex]) ?? null);
         setExtractedPropositions(current?.extractedPropositions);
         // Sub-turns already recorded on the in-progress current stage
         // (e.g. a grounding exchange before an app restart) — replayed
@@ -144,7 +150,7 @@ export function JourneyWizard({ journey, purchaseId, stages, renderStageInput, o
           (current?.turns ?? []).map((turn) => ({ question: turn.question, answer: turn.answer, reply: turn.shown ? turn.reply : null }))
         );
       } else {
-        setCurrentPhrasedQuestion(stages[0]?.openingQuestion ?? null);
+        setCurrentPhrasedQuestion(ask(stages[0]) ?? null);
       }
       setLoadingSession(false);
     })();
@@ -178,7 +184,7 @@ export function JourneyWizard({ journey, purchaseId, stages, renderStageInput, o
       setSendError(null);
 
       const nextStage = stages[stageIndex + 1];
-      const askedQuestion = currentPhrasedQuestion ?? currentStage.openingQuestion;
+      const askedQuestion = currentPhrasedQuestion ?? ask(currentStage)!;
 
       let exchange;
       try {
@@ -189,7 +195,7 @@ export function JourneyWizard({ journey, purchaseId, stages, renderStageInput, o
             stageIndex,
             stageId: currentStage.id,
             openingQuestion: askedQuestion,
-            nextOpeningQuestion: nextStage?.openingQuestion ?? null,
+            nextOpeningQuestion: ask(nextStage) ?? null,
             priorStages: history.map((h) => ({ stageId: h.stageId, question: h.question, answer: h.answer })),
             answer: answer.trim(),
             canGoBack: stageIndex > 0,
@@ -219,7 +225,7 @@ export function JourneyWizard({ journey, purchaseId, stages, renderStageInput, o
         setAsides([]);
         setGoBackNote(exchange.reply || null);
         const prevStage = history[history.length - 1];
-        setCurrentPhrasedQuestion(prevStage?.question ?? stages[Math.max(0, stageIndex - 1)]?.openingQuestion ?? null);
+        setCurrentPhrasedQuestion(prevStage?.question ?? ask(stages[Math.max(0, stageIndex - 1)]) ?? null);
         return;
       }
 
@@ -259,7 +265,7 @@ export function JourneyWizard({ journey, purchaseId, stages, renderStageInput, o
       }
 
       setStageIndex((i) => i + 1);
-      setCurrentPhrasedQuestion(exchange.nextQuestion ?? nextStage?.openingQuestion ?? null);
+      setCurrentPhrasedQuestion(exchange.nextQuestion ?? ask(nextStage) ?? null);
       // A fresh session fetch is the simplest reliable way to pick up
       // extractedPropositions the server may have just computed (e.g.
       // when this stage completion was "underlying-need," unlocking the
@@ -283,7 +289,7 @@ export function JourneyWizard({ journey, purchaseId, stages, renderStageInput, o
     setAsides([]);
     setGoBackNote(null);
     const prevStage = history[history.length - 1];
-    setCurrentPhrasedQuestion(prevStage?.question ?? stages[Math.max(0, stageIndex - 1)]?.openingQuestion ?? null);
+    setCurrentPhrasedQuestion(prevStage?.question ?? ask(stages[Math.max(0, stageIndex - 1)]) ?? null);
   };
 
   if (loadingSession) return null;

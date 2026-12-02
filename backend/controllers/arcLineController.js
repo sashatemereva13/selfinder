@@ -1,4 +1,5 @@
 import Groq from "groq-sdk";
+import { localizedSystemPrompt } from "../utils/replyLanguage.js";
 import { UNIVERSAL_RULES } from "../data/universalAIrules.js";
 import ArcLine from "../models/ArcLine.js";
 import MeasureResult from "../models/MeasureResult.js";
@@ -14,12 +15,7 @@ const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 const ARC_LINE_MODEL = "openai/gpt-oss-120b";
 const ARC_LINE_REASONING_EFFORT = "low";
 
-const RUSSIAN_REPLY_INSTRUCTION =
-  "\n\nRespond in Russian. Write naturally as a fluent Russian speaker would — do not translate word-for-word from English; express the same voice and meaning in idiomatic Russian.";
 
-function localizedSystemPrompt(basePrompt, locale) {
-  return locale === "ru" ? basePrompt + RUSSIAN_REPLY_INSTRUCTION : basePrompt;
-}
 
 // Server's own UTC calendar date — the idempotency key for "once per day."
 // Deliberately simple (no per-user timezone lookup exists anywhere else in

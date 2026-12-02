@@ -25,12 +25,12 @@ import { JourneyStage } from '../../types';
 // stage asking for both imagined lives back to back rather than two
 // separate stages, since they're read together at Return-to-now regardless.
 export const THE_CHOICE_STAGES: JourneyStage[] = [
-  { id: 'choice', openingQuestion: 'What am I choosing between?' },
-  { id: 'attraction', openingQuestion: 'What draws me toward each — and what would having it actually give me?' },
-  { id: 'pressure', openingQuestion: 'What do I believe I should choose, and whose reaction matters most in that?' },
-  { id: 'audience', openingQuestion: 'If nobody would know what you chose, and nobody could be proud or disappointed — what changes?' },
-  { id: 'fear', openingQuestion: 'What am I afraid will happen under each choice?' },
-  { id: 'cost', openingQuestion: 'What do I lose by choosing each one?' },
-  { id: 'futures', openingQuestion: 'Imagine you chose each one six months ago — what does each imagined life draw you toward, and what makes you pull away from it?' },
-  { id: 'choice-again', openingQuestion: 'Knowing everything above, what do you want?' },
+  { id: 'choice', openingQuestion: 'What am I choosing between?', openingQuestionTranslations: { fr: 'Entre quoi suis-je en train de choisir ?' } },
+  { id: 'attraction', openingQuestion: 'What draws me toward each — and what would having it actually give me?', openingQuestionTranslations: { fr: 'Qu’est-ce qui m’attire vers chacune — et qu’est-ce que l’avoir m’apporterait vraiment ?' } },
+  { id: 'pressure', openingQuestion: 'What do I believe I should choose, and whose reaction matters most in that?', openingQuestionTranslations: { fr: 'Que crois-je devoir choisir, et la réaction de qui compte le plus là-dedans ?' } },
+  { id: 'audience', openingQuestion: 'If nobody would know what you chose, and nobody could be proud or disappointed — what changes?', openingQuestionTranslations: { fr: 'Si personne ne savait ce que vous avez choisi, et que personne ne pouvait en être fier ou déçu — qu’est-ce qui change ?' } },
+  { id: 'fear', openingQuestion: 'What am I afraid will happen under each choice?', openingQuestionTranslations: { fr: 'Qu’ai-je peur qu’il arrive avec chaque choix ?' } },
+  { id: 'cost', openingQuestion: 'What do I lose by choosing each one?', openingQuestionTranslations: { fr: 'Que perds-je en choisissant chacune ?' } },
+  { id: 'futures', openingQuestion: 'Imagine you chose each one six months ago — what does each imagined life draw you toward, and what makes you pull away from it?', openingQuestionTranslations: { fr: 'Imaginez que vous ayez choisi chacune il y a six mois — vers quoi chaque vie imaginée vous attire-t-elle, et qu’est-ce qui vous en éloigne ?' } },
+  { id: 'choice-again', openingQuestion: 'Knowing everything above, what do you want?', openingQuestionTranslations: { fr: 'Sachant tout cela, que voulez-vous ?' } },
 ];

@@ -30,3 +30,17 @@ export async function submitInterview(qaPairs: QAPair[], philosopherId: string, 
     { token, timeoutMs: INTERVIEW_TIMEOUT_MS, aiConsent: true }
   );
 }
+
+// Keeps a reading that was taken while signed out, once there's an
+// account with "save my readings" consent (2026-11-29). The server
+// recomputes every level from the scores — see chatController.js's
+// postMeasureKeep. Returns the kept reading's id, or null (no consent,
+// offline) — best-effort, never thrown.
+export async function keepReading(reading: MeasureResult, token: string): Promise<string | null> {
+  try {
+    const { id } = await request<{ id: string }>('/measure/keep', { reading }, { token });
+    return id;
+  } catch {
+    return null;
+  }
+}

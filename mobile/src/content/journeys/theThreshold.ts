@@ -42,14 +42,14 @@ import { JourneyStage } from '../../types';
 // changes); RETURN TO THE LINE absorbs ANSWER as the single closing
 // stage.
 export const THE_THRESHOLD_STAGES: JourneyStage[] = [
-  { id: 'movement', openingQuestion: 'What does "moving forward" actually mean here? What\'s the one concrete action that would make it real?' },
-  { id: 'forward-back', openingQuestion: 'What pulls you toward it? What pulls you away from it?' },
-  { id: 'reality-knowing', openingQuestion: 'What becomes real once you cross this line? What will you find out that you don\'t actually have to know yet?' },
-  { id: 'failure-success', openingQuestion: 'What do you fear if it goes badly? What changes if it goes well?' },
-  { id: 'loss-staying', openingQuestion: 'What could you lose by moving? What does staying give you? And what could you lose by not moving?' },
-  { id: 'voice', openingQuestion: 'If your hesitation could speak, what would it say? Which of those concerns respond to what\'s actually happening right now, and which respond to what might happen?' },
-  { id: 'ambivalence', openingQuestion: 'What does the part of you that wants to move want FOR you? What does the part that wants to stay want for you?' },
-  { id: 'identity-permission', openingQuestion: 'Who would you become on the other side of this? And whose permission, if anyone\'s, do you feel like you\'re waiting for?' },
-  { id: 'staying-future', openingQuestion: 'What feels impossible to undo here — and is it actually? If you don\'t cross, where does this direction lead?' },
-  { id: 'return-answer', openingQuestion: 'Looking at the threshold again now — what do you actually think is stopping you from moving forward?' },
+  { id: 'movement', openingQuestion: 'What does "moving forward" actually mean here? What\'s the one concrete action that would make it real?', openingQuestionTranslations: { fr: 'Que veut dire concrètement « avancer », ici ? Quelle est l’action concrète qui le rendrait réel ?' } },
+  { id: 'forward-back', openingQuestion: 'What pulls you toward it? What pulls you away from it?', openingQuestionTranslations: { fr: 'Qu’est-ce qui vous attire vers ce pas ? Qu’est-ce qui vous en éloigne ?' } },
+  { id: 'reality-knowing', openingQuestion: 'What becomes real once you cross this line? What will you find out that you don\'t actually have to know yet?', openingQuestionTranslations: { fr: 'Qu’est-ce qui devient réel une fois cette ligne franchie ? Qu’allez-vous découvrir que vous n’avez pas encore besoin de savoir ?' } },
+  { id: 'failure-success', openingQuestion: 'What do you fear if it goes badly? What changes if it goes well?', openingQuestionTranslations: { fr: 'Que craignez-vous si cela tourne mal ? Qu’est-ce qui change si cela se passe bien ?' } },
+  { id: 'loss-staying', openingQuestion: 'What could you lose by moving? What does staying give you? And what could you lose by not moving?', openingQuestionTranslations: { fr: 'Que pourriez-vous perdre en avançant ? Que vous apporte le fait de rester ? Et que pourriez-vous perdre en n’avançant pas ?' } },
+  { id: 'voice', openingQuestion: 'If your hesitation could speak, what would it say? Which of those concerns respond to what\'s actually happening right now, and which respond to what might happen?', openingQuestionTranslations: { fr: 'Si votre hésitation pouvait parler, que dirait-elle ? Lesquelles de ces inquiétudes répondent à ce qui se passe réellement maintenant, et lesquelles à ce qui pourrait arriver ?' } },
+  { id: 'ambivalence', openingQuestion: 'What does the part of you that wants to move want FOR you? What does the part that wants to stay want for you?', openingQuestionTranslations: { fr: 'Que veut POUR vous la part de vous qui veut avancer ? Que veut pour vous la part qui veut rester ?' } },
+  { id: 'identity-permission', openingQuestion: 'Who would you become on the other side of this? And whose permission, if anyone\'s, do you feel like you\'re waiting for?', openingQuestionTranslations: { fr: 'Qui deviendriez-vous de l’autre côté ? Et la permission de qui, s’il y en a une, avez-vous l’impression d’attendre ?' } },
+  { id: 'staying-future', openingQuestion: 'What feels impossible to undo here — and is it actually? If you don\'t cross, where does this direction lead?', openingQuestionTranslations: { fr: 'Qu’est-ce qui vous semble impossible à défaire ici — et l’est-ce vraiment ? Si vous ne franchissez pas le seuil, où mène cette direction ?' } },
+  { id: 'return-answer', openingQuestion: 'Looking at the threshold again now — what do you actually think is stopping you from moving forward?', openingQuestionTranslations: { fr: 'En regardant de nouveau le seuil — qu’est-ce qui, selon vous, vous empêche vraiment d’avancer ?' } },
 ];
