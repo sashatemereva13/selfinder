@@ -1,5 +1,5 @@
 # build the front end
-FROM node:22-alpine AS builder
+FROM node:22.24.0-alpine AS builder
 
 WORKDIR /app
 
