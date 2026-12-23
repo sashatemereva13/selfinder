@@ -47,9 +47,8 @@ test('index.html includes share/seo metadata expected for submission', () => {
   assert.match(indexHtml, /<link\s+rel=\"canonical\"\s+href=/, 'Missing canonical URL');
 });
 
-test('index.html includes local font preload hints', () => {
-  assert.match(indexHtml, /rel=\"preload\"\s+href=\"\/fontsCSS\/Panchang-Light\.woff2\"\s+as=\"font\"/, 'Missing Panchang-Light preload');
-  assert.match(indexHtml, /rel=\"preload\"\s+href=\"\/fontsCSS\/Panchang-Medium\.woff2\"\s+as=\"font\"/, 'Missing Panchang-Medium preload');
+test('index.html preloads the typeface it uses', () => {
+  assert.match(indexHtml, /rel="preload" href="\/fonts\/etude-noire-light\.woff2" as="font"/, 'Missing Etude Noire preload');
 });
 
 test('frontend API calls use the shared environment-aware base URL', () => {
@@ -61,6 +60,6 @@ test('frontend API calls use the shared environment-aware base URL', () => {
   }
 });
 
-test('index.html does not request Panchang from Google Fonts', () => {
-  assert.doesNotMatch(indexHtml, /family=Panchang/, 'Panchang should load from local assets, not Google Fonts');
+test('index.html loads nothing from another site', () => {
+  assert.doesNotMatch(indexHtml, /<(?:script|img)[^>]+src="https?:|<link[^>]+rel="(?:stylesheet|preconnect|preload)"[^>]+https?:/, 'Scripts, styles and fonts should be local');
 });
