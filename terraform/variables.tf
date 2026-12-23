@@ -4,8 +4,3 @@ variable "hcloud_token" {
   sensitive   = true
 }
 
-variable "hostinger_api_token" {
-  description = "Hostinger API token. Only needed until the `removed` block in main.tf has been applied — then delete this variable here and in Terraform Cloud, and revoke the token in hPanel."
-  type        = string
-  sensitive   = true
-}

@@ -38,19 +38,6 @@ resource "hcloud_server" "selfinder" {
   }
 }
 
-# The old Hostinger VPS (id 1229561). `removed` makes Terraform forget it
-# WITHOUT destroying it: just deleting its resource block would have made
-# the next apply delete the server. It stays as a fallback until its paid
-# term ends on 2027-01-27. Once this has been applied, this block, the
-# hostinger provider and the hostinger_api_token variable can all go.
-removed {
-  from = hostinger_vps.selfinder
-
-  lifecycle {
-    destroy = false
-  }
-}
-
 output "server_id" {
   value = hcloud_server.selfinder.id
 }
