@@ -56,6 +56,35 @@ to publish the 32-byte broken "backup" the TLS failure produced, so no
 bad backup was ever shipped as if it were good — the failure was loud,
 not silent, which is the entire point of that check.
 
+## Real incident: it never published a single backup (found 2026-12-23)
+
+Found while moving the server to Hetzner. Cron had started the script at
+04:00 every night since September, but **not one backup had ever been
+published** — the repo had no `backup-*` releases at all. Two causes,
+stacked: `gh` (which the upload step uses) was never installed on the
+Hostinger VPS, and once it was, the `GH_TOKEN` in `backup.env` turned out
+to be invalid or expired (HTTP 401). The dump and encryption steps
+worked the whole time; only the last step failed. Nobody noticed because
+the crontab line had no output redirect and the box had no mail set up —
+every failure went nowhere (see "No alert if the nightly cron job
+fails" below, which is exactly this gap).
+
+Amber's own nightly backup on the same box (`backup-mongo.sh`, not part
+of this repo) had the same shape of failure: its crontab line redirected
+output to `/var/log/amber-backup.log`, which the `ubuntu` user can't
+create, so the shell refused to run the command at all — no run since
+2026-08-11.
+
+Fixed on the new server: `gh` installed, a new fine-grained token
+(contents read/write, this repo only), both crontab lines redirect to
+log files the `ubuntu` user owns (`/var/log/selfinder-backup.log`,
+`/var/log/amber-backup.log`). Both were run once by hand and published
+or restored successfully (first Selfinder release:
+`backup-2026-12-23T11-08-01Z`). The lesson is the one this doc already
+stated in theory — an unverified backup is only a hypothesis — but
+learned for real: the size check made *bad* backups fail loudly, and
+nothing at all made *missing* backups visible.
+
 ## What actually runs
 
 **On the VPS, via cron (`monitoring/backup-mongodb.sh`), daily at 04:00
@@ -72,12 +101,16 @@ UTC by default:**
    URI or an unreachable Atlas fails loudly instead of silently
    publishing a broken "backup" that would fail on restore, undetected,
    for weeks. (This is the check that caught the incident above.)
-4. Uploads the encrypted archive as a **private GitHub release** (tagged
+4. Uploads the encrypted archive as a **GitHub release** (tagged
    `backup-<UTC timestamp>`), not a GitHub Actions artifact — artifacts
    expire (90-day default retention) without anyone noticing; releases
    don't expire on their own. Publishing from the VPS requires a GitHub
    PAT (`GH_TOKEN` in the secrets file), since `GITHUB_TOKEN` only exists
-   inside an Actions run.
+   inside an Actions run. **The repo is public, so these releases are
+   public too** — anyone can download the archives. They're AES-256
+   encrypted, so their safety rests entirely on
+   `MONGODB_BACKUP_PASSPHRASE`; a separate private repo for backups
+   would remove that exposure.
 5. Prunes releases older than the most recent `RETAIN_BACKUPS` (default
    14, i.e. ~2 weeks of daily history) so storage doesn't grow forever.
 
@@ -185,9 +218,9 @@ re-discovering it mid-restore during a real disaster.
   to confirm it actually works and to replace the RTO estimate above
   with a measured number. This is the single most valuable next step —
   an untested backup is only a hypothesis.
-- **No alert if the nightly cron job fails.** A failed run on the VPS
-  currently surfaces nowhere unless someone SSHes in and checks
-  (`grep CRON /var/log/syslog` or cron's own mail, if configured) —
+- **No alert if the nightly cron job fails** (this is what let the
+  incident above run for three months). A failed run on the VPS
+  currently surfaces only in `/var/log/selfinder-backup.log` on the box —
   worse than the old GitHub-Actions version, which at least showed a red
   X in the Actions tab. Piping the script's failures into the same
   Discord channel Grafana alerting already posts to

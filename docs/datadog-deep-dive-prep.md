@@ -17,7 +17,8 @@ on it live, the same discipline as the rest of this repo.
 backend — that I designed, built, and have been operating solo for
 [fill in actual duration]. It's not a class project that stopped after
 a demo — it's live, has real users, and I run the actual production
-infrastructure: a VPS provisioned as Terraform, a Prometheus/Grafana/
+infrastructure: a server managed with Terraform (which I recently
+migrated to a new provider), a Prometheus/Grafana/
 Loki observability stack I built from scratch, CI/CD that gates every
 deploy on tests and a health check, and an AI conversation layer on Groq
 that routes between models per-locale and per-cost-profile. I want to
@@ -41,8 +42,11 @@ that tests → builds a Docker image → pushes to GHCR → SSHes in → swaps
 the container → runs a real health check that fails the deploy if the
 new container doesn't come up healthy.
 
-**Why this stack, if asked:** Hostinger VPS because it's what was
-already paid for — the honest answer, not "I chose it for scalability."
+**Why this stack, if asked:** it started on a Hostinger VPS because
+that's what was already paid for — the honest answer, not "I chose it
+for scalability." In December 2026 it moved to a Hetzner Cloud CX23,
+chosen from measured usage rather than guesswork (see the migration
+story below).
 Terraform over hand-managing the box because the actual failure mode
 being solved was "if this box died, could anyone rebuild it" — and the
 answer was no, before this. Prometheus/Grafana/Loki specifically (not a
@@ -111,6 +115,63 @@ access-control layer too. It's also a genuinely good answer to "tell me
 about a time you fixed the wrong thing first" — the honest version of
 that question, where you catch your own wrong hypothesis before
 shipping a bad fix, not after.
+
+**The fourth story — the migration (2026-12-23, `terraform/README.md`
+"History", `docs/backup-strategy.md`):** the Hostinger VPS was about to
+renew at about £215/year. Before deciding anything, the move started
+from data: the box used 2 GB of 8 GB memory, load around 0.8 on 2 cores,
+16 GB of 96 GB disk — four times oversized. **The detail worth saying to
+Datadog:** the biggest memory consumer on the box was the monitoring
+stack itself (Grafana, Loki, Prometheus, cAdvisor — roughly 1.9 GB),
+more than every app it was watching combined. Observability has a real
+footprint, which is exactly why a monitoring agent's own overhead is an
+engineering problem in itself. The monitoring stayed (it's how the
+system gets watched as traffic grows); everything else in use moved to
+a Hetzner CX23 at about £75/year, about 65% cheaper.
+
+How the move was run, in order: DNS TTLs lowered first so the switch
+would propagate in minutes; the new server set up and every site tested
+against its IP *before* DNS changed (`curl --resolve`); data copied in
+one short window per app; the old server kept as an idle fallback until
+its paid term ended. Three things broke on the way, each worth a
+sentence:
+
+- **The family app's MongoDB wouldn't start as primary.** It runs as a
+  single-node replica set, and the replica set's own config had stored
+  the *old container's hostname* (a random Docker ID) as its only
+  member — so on the new server, MongoDB didn't recognise itself.
+  Fixed by reconfiguring the member to the compose service name
+  (`mongo:27017`), which survives the container being recreated. Same
+  root-cause shape as the three incidents above: correct in place, but
+  quietly depending on something about its environment that wasn't
+  guaranteed to carry over.
+- **An image the stack depended on no longer existed upstream.**
+  `minio/minio:latest` was no longer available on Docker Hub ("pull
+  access denied, repository does not exist").
+  Worked around by copying the exact running images across
+  (`docker save | docker load`); the general lesson is to pin images by
+  version or digest, because `latest` means "whatever the vendor
+  decides, whenever."
+- **Both nightly database backups had been silently broken for months.**
+  Selfinder's never published a single backup (the upload tool wasn't
+  installed, and then its token had expired); the family app's hadn't
+  run since August (its cron line redirected to a log file the user
+  couldn't create, so the shell never ran the command). Both are fixed
+  and were verified by an actual run. **Be honest that the underlying
+  gap is still open:** nothing alerts when a nightly backup fails, and
+  that missing alert is the real reason it took a server move to find
+  out (`docs/backup-strategy.md`, "What's not done yet").
+
+The Terraform side has its own good detail: the old server was
+retired with a `removed` block (`destroy = false`), not by deleting
+its resource block — deleting it would have made the next `apply`
+**destroy the fallback server**. And reviewing the new server's import
+plan caught one more thing: the plan showed its network block
+(`public_net`) as an addition, and applying a change there can mean
+powering the server off to reassign its IP. Probably harmless, but the
+call was not to run a production apply on "probably": the block was
+removed and ignored, and the final plan was only the import plus
+switching on Hetzner's own delete/rebuild protection.
 
 **"How would this scale" — answer honestly, don't oversell:** this is a
 single VPS, no orchestrator, and that's a *stated, deliberate* decision
@@ -251,13 +312,21 @@ company actually does, not just what the internship posting says.
   wasn't the actual reasoning — "it started as a class project, it
   stuck because rewriting a live system for architectural purity alone
   wasn't worth the risk" is a legitimate, honest engineering answer.
+  If asked whether PostgreSQL would be better: the data is mostly
+  per-user documents (a user with their readings and results), which
+  suits MongoDB; the point where PostgreSQL would earn a migration is
+  paid subscriptions (relational integrity, transactions) and
+  cross-user analytics, so that's when to revisit it, not before.
 - **"Tell me about a time you disagreed with a design decision" /
   "roadblock you didn't solve cleanly."** The backup/DR gap is honest
   material here if it comes up naturally: MongoDB Atlas's free tier has
   *zero* backup capability, discovered only when actually checking
   (`docs/backup-strategy.md`) — a real, once-live risk in your own
-  production system that you found and are still closing (the doc
-  itself names the restore drill as not yet done). Using a currently-
+  production system that you found and are still closing. The honest
+  part of that story got sharper in December 2026: the backup built to
+  close the gap had never actually published a backup, and nothing
+  alerted on it (see the migration story above). A restore drill and a
+  failure alert are both still not done. Using a currently-
   imperfect, honestly-labeled gap as your answer is stronger than
   pretending everything is finished.
 
