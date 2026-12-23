@@ -48,11 +48,12 @@ PR touching `terraform/**`; apply runs on merge to `main`, behind the
 - `delete_protection` / `rebuild_protection` — Hetzner itself refuses to
   delete or rebuild it, from the console, the API or Terraform, until
   they're switched off on purpose.
-- `ignore_changes = [image, ssh_keys, user_data]` — create-time-only
+- `ignore_changes = [image, ssh_keys, user_data, public_net]` — create-time-only
   fields. A difference in any of them would make Terraform want to
   *replace* the server, and on an imported server their stored values
   don't always match what was typed at creation. Login keys live in
-  `~/.ssh/authorized_keys` on the box, not here.
+  `~/.ssh/authorized_keys` on the box, not here. `public_net` isn't
+  filled in by an import, and changing it can need the server powered off.
 
 After the import has been applied, `terraform plan` must show **no
 changes**. If it ever shows a replacement (`-/+`), stop: fix `main.tf` to

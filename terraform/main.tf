@@ -17,11 +17,6 @@ resource "hcloud_server" "selfinder" {
   image       = "ubuntu-24.04"
   location    = "fsn1"
 
-  public_net {
-    ipv4_enabled = true
-    ipv6_enabled = true
-  }
-
   # Hetzner-side guard: the server can't be deleted or rebuilt (from the
   # console, the API or Terraform) until these are switched off on purpose.
   delete_protection  = true
@@ -35,8 +30,11 @@ resource "hcloud_server" "selfinder" {
     # want to *replace* the server, and on an imported server their stored
     # values don't always match what was typed at creation — so they're
     # never compared. Keys for logging in live in ~/.ssh/authorized_keys
-    # on the box, not here.
-    ignore_changes = [image, ssh_keys, user_data]
+    # on the box, not here. public_net (the public IPv4/IPv6) isn't
+    # filled in by an import, and applying a change to it can need the
+    # server powered off to reassign its IP — so it's never compared
+    # either; both addresses are attached and stay as they are.
+    ignore_changes = [image, ssh_keys, user_data, public_net]
   }
 }
 
