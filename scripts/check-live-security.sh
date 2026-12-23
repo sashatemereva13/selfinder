@@ -23,7 +23,16 @@ header() { # header <name> <headers-blob>
 
 echo "Checking $BASE"
 
-page="$(curl -sS -D - -o /dev/null --max-time 20 "$BASE/")" || { echo "  FAIL  site unreachable"; exit 1; }
+# This also runs right after each deploy, and the site can be briefly down
+# while the other deploy is still restarting it — so a timeout is retried for
+# about a minute before it counts as "unreachable".
+attempts=5
+for i in $(seq 1 "$attempts"); do
+  page="$(curl -sS -D - -o /dev/null --max-time 20 "$BASE/")" && break
+  [ "$i" -eq "$attempts" ] && { echo "  FAIL  site unreachable after $attempts tries"; exit 1; }
+  echo "  wait  no answer (try $i of $attempts) — retrying in 15s"
+  sleep 15
+done
 api="$(curl -sS -D - -o /dev/null --max-time 20 "$BASE/api/health")"
 
 echo "Headers"
