@@ -1829,7 +1829,8 @@ function makeStyles(colors: Colors) {
     fontFamily: fonts.medium,
     fontSize: fontSizes.xs,
     letterSpacing: letterSpacings.kicker,
-    textTransform: "uppercase",
+    // No uppercase transform: the wordmark is written SELFiNDER (small i,
+    // so the single "f" is memorable) and the transform would capitalise it.
     textAlign: "center",
   },
   // Crowns the head, full width — short enough to never need the risky

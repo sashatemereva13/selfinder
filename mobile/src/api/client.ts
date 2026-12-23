@@ -122,8 +122,8 @@ function safeMessage(status: number, serverMessage: string | null, sentToken: bo
 // the person can fix by reading a stack trace. This replaces that raw
 // message with an actionable, locale-aware one instead.
 const CONNECTION_ERROR_MESSAGE = {
-  en: "Couldn't connect. If you're using a VPN, try turning it off — Selfinder works in every country.",
-  fr: 'Connexion impossible. Si vous utilisez un VPN, essayez de le désactiver — Selfinder fonctionne dans tous les pays.',
+  en: "Couldn't connect. If you're using a VPN, try turning it off — SELFiNDER works in every country.",
+  fr: 'Connexion impossible. Si vous utilisez un VPN, essayez de le désactiver — SELFiNDER fonctionne dans tous les pays.',
   ru: 'Не удалось подключиться. Если вы используете VPN, попробуйте его отключить — НАЙТИСЬ работает в любой стране.',
 };
 

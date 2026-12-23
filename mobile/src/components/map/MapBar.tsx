@@ -29,7 +29,10 @@ import { DepthsTabIcon, PracticeTabIcon, YourArcTabIcon } from '../shared/TabIco
 
 const SOFT_EASE = Easing.bezier(0.16, 1, 0.3, 1);
 const RING_R = 18;
-const STATION_W = 72;
+// Wide enough for the longest label in every language ("Votre chemin",
+// "Aujourd’hui" in French) on one line — 72 wrapped them. Stations sit
+// ≥120pt apart even on the narrowest phone, so 100 never overlaps.
+const STATION_W = 100;
 
 // The bottom menu (2026-10-09 — RULES.md, "Three places, one chain"):
 // Today · Explore · Your Arc, each in its own faint dashed ring, joined by
@@ -125,7 +128,7 @@ export function MapBar({ state, navigation, insets }: MapBarProps) {
           to do, so it's just words. */}
       <View style={styles.handle}>
         {walkedLine && stationForRoute(focusedName ?? '') === 'today' && (
-          <Text style={styles.walkedText} numberOfLines={1}>
+          <Text style={styles.walkedText} numberOfLines={2}>
             {walkedLine}
           </Text>
         )}
@@ -140,7 +143,7 @@ export function MapBar({ state, navigation, insets }: MapBarProps) {
           hitSlop={{ top: 8, bottom: 8, left: 12, right: 12 }}
         >
           {step.hasAction ? (
-            <Text style={[styles.handleText, { color: `rgb(${accentRgb})` }]} numberOfLines={1}>
+            <Text style={[styles.handleText, { color: `rgb(${accentRgb})` }]} numberOfLines={2}>
               {handleLabel} →
             </Text>
           ) : (
@@ -199,7 +202,9 @@ export function MapBar({ state, navigation, insets }: MapBarProps) {
                   )}
                   <Icon color={color} />
                 </View>
-                <Text style={[styles.stationLabel, { color }]}>{label}</Text>
+                <Text style={[styles.stationLabel, { color }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85}>
+                  {label}
+                </Text>
                 <View style={[styles.hereDot, { backgroundColor: isFocused ? `rgb(${accentRgb})` : 'transparent' }]} />
               </Pressable>
             );
@@ -261,6 +266,10 @@ function makeStyles(colors: Colors) {
       fontFamily: fonts.medium,
       fontSize: 11,
       letterSpacing: 0.3,
+      // French and Russian step names can run past one line ("Mettre
+      // l’état « amour inconditionnel » au travail") — two centred lines
+      // instead of a cut-off "…".
+      textAlign: 'center',
     },
     walkedText: {
       color: colors.text.muted,

@@ -186,7 +186,8 @@ export default function ProfileScreen() {
                 only mattered before Journeys had its own bottom tab). */}
             <View style={styles.divider} />
             <View style={styles.groupSection}>
-              <Text style={styles.groupKicker} accessibilityRole="header">{t('you.groupSelfinder')}</Text>
+              {/* No uppercase here: the name is written SELFiNDER, small i. */}
+              <Text style={[styles.groupKicker, { textTransform: 'none' }]} accessibilityRole="header">{t('you.groupSelfinder')}</Text>
               <Pressable onPress={() => router.push('/how-to-use')}>
                 <Text style={styles.sourcesLink}>{t('you.howToUseLink')}</Text>
               </Pressable>

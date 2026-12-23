@@ -192,7 +192,8 @@ wrong regardless of how clean it looks in isolation.
   as è, à as á…), so `mobile/assets/fonts/` carries corrected character
   mappings — see the README there (CC BY 4.0 requires noting the change).
   Never replace those files with fresh downloads without re-applying the
-  fix; the font also has no œ/Œ (system fallback). See `docs/design/aesthetic.md`
+  fix; the font had no œ, so our copies add one built from its own o and e
+  (2026-12-06) — there is still no Œ (system fallback). See `docs/design/aesthetic.md`
   for the full reasoning. Web (`frontend/`) is a separate codebase and
   still uses Panchang — see `docs/roadmap.md`'s own typography item.
 - **Motion gathers, condenses, becomes — never slides or pops.** Causality

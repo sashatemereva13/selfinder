@@ -5,7 +5,7 @@
     "notNow": "Pas maintenant"
   },
   "common": {
-    "wordmark": "Selfinder",
+    "wordmark": "SELFiNDER",
     "back": "← Retour",
     "regulationLayer": "Couche de régulation",
     "stop": "Arrêter",
@@ -26,9 +26,9 @@
   },
   "you": {
     "profileIconLabel": "Profil et réglages",
-    "groupSelfinder": "Selfinder",
+    "groupSelfinder": "SELFiNDER",
     "groupPreferences": "Préférences",
-    "howToUseLink": "Comment utiliser Selfinder →",
+    "howToUseLink": "Comment utiliser SELFiNDER →",
     "walkingWith": "En chemin avec",
     "changeWhoWalksBesideYou": "Changer de compagnon de route →",
     "chooseWhoWalksBesideYou": "Choisissez qui vous accompagne",
@@ -98,7 +98,7 @@
     "passwordChanged": "Mot de passe modifié.",
     "failedToChangePassword": "Impossible de changer le mot de passe.",
     "dataAndPrivacy": "Vos données et votre vie privée",
-    "exportCopy": "Exportez tout ce que Selfinder conserve sur vous au format JSON — profil, consentements, lectures et conversations enregistrées.",
+    "exportCopy": "Exportez tout ce que SELFiNDER conserve sur vous au format JSON — profil, consentements, lectures et conversations enregistrées.",
     "export": "Exporter",
     "exportPreparing": "Préparation…",
     "exportLoadingNote": "Rassemblement de vos données — cela peut prendre un moment.",
@@ -172,14 +172,14 @@
   },
   "sources": {
     "title": "D’où cela vient",
-    "disclaimer": "Selfinder est une pratique de réflexion personnelle, pas un avis médical, un diagnostic ni un traitement. Les idées présentées ici — y compris la carte des dix-sept états et les notions psychologiques citées sur la page de chaque état — proviennent des sources nommées ci-dessous. Si vous traversez une période difficile pour votre santé mentale, parlez-en à un médecin ou à un professionnel de santé mentale.",
+    "disclaimer": "SELFiNDER est une pratique de réflexion personnelle, pas un avis médical, un diagnostic ni un traitement. Les idées présentées ici — y compris la carte des dix-sept états et les notions psychologiques citées sur la page de chaque état — proviennent des sources nommées ci-dessous. Si vous traversez une période difficile pour votre santé mentale, parlez-en à un médecin ou à un professionnel de santé mentale.",
     "sectionHeading": "Sources citées dans l’application",
     "openLink": "Ouvrir la source ↗",
-    "influencesHeading": "Ce qui a façonné la vision de Selfinder",
-    "influencesIntro": "Ces ouvrages ne sont pas cités pour une affirmation précise, comme les sources ci-dessus : ce sont les lectures et réflexions plus larges qui ont façonné le ton et la posture de Selfinder pendant sa création. Les cinq philosophes qui vous accompagnent dans l’application (Socrate, Marc Aurèle, Kierkegaard, Camus, Aristote) en font aussi partie, en esprit — ils ne sont pas répétés ci-dessous puisqu’ils sont déjà présents partout dans l’application."
+    "influencesHeading": "Ce qui a façonné la vision de SELFiNDER",
+    "influencesIntro": "Ces ouvrages ne sont pas cités pour une affirmation précise, comme les sources ci-dessus : ce sont les lectures et réflexions plus larges qui ont façonné le ton et la posture de SELFiNDER pendant sa création. Les cinq philosophes qui vous accompagnent dans l’application (Socrate, Marc Aurèle, Kierkegaard, Camus, Aristote) en font aussi partie, en esprit — ils ne sont pas répétés ci-dessous puisqu’ils sont déjà présents partout dans l’application."
   },
   "howToUse": {
-    "title": "Comment utiliser Selfinder",
+    "title": "Comment utiliser SELFiNDER",
     "intro": "Quelques gestes dans l’application qui ne sont pas toujours évidents au premier regard.",
     "saveHeading": "Garder une image",
     "saveBody": "Partout où vous voyez une image ou une silhouette lumineuse — la silhouette d’Aujourd’hui, un symbole, un message, le kaléidoscope de votre chemin — appuyez longuement pour l’enregistrer dans votre galerie.",
@@ -190,7 +190,7 @@
     "profileHeading": "Trouver les réglages et votre compte",
     "profileBody": "La langue, l’apparence, les rappels et votre compte se trouvent en tête d’Explorer.",
     "mapHeading": "Vous repérer sur la carte",
-    "mapBody": "La barre du bas est une petite carte de Selfinder. Touchez un lieu pour vous y rendre ; l’étape que suggère votre philosophe est indiquée au-dessus."
+    "mapBody": "La barre du bas est une petite carte de SELFiNDER. Touchez un lieu pour vous y rendre ; l’étape que suggère votre philosophe est indiquée au-dessus."
   },
   "guide": {
     "chooseSomeone": "Choisissez d’abord qui vous accompagne.",
@@ -361,7 +361,7 @@
     "notificationsOff": "Les notifications sont désactivées pour {{appName}} — activez-les dans les Réglages pour utiliser cette fonction."
   },
   "tuneIn": {
-    "lockScreenArtist": "Selfinder — S’accorder",
+    "lockScreenArtist": "SELFiNDER — S’accorder",
     "play": "Lire",
     "title": "Laisser un son vous poser",
     "introLine": "Deux sons à quelques Hz d’écart, un par oreille — votre cerveau perçoit l’écart comme une seule pulsation lente. Nécessite un casque stéréo.",
@@ -531,11 +531,11 @@
     "findHelpline": "Trouver une ligne d’écoute près de chez vous",
     "findHelplineSublabel": "findahelpline.com — lignes d’écoute dans votre pays",
     "emergency": "En danger immédiat ? Appelez le {{number}}",
-    "stay": "Rester dans Selfinder",
+    "stay": "Rester dans SELFiNDER",
     "continueToReading": "Continuer vers votre lecture",
     "lineHeavy": "Si un jour c’est trop lourd, il y a des personnes à qui parler",
     "lineCrisis": "Si vous êtes en danger maintenant, des personnes sont là pour vous",
-    "needHelp": "Besoin d’aide maintenant ?"
+    "needHelp": "Besoin d’aide ?"
   },
   "onboarding": {
     "what": "ce que",

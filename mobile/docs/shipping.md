@@ -30,6 +30,20 @@ membership/agreement status if you already have another live app in App
 Store Connect/TestFlight (that alone confirms the account itself is
 fine).
 
+## Xcode 27 builds need the scene life cycle (`plugins/withSceneLifecycle.js`)
+
+Local builds use this Mac's Xcode (27 since 2026-12); EAS cloud builds on
+SDK 57 use Xcode 26.5. An app built with the iOS 27 SDK must adopt the
+UIScene life cycle, or iOS 27 kills it at launch ("UIScene life cycle is
+required for apps built with this SDK" in the device log, SIGTRAP) —
+builds 65 and 66 of 1.2.1 crashed on open for exactly this. The iOS 26.5
+simulators don't enforce it, so test launch on an **iOS 27** simulator or
+phone. `plugins/withSceneLifecycle.js` applies SDK 58's template change
+(SceneDelegate + Info.plist scene manifest + AppDelegate no longer creating
+the window) to SDK 57's generated `ios/`; remove it when upgrading to SDK
+58, whose template already does this. To read a phone's launch log:
+`idevicesyslog -u <udid>` while opening the app.
+
 ## `eas.json` needs its own `env` block — `.env` alone is not enough
 
 A local `.env` file (`EXPO_PUBLIC_API_URL=https://selfinder.online`) is
