@@ -40,11 +40,76 @@ const NO_PROPERTY_EVENTS = new Set([
   "spill_completed",
   "guide_first_meeting_shown",
   "guide_message_sent",
-  "feeling_lucky_viewed",
   "history_transcript_viewed",
 ]);
 
+// Events whose details may be missing (older app versions send fewer), never
+// unknown. Each detail is a bounded number, yes/no or short identifier — no
+// field here can carry something a person wrote.
+const id = identifierValue(MAX_STRING_LENGTH);
+const label = (value) => typeof value === "string" && /^[A-Za-z][A-Za-z0-9 _/-]{0,39}$/.test(value);
+const flag = (value) => typeof value === "boolean";
+const ms = (value) => Number.isInteger(value) && value >= 0 && value <= 3_600_000;
+const messageId = (value) => Number.isInteger(value) && value >= 0 && value <= 100_000;
+const from = enumValue("reel", "story", "bio", "tiktok", "desktop", "other");
+
+const OPTIONAL_FIELDS = {
+  // The opening: door, message, invitation, daily offer
+  first_open_viewed: {},
+  first_open_turned_on: { msSinceOpen: ms, messageId },
+  first_message_opened: { messageId },
+  message_door_returned: { messageId },
+  returning_message_opened: { messageId },
+  invitation_viewed: {},
+  invitation_entered: { msSinceShown: ms },
+  daily_offer_viewed: {},
+  daily_offer_taken: {},
+  daily_message_opened_from_notification: {},
+  feeling_lucky_viewed: { messageId, fromNotification: flag },
+  feeling_lucky_talk_about_it: {},
+  // Deciding something?
+  deciding_opened: {},
+  deciding_started: {},
+  deciding_finished: {},
+  deciding_ask_back: {},
+  deciding_note_sent: {},
+  deciding_deeper_taken: {},
+  deciding_look_back_opened: {},
+  deciding_looked_back: {},
+  // selfinder.online: a message, a feeling, the stores
+  message_page_viewed: { from },
+  message_page_opened: { from },
+  message_page_feeling_opened: { from },
+  message_page_store_tapped: { from, store: enumValue("ios", "android") },
+  // The rest of the app
+  onboarding_viewed: {},
+  onboarding_intro_skipped: { at_ms: ms },
+  onboarding_meet_shown: { philosopher: id },
+  onboarding_choose_again: { philosopher: id },
+  breathing_started: { patternId: label },
+  breathing_completed: { patternId: label },
+  tune_in_started: { state: label },
+  tune_in_stopped: { state: label, reason: enumValue("manual", "timer") },
+  tune_in_switched: { from: label, to: label },
+  spill_keep_this_moment: {},
+  spill_then_measure: {},
+  shift_session_started: { door: id, level: id },
+  shift_session_finished: { door: id, from: id, to: id },
+  shift_journey_offer_taken: { journey: label, level: id },
+  state_use_taken: { level: id, action: id },
+  map_step_taken: { from: label, state: id },
+  philosopher_step_taken: { state: id },
+  crisis_support_viewed: {},
+  wish_factory_opened: {},
+  wish_factory_sent: { kept: flag },
+  your_arc_part_opened: { part: id },
+  your_arc_moment_opened: { kind: id },
+  your_arc_wish_fulfilled: {},
+  your_arc_wish_unfulfilled: {},
+};
+
 export const ALLOWED_EVENT_NAMES = new Set([
+  ...Object.keys(OPTIONAL_FIELDS),
   ...NO_PROPERTY_EVENTS,
   ...Object.keys(STRING_FIELDS),
   ...Object.keys(NUMERIC_FIELDS),
@@ -55,6 +120,11 @@ export const ALLOWED_EVENT_NAMES = new Set([
 export function validateEventProperties(name, properties) {
   const value = properties ?? {};
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const optional = OPTIONAL_FIELDS[name];
+  if (optional) {
+    return Object.entries(value).every(([key, property]) =>
+      Object.hasOwn(optional, key) && (property === null || property === undefined || optional[key](property)));
+  }
   const schema = {
     ...(STRING_FIELDS[name] ?? {}),
     ...(NUMERIC_FIELDS[name] ?? {}),
