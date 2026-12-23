@@ -51,7 +51,7 @@ const label = (value) => typeof value === "string" && /^[A-Za-z][A-Za-z0-9 _/-]{
 const flag = (value) => typeof value === "boolean";
 const ms = (value) => Number.isInteger(value) && value >= 0 && value <= 3_600_000;
 const messageId = (value) => Number.isInteger(value) && value >= 0 && value <= 100_000;
-const from = enumValue("reel", "story", "bio", "tiktok", "other");
+const from = enumValue("reel", "story", "bio", "tiktok", "desktop", "other");
 
 const OPTIONAL_FIELDS = {
   // The opening: door, message, invitation, daily offer
@@ -76,9 +76,10 @@ const OPTIONAL_FIELDS = {
   deciding_deeper_taken: {},
   deciding_look_back_opened: {},
   deciding_looked_back: {},
-  // The web page that hands someone their first message
+  // selfinder.online: a message, a feeling, the stores
   message_page_viewed: { from },
   message_page_opened: { from },
+  message_page_feeling_opened: { from },
   message_page_store_tapped: { from, store: enumValue("ios", "android") },
   // The rest of the app
   onboarding_viewed: {},

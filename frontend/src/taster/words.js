@@ -1,0 +1,57 @@
+// The page's own words. Help, and the 17 states, are the app's.
+export const WORDS = {
+  fr: {
+    label: "un message pour vous",
+    open: "ouvrir",
+    yours: "vous seul pouvez dire ce qu’il signifie",
+    ask: "que ressentez-vous en ce moment ?",
+    about: "de quoi il s’agit, vous seul pouvez le dire",
+    help: "Si un jour c’est trop lourd, il y a des personnes à qui parler",
+    again: "choisir autre chose",
+    rest: "la suite est dans l’application",
+    more: "Un nouveau message chaque matin. Des philosophes avec qui parler. Une place pour vos propres mots.",
+    iosFor: "pour iPhone",
+    androidFor: "pour Android",
+    scan: "ou visez ce code avec votre téléphone",
+    qrTitle: "Code qui ouvre SELFiNDER dans le store de votre téléphone",
+    privacy: "confidentialité",
+    terms: "conditions",
+    support: "aide",
+  },
+  ru: {
+    label: "послание для вас",
+    open: "открыть",
+    yours: "только вы можете сказать, что оно значит",
+    ask: "что вы чувствуете сейчас?",
+    about: "о чём это — можете сказать только вы",
+    help: "Если станет слишком тяжело — есть люди, с которыми можно поговорить",
+    again: "выбрать другое",
+    rest: "остальное — в приложении",
+    more: "Новое послание каждое утро. Философы, с которыми можно поговорить. Место для ваших собственных слов.",
+    iosFor: "для iPhone",
+    androidFor: "для Android",
+    scan: "или наведите телефон на код",
+    qrTitle: "Код, который открывает SELFiNDER в магазине вашего телефона",
+    privacy: "конфиденциальность",
+    terms: "условия",
+    support: "помощь",
+  },
+};
+
+// The founder's own messages, short enough to land in one breath, never
+// reworded. Ids match mobile/src/content/feelingLuckyList.json.
+export const MESSAGES = [
+  { id: 158, en: "you set the rules", ru: "ты задаешь правила" },
+  { id: 162, en: "when it's time, you'll know it", ru: "когда настанет время, ты узнаешь" },
+  { id: 179, en: "you already figured this out", ru: "ты уже это понял(а)" },
+  { id: 120, en: "why haven't you done that before?", ru: "почему ты не делал этого раньше?" },
+  { id: 151, en: "does it feel like the end of the beginning?", ru: "кажется, это конец начала?" },
+  { id: 95, en: "you have a vision", ru: "у тебя есть видение" },
+  { id: 117, en: "who is the judge?", ru: "кто тут судья?" },
+  { id: 156, en: "as long as you go forward, you go", ru: "пока ты движешься вперед, ты идешь" },
+  { id: 123, en: "this is a new recipe", ru: "это новый рецепт" },
+  { id: 111, en: "take what's yours", ru: "бери своё" },
+  { id: 199, en: "risk awkwardness", ru: "рискни быть неуклюжим" },
+  { id: 89, en: "who needs it?", ru: "кто в этом нуждается?" },
+  { id: 91, en: "what's your role?", ru: "какова твоя роль?" },
+];

@@ -1,0 +1,13 @@
+/* The site's own ground and ink over the legal pages' older dark cards. */
+#legal { --sf-font: inherit; --sf-font-strong: inherit; text-align: left; padding-top: 28px; }
+#legal .legalHome { display: block; text-align: center; font-size: 15px; letter-spacing: 0.24em; text-indent: 0.24em; text-decoration: none; color: var(--soft); }
+#legal > div { background: none; min-height: 0; padding: 2rem 1.4rem 4rem; }
+#legal > div > div { background: none; border: 0; box-shadow: none; border-radius: 0; padding: 0; color: var(--ink); }
+#legal :is(h1, h2, h3, p, li, strong, em) { color: var(--ink); font-family: inherit; }
+#legal :is(h1, h2.privacyModalTitle) { font-size: 34px; line-height: 1.2; font-weight: 300; }
+#legal h2:not(.privacyModalTitle), #legal h3 { font-size: 22px; line-height: 1.3; font-weight: 400; letter-spacing: 0; text-transform: none; }
+#legal :is(p, li) { font-size: 18px; line-height: 1.55; }
+#legal .privacyModalMeta { background: none; border: 0; padding: 0; color: var(--soft); }
+#legal .privacyModalBody { gap: 1.8rem; }
+#legal .sf-kicker { display: none; }
+#legal a { color: var(--gold); }

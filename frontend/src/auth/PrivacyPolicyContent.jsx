@@ -7,7 +7,7 @@ export default function PrivacyPolicyContent({ titleId }) {
       <p className="sf-kicker">Selfinder</p>
       <h2 id={titleId} className="privacyModalTitle">Privacy Policy</h2>
       <p className="privacyModalMeta">
-        Effective 10 August 2026 · Controller: Aleksandra Temereva, operating
+        Effective 24 December 2026 · Controller: Aleksandra Temereva, operating
         Selfinder as an individual · Contact:{" "}
         <a href="mailto:altem1309@gmail.com">altem1309@gmail.com</a>
       </p>
@@ -55,9 +55,10 @@ export default function PrivacyPolicyContent({ titleId }) {
         <section>
           <h3>Your assessment results and journey progress</h3>
           <p>
-            On the web app, your vibration readings and where you are in
-            the journey are kept only in your browser's local storage, on
-            your own device. On the mobile app, a reading — including the
+            Our website, selfinder.online, has no account and nothing to
+            write in. Which feeling you tap there never leaves your
+            browser, and your browser remembers only which message is
+            today's. In the app, a reading — including the
             actual answers you gave, not just the resulting score — is
             saved to your account only if both are true: you're signed in,
             and you've separately granted explicit consent for it in
@@ -75,7 +76,7 @@ export default function PrivacyPolicyContent({ titleId }) {
             Spill is where you write freely, without it being judged or
             scored. By default nothing you write there is saved anywhere —
             it exists only for the length of that writing session and is
-            discarded afterward, on web and mobile alike. If you choose to
+            discarded afterward. If you choose to
             keep a specific entry (using "keep this moment," available to
             a signed-in account that has separately granted the same
             explicit consent described above), the text of that entry is
@@ -101,7 +102,10 @@ export default function PrivacyPolicyContent({ titleId }) {
             philosopher you chose, or what time you set a daily
             reminder for — kept only on our own server, never sent to
             any third party, and never tied to your account or identity.
-            Each install gets an anonymous identifier so we can tell a
+            On our website we count visits, opened messages, opened
+            feelings (never which one), and taps on the store links, with
+            an identifier that lasts for that one visit.
+            In the app, each install gets an anonymous identifier so we can tell a
             returning install from a new one; we use this only to
             understand which parts of Selfinder are actually useful, not
             to track individuals.
@@ -144,8 +148,8 @@ export default function PrivacyPolicyContent({ titleId }) {
             You can export everything tied to your account — profile,
             consent history, conversations, assessment results, and any
             free-writing entries you've chosen to keep — as
-            a JSON file at any time from your account settings (Your Space
-            on web, the profile screen on mobile). You can also
+            a JSON file at any time from your account settings in the app
+            (the You tab). You can also
             permanently delete your account, which cascades to remove
             your conversations, assessment results, kept free-writing
             entries, and feedback, not

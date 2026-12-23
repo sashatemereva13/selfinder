@@ -2,56 +2,94 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Selfinder is an immersive interactive journey exploring emotional states through 3D narrative environments, reflection tools, and guided progression."
-    />
-    <meta name="theme-color" content="#0b0716" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>SELFiNDER | A message for you</title>
+    <meta name="description" content="A message for you. Open it. Only you can say what it means." />
+    <meta name="theme-color" content="#efe2cf" />
     <link rel="canonical" href="https://selfinder.online/" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Selfinder" />
-    <meta property="og:title" content="Selfinder" />
-    <meta
-      property="og:description"
-      content="An immersive interactive journey exploring emotional states through 3D narrative environments and guided progression."
-    />
+    <meta property="og:site_name" content="SELFiNDER" />
+    <meta property="og:title" content="A message for you" />
+    <meta property="og:description" content="Open it. Only you can say what it means." />
     <meta property="og:url" content="https://selfinder.online/" />
-    <meta property="og:image" content="https://selfinder.online/logo.svg" />
+    <meta property="og:image" content="https://selfinder.online/share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Selfinder" />
-    <meta
-      name="twitter:description"
-      content="An immersive interactive journey exploring emotional states through 3D narrative environments and guided progression."
-    />
-    <meta name="twitter:image" content="https://selfinder.online/logo.svg" />
-    <title>Selfinder</title>
-    <link rel="stylesheet" href="../public/css/panchang.css" />
-    <link
-      rel="preload"
-      href="/fontsCSS/Panchang-Light.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/fontsCSS/Panchang-Medium.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Quintessential&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="icon" type="image/svg+xml" href="../public/logo.svg" />
+    <link rel="preload" href="/fonts/etude-noire-light.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <!-- Runs before anything is drawn: the server answers every address with
+         this file, and /privacy must not flash an envelope first. -->
+    <script src="/where.js"></script>
+    <link rel="stylesheet" href="./taster/taster.css" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="./index.jsx"></script>
+    <div id="legal"></div>
+
+    <main id="taster">
+      <section class="first" aria-labelledby="label">
+        <p class="mark">SELFiNDER</p>
+
+        <div class="sealed" id="sealed">
+          <h1 id="label" data-t="label">a message for you</h1>
+          <button class="note" id="note" type="button">
+            <svg viewBox="0 0 232 172" aria-hidden="true">
+              <rect class="paper" x="22" y="34" width="188" height="110" rx="3" />
+              <path class="front" d="M6 28 L116 102 L226 28 V162 a4 4 0 0 1 -4 4 H10 a4 4 0 0 1 -4 -4 Z" />
+              <path class="flap" d="M8 26 H224 L116 100 Z" />
+              <g class="seal">
+                <circle cx="116" cy="98" r="12" />
+                <path d="M116 98 c2 -1 3 2 1 4 c-3 2 -7 -1 -6 -5 c1 -5 8 -6 11 -2 c3 5 0 11 -6 11" />
+              </g>
+            </svg>
+            <span data-t="open">open it</span>
+          </button>
+        </div>
+
+        <div class="opened" id="opened" hidden>
+          <p class="message" id="message" tabindex="-1"></p>
+          <p class="yours" data-t="yours">only you can say what it means</p>
+          <a class="onward" href="#feeling"><span data-t="ask">what are you feeling right now?</span></a>
+        </div>
+
+        <noscript><p>Every morning, one message. Only you can say what it means.</p></noscript>
+      </section>
+
+      <section class="feeling" id="feeling" aria-labelledby="ask">
+        <h2 id="ask" data-t="ask">what are you feeling right now?</h2>
+        <ul class="states" id="states"></ul>
+        <div class="state" id="state" hidden>
+          <p class="name" id="name" tabindex="-1"></p>
+          <p class="what" id="what"></p>
+          <p class="asks" id="asks"></p>
+          <p class="yours" data-t="about">what it’s about, only you can say</p>
+          <a class="help" id="help" href="https://findahelpline.com" target="_blank" rel="noopener" data-t="help" hidden>If it ever feels like too much, there are people to talk to</a>
+          <button class="again" id="again" type="button" data-t="again">choose another</button>
+        </div>
+      </section>
+
+      <section class="app" id="app" aria-labelledby="rest">
+        <div>
+          <h2 id="rest" data-t="rest">the rest is in the app</h2>
+          <p class="more" data-t="more">A new message each morning. Philosophers to talk to. A place for your own words.</p>
+          <div class="stores" id="stores">
+            <a class="store" id="ios" href="https://apps.apple.com/app/id6796206771"><small data-t="iosFor">for iPhone</small>App Store</a>
+            <a class="store" id="android" href="https://play.google.com/store/apps/details?id=com.selfinder.app"><small data-t="androidFor">for Android</small>Google Play</a>
+          </div>
+        </div>
+        <div class="scan" id="scan">
+          <svg class="qr" role="img" aria-labelledby="qrTitle" viewBox="0 0 29 29"><title id="qrTitle" data-t="qrTitle">Code that opens SELFiNDER in your phone’s store</title><path stroke="#5c421f" d="M0 0.5h7m2 0h4m2 0h1m1 0h3m2 0h7m-29 1h1m5 0h1m2 0h3m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m4 0h1m2 0h1m2 0h2m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m4 0h2m1 0h2m2 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m7 0h3m1 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h2m2 0h1m1 0h2m2 0h3m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-17 1h1m1 0h2m1 0h2m1 0h1m-21 1h1m2 0h1m1 0h2m1 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h1m1 0h1m-24 1h1m4 0h1m1 0h2m1 0h2m1 0h2m1 0h1m3 0h3m2 0h1m2 0h1m-28 1h4m1 0h3m3 0h2m2 0h2m1 0h2m1 0h1m2 0h3m-28 1h1m1 0h2m3 0h1m3 0h1m1 0h4m1 0h1m4 0h1m2 0h2m-28 1h1m3 0h4m1 0h1m2 0h2m1 0h1m1 0h1m1 0h4m2 0h1m1 0h2m-29 1h2m1 0h2m2 0h1m2 0h1m2 0h1m2 0h2m1 0h3m-20 1h1m3 0h2m5 0h2m5 0h2m1 0h6m-29 1h1m2 0h2m2 0h2m4 0h6m1 0h3m1 0h2m1 0h1m-25 1h1m2 0h2m1 0h4m2 0h1m1 0h1m2 0h2m5 0h1m-27 1h1m3 0h1m2 0h2m1 0h1m1 0h1m2 0h1m4 0h3m1 0h1m2 0h1m-29 1h1m1 0h1m1 0h1m1 0h3m1 0h1m3 0h1m5 0h5m2 0h2m-27 1h1m1 0h1m2 0h2m2 0h2m4 0h6m4 0h2m-29 1h1m1 0h1m1 0h3m1 0h2m1 0h1m3 0h2m2 0h6m1 0h1m-19 1h1m1 0h2m1 0h1m2 0h5m3 0h1m1 0h3m-29 1h7m3 0h2m1 0h2m5 0h1m1 0h1m1 0h1m2 0h1m-28 1h1m5 0h1m1 0h2m1 0h1m1 0h2m4 0h2m3 0h3m-27 1h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h1m2 0h2m1 0h5m-25 1h1m1 0h3m1 0h1m1 0h5m5 0h1m1 0h1m1 0h6m-28 1h1m1 0h3m1 0h1m2 0h3m1 0h1m2 0h1m7 0h3m1 0h1m-29 1h1m5 0h1m3 0h1m5 0h3m1 0h1m3 0h1m2 0h1m-28 1h7m1 0h1m1 0h1m2 0h2m2 0h1m2 0h2m2 0h1m2 0h1"/></svg>
+          <p data-t="scan">or point your phone here</p>
+        </div>
+      </section>
+    </main>
+
+    <footer id="foot">
+      <a href="/privacy" data-t="privacy">privacy</a>
+      <a href="/terms" data-t="terms">terms</a>
+      <a href="/support" data-t="support">support</a>
+    </footer>
+    <script type="module" src="./taster/main.js"></script>
   </body>
 </html>
