@@ -15,6 +15,9 @@
 
   "rangeStrategy": "bump",
 
+  "description": "mobile/ is left out: Expo pins its native packages (react-native, reanimated, worklets…) to the SDK, and CI doesn't build the app, so a bump here can pass CI and still break the app. Update mobile with `npx expo install --fix` instead. The other paths are config:recommended's defaults, which ignorePaths replaces rather than extends.",
+  "ignorePaths": ["mobile/**", "**/node_modules/**", "**/bower_components/**", "**/vendor/**", "**/examples/**", "**/__tests__/**", "**/test/**", "**/tests/**", "**/__fixtures__/**"],
+
   "packageRules": [
     {
       "matchUpdateTypes": ["minor", "patch"],
