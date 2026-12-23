@@ -408,7 +408,7 @@ close the specific gaps that separate "I can deploy an app" from "I run
 infrastructure," not to add tooling for its own sake.
 
 **Phase 1 complete (2026-08-18):** `terraform/` now manages the real
-Hostinger VPS (`srv1229561.hstgr.cloud`, id `1229561`) via `terraform
+(at the time) Hostinger VPS (`srv1229561.hstgr.cloud`, id `1229561`) via `terraform
 import` — `terraform plan` confirms zero drift against the live server.
 `.github/workflows/terraform.yml` runs plan on every push/PR touching
 `terraform/**` and apply on merge to `main`, gated behind a GitHub
@@ -444,6 +444,23 @@ recreate it. See `terraform/README.md` for the full writeup — this is
 exactly the kind of finding worth walking through in an interview, since
 "local state diverging from CI" is a real, common Terraform failure mode
 in actual teams, not a contrived exercise.
+
+**Moved to Hetzner (2026-12-23).** The Hostinger VPS was due to renew at
+about £215/year while using a quarter of what it paid for (2 GB of 8 GB
+memory, load ~0.8 on 2 cores, 16 GB of 96 GB disk). Everything still in
+use moved to a Hetzner Cloud CX23 (2 vCPU, 4 GB, about £75/year):
+Selfinder, Amber, a client's static site, and the monitoring stack with
+its history; two unused projects were archived and dropped. DNS TTLs were
+lowered first, every site was tested against the new IP before DNS moved,
+and the old server stayed as an idle fallback until its term ended
+(2027-01-27). Amber's only downtime was its data copy plus the DNS
+switch. Terraform followed: the new server came in with an `import`
+block (plus Hetzner's own delete/rebuild protection), and the Hostinger
+VPS left with a `removed` block (`destroy = false`) — deleting its
+resource block outright would have made the next apply delete the
+fallback server. The move also found both nightly database backups
+silently broken (`docs/backup-strategy.md`). Full writeup:
+`terraform/README.md`, "History".
 
 **What already exists (2026-08-17 audit) and should NOT be re-built:**
 GitHub Actions CI/CD is real and working — `.github/workflows/

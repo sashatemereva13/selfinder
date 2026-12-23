@@ -1,6 +1,7 @@
 # Monitoring — Prometheus, Grafana, Loki
 
-Observability for the whole VPS (`srv1229561.hstgr.cloud`), not just
+Observability for the whole server (the Hetzner CX23 at
+`167.233.196.161` since 2026-12-23, see `terraform/README.md`), not just
 Selfinder — Phases 2 (metrics) and 3 (logs) of the DevOps upgrade plan in
 `docs/roadmap.md`. The VPS is fully owned/maintained by one person and
 hosts several projects (Selfinder, Amber, and others); this stack is
@@ -93,7 +94,7 @@ Grafana and Prometheus are both bound to `127.0.0.1` only (see
 them via an SSH tunnel for now:
 
 ```bash
-ssh -L 3000:localhost:3000 -L 9090:localhost:9090 ubuntu@72.60.88.91
+ssh -L 3000:localhost:3000 -L 9090:localhost:9090 ubuntu@167.233.196.161
 # then open http://localhost:3000 (Grafana) / http://localhost:9090 (Prometheus) locally
 ```
 
