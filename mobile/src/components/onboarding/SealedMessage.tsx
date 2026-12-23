@@ -187,7 +187,12 @@ export function SealedMessage({
 
       <View style={styles.below}>
         <Animated.Text style={[styles.tap, tapStyle]}>{t('sealed.tap')}</Animated.Text>
-        <Animated.Text style={[styles.tap, styles.saveHint, afterStyle]}>{t('feelingLucky.saveHint')}</Animated.Text>
+        {/* Self-authority, said once and quietly: the message arrives, the
+            meaning is the reader's. Asks for nothing — no answer, no typing. */}
+        <Animated.View style={[styles.after, afterStyle]} pointerEvents="none">
+          <Text style={styles.yours}>{t('sealed.yours')}</Text>
+          <Text style={styles.tap}>{t('feelingLucky.saveHint')}</Text>
+        </Animated.View>
       </View>
 
       {/* While it's sealed, anywhere opens it — the note, the words under
@@ -249,8 +254,15 @@ function makeStyles(colors: Colors) {
     messageScroll: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: spacing[2] },
     words: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' },
     word: { color: colors.text.primary, fontFamily: fonts.voice, textAlign: 'center' },
-    below: { marginTop: spacing[6], alignSelf: 'stretch', alignItems: 'center', minHeight: 20 },
+    below: { marginTop: spacing[6], alignSelf: 'stretch', alignItems: 'center', minHeight: 72 },
     tap: { color: colors.text.faint, fontFamily: fonts.light, fontSize: fontSizes.xs, textAlign: 'center' },
-    saveHint: { position: 'absolute', left: 0, right: 0 },
+    after: { position: 'absolute', left: 0, right: 0, top: 0, alignItems: 'center', gap: spacing[4] },
+    yours: {
+      color: colors.text.secondary,
+      fontFamily: fonts.voice,
+      fontSize: fontSizes.base,
+      lineHeight: fontSizes.base * lineHeights.normal,
+      textAlign: 'center',
+    },
   });
 }

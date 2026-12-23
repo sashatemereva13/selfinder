@@ -72,3 +72,18 @@ test("events route applies a per-source rate limiter", async () => {
   const source = await readFile(new URL("../routes/events.js", import.meta.url), "utf8");
   assert.match(source, /router\.post\("\/",\s*eventsRateLimiter,\s*postEvents\)/);
 });
+
+test("events from the opening, the decision walk and the message page are accepted", () => {
+  const ok = (name, properties) => assert.equal(validateEvent({ name, properties, occurredAt }, now), true, name);
+  ok("first_open_turned_on", { msSinceOpen: 900, messageId: 12 });
+  ok("feeling_lucky_viewed");
+  ok("feeling_lucky_viewed", { messageId: 12, fromNotification: false });
+  ok("deciding_finished");
+  ok("message_page_store_tapped", { from: "reel", store: "ios" });
+});
+
+test("optional details stay bounded and never carry written words", () => {
+  assert.equal(validateEventProperties("deciding_finished", { answer: "my private words" }), false);
+  assert.equal(validateEventProperties("message_page_viewed", { from: "somewhere else" }), false);
+  assert.equal(validateEventProperties("first_message_opened", { messageId: "12" }), false);
+});

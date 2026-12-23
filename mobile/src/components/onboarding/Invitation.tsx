@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useRouter } from 'expo-router';
 import { View, Text, Pressable, StyleSheet, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
@@ -20,6 +21,8 @@ import type { Colors } from '../../theme/colors';
 import { fonts, fontSizes, lineHeights } from '../../theme/typography';
 import { spacing } from '../../theme/spacing';
 import { AmbientGlow } from '../shared/AmbientGlow';
+import { useFirstOpenStore } from '../../store/firstOpenStore';
+import { useReminderStore } from '../../store/reminderStore';
 import { track } from '../../utils/analytics';
 
 // The invitation (2026-12-21, RULES.md "The first open"): after the first
@@ -178,6 +181,9 @@ function Doorway({
   );
 }
 
+// Morning, the first of the reminder section's own times.
+const DAILY_HOUR = 8;
+
 export function Invitation({ onEnter }: { onEnter: () => void }) {
   const { t } = useTranslation();
   const colors = useThemeColors();
@@ -188,6 +194,34 @@ export function Invitation({ onEnter }: { onEnter: () => void }) {
   const reduceMotion = useReducedMotion();
   const [entering, setEntering] = useState(false);
   const shownAt = useRef(Date.now());
+  const router = useRouter();
+  // The daily message is offered once, right after the first one landed.
+  // Leaving it is an answer: next time only the quiet line is here.
+  const dailyOn = useReminderStore((s) => s.enabled);
+  const setReminder = useReminderStore((s) => s.setReminder);
+  const clearReminder = useReminderStore((s) => s.clearReminder);
+  const [offering, setOffering] = useState(() => !useFirstOpenStore.getState().dailyOffered);
+  const busy = useRef(false);
+
+  const handleDaily = async () => {
+    if (busy.current) return;
+    busy.current = true;
+    try {
+      if (dailyOn) {
+        await clearReminder();
+        setOffering(false);
+      } else {
+        track('daily_offer_taken');
+        const granted = await setReminder(null, DAILY_HOUR, 0);
+        // Said no to the system's question — the quiet line, no second ask.
+        if (!granted) setOffering(false);
+      }
+    } catch {
+      setOffering(false);
+    } finally {
+      busy.current = false;
+    }
+  };
 
   const g = useMemo<Geometry>(() => {
     const cx = window.width / 2;
@@ -202,6 +236,8 @@ export function Invitation({ onEnter }: { onEnter: () => void }) {
 
   useEffect(() => {
     track('invitation_viewed');
+    if (offering && !dailyOn) track('daily_offer_viewed');
+    useFirstOpenStore.getState().mark('dailyOffered');
     if (!reduceMotion) {
       words.value = withTiming(1, { duration: 900, easing: SOFT_EASE });
       draw.value = withDelay(300, withTiming(1, { duration: DRAW_MS, easing: SOFT_EASE }));
@@ -254,12 +290,22 @@ export function Invitation({ onEnter }: { onEnter: () => void }) {
         </Pressable>
       </Animated.View>
 
-      <Animated.Text
+      <Animated.View
         style={[styles.tomorrow, { bottom: insets.bottom + spacing[8] }, wordsStyle]}
-        pointerEvents="none"
+        pointerEvents={entering ? 'none' : 'auto'}
       >
-        {t('invitation.tomorrow')}
-      </Animated.Text>
+        <Pressable onPress={() => router.push('/deciding')} accessibilityRole="button" hitSlop={14}>
+          <Text style={styles.decidingText}>{t('invitation.deciding')}</Text>
+        </Pressable>
+        <Text style={styles.tomorrowText}>{dailyOn ? t('invitation.dailyOn') : t('invitation.tomorrow')}</Text>
+        {(dailyOn || offering) && (
+          <Pressable onPress={handleDaily} accessibilityRole="button" hitSlop={14}>
+            <Text style={dailyOn ? styles.tomorrowText : styles.dailyText}>
+              {dailyOn ? t('invitation.dailyOff') : t('invitation.daily')}
+            </Text>
+          </Pressable>
+        )}
+      </Animated.View>
     </View>
   );
 }
@@ -292,6 +338,18 @@ function makeStyles(colors: Colors) {
       position: 'absolute',
       left: spacing[8],
       right: spacing[8],
+      alignItems: 'center',
+      gap: spacing[4],
+    },
+    decidingText: {
+      color: colors.text.primary,
+      fontFamily: fonts.voice,
+      fontSize: fontSizes.base,
+      textAlign: 'center',
+      marginBottom: spacing[4],
+    },
+    dailyText: { color: colors.accent.ivory, fontFamily: fonts.medium, fontSize: fontSizes.sm, textAlign: 'center' },
+    tomorrowText: {
       color: colors.text.faint,
       fontFamily: fonts.light,
       fontSize: fontSizes.xs,

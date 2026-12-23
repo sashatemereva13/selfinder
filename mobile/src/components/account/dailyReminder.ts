@@ -48,7 +48,7 @@ async function cancelAllReminders(): Promise<void> {
 // was scheduled before (a time change shouldn't leave old-time
 // notifications stacked alongside new-time ones).
 export async function enableDailyReminder(
-  philosopher: Philosopher,
+  philosopher: Philosopher | null,
   hour: number,
   minute: number,
 ): Promise<boolean> {
@@ -66,7 +66,7 @@ export async function enableDailyReminder(
 // scheduled (today's or tomorrow's may already be pending from a previous
 // open), and only reaches out to fill the window back up to
 // REMINDER_WINDOW_DAYS days ahead.
-export async function topUpDailyReminder(philosopher: Philosopher, hour: number, minute: number): Promise<void> {
+export async function topUpDailyReminder(philosopher: Philosopher | null, hour: number, minute: number): Promise<void> {
   const scheduled = (await Notifications.getAllScheduledNotificationsAsync())
     .filter((n) => n.identifier.startsWith(IDENTIFIER_PREFIX));
   // Notifications written before one-message-a-day carry a random message
@@ -82,7 +82,7 @@ export async function topUpDailyReminder(philosopher: Philosopher, hour: number,
 }
 
 async function scheduleWindow(
-  philosopher: Philosopher,
+  philosopher: Philosopher | null,
   hour: number,
   minute: number,
   skipKeys: Set<string> = new Set(),

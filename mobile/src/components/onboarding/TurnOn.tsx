@@ -22,6 +22,7 @@ import { DepthSpiral } from './DepthSpiral';
 import { SealedMessage } from './SealedMessage';
 import { getMessageText } from '../../content/dailyMessages';
 import { useDailyMessageStore } from '../../store/dailyMessageStore';
+import { useFirstOpenStore } from '../../store/firstOpenStore';
 import { useLocaleStore } from '../../store/localeStore';
 import { track } from '../../utils/analytics';
 
@@ -80,10 +81,13 @@ export function TurnOn({ onDone }: { onDone: () => void }) {
   const todayId = useDailyMessageStore((s) => s.todayId);
   const [messageId] = useState(() => todayId());
   const message = getMessageText(messageId, locale) ?? '';
-  const [phase, setPhase] = useState<Phase>('door');
+  // Someone who has been through the door before and hasn't chosen a
+  // philosopher comes for the message — they land on today's, still sealed.
+  const [returning] = useState(() => useFirstOpenStore.getState().messageOpened);
+  const [phase, setPhase] = useState<Phase>(returning ? 'found' : 'door');
   // Once you're through, the spiral is gone for good — unmounted, not kept
   // invisible.
-  const [spiralGone, setSpiralGone] = useState(false);
+  const [spiralGone, setSpiralGone] = useState(returning);
   const startedAt = useRef(Date.now());
 
   // The spiral's canvas: the screen's size, centred on the eye.
@@ -92,13 +96,17 @@ export function TurnOn({ onDone }: { onDone: () => void }) {
   const canvasWidth = window.width;
   const canvasHeight = window.height + 4 * BELOW_CENTRE;
 
-  const words = useSharedValue(reduceMotion ? 1 : 0);
+  const words = useSharedValue(reduceMotion && !returning ? 1 : 0);
   const spiralDraw = useSharedValue(reduceMotion ? 1 : 0);
   const spiralDive = useSharedValue(0);
   const buttonOut = useSharedValue(0);
   const continueIn = useSharedValue(0);
 
   useEffect(() => {
+    if (returning) {
+      track('message_door_returned', { messageId });
+      return;
+    }
     track('first_open_viewed');
     if (!reduceMotion) {
       words.value = withTiming(1, { duration: 900, easing: SOFT_EASE });
@@ -128,7 +136,8 @@ export function TurnOn({ onDone }: { onDone: () => void }) {
   };
 
   const handleOpened = () => {
-    track('first_message_opened', { messageId });
+    track(returning ? 'returning_message_opened' : 'first_message_opened', { messageId });
+    useFirstOpenStore.getState().mark('messageOpened');
     continueIn.value = reduceMotion
       ? 1
       : withDelay(CONTINUE_AFTER_OPEN_MS, withTiming(1, { duration: 900, easing: SOFT_EASE }));

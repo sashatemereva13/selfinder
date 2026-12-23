@@ -525,13 +525,50 @@
   },
   "sealed": {
     "label": "a message for you",
-    "tap": "tap to open"
+    "tap": "tap to open",
+    "yours": "only you can say what it means"
+  },
+  "deciding": {
+    "placeholder": "your own words",
+    "choosing": "what are you choosing between?",
+    "sense": "before you think about it: which way do you already lean?",
+    "alone": "if nobody would ever know what you chose, and nobody could be proud or disappointed, what changes?",
+    "want": "knowing that, what do you want?",
+    "next": "continue →",
+    "private": "nothing you write here is sent to us. it stays on this phone.",
+    "youSensed": "what you already sensed",
+    "youWant": "what you want",
+    "youWereChoosing": "you were choosing",
+    "youWanted": "what you wanted",
+    "onlyYou": "only you could have said that.",
+    "notKept": "this phone couldn’t keep your words. copy them if you want them later.",
+    "askBack": "ask me again in two weeks →",
+    "askBackOn": "in two weeks, you’ll be asked how it went.",
+    "askBackOff": "notifications are off, so we can’t ask you later. your words are still here.",
+    "notification": "two weeks ago, you were deciding something. what did you know back then?",
+    "noteQuestion": "what do you know now that you didn’t before?",
+    "noteWarning": "optional. this one line is sent to Selfinder without your name, and a person reads it. please leave out names and private details.",
+    "noteSend": "send this line →",
+    "noteSent": "thank you. it was sent.",
+    "noteFailed": "it didn’t send. you can try again.",
+    "deeper": "go further with a philosopher →",
+    "done": "done →",
+    "delete": "delete these words",
+    "whatDid": "what did you do?",
+    "whatKnew": "what did you know back then?",
+    "keep": "keep →",
+    "kept": "kept.",
+    "gone": "those words aren’t on this phone any more."
   },
   "invitation": {
+    "deciding": "deciding something? →",
     "lead": "for a deeper dive",
     "plain": "with a philosopher beside you",
     "enter": "enter",
-    "tomorrow": "or come back tomorrow — another message will be waiting"
+    "tomorrow": "or come back tomorrow — another message will be waiting",
+    "daily": "one like this, each morning?",
+    "dailyOn": "a message will be waiting each morning, at 8",
+    "dailyOff": "turn off"
   },
   "feelingLucky": {
     "talkAboutIt": "Talk to {{name}} about it →",
@@ -583,6 +620,8 @@
     "useActionHeavy": "Be with {{level}}"
   },
   "explore": {
+    "decidingLabel": "Deciding something?",
+    "decidingDescription": "Four questions, your own answers. No account needed",
     "title": "Explore",
     "breatheLabel": "Breathe",
     "breatheDescription": "A few minutes of slow breathing",

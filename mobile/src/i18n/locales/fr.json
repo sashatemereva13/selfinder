@@ -525,13 +525,50 @@
   },
   "sealed": {
     "label": "un message pour vous",
-    "tap": "touchez pour l’ouvrir"
+    "tap": "touchez pour l’ouvrir",
+    "yours": "c’est à vous de dire ce qu’il signifie"
+  },
+  "deciding": {
+    "placeholder": "avec vos mots",
+    "choosing": "entre quoi choisissez-vous ?",
+    "sense": "avant d’y réfléchir : de quel côté penchez-vous déjà ?",
+    "alone": "si personne ne savait jamais ce que vous avez choisi, si personne ne pouvait en être fier ou déçu, qu’est-ce qui change ?",
+    "want": "sachant cela, que voulez-vous ?",
+    "next": "continuer →",
+    "private": "rien de ce que vous écrivez ici ne nous est envoyé. tout reste sur ce téléphone.",
+    "youSensed": "ce que vous sentiez déjà",
+    "youWant": "ce que vous voulez",
+    "youWereChoosing": "vous hésitiez entre",
+    "youWanted": "ce que vous vouliez",
+    "onlyYou": "personne d’autre n’aurait pu le dire.",
+    "notKept": "ce téléphone n’a pas pu garder vos mots. copiez-les si vous voulez les retrouver.",
+    "askBack": "me reposer la question dans deux semaines →",
+    "askBackOn": "dans deux semaines, on vous demandera ce qu’il en est.",
+    "askBackOff": "les notifications sont désactivées, nous ne pourrons pas vous le redemander. vos mots sont toujours ici.",
+    "notification": "il y a deux semaines, vous étiez en train de décider. que saviez-vous déjà ?",
+    "noteQuestion": "que savez-vous maintenant que vous ne saviez pas avant ?",
+    "noteWarning": "facultatif. cette seule ligne est envoyée à Selfinder sans votre nom, et une personne la lit. n’y mettez ni noms ni détails privés.",
+    "noteSend": "envoyer cette ligne →",
+    "noteSent": "merci. c’est envoyé.",
+    "noteFailed": "l’envoi a échoué. vous pouvez réessayer.",
+    "deeper": "aller plus loin avec un philosophe →",
+    "done": "terminé →",
+    "delete": "supprimer ces mots",
+    "whatDid": "qu’avez-vous fait ?",
+    "whatKnew": "que saviez-vous déjà ?",
+    "keep": "garder →",
+    "kept": "c’est gardé.",
+    "gone": "ces mots ne sont plus sur ce téléphone."
   },
   "invitation": {
+    "deciding": "une décision à prendre ? →",
     "lead": "pour plonger plus profond",
     "plain": "avec un philosophe à vos côtés",
     "enter": "entrer",
-    "tomorrow": "ou revenez demain — un autre message vous attendra"
+    "tomorrow": "ou revenez demain — un autre message vous attendra",
+    "daily": "un message comme celui-ci, chaque matin ?",
+    "dailyOn": "un message vous attendra chaque matin, à 8 h",
+    "dailyOff": "désactiver"
   },
   "feelingLucky": {
     "talkAboutIt": "En parler avec {{name}} →",
@@ -583,6 +620,8 @@
     "useActionHeavy": "Être avec l’état « {{level}} »"
   },
   "explore": {
+    "decidingLabel": "Une décision à prendre ?",
+    "decidingDescription": "Quatre questions, vos propres réponses. Sans compte",
     "title": "Explorer",
     "breatheLabel": "Respirer",
     "breatheDescription": "Quelques minutes de respiration lente",

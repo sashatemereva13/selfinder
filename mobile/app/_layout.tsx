@@ -13,6 +13,8 @@ import { useMeasureStore } from '../src/store/measureStore';
 import { useAuthStore } from '../src/store/authStore';
 import { useReminderStore } from '../src/store/reminderStore';
 import { useDailyMessageStore } from '../src/store/dailyMessageStore';
+import { useFirstOpenStore } from '../src/store/firstOpenStore';
+import { useDecisionStore } from '../src/store/decisionStore';
 import { useEngagementStore } from '../src/store/engagementStore';
 import { useLocaleStore } from '../src/store/localeStore';
 import { useThemeStore } from '../src/store/themeStore';
@@ -59,6 +61,10 @@ export default function RootLayout() {
   const { hydrated: aiDisclosureHydrated, hydrate: hydrateAIDisclosure } = useAIDisclosureStore();
   const dailyMessageHydrated = useDailyMessageStore((s) => s.hydrated);
   const hydrateDailyMessage = useDailyMessageStore((s) => s.hydrate);
+  const firstOpenHydrated = useFirstOpenStore((s) => s.hydrated);
+  const hydrateFirstOpen = useFirstOpenStore((s) => s.hydrate);
+  const decisionsHydrated = useDecisionStore((s) => s.hydrated);
+  const hydrateDecisions = useDecisionStore((s) => s.hydrate);
   const router   = useRouter();
   // The app's own background behind every screen and transition, never the
   // navigator's default white.
@@ -84,12 +90,14 @@ export default function RootLayout() {
     hydrateTheme();
     hydrateAIDisclosure();
     hydrateDailyMessage();
+    hydrateFirstOpen();
+    hydrateDecisions();
   }, []);
 
   const ready =
     fontsLoaded && philoHydrated && measureHydrated && authHydrated && reminderHydrated
     && engagementHydrated && localeHydrated && themeHydrated && aiDisclosureHydrated
-    && dailyMessageHydrated;
+    && dailyMessageHydrated && firstOpenHydrated && decisionsHydrated;
 
   // Tops up the reminder's rolling window of scheduled notifications once
   // per cold start — a no-op inside refreshWindow itself if the reminder
@@ -97,8 +105,8 @@ export default function RootLayout() {
   // (there's no background task keeping the schedule filled while the app
   // is closed).
   useEffect(() => {
-    if (!ready || !philosopher) return;
-    refreshWindow(philosopher);
+    if (!ready) return;
+    refreshWindow(philosopher ?? null);
   }, [ready, philosopher]);
 
   // Tapping the daily notification opens the very message it showed
@@ -107,9 +115,16 @@ export default function RootLayout() {
   // on a cold start the redirect below is still choosing between
   // onboarding and Today, and pushing before it settles would race it.
   const [pendingMessageId, setPendingMessageId] = useState<number | null>(null);
+  const [pendingDecisionId, setPendingDecisionId] = useState<string | null>(null);
   useEffect(() => {
     if (Platform.OS === 'web') return;
     const take = (response: Notifications.NotificationResponse | null) => {
+      const decisionId = response?.notification.request.content.data?.decisionId;
+      if (typeof decisionId === 'string') {
+        Notifications.clearLastNotificationResponse();
+        setPendingDecisionId(decisionId);
+        return;
+      }
       const id = response?.notification.request.content.data?.messageId;
       if (typeof id !== 'number') return;
       // Cleared once read, or every later cold start would reopen it.
@@ -128,6 +143,14 @@ export default function RootLayout() {
     router.push({ pathname: '/(tabs)/explore/feeling-lucky', params: { id: String(pendingMessageId) } });
     setPendingMessageId(null);
   }, [pendingMessageId, ready, philosopher, segments]);
+
+  // "How did it go?", two weeks after a decision — open to someone with no
+  // philosopher too, so it only waits for the first screen to settle.
+  useEffect(() => {
+    if (pendingDecisionId === null || !ready || !segments[0]) return;
+    router.push({ pathname: '/deciding', params: { id: pendingDecisionId } });
+    setPendingDecisionId(null);
+  }, [pendingDecisionId, ready, segments]);
 
   // Keeps an active person signed in (2026-10-21): on open, and each time
   // the app comes back to the foreground, a token more than a day old is
@@ -180,14 +203,16 @@ export default function RootLayout() {
       'letting-go', 'the-mirror', 'the-unsaid', 'becoming', 'the-threshold',
       'possible-selves', 'enough',
       'your-arc', 'your-arc-past', 'your-arc-future', 'level', 'crisis-support',
-      'journeys-grounding',
+      'journeys-grounding', 'deciding',
     ].includes(segments[0] as string);
     // Onboarding is excluded from the second branch: it saves the chosen
     // philosopher only on its own exit (see onboarding's meet step) and
     // navigates itself right after — to Depths, or to Depths with Measure
     // on top. Redirecting here too would race that navigation and could
     // drop the Measure screen it just pushed.
-    if (!philosopher && !inOnboarding) {
+    // Open before a philosopher is chosen: deciding something, and help.
+    const openToAll = ['deciding', 'crisis-support'].includes(segments[0] as string);
+    if (!philosopher && !inOnboarding && !openToAll) {
       router.replace('/onboarding');
     } else if (philosopher && !inTabs && !inStandaloneRoute && !inOnboarding) {
       router.replace('/(tabs)/depths');
@@ -221,6 +246,7 @@ export default function RootLayout() {
           <Stack.Screen name="center"     />
           <Stack.Screen name="control"    />
           <Stack.Screen name="the-choice" />
+          <Stack.Screen name="deciding"   />
           <Stack.Screen name="the-loop"   />
           <Stack.Screen name="whose-voice" />
           <Stack.Screen name="the-road-not-taken" />

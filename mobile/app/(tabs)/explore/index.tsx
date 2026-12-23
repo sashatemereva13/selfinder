@@ -44,6 +44,7 @@ const GROUPS: { key: string; rooms: Room[] }[] = [
       // joins the conversation the same way as anywhere else.
       { key: 'talk', route: '/guide' },
       { key: 'spill', route: '/(tabs)/explore/spill' },
+      { key: 'deciding', route: '/deciding' },
     ],
   },
   {
