@@ -517,6 +517,22 @@
     "readAbout": "Read about {{name}} →",
     "howToExplore": "Drag around the ring to find a state. Tap its name to read about it."
   },
+  "turnOn": {
+    "lead": "turn on your deeper self",
+    "plain": "one message a day, from the part of you that already knows",
+    "button": "turn on",
+    "continue": "continue"
+  },
+  "sealed": {
+    "label": "a message for you",
+    "tap": "tap to open"
+  },
+  "invitation": {
+    "lead": "for a deeper dive",
+    "plain": "with a philosopher beside you",
+    "enter": "enter",
+    "tomorrow": "or come back tomorrow — another message will be waiting"
+  },
   "feelingLucky": {
     "talkAboutIt": "Talk to {{name}} about it →",
     "talkAboutItMessage": "This found me just now: \"{{message}}\" Can we talk about it?",

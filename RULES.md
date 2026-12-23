@@ -16,10 +16,50 @@ visual layer.
 
 ## What Selfinder is
 
-A self-reflection app built around dialogue with five philosophers —
+**The message comes first (2026-12-19 — this paragraph and the next
+replace the old opening, which began with Measure).** Every day, one
+message is waiting: a short, often cryptic line from the founder's own
+writing (`feelingLuckyList.json`). Nobody has to type, choose or answer
+anything. Because a cryptic line can't be decoded logically, its meaning
+arrives intuitively — the reader's own sense, from somewhere under their
+thinking. That is the quick help and the reason to open Selfinder every
+day, in whatever state someone is in. Most days, most people stop there,
+and that is a complete visit.
+
+**Two moments, two engines (2026-12-19).** People don't open an app in
+the middle of anger — attention narrows to what they're angry at, and an
+app built for that moment rarely gets opened in it. So Selfinder is built
+around two moments that do happen. **Every day:** the message, ten
+seconds, free forever — what keeps people coming back. **When someone
+feels lost** — a season of weeks or months (after a breakup, a career
+turn, a move, at 2am), not a passing moment: the deep layer, where they
+can explore themselves with a philosopher, the Journeys (The Choice, The
+Road Not Taken, Whose Voice?, Possible Selves… — the questions a lost
+person asks), their state on the 17-level map, and their own record in
+Your Arc — what Selfinder+ will sell. The deep layer is offered, never
+pushed: the message is not a gate to it, and stopping at the message is
+not a lesser use of the app. **The lead (2026-12-21): "Turn on your
+deeper self" — "One message a day, from the part of you that already
+knows."** The same words on the app's first screen, in every reel and on
+the store page; the app is the source (`docs/pitch.md`, "The lead").
+"Master your energy state" moves one layer down, as the promise of the
+state walk.
+
+**What it's for (2026-12-21): self-agency, felt rather than explained.**
+Life has two halves — what happens around us, and the inner world that
+makes it mean something — and Selfinder gently turns attention toward
+the second, where the meaning people look for lives. People who feel lost
+look outward (tarot, philosophy, religion, people they trust); Selfinder
+never argues with any of that — it was partly born out of tarot — it
+adds the voice that's easy to forget: their own. Deciding what a cryptic
+message means is the daily act of authorship. Copy about the problem is
+always gentle: Selfinder adds a voice, it never tells anyone to stop
+asking others.
+
+The deep layer is built around dialogue with five philosophers —
 Socrates, Marcus Aurelius, Kierkegaard, Camus, Aristotle — each with a
 hand-written voice true to what they actually taught (`mobile/src/content/
-philosophers.ts`). The core loop: **Measure** (four questions, one per
+philosophers.ts`). Its loop: **Measure** (four questions, one per
 sphere — body/mind/heart/spirit) produces a reading — where you stand right
 now on a 17-level map of emotional states, shame to peace/enlightenment.
 Then **Shift** (2026-09-26, the flagship): your philosopher guides you
@@ -51,7 +91,8 @@ that's a signal something is off-brief, not a copy-editing problem.
 it passes — and what comes next comes by itself (2026-11-30 — the
 principle behind the daily walk; it sharpens "every state is good for
 something", 2026-11-29).** This is why nobody has to move to any state:
-Use it *is* the shift. The walk through Today ends on what the state you
+Use it *is* the shift. The state walk (Explore's "your state" since 2026-12-19 — it used to be
+Today) ends on what the state you
 are in is asking for — in the day (Use it's own cues) and in the app (one
 experience that answers it: neutrality asks for a wish, anger asks to
 move and pour it out in Spill, grief asks to let go;
@@ -238,44 +279,76 @@ wrong regardless of how clean it looks in isolation.
   a genuinely different job (a record, not another mirror). The reading's
   reflection also joins the conversation with the philosopher — that is
   the same words continuing, not a second mirror.
-- **Three places, one chain (2026-10-09 — replaces "Navigation is a
-  map").** The goal is a product someone can use straight away, the way
-  you use an iPhone: every screen has one job and one main action, and
-  the next step is always where the current one ends. The bottom menu has
-  three places, each with one job:
-  - **Today** (the `depths/` folder) — the daily chain, which leads
-    itself: **see where you are** (Measure → Today) → **understand it**
-    (your state's page) → **Use it** (`depths/session`, door `use`),
-    which ends on what the state is good for in the app → back to Today,
-    which records what was walked. Shift toward love left the chain on
-    2026-11-29 (nobody has to move to any state); it stays in Explore.
-    One step per screen (2026-10-18 — the
-    two-door Choose screen became this sequence); the pieces can be
-    walked at different times of the day. Each screen's one action is the next step; the
-    philosopher's step on the minimap's handle is the way back into the
-    chain from anywhere.
-  - **Explore** (the `explore/` folder) — every experience someone visits
-    on their own, grouped by what they need right now, each group a verb:
-    **Settle** (Breathe, Tune In, Shift toward love — reachable here on
-    its own, from today's reading), **Say it** (talk with your
-    philosopher, Spill), **Understand** (the seventeen states, Deeper
-    questions — the Journeys, on their own screen), **Receive** (a
-    message · a symbol · the moon, one line). Nothing pushed.
-    The Journeys also meet people inside the ritual: at the end of a
-    Shift session, at most once a week, the philosopher names the one
-    Journey that fits the state, as the longer version of what was just
-    done (`src/content/journeyForState.ts`) — one quiet line, never a
-    button competing with "Done".
-  - **Your Arc** — what happened.
+- **Three places: the message, the deep layer, the record (2026-12-19 —
+  replaces "Three places, one chain", 2026-10-09; drafted, being built —
+  until it is, the app still opens on the state walk).** The goal is
+  still a product someone can use straight away, the way you use an
+  iPhone: every screen has one job and one main action. The bottom menu
+  has three places:
+  - **Today** — today's message, and nothing competing with it. Home. One
+    message a day, the same everywhere it appears (the notification,
+    here, anywhere else; `src/store/dailyMessageStore.ts`); it walks
+    through the whole list before any repeats. **No reroll, ever** —
+    whichever message shows up is the one meant to find you; another
+    message is what the cards and the rest of Selfinder are for. The
+    first open of the day shows it with its arrival; later opens find
+    the same message, already there. Long-press keeps it as a wallpaper
+    (it always fits one screen). Under it, one quiet line —
+    "a deeper dive" (2026-12-21, was "Feeling lost?") — is the way into
+    the deep layer; nothing else.
+  - **Explore** — the deep layer, for whoever wants it: talk with your
+    philosopher (first, see "Talking about a reading is never a
+    footnote"), the Journeys, **your state** — the walk that used to be
+    Today (Measure → your state → its page → Use it, which ends on what
+    the state is asking for; the `depths/` screens), and the practices
+    (Breathe, Tune In, Spill, the cards, the moon, Shift toward love).
+    Grouped by what someone needs, each group a verb, nothing pushed.
+    Inside the state walk, each screen's one action is still the next
+    step, and the philosopher's step on the minimap's handle is still the
+    way back into it.
+  - **Your Arc** — what happened: readings, Journey results, wishes, and
+    the messages that found you (the ones someone kept). A record, never
+    a reward; it only ever grows.
   The account and settings open Explore, first and unmistakable (your
   initial in a ring and your name — or "Sign in" and what it's for), the
-  way iOS Settings opens with your own account: not an icon in a screen's
-  corner, and not a seventh row among the experiences either.
-  No screen keeps its own menu of other destinations, and there is no
-  separate map overlay any more (removed 2026-10-09: with the chain
-  leading itself and everything else in Explore, it had no job left).
-  The idea of a personal map that grows as someone explores lives on as
-  Your Arc — a record, never a reward; it only ever grows.
+  way iOS Settings opens with your own account. No screen keeps its own
+  menu of other destinations.
+- **The first open (2026-12-19; rebuilt 2026-12-21).** One action on
+  the screen: "turn on", at the eye of a thin spiral seen like a well,
+  under the lead ("turn on your deeper self" and its plain line). Not
+  "Feeling lucky?": luck is a force outside you, and Selfinder is about
+  the one inside. Tapping it pulls you into the spiral; at the bottom is
+  a sealed note, "a message for you", that the person opens themselves —
+  the first message, word by word. No figure on this screen: the figure
+  means "you, in your state", and nobody has a state yet. Then the
+  invitation — "for a deeper dive", "with a philosopher beside you", a
+  thin-line doorway with "enter" in its light — and choosing a
+  philosopher is on the other side of it, after the message, never
+  before it. No "not now" button: one quiet line says another message
+  will be waiting tomorrow. Closing the app at any point is fine; the
+  next day the message is there again, and so is the invitation. After
+  the first open there is no tap before the message — on a hard day, one
+  step less.
+- **Copy never tells someone they are lost (2026-12-21).** Selfinder is
+  about self-agency, and "you feel lost" describes a person with none.
+  "Lost" may describe who Selfinder is for in our own docs (the persona,
+  the pitch's reasoning), never on a screen, in a reel or in the store
+  listing: on-screen, the deep layer is "a deeper dive" — something
+  someone chooses, not something that happens to them.
+- **The message arrives from no one (2026-12-19).** Not in a
+  philosopher's voice or name (the notification's title is "SELFiNDER").
+  The lead's "from the part of you that already knows" (2026-12-21) is
+  about where its *meaning* comes from — the reader — and copy never
+  stretches it into a mechanism: not "your higher self speaking", not
+  "sent by the universe", not "chosen for you" — that would ask someone
+  to believe something. It arrives; what it means is the reader's to
+  find. Tapping the daily
+  notification opens that exact message.
+- **Ask for the daily message right after the first one (2026-12-19).**
+  The notification is what brings people back, so the moment to offer it
+  is when the first message has just landed — "One like this, each day?"
+  — never on launch, never repeatedly. Declining is final until someone
+  turns it on in settings.
 - **What-is and what-next don't share a shelf.** A *reference* (the
   reading's reflection, what was actually said) belongs right against the
   reading it explains; a *next step* belongs with the philosopher's
@@ -332,9 +405,14 @@ Selfinder is or why it costs money.
   collaboration history around commit `5753a0d7`).
 - **The philosopher is a constant presence, not a feature you visit
   (2026-09-26).** The conversation with your philosopher is the spine of
-  the app; pages are places it takes you. It starts the moment a
-  philosopher is chosen (onboarding ends with them speaking, not with a
-  hand-off to a separate screen) and never goes away after that:
+  deep layer; pages are places it takes you. It starts the moment a
+  philosopher is chosen — at the invitation after the first message
+  (2026-12-19), and onboarding ends with them speaking, not with a
+  hand-off to a separate screen — and never goes away after that:
+  - **The message is outside it** (2026-12-19) — the daily message comes
+    before anyone is chosen and arrives from no one (see "The message
+    arrives from no one"). Today keeps only "a deeper dive" under it;
+    talking about a message happens one step in, inside the deep layer.
   - **Measure, Guide, and Journeys happen inside the conversation** —
     the philosopher fills the screen there, so no other presence is
     needed. Journeys keep their fixed question path
@@ -363,8 +441,9 @@ Selfinder is or why it costs money.
   first place in Explore (see "Talking about a reading is never a
   footnote").
 - **Shift is the flagship — what Selfinder will sell (2026-09-26;
-  superseded as the lead 2026-11-30 — Selfinder now leads with "Master
-  your energy state", see below).**
+  superseded as the lead 2026-11-30 by "Master your energy state", and
+  that in turn by "Turn on your deeper self" on 2026-12-21, see "What
+  Selfinder is").**
   Measure tells you where you are; Shift, guided by your philosopher, is
   what you come back for; Your Arc shows it happened. Lead with "shift
   toward love"; build other destinations over time (see "Shift has
@@ -390,11 +469,13 @@ Selfinder is or why it costs money.
   walk ends on where the person already is, because nobody has to move
   to any state. Stopping at any point is a complete walk, and nothing
   says otherwise. Shift toward love stays reachable on its own from
-  Explore. **The lead is now "Master your energy state" (decided
-  2026-11-30)** — it replaces "shift toward love" as the acquisition
-  promise (`docs/pitch.md`, "The lead"); Shift toward love is one
+  Explore. **"Master your energy state" (decided 2026-11-30)** replaced
+  "shift toward love" as the acquisition promise, and is now the state
+  walk's promise under the lead "Turn on your deeper self" (2026-12-21,
+  `docs/pitch.md`, "The lead"); Shift toward love is one
   practice among the others, not the headline. `docs/store-listing.md`
-  still leads with "shift toward love" and needs the same rewrite. The pieces can be walked at
+  still leads with "shift toward love" and needs rewriting to the new
+  lead. The pieces can be walked at
   different times of the day — that's how the app fits several short
   visits (`docs/persona.md`). There is one Measure and no shortcut
   alternative to it — Shift starts from the current reading. Full design:
@@ -422,7 +503,11 @@ Selfinder is or why it costs money.
   Gently, in their own voice, about what to *do in the app* — never about
   how to feel. One suggestion is guidance; two is a menu. The menu itself
   stays always available, so a suggestion can be ignored without
-  friction: the philosopher is the guide, the menu is always there. By state:
+  friction: the philosopher is the guide, the menu is always there. On
+  Today the one next step is not the philosopher's: it is the quiet
+  "a deeper dive" line under the message (2026-12-21) — and before a
+  philosopher is chosen, the invitation to enter. Inside the state walk,
+  by state:
   no reading → Measure; just measured → understand the state; then →
   Use it (which ends on what the state is good for); once it's walked →
   Measure again (2026-11-29: Shift toward love left this list). **The day never ends** (2026-10-18): there is
@@ -521,6 +606,8 @@ Selfinder is or why it costs money.
   account beyond "so these features work" — a purely functional, not
   felt, motivation. Direction: something in the spirit of belonging/
   membership ("join the club"), not a bare "sign in to continue" prompt.
+  The messages someone keeps (2026-12-19) are a natural reason: an
+  account is what lets the messages that found you stay in Your Arc.
   This is a noted gap, not designed or built yet — a future session
   should design where it appears, what it says, and how it avoids reading
   as a dark pattern, rather than bolting on a generic prompt.
@@ -532,7 +619,9 @@ Selfinder is or why it costs money.
   line is: **the daily ritual is free forever; what grows over time is
   paid** — the same principle as "History is the product": paid depth
   comes from the record, never from gating the practice or relief.
-  - **Free forever:** all of Today's chain, every day — Measure, Today,
+  - **Free forever:** the daily message, every day, for everyone
+    (2026-12-19) — the reason people come back is never sold; all of the
+    state walk, every day — Measure, your state,
     your state's page, the sphere answers, Choose, and *both* sessions
     (Use it, Shift toward love); all five philosophers (a relationship,
     not a feature); Explore's practices (Breathe, Tune In, Spill, the
@@ -543,7 +632,8 @@ Selfinder is or why it costs money.
   - **Keeping a reading needs an account; keeping more than 14 needs
     Selfinder+ (decided 2026-11-29 — replaces "the last 14 days").**
     The account half is live: signed out, a reading is today's reading on
-    Today but isn't added to Your Arc, and one quiet line on Today says
+    the state screen (Today until the message took that name) but isn't
+    added to Your Arc, and one quiet line there says
     "Create an account to keep this reading" — creating one (with "save
     my readings", asked at sign-up and never pre-ticked) keeps that very
     reading (`POST /measure/keep`). The 14-reading half is built together
@@ -686,19 +776,28 @@ Selfinder is or why it costs money.
   identifiers (`vibrationLevel`, `VibrationSpectrum`) where renaming buys
   nothing, but never on screen. (The last known strings — Measure's
   title, `tuneIn.title`, `levels.wheelLabel` — were replaced by
-  2026-10-12.) **Exception: the headline (2026-11-30).** The pitch,
-  store listing and marketing lead with **"Master your energy state"**
-  (`docs/pitch.md`, "The lead") — the founder's choice. It stays a
-  headline: it's always followed by the plain meaning (know your state,
+  2026-10-12.) **Exception: the state walk's headline (2026-11-30).**
+  **"Master your energy state"** (`docs/pitch.md`) — the founder's choice,
+  now the deep layer's promise under the lead "Turn on your deeper self".
+  It stays a headline: it's always followed by the plain meaning (know your state,
   understand it, use it), "master" means knowing and using, never forcing
   a state, and screens inside the app keep saying "state". **One more
   deliberate exception: the message list**
-  (`feelingLuckyList.json` and its Russian twin, behind "A message" in
-  Explore and the daily reminder) is the founder's own writing and is
-  **never changed** — no edits, removals, rewording or reordering, in
-  either language, even where it uses vibration language, ranks states,
-  or speaks about the reader. It's presented as a message received, not
-  as Selfinder's own voice; leave it exactly as written.
+  (`feelingLuckyList.json` and its Russian twin — since 2026-12-19 the
+  first thing anyone sees, on Today and in the daily notification) is
+  the founder's own writing and is **never changed** — no edits,
+  removals, rewording or reordering, even where it uses vibration
+  language, ranks states, speaks about the reader, or makes no logical
+  sense at all. Cryptic is the point (see "The message comes first").
+  This is the one exception to the voice rules in this file, and it
+  stays the only one. The founder writes in English and keeps adding
+  messages; translations (Russian, and French when it resumes) are made
+  by Claude and follow her words as closely as the language allows —
+  her lowercase, her strangeness, nothing explained or smoothed. A
+  message's `id` is data, not her writing: ids must be unique, and
+  fixing a clash is fine (2026-12-19: two messages shared 281; the
+  second became 387). It's presented as a message received, not as
+  Selfinder's own voice; leave its words exactly as written.
 - **Never diagnose, never judge, never say "you should."** Consistent
   with the anti-judgment visual rules (no bare score, no gradient bar) —
   the copy register carries the same rule. A line like "a moment, not a
@@ -726,7 +825,7 @@ Selfinder is or why it costs money.
     Shift session's own words) are checked on the phone only, against a
     short list of unmistakable phrases (`src/utils/safety.ts`).
   - **The heavy states** — shame, guilt, apathy, grief — carry the quiet
-    line on their own, whatever was said: on Today, on their state pages,
+    line on their own, whatever was said: on the state screen, on their state pages,
     at the end of a session that began there. Worded about how heavy they
     can feel, never as "this state is dangerous".
   - **Always reachable**: "Need help now?" in the conversation's header and
@@ -739,7 +838,9 @@ Selfinder is or why it costs money.
   « vous », and the philosophers answer in French through a reply-language
   instruction (`backend/utils/replyLanguage.js`) — the prompts themselves
   stay in English. The daily message list stays English for French users
-  (the founder's writing exists in English and Russian only). The crisis
+  for now (2026-12-19 — French translations are paused; when they
+  resume, Claude translates from the founder's English, see the message
+  list exception above). The crisis
   phrase list (`shared/crisisPhrases.mjs`) covers all three languages;
   adding a language means adding its phrases there first.
 - **Selfinder is practice, not therapy, and says so.** Never use clinical

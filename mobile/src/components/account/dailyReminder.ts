@@ -1,8 +1,8 @@
 import * as Notifications from 'expo-notifications';
 import { Philosopher } from '../../types';
-import feelingLuckyListEn from '../../content/feelingLuckyList.json';
-import feelingLuckyListRu from '../../content/feelingLuckyList.ru.json';
+import { getMessageText, localDateKey } from '../../content/dailyMessages';
 import { useLocaleStore } from '../../store/localeStore';
+import { useDailyMessageStore } from '../../store/dailyMessageStore';
 
 // Reminder notifications now draw from the same content as Feeling Lucky
 // ("A message for right now") rather than a fixed, philosopher-voiced
@@ -14,8 +14,8 @@ import { useLocaleStore } from '../../store/localeStore';
 //
 // expo-notifications' DAILY trigger repeats one fixed body forever, so it
 // can't rotate messages on its own. Instead this schedules a rolling
-// window of REMINDER_WINDOW_DAYS one-off notifications, each its own
-// random message, one per day at the chosen time — and topUpReminders (see
+// window of REMINDER_WINDOW_DAYS one-off notifications, each carrying
+// its own day's message, one per day at the chosen time — and topUpReminders (see
 // below) refills that window every time the app opens, since there's no
 // background task here to do it while the app is closed. Worst case (the
 // app isn't opened for longer than the window), the reminder silently
@@ -24,18 +24,14 @@ import { useLocaleStore } from '../../store/localeStore';
 const REMINDER_WINDOW_DAYS = 14;
 const IDENTIFIER_PREFIX = 'selfinder-daily-reminder-';
 
-// Not a component, so the locale comes from the Zustand store's own
-// getState() rather than the useLocaleStore() hook — same pattern
-// feeling-lucky/index.tsx's pickMessage uses, just read outside React.
-function pickRandomMessage(): string {
-  const locale = useLocaleStore.getState().locale;
-  const list = locale === 'ru' ? feelingLuckyListRu : feelingLuckyListEn;
-  const entry = list[Math.floor(Math.random() * list.length)];
-  return entry.message;
-}
-
-function dateKey(d: Date): string {
-  return d.toISOString().slice(0, 10);
+// Each notification carries the message that belongs to its day
+// (2026-12-18 — one message a day, see dailyMessageStore), and its id in
+// `data`, so tapping it opens that exact message (the root layout reads
+// it). Not a component, so the stores are read with getState().
+function messageForDay(key: string): { id: number; body: string } | null {
+  const id = useDailyMessageStore.getState().messageIdFor(key);
+  const body = getMessageText(id, useLocaleStore.getState().locale);
+  return body ? { id, body } : null;
 }
 
 async function cancelAllReminders(): Promise<void> {
@@ -71,12 +67,17 @@ export async function enableDailyReminder(
 // open), and only reaches out to fill the window back up to
 // REMINDER_WINDOW_DAYS days ahead.
 export async function topUpDailyReminder(philosopher: Philosopher, hour: number, minute: number): Promise<void> {
-  const scheduled = await Notifications.getAllScheduledNotificationsAsync();
-  const existingKeys = new Set(
-    scheduled
-      .filter((n) => n.identifier.startsWith(IDENTIFIER_PREFIX))
-      .map((n) => n.identifier.slice(IDENTIFIER_PREFIX.length)),
-  );
+  const scheduled = (await Notifications.getAllScheduledNotificationsAsync())
+    .filter((n) => n.identifier.startsWith(IDENTIFIER_PREFIX));
+  // Notifications written before one-message-a-day carry a random message
+  // and no id (and were keyed by the UTC day) — replace the whole window
+  // once, so a tap never opens a different message from the one it showed.
+  if (scheduled.some((n) => typeof n.content.data?.messageId !== 'number')) {
+    await cancelAllReminders();
+    await scheduleWindow(philosopher, hour, minute);
+    return;
+  }
+  const existingKeys = new Set(scheduled.map((n) => n.identifier.slice(IDENTIFIER_PREFIX.length)));
   await scheduleWindow(philosopher, hour, minute, existingKeys);
 }
 
@@ -95,14 +96,20 @@ async function scheduleWindow(
     // otherwise the first scheduled notification would fire immediately.
     if (i === 0 && day.getTime() <= now.getTime()) continue;
 
-    const key = dateKey(day);
+    const key = localDateKey(day);
     if (skipKeys.has(key)) continue;
+    const message = messageForDay(key);
+    if (!message) continue;
 
     await Notifications.scheduleNotificationAsync({
       identifier: `${IDENTIFIER_PREFIX}${key}`,
       content: {
-        title: philosopher.name,
-        body: pickRandomMessage(),
+        // The message arrives from no one (2026-12-19) — not in a
+        // philosopher's name: it's the founder's own writing, and what it
+        // means is the reader's to find.
+        title: 'SELFiNDER',
+        body: message.body,
+        data: { messageId: message.id, date: key },
       },
       trigger: {
         type: Notifications.SchedulableTriggerInputTypes.DATE,

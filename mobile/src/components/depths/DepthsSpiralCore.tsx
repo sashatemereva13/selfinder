@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { View, Text, Pressable, StyleSheet } from "react-native";
 import Svg, { Path, Defs, LinearGradient, Stop, Mask, Rect, G } from "react-native-svg";
 import Animated, {
+  useAnimatedReaction,
   useSharedValue,
   useAnimatedStyle,
   useAnimatedProps,
@@ -528,8 +529,24 @@ export function DepthsSpiralCore({
   // down to the feet, so the pulse runs it backwards: from the end (feet)
   // to the start (ring) over its stretch of the cycle.
   const spiralLength = useMemo(() => estimatePathLength(geometry.pathD), [geometry.pathD]);
+  // Efficiency (2026-12-21): the heartbeat ticks every frame of its whole
+  // 5.2s cycle, but the pulse is only on the spiral for 45% of it. Reading
+  // the clock directly sent the pulse new props every frame regardless —
+  // half of them an unchanged "invisible" — and each one redrew its canvas.
+  // The pulse's own value now changes only inside its window (once more on
+  // the way out, to hide it), so in the stillness nothing is sent at all.
+  const pulseT = useSharedValue(-1);
+  useAnimatedReaction(
+    () => {
+      const t = (heartbeat.value - HEARTBEAT_SPIRAL_START) / (HEARTBEAT_SPIRAL_END - HEARTBEAT_SPIRAL_START);
+      return t > 0 && t < 1 ? t : -1;
+    },
+    (t, prev) => {
+      if (t !== prev) pulseT.value = t;
+    },
+  );
   const pulseProps = useAnimatedProps(() => {
-    const t = (heartbeat.value - HEARTBEAT_SPIRAL_START) / (HEARTBEAT_SPIRAL_END - HEARTBEAT_SPIRAL_START);
+    const t = pulseT.value;
     if (t <= 0 || t >= 1) return { strokeOpacity: 0, strokeDashoffset: 0 };
     const at = spiralLength * (1 - t); // distance from the path's start
     const fade = pulseFadeLength > 0 ? Math.min(1, Math.max(0, at / pulseFadeLength)) : 1;
@@ -586,6 +603,19 @@ export function DepthsSpiralCore({
             strokeDasharray={[0.1, 6]}
           />
           </G>
+        </Svg>
+        {/* The pulse on its own canvas (2026-12-21): an SVG redraws whole
+            whenever any of its shapes changes, so sharing one with the
+            dotted spiral and its fade mask (an offscreen pass) redrew
+            all of that every frame the pulse moved. Alone, a frame
+            redraws one short line. */}
+        <Svg
+          width={width}
+          height={height}
+          viewBox={`0 0 ${width} ${height}`}
+          style={StyleSheet.absoluteFill}
+          pointerEvents="none"
+        >
           <AnimatedPath
             d={geometry.pathD}
             fill="none"

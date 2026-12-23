@@ -517,6 +517,22 @@
     "readAbout": "En savoir plus : {{name}} →",
     "howToExplore": "Parcourez le cercle du doigt pour trouver un état. Touchez son nom pour le découvrir."
   },
+  "turnOn": {
+    "lead": "allumez votre moi profond",
+    "plain": "un message par jour, de la part de vous qui sait déjà",
+    "button": "allumer",
+    "continue": "continuer"
+  },
+  "sealed": {
+    "label": "un message pour vous",
+    "tap": "touchez pour l’ouvrir"
+  },
+  "invitation": {
+    "lead": "pour plonger plus profond",
+    "plain": "avec un philosophe à vos côtés",
+    "enter": "entrer",
+    "tomorrow": "ou revenez demain — un autre message vous attendra"
+  },
   "feelingLucky": {
     "talkAboutIt": "En parler avec {{name}} →",
     "talkAboutItMessage": "Ceci vient de me trouver : « {{message}} » Pouvons-nous en parler ?",

@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { View, Text, StyleSheet, Dimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useThemeColors } from '../../theme/useThemeColors';
@@ -18,6 +18,17 @@ const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('screen');
 // across the whole screen, or its opening lines get covered by the clock.
 const CLOCK_ZONE_HEIGHT = SCREEN_HEIGHT * 0.27;
 
+// Long messages shrink to fit one screen (2026-12-18 — the longest run past
+// 600 characters, and Russian runs longer than English; at one fixed size
+// they ran off the wallpaper). The card measures its text and steps the
+// size down until it fits between the clock and the wordmark, never below
+// a size still readable on a lock screen. Short messages keep the full
+// size. The card lives off-screen as a capture target, so the measuring is
+// long finished by the time anyone long-presses.
+const FIT_SIZES = [28, 26, 24, 22, 20, 19, 18, 17, 16, 15, 14, 13] as const;
+// Clear of the wordmark (bottom 40 + its own line).
+const MESSAGE_ZONE_BOTTOM = 64;
+
 // The on-screen message is plain text, styled to sit inside the rest of a
 // busy screen. This is a standalone, decorative rendering of the same
 // message meant to stand alone as an image, sized to fill one phone screen
@@ -26,6 +37,22 @@ const CLOCK_ZONE_HEIGHT = SCREEN_HEIGHT * 0.27;
 export function MessageCard({ message, accentRgb }: { message: string; accentRgb: string }) {
   const colors = useThemeColors();
   const styles = useMemo(() => makeStyles(colors), [colors]);
+  const [step, setStep] = useState(0);
+  const [zoneHeight, setZoneHeight] = useState(0);
+  const [textHeight, setTextHeight] = useState(0);
+  useEffect(() => {
+    setStep(0);
+  }, [message]);
+  useEffect(() => {
+    if (!zoneHeight || !textHeight) return;
+    if (textHeight > zoneHeight - MESSAGE_ZONE_BOTTOM && step < FIT_SIZES.length - 1) {
+      setStep((s) => s + 1);
+    }
+  }, [zoneHeight, textHeight, step]);
+  const fontSize = FIT_SIZES[step];
+  // A shade tighter once the text is small and long, so more of it fits
+  // without losing the open feel of the short messages.
+  const lineHeight = fontSize * (fontSize >= 20 ? lineHeights.loose : lineHeights.normal);
   return (
     <View style={styles.card}>
       <LinearGradient
@@ -33,10 +60,15 @@ export function MessageCard({ message, accentRgb }: { message: string; accentRgb
         style={StyleSheet.absoluteFill}
       />
       <View style={styles.clockZone} />
-      <View style={styles.messageZone}>
-        <Text style={[styles.message, { color: `rgb(${accentRgb})` }]}>{message}</Text>
+      <View style={styles.messageZone} onLayout={(e) => setZoneHeight(e.nativeEvent.layout.height)}>
+        <Text
+          style={[styles.message, { color: `rgb(${accentRgb})`, fontSize, lineHeight }]}
+          onLayout={(e) => setTextHeight(e.nativeEvent.layout.height)}
+        >
+          {message}
+        </Text>
       </View>
-      <Text style={styles.wordmark}>SELFINDER</Text>
+      <Text style={styles.wordmark}>SELFiNDER</Text>
     </View>
   );
 }
@@ -57,12 +89,10 @@ function makeStyles(colors: Colors) {
       alignItems: 'center',
       justifyContent: 'center',
       paddingHorizontal: spacing[8],
-      paddingBottom: spacing[12],
+      paddingBottom: MESSAGE_ZONE_BOTTOM,
     },
     message: {
       fontFamily: fonts.voice,
-      fontSize: fontSizes.xl,
-      lineHeight: fontSizes.xl * lineHeights.loose,
       textAlign: 'center',
     },
     wordmark: {

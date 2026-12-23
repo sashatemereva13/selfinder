@@ -6,6 +6,7 @@ import Animated, {
   cancelAnimation,
   Easing,
   useAnimatedProps,
+  useAnimatedReaction,
   useReducedMotion,
   useSharedValue,
   withDelay,
@@ -361,9 +362,24 @@ function Star({
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reduceMotion]);
+  // Efficiency (2026-12-21, as on Depths' spiral): the heartbeat ticks
+  // every frame of its cycle, but each joint is lit for only 12% of it.
+  // Reading the clock directly sent every joint new props every frame —
+  // in the dark stretch, an unchanged "unlit". The joint's own pulse now
+  // changes only while the wave passes it (once more to settle at 0), so
+  // the rest of the time nothing is sent for it.
+  const pulseValue = useSharedValue(0);
+  useAnimatedReaction(
+    () => {
+      const t = wave ? (wave.value - phase) / WAVE_WIDTH : -1;
+      return t > 0 && t < 1 ? Math.sin(t * Math.PI) : 0;
+    },
+    (pulse, prev) => {
+      if (pulse !== prev) pulseValue.value = pulse;
+    },
+  );
   const coreProps = useAnimatedProps(() => {
-    const t = wave ? (wave.value - phase) / WAVE_WIDTH : -1;
-    const pulse = t > 0 && t < 1 ? Math.sin(t * Math.PI) : 0;
+    const pulse = pulseValue.value;
     const base = ring ? 0.65 : opacity;
     return {
       r: r * scale.value * (1 + (ring ? 0.12 : 0.55) * pulse),
@@ -371,8 +387,7 @@ function Star({
     };
   });
   const haloProps = useAnimatedProps(() => {
-    const t = wave ? (wave.value - phase) / WAVE_WIDTH : -1;
-    const pulse = t > 0 && t < 1 ? Math.sin(t * Math.PI) : 0;
+    const pulse = pulseValue.value;
     return {
       r: (halo ?? 0) * scale.value * (1 + 0.6 * pulse),
       strokeOpacity: scale.value > 0.01 ? 0.18 + 0.4 * pulse : 0,

@@ -1,36 +1,29 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View, Text, Pressable, ScrollView, StyleSheet } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useThemeColors } from '../../../../src/theme/useThemeColors';
 import type { Colors } from '../../../../src/theme/colors';
 import { fonts, fontSizes, lineHeights } from '../../../../src/theme/typography';
 import { spacing, radius } from '../../../../src/theme/spacing';
-import feelingLuckyListEn from '../../../../src/content/feelingLuckyList.json';
-import feelingLuckyListRu from '../../../../src/content/feelingLuckyList.ru.json';
+import { getMessageText } from '../../../../src/content/dailyMessages';
+import { useDailyMessageStore } from '../../../../src/store/dailyMessageStore';
 import { LongPressToSave } from '../../../../src/components/shared/LongPressToSave';
 import { track } from '../../../../src/utils/analytics';
 import { usePhilosopherStore } from '../../../../src/store/philosopherStore';
 import { useGuideChatStore } from '../../../../src/store/guideChatStore';
 import { useEngagementStore } from '../../../../src/store/engagementStore';
-import { useLocaleStore, type Locale } from '../../../../src/store/localeStore';
+import { useLocaleStore } from '../../../../src/store/localeStore';
 import { BackLink } from '../../../../src/components/shared/BackLink';
 
-// Drawn once per visit, deliberately — no reroll button. The whole idea is
-// that whichever message shows up is the one meant to find you right now;
-// letting people fish for a better one would undo that. Picked by index
-// (not independently randomized per list) so the same random draw lands on
-// the same underlying message in either language, in case that ever
-// matters (e.g. analytics correlating which message id was shown).
-// French users read the English list (2026-12-01, the founder's choice:
-// the messages are her own writing, in English and Russian only).
-function pickMessage(locale: Locale): string {
-  const list = locale === 'ru' ? feelingLuckyListRu : feelingLuckyListEn;
-  const entry = list[Math.floor(Math.random() * list.length)];
-  return entry.message;
-}
-
+// One message a day (2026-12-18). This screen shows today's message —
+// the same one the daily notification carries and, soon, the door on
+// opening — never a fresh draw per visit: coming back here is not a way to
+// fish for another one (the cards are for that). A notification tap passes
+// its own message's id, so an older notification still opens exactly what
+// it said. No reroll, as always: whichever message shows up is the one
+// meant to find you.
 export default function FeelingLuckyScreen() {
   const { t } = useTranslation();
   const colors = useThemeColors();
@@ -38,13 +31,21 @@ export default function FeelingLuckyScreen() {
   const locale = useLocaleStore((s) => s.locale);
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const [message] = useState(() => pickMessage(locale));
+  const { id: idParam } = useLocalSearchParams<{ id?: string }>();
+  const todayId = useDailyMessageStore((s) => s.todayId);
+  const [messageId] = useState(() => {
+    const fromNotification = Number(idParam);
+    return Number.isInteger(fromNotification) && getMessageText(fromNotification, 'en') !== null
+      ? fromNotification
+      : todayId();
+  });
+  const message = getMessageText(messageId, locale) ?? '';
   const philosopher = usePhilosopherStore((s) => s.philosopher);
   const sendGuideMessage = useGuideChatStore((s) => s.send);
   const recordTalkAboutIt = useEngagementStore((s) => s.recordTalkAboutIt);
 
   useEffect(() => {
-    track('feeling_lucky_viewed');
+    track('feeling_lucky_viewed', { messageId, fromNotification: idParam !== undefined });
   }, []);
 
   const handleTalkAboutIt = () => {
