@@ -1038,7 +1038,9 @@ async function persistExchange({ session, stageIndex, stageId, openingQuestion, 
 // survive that gap between finishing and viewing the reflection).
 export async function getJourneySession(req, res) {
   const { purchaseId } = req.query;
-  if (!purchaseId) {
+  // A string only: ?purchaseId[$ne]=x arrives as an object. db.js's
+  // sanitizeFilter already neutralises that, but the check belongs here too.
+  if (!textWithin(purchaseId, 100)) {
     return res.status(400).json({ error: "purchaseId is required" });
   }
 

@@ -3,7 +3,7 @@ import { signSessionToken } from "../utils/tokens.js";
 import User from "../models/User.js";
 import { CONSENT_VERSION } from "../stores.js";
 import { sendPasswordResetEmail } from "../email.js";
-import { EMAIL_RE } from "../validators.js";
+import { isValidEmail } from "../validators.js";
 import { generateResetCode } from "../utils/resetCode.js";
 
 const RESET_CODE_TTL_MS = 15 * 60 * 1000;
@@ -54,7 +54,7 @@ export async function register(req, res) {
   // the client sends.
   const normalizedEmail = email && email.trim() ? email.trim() : null;
 
-  if (normalizedEmail && !EMAIL_RE.test(normalizedEmail)) {
+  if (normalizedEmail && !isValidEmail(normalizedEmail)) {
     return res.status(400).json({ error: "That doesn't look like a valid email" });
   }
 

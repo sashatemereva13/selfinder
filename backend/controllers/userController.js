@@ -4,7 +4,7 @@ import MeasureResult from "../models/MeasureResult.js";
 import SpillEntry from "../models/SpillEntry.js";
 import Feedback from "../models/Feedback.js";
 import { CONSENT_VERSION } from "../stores.js";
-import { EMAIL_RE } from "../validators.js";
+import { isValidEmail } from "../validators.js";
 
 export async function getMe(req, res) {
   const user = await User.findOne({ id: req.user.id });
@@ -58,7 +58,7 @@ export async function getMe(req, res) {
 // forgot-password flow to work, since accounts don't collect one at signup.
 export async function updateEmail(req, res) {
   const { email } = req.body;
-  if (!email || !EMAIL_RE.test(email)) {
+  if (!isValidEmail(email)) {
     return res.status(400).json({ error: "A valid email is required" });
   }
 
