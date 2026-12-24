@@ -1,12 +1,14 @@
-# VPS config snapshots — nginx + firewall
+# Server config snapshots — nginx + firewall
 
-These are captured, not managed, as of 2026-10-28. `srv1229561.hstgr.cloud`
-is a shared, multi-tenant VPS — it fronts several unrelated projects
-(Amber, Aureliu, Estelle, SpotifyVisualiser, this apply subdomain, and
-Selfinder) via one nginx install and one host-level firewall. Everything
-in this directory is scoped to what's relevant to Selfinder specifically;
-the other sites' nginx configs under `/etc/nginx/sites-available/` are
-intentionally not captured here.
+These are captured, not managed. Since 2026-12-23 the server is a Hetzner
+CX23 (`167.233.196.161`, see `../README.md`); before that it was the
+Hostinger VPS `srv1229561.hstgr.cloud`, where these snapshots were first
+taken (2026-08-18 and 2026-10-28). The server is shared: one nginx install
+and one host-level firewall front Selfinder, Amber (the family app) and a
+static client site. Everything in this directory is scoped to Selfinder;
+the other sites' configs under `/etc/nginx/sites-available/` are
+intentionally not captured here. The nginx files and `ufw` rules were
+copied unchanged in the move.
 
 ## `selfinder.conf`
 
@@ -41,21 +43,15 @@ Default: deny (incoming), allow (outgoing), deny (routed)
 ```
 (plus IPv6 duplicates of each rule)
 
-**Verified, not assumed:** the backend container publishes port 3002 on
-`0.0.0.0` at the Docker/OS socket level (confirmed via `ss -tlnp`), which
-looked like a potential direct-access bypass of nginx/TLS. Checked
-against the live `ufw` ruleset above — 3002 is not in the allow list, and
-default incoming policy is deny, so this is not actually exposed
-externally. Worth re-checking if the firewall config ever changes, since
-Docker's own `iptables` manipulation is a well-known source of `ufw`
-bypasses in other setups — not confirmed to be happening here, but not
-exhaustively ruled out beyond this one check either.
+**On the Hetzner server (2026-12-23)** the backend container publishes
+port 3002 on `127.0.0.1` only (`deploy-backend.yml` runs it with
+`-p 127.0.0.1:3002:3002`), so it isn't reachable from outside whatever
+`ufw` says. On the Hostinger VPS it had shown up on `0.0.0.0`, which
+`ufw`'s default-deny covered — worth knowing, since Docker's own
+`iptables` rules are a well-known way around `ufw`.
 
-**Not yet done:** `firewall_group_id` on the Hostinger VPS API is `null`
-— there is no Hostinger-level (cloud) firewall, only this host-level
-`ufw`. This means firewall rules currently live only on the box itself,
-invisible to Terraform and to anyone without SSH access. Whether to
-formalize this as a `hostinger` cloud firewall resource (if/when the
-provider supports one) or as a checked-in `ufw` rules file applied via
-the future Ansible/cloud-init config-management step is an open decision
-— see `docs/roadmap.md`.
+**Not yet done:** there is no Hetzner Cloud firewall, only this host-level
+`ufw`, so the rules live only on the box itself, invisible to Terraform
+and to anyone without SSH access. Formalizing them as an `hcloud_firewall`
+resource (the provider supports it) or as a checked-in `ufw` rules file is
+an open decision — see `../README.md` and `docs/roadmap.md`.

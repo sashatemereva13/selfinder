@@ -1,5 +1,6 @@
-variable "hostinger_api_token" {
-  description = "Hostinger API token (hpanel.hostinger.com/profile/api). Supply via TF_VAR_hostinger_api_token env var — never commit this."
+variable "hcloud_token" {
+  description = "Hetzner Cloud API token (Read & Write), from Hetzner Console → Security → API tokens. Set as a sensitive Terraform variable in the Terraform Cloud workspace — never commit it."
   type        = string
   sensitive   = true
 }
+

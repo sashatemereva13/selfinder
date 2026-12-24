@@ -1,93 +1,99 @@
-# Terraform — Selfinder VPS
+# Terraform — Selfinder's server
 
-Manages the existing, already-provisioned Hostinger VPS
-(`srv1229561.hstgr.cloud`) that `.github/workflows/deploy-backend.yml`
-and `deploy-frontend.yml` deploy to. This is an **import**, not a
-from-scratch provision — the VPS is a year-long prepaid rental; the goal
-is to bring its configuration under version control, not to replace it.
+Manages the production server that `.github/workflows/deploy-backend.yml`
+and `deploy-frontend.yml` deploy to: a **Hetzner Cloud CX23** in
+Falkenstein (`fsn1`), server id `182474259`, IPv4 `167.233.196.161`,
+Ubuntu 24.04. It was created by hand in the Hetzner Console and is
+adopted into state with an `import` block — Terraform describes the
+server, it didn't provision it.
 
-Provider: [`hostinger/hostinger`](https://registry.terraform.io/providers/hostinger/hostinger/latest)
-(official, first-party, pre-1.0 as of writing — see the caveats section
-in the root `docs/roadmap.md` DevOps plan entry).
+Provider: [`hetznercloud/hcloud`](https://registry.terraform.io/providers/hetznercloud/hcloud/latest)
+(official, first-party).
+
+The server is shared with two other projects: Amber (the family app —
+its API, WebSocket server, TURN server, MongoDB, MinIO and Redis, all in
+Docker under `/home/ubuntu/amber/infra`) and a static client site
+(estelle-jozwicki.com). Selfinder's own pieces: the backend container,
+the static frontend, the monitoring stack (`monitoring/`) and the nightly
+database backup (`docs/backup-strategy.md`).
 
 ## State: remote, in Terraform Cloud
 
 State is **not local**. `providers.tf` declares a `cloud` block
-(organization `amber_composition`, workspace `selfinder`) — both your
-laptop and CI read/write the same real state via Terraform Cloud's free
-tier. This was a real gotcha hit in practice: a first pass left state
-purely local (`.gitignore`'d, correctly never committed), which meant
-GitHub Actions' `terraform apply` had no record of the `terraform
-import` done locally and attempted to *create a second VPS* on push —
-caught by an "Invalid plan ID" error from Hostinger before anything was
-actually provisioned, but a real near-miss worth knowing about if this
-pattern is reused elsewhere. Never let Terraform state exist only on one
-machine once more than one runner (human or CI) applies against the same
-infrastructure.
+(organization `amber_composition`, workspace `selfinder`) — your laptop
+and CI read and write the same state through Terraform Cloud's free tier.
+This was a real gotcha once (see "History"): never let Terraform state
+exist only on one machine once more than one runner applies against the
+same infrastructure.
 
 ## Setup
 
-1. Generate a Hostinger API token at `hpanel.hostinger.com/profile/api`.
-2. `terraform login` (stores a Terraform Cloud token in
-   `~/.terraform.d/credentials.tfrc.json`, outside the repo).
-3. In the Terraform Cloud workspace (`amber_composition` org →
-   `selfinder` workspace → Variables), add `hostinger_api_token` as a
-   **Terraform variable**, marked **Sensitive**. Remote plan/apply runs
-   happen on Terraform Cloud's own runners, which never see your local
-   shell — a local `export TF_VAR_hostinger_api_token=...` only matters
-   if you deliberately switch the workspace to local execution mode,
-   which this setup does not use.
-4. `terraform init`
+1. Create a Hetzner API token: Hetzner Console → the project → Security →
+   API tokens → Generate, **Read & Write**.
+2. In Terraform Cloud (`amber_composition` org → `selfinder` workspace →
+   Variables), add `hcloud_token` as a **Terraform variable**, marked
+   **Sensitive**. Runs execute on Terraform Cloud's own runners, so a
+   local `export TF_VAR_...` has no effect.
+3. `terraform login` (stores a Terraform Cloud token outside the repo),
+   then `terraform init`.
 
-GitHub Actions authenticates to Terraform Cloud via a separate
-`TFC_API_TOKEN` repo secret (passed to `hashicorp/setup-terraform`'s
-`cli_config_credentials_token`) — this is a Terraform Cloud token, not
-the Hostinger one, and is what lets CI trigger runs against the same
-cloud workspace your laptop uses.
+GitHub Actions reaches Terraform Cloud through the `TFC_API_TOKEN` repo
+secret (a Terraform Cloud token, not a Hetzner one). Plan runs on every
+PR touching `terraform/**`; apply runs on merge to `main`, behind the
+`production` environment's approval.
 
-## Importing the existing VPS
+## Guards against losing the server
 
-The VPS already exists (id `1229561`) and is not created by `terraform
-apply` — it's brought into state via import so Terraform describes
-reality without touching the running server:
+- `prevent_destroy` — Terraform refuses any plan that would destroy it.
+- `delete_protection` / `rebuild_protection` — Hetzner itself refuses to
+  delete or rebuild it, from the console, the API or Terraform, until
+  they're switched off on purpose.
+- `ignore_changes = [image, ssh_keys, user_data, public_net]` — create-time-only
+  fields. A difference in any of them would make Terraform want to
+  *replace* the server, and on an imported server their stored values
+  don't always match what was typed at creation. Login keys live in
+  `~/.ssh/authorized_keys` on the box, not here. `public_net` isn't
+  filled in by an import, and changing it can need the server powered off.
 
-```bash
-terraform import hostinger_vps.selfinder 1229561
-```
+After the import has been applied, `terraform plan` must show **no
+changes**. If it ever shows a replacement (`-/+`), stop: fix `main.tf` to
+match the real server, never the other way round.
 
-After import, run:
+## History
 
-```bash
-terraform plan
-```
+- **2026-08-18 — Hostinger VPS imported.** Terraform first managed a
+  Hostinger "KVM 2" VPS (`srv1229561.hstgr.cloud`, id `1229561`) via
+  `terraform import`, with the `hostinger/hostinger` provider (pre-1.0).
+  **Incident:** the first version kept state purely local
+  (`terraform.tfstate`, correctly `.gitignore`'d). CI's apply had no
+  record of the local import and planned to *create a second VPS* —
+  caught only because Hostinger's API rejected `"KVM 2"` as an invalid
+  plan ID. Fixed by moving state to Terraform Cloud.
+- **2026-12-23 — moved to Hetzner.** The Hostinger VPS was four times
+  larger than what ran on it (2 GB of 8 GB memory used) and renewed at
+  about £215/year; the Hetzner CX23 is about £75/year. Everything that
+  was still used moved (Selfinder, Amber, the client site, monitoring
+  with its history); two unused projects were dropped. The move also
+  found both nightly database backups silently broken — Selfinder's had
+  never published (no `gh` on the box, then an expired token), Amber's
+  hadn't run since August (its cron log path wasn't writable). Both
+  work on the new server.
+  In Terraform, the Hostinger resource was retired with a `removed`
+  block (`destroy = false`): deleting its resource block outright would
+  have made the next apply **delete the old server**, which was kept as
+  a fallback until its paid term ended (2027-01-27).
 
-This **must** show no changes. If it doesn't, the `.tf` in `main.tf`
-doesn't yet match the real VPS's attributes — adjust `main.tf` (not the
-live server) until `plan` is clean. That clean-diff state is the actual
-goal of this exercise: code that's a truthful description of what's
-running, not aspirational config that would recreate/mutate the server
-if ever applied for real.
+## What this does not cover yet
 
-## What this does NOT cover yet
+- **Firewall** — rules live in `ufw` on the box (see `nginx/README.md`),
+  not in Terraform. `hcloud_firewall` could hold them; Docker publishes
+  every container port on `127.0.0.1` only, except Amber's TURN server
+  (host network).
+- **DNS** — the domains' DNS stays at Hostinger (hPanel), outside
+  Terraform.
+- **In-instance configuration** (Docker, nginx, certbot, cron) — set up
+  by hand during the move; a cloud-init or Ansible step would make the
+  server rebuildable from scratch.
 
-- **Firewall rules** — the live VPS currently reports
-  `firewall_group_id: null` (confirmed via the VPS API on 2026-08-18),
-  meaning no Hostinger-level firewall is attached. Access control today
-  is presumably OS-level (`ufw`/`iptables` on the box itself), which is
-  not yet captured anywhere as code. Worth adding a
-  `hostinger_vps_firewall`-equivalent resource if/when the provider
-  supports one, or documenting the current `ufw` rules explicitly
-  in-repo otherwise.
-- **DNS** — not yet added. `hostinger_dns_record` exists in this
-  provider; a known open issue (hostinger/terraform-provider-hostinger#8)
-  affects TXT record creation specifically — stick to A/CNAME records for
-  now if this gets added.
-- **In-instance configuration** (Docker, nginx, the `/opt/selfinder/
-  backend/` directory `deploy-backend.yml` assumes exists) — deliberately
-  out of scope for Terraform itself. Terraform's own docs treat
-  `provisioner "remote-exec"` as a last resort; the plan is to use
-  `hostinger_vps_post_install_script` or a separate Ansible playbook for
-  this, not Terraform provisioners. Not yet implemented.
-
-See `docs/roadmap.md` → "Production-grade DevOps upgrade" for the full
-phased plan this fits into.
+See `docs/roadmap.md` → "Production-grade DevOps upgrade" for the wider
+plan this fits into.

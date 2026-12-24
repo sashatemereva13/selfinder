@@ -10,13 +10,13 @@ terraform {
   }
 
   required_providers {
-    hostinger = {
-      source  = "hostinger/hostinger"
-      version = "~> 0.1"
+    hcloud = {
+      source  = "hetznercloud/hcloud"
+      version = "~> 1.0"
     }
   }
 }
 
-provider "hostinger" {
-  api_token = var.hostinger_api_token
+provider "hcloud" {
+  token = var.hcloud_token
 }
