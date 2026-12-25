@@ -33,7 +33,7 @@ const SOURCES: Source[] = [
   {
     name: 'David R. Hawkins, M.D., Ph.D.',
     work: 'Power vs. Force: The Hidden Determinants of Human Behavior (1995)',
-    note: "The seventeen-level map of consciousness — shame through enlightenment — is Hawkins' own framework, adapted for Selfinder's Levels screen and each level's longer \"Going deeper\" section. This is his stated methodology and worldview, not independently peer-reviewed science; his core measurement method (applied kinesiology / \"muscle testing\") in particular has not been validated in controlled studies and is not accepted by mainstream psychology or medicine. It's included here as an attributed source, not as a verified clinical claim.",
+    note: "The seventeen-level map of consciousness — shame through enlightenment — is Hawkins' own framework, adapted for SELFiNDER's Levels screen and each level's longer \"Going deeper\" section. This is his stated methodology and worldview, not independently peer-reviewed science; his core measurement method (applied kinesiology / \"muscle testing\") in particular has not been validated in controlled studies and is not accepted by mainstream psychology or medicine. It's included here as an attributed source, not as a verified clinical claim.",
     url: 'https://www.google.com/search?q=%22Power+vs.+Force%22+David+R.+Hawkins',
   },
   {
@@ -97,7 +97,7 @@ const INFLUENCES: Influence[] = [
   },
   {
     name: 'Taoism',
-    note: 'The idea of moving with what is, rather than forcing or resisting it, runs through Selfinder\'s core stance that no state is better or worse than another — only more or less where you currently are.',
+    note: 'The idea of moving with what is, rather than forcing or resisting it, runs through SELFiNDER\'s core stance that no state is better or worse than another — only more or less where you currently are.',
   },
   {
     name: 'Buddhism',
@@ -145,7 +145,16 @@ export default function SourcesScreen() {
           visually distinct (its own heading + a preceding divider) so it
           never reads as more of the same citation list above it. */}
       <View style={styles.influencesDivider} />
-      <Text style={styles.sectionHeading}>{t('sources.influencesHeading')}</Text>
+      <Text style={styles.sectionHeading}>
+        {/* The heading is set in capitals, but the name keeps its small i
+            (SELFiNDER), so it's its own span without the transform. */}
+        {t('sources.influencesHeading').split('SELFiNDER').map((part, i) => (
+          <Text key={i}>
+            {i > 0 && <Text style={{ textTransform: 'none' }}>SELFiNDER</Text>}
+            {part}
+          </Text>
+        ))}
+      </Text>
       <Text style={styles.influencesIntro}>{t('sources.influencesIntro')}</Text>
 
       {INFLUENCES.map((influence) => (

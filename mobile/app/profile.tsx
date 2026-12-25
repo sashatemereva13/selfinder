@@ -186,7 +186,8 @@ export default function ProfileScreen() {
                 only mattered before Journeys had its own bottom tab). */}
             <View style={styles.divider} />
             <View style={styles.groupSection}>
-              <Text style={styles.groupKicker} accessibilityRole="header">{t('you.groupSelfinder')}</Text>
+              {/* No uppercase here: the name is written SELFiNDER, small i. */}
+              <Text style={[styles.groupKicker, { textTransform: 'none' }]} accessibilityRole="header">{t('you.groupSelfinder')}</Text>
               <Pressable onPress={() => router.push('/how-to-use')}>
                 <Text style={styles.sourcesLink}>{t('you.howToUseLink')}</Text>
               </Pressable>
@@ -205,7 +206,7 @@ export default function ProfileScreen() {
               <View style={styles.languageSection}>
                 <Text style={styles.languageKicker}>{t('you.language')}</Text>
                 <View style={styles.languageRow} accessibilityRole="radiogroup">
-                  {(['en', 'ru'] as Locale[]).map((option) => (
+                  {(['en', 'fr', 'ru'] as Locale[]).map((option) => (
                     <Pressable
                       key={option}
                       style={[
@@ -230,7 +231,7 @@ export default function ProfileScreen() {
                           locale === option && { color: colors.onAccent },
                         ]}
                       >
-                        {option === 'en' ? t('you.languageEnglish') : t('you.languageRussian')}
+                        {option === 'en' ? t('you.languageEnglish') : option === 'fr' ? t('you.languageFrench') : t('you.languageRussian')}
                       </Text>
                     </Pressable>
                   ))}

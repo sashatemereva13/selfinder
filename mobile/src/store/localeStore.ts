@@ -2,12 +2,12 @@ import { create } from 'zustand';
 import * as SecureStore from 'expo-secure-store';
 import { getLocales } from 'expo-localization';
 
-export type Locale = 'en' | 'ru';
+export type Locale = 'en' | 'fr' | 'ru';
 
 const STORAGE_KEY = 'selfinder_locale';
 const OVERRIDE_STORAGE_KEY = 'selfinder_locale_is_override';
 
-const SUPPORTED_LOCALES: Locale[] = ['en', 'ru'];
+const SUPPORTED_LOCALES: Locale[] = ['en', 'fr', 'ru'];
 
 // The device's own preferred language, mapped down to a locale we actually
 // support — anything we don't have a translation for falls back to English

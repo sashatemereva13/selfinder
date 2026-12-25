@@ -44,6 +44,8 @@ import { PhilosopherObject } from "../../src/components/shared/PhilosopherObject
 import { PHILOSOPHER_MAP, getLocalizedPhilosopher } from "../../src/content/philosophers";
 import { useGuideChatStore } from "../../src/store/guideChatStore";
 import { useAppAccentRgb, useAppAccentTextRgb, useAppAccentButtonRgb } from "../../src/utils/appAccent";
+import { TurnOn } from '../../src/components/onboarding/TurnOn';
+import { Invitation } from '../../src/components/onboarding/Invitation';
 import { AmbientGlow } from "../../src/components/shared/AmbientGlow";
 import {
   getAuraFigureMetrics,
@@ -667,9 +669,10 @@ export default function OnboardingScreen() {
   // Reduce Motion skips the greet beat and mounts the intro already
   // fast-forwarded: the full settled composition on gentle fades, no
   // choreography to sit through.
-  const [step, setStep] = useState<"greet" | "intro" | "choose" | "meet">(
-    reduceMotion ? "intro" : "greet",
-  );
+  // "door" first (2026-12-21): the lead, "turn on", the first message —
+  // see TurnOn.tsx. Then "invite", the way in (Invitation.tsx), then
+  // choosing a philosopher.
+  const [step, setStep] = useState<"door" | "invite" | "greet" | "intro" | "choose" | "meet">("door");
   // A tap anywhere during the intro jumps the whole timeline to its settled
   // state instead of being ignored — first-open attention is scarce, and an
   // unresponsive screen reads as slow rather than calm.
@@ -1251,7 +1254,14 @@ export default function OnboardingScreen() {
   // building each branch's tree into `content` instead of returning
   // directly, so a shared trailing sibling can be added once at the bottom.
   let content: React.ReactNode;
-  if (step === "greet" || step === "intro") {
+  if (step === "door") {
+    content = <TurnOn onDone={() => setStep("invite")} />;
+  } else if (step === "invite") {
+    // After the message, the way in (2026-12-21) — it replaces the old
+    // greet/intro beats ("what you feel is an experience"), which stay in
+    // this file unreached until the new flow settles.
+    content = <Invitation onEnter={() => setStep("choose")} />;
+  } else if (step === "greet" || step === "intro") {
     const revealed = step === "intro";
     // Each piece gets its own moment — "why?", then "what", then "you
     // feel?", then "how?", then the payoff, then the button — rather than
@@ -1829,7 +1839,8 @@ function makeStyles(colors: Colors) {
     fontFamily: fonts.medium,
     fontSize: fontSizes.xs,
     letterSpacing: letterSpacings.kicker,
-    textTransform: "uppercase",
+    // No uppercase transform: the wordmark is written SELFiNDER (small i,
+    // so the single "f" is memorable) and the transform would capitalise it.
     textAlign: "center",
   },
   // Crowns the head, full width — short enough to never need the risky

@@ -22,8 +22,9 @@ export function usePhilosopherStep() {
   const philosopher = usePhilosopherStore((s) => s.philosopher);
   const currentResult = useMeasureStore((s) => s.currentResult);
   const levelPageSeenFor = useEngagementStore((s) => s.levelPageSeenFor);
-  // Which of today's two practices have been walked from this reading —
-  // the step moves on through them in order (2026-10-18).
+  // Whether Use it has been walked from this reading — the step moves on
+  // to Measure again once it has (2026-11-29: Shift toward love left the
+  // chain; it lives in Explore).
   const sessions = useShiftStore((s) => s.sessions);
   const hydrateShifts = useShiftStore((s) => s.hydrate);
   useEffect(() => {
@@ -31,12 +32,11 @@ export function usePhilosopherStep() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const usedFor = !!currentResult && sessions.some((x) => x.readingAt === currentResult.savedAt && x.door === 'use');
-  const shiftedFor = !!currentResult && sessions.some((x) => x.readingAt === currentResult.savedAt && x.door === 'love');
   const recordTalkAboutIt = useEngagementStore((s) => s.recordTalkAboutIt);
   const addReading = useGuideChatStore((s) => s.addReading);
   const locale = useLocaleStore((s) => s.locale);
 
-  const state: SeamState = getSeamState(currentResult, { levelPageSeenFor, usedFor, shiftedFor });
+  const state: SeamState = getSeamState(currentResult, { levelPageSeenFor, usedFor });
   const line = philosopher ? getSeamLine(philosopher.id, state, locale, currentResult?.savedAt) : '';
   const philosopherName = philosopher?.nameInstrumental ?? philosopher?.name ?? '';
 

@@ -67,6 +67,9 @@ import {
 } from "../../../src/components/depths/AuraField";
 import { AURA_NEUTRAL_COLOR } from "../../../src/components/shared/AuraFigure";
 import { EnergyBody } from "../../../src/components/shared/EnergyBody";
+import { pauseHeartbeat, resumeHeartbeat } from "../../../src/utils/heartbeat";
+import { ENERGY_BODY_VIEWBOX, getPosePlacement } from "../../../src/content/energyBodyPoses";
+import { PosePreviewSwitch, usePreviewSlug } from "../../../src/dev/posePreview"; // TEMP VISUAL-REVIEW SCAFFOLD — DO NOT SHIP
 import { HomeScene } from "../../../src/components/depths/HomeScene";
 import { useAppAccentRgb, useAppAccentTextRgb } from "../../../src/utils/appAccent";
 import { formatRelativeDay } from "../../../src/utils/relativeTime";
@@ -91,6 +94,7 @@ import {
   type DepthsGeometry,
 } from "../../../src/components/depths/depthsGeometry";
 import { makeStyles } from "../../../src/components/depths/depthsStyles";
+import { useAuthStore } from "../../../src/store/authStore";
 
 // Same slow-decelerate easing as onboarding's own "gather, condense,
 // become" motion (see app/onboarding/index.tsx's SOFT_EASE) — reused here
@@ -192,6 +196,11 @@ export default function DepthsScreen() {
 function DepthsContent() {
   const { t } = useTranslation();
   const isFocused = useIsFocused();
+  // The heartbeat only beats while Today is on screen (2026-11-30).
+  useEffect(() => {
+    if (isFocused) resumeHeartbeat();
+    else pauseHeartbeat();
+  }, [isFocused]);
   const colors = useThemeColors();
   const levelTextColors = useLevelTextColors();
   const theme = useThemeStore((s) => s.theme);
@@ -200,6 +209,15 @@ function DepthsContent() {
   const insets = useSafeAreaInsets();
   const columnWidth = useWideColumnWidth();
   const currentResult = useMeasureStore((s) => s.currentResult);
+  const session = useAuthStore((s) => s.session);
+  // Re-reads when the record changes, so the "keep this reading" line goes
+  // away the moment the reading is kept.
+  const currentKept = useMeasureStore((s) => {
+    const c = s.currentResult;
+    if (!c || c.measureResultId) return true;
+    const ts = Date.parse(c.savedAt);
+    return s.readingLog.some((e) => e.ts === ts);
+  });
   const accentRgb = useAppAccentRgb();
   // Text-safe variant — this screen's sphere/point labels and the
   // pre-reading neutral point color are both real Text, not decoration
@@ -666,6 +684,19 @@ function DepthsContent() {
   const AURA_METRICS = geometry.auraMetrics;
   const SPIRAL_AURA_HALF_WIDTH = geometry.spiralAuraHalfWidth;
   const SPIRAL_AURA_HALF_HEIGHT = geometry.spiralAuraHalfHeight;
+  // The figure stands on the floor (2026-11-30), so a sitting or curled
+  // pose carries its light lower than the chest point. The spiral's
+  // bottom follows the light down — its destination moves by the light's
+  // offset, and its rise stretches so the point where it meets the
+  // scrolling menu (h = H_CUT) stays exactly where it was.
+  const previewSlug = usePreviewSlug(); // TEMP VISUAL-REVIEW SCAFFOLD — DO NOT SHIP
+  const figureSlug = lastLevel ? (previewSlug ?? ringLevelSlug ?? lastLevel.slug) : null;
+  const figureUnitPx =
+    Math.min(AURA_METRICS.width / ENERGY_BODY_VIEWBOX.width, AURA_METRICS.height / ENERGY_BODY_VIEWBOX.height) *
+    FIGURE_SCALE;
+  const lightOffsetPx = getPosePlacement(figureSlug).lightOffset * figureUnitPx;
+  const spiralChestY = CORE_GEOMETRY.chestY + lightOffsetPx;
+  const spiralRiseHeight = CORE_GEOMETRY.riseHeight + lightOffsetPx / H_CUT;
   // (The message star that sat in the aura's field moved to Explore on
   // 2026-10-09 — Today has one job: where you are, and the chain from it.)
   // Depends on `geometry` now too (not just `colors`) — several styles
@@ -690,6 +721,8 @@ function DepthsContent() {
       <Animated.View style={[StyleSheet.absoluteFill, placeArrivalStyle]} pointerEvents="none">
         <HomeScene lightRgb={levelRgb} />
       </Animated.View>
+      {/* TEMP VISUAL-REVIEW SCAFFOLD — DO NOT SHIP */}
+      <PosePreviewSwitch top={insets.top + 4} />
       {/* 2026-09-01 — replaces the old single root ScrollView with a
           fixed/scroll split (see the plan this implements: "the aura
           figure — 'the main event' — always on screen, never scrolled
@@ -864,8 +897,9 @@ function DepthsContent() {
                       auraHalfHeight={SPIRAL_AURA_HALF_HEIGHT}
                       auraFigureHeight={AURA_METRICS.height}
                       auraChestOffsetFromTop={AURA_METRICS.chestY}
-                      chestY={CORE_GEOMETRY.chestY}
-                      riseHeight={CORE_GEOMETRY.riseHeight}
+                      chestY={spiralChestY}
+                      riseHeight={spiralRiseHeight}
+                      wheelAnchor={{ chestY: CORE_GEOMETRY.chestY, riseHeight: CORE_GEOMETRY.riseHeight }}
                       wheelSize={CORE_GEOMETRY.wheelSize}
                       selectedWheelLevelSlug={wheelLevelSlug}
                       selectedWheelLevelName={wheelLevelName}
@@ -928,7 +962,7 @@ function DepthsContent() {
                       }
                       settledAura={
                         <AuraWithDots
-                          slug={ringLevelSlug ?? lastLevel.slug}
+                          slug={figureSlug}
                           drawKey={arrivalKey}
                           overlay
                           geometry={geometry}
@@ -1041,22 +1075,11 @@ function DepthsContent() {
                       {headlineMessage}
                     </Text>
                   )}
-                  {todaysShift && (
-                    <View style={styles.todaysShift}>
-                      {/* The two points only when the person moved — if they
-                          stayed, the headline already names where. */}
-                      {todaysShift.fromSlug !== todaysShift.toSlug && (
-                        <ShiftMark fromSlug={todaysShift.fromSlug} toSlug={todaysShift.toSlug} width={180} />
-                      )}
-                      <Text style={styles.todaysShiftLine}>
-                        {todaysShift.door === "love"
-                          ? t("depths.todayShifted")
-                          : t("depths.todayUsed", {
-                              level: getLocalizedLevelName(currentResult!.vibrationLevel, locale).toLowerCase(),
-                            })}
-                      </Text>
-                    </View>
-                  )}
+                  {/* What was walked from today's reading ("Today, you used
+                      …") moved down to sit with the next step, just above it
+                      in the bottom bar (2026-11-30): it's about what you
+                      did, so it belongs with what's next, and the words up
+                      here stay one block — the state, the reflection. */}
                   {/* A reading in a heavy state carries the quiet line to
                       help, whatever was said (crisis safety net,
                       2026-10-10) — today's reading only. */}
@@ -1064,6 +1087,23 @@ function DepthsContent() {
                     HEAVY_STATES.includes(currentResult.vibrationLevel.slug) &&
                     getRelativeTimeBucket(currentResult.savedAt) === "today" && (
                       <CrisisLine kind="heavy" style={{ marginTop: spacing[3] }} />
+                    )}
+                  {/* Signed out, today's reading isn't kept in the record
+                      yet — one quiet line says how (2026-11-29: keeping a
+                      reading needs an account). Creating the account keeps
+                      this one (authStore.register → keepCurrent). */}
+                  {currentResult &&
+                    !session &&
+                    !currentKept &&
+                    getRelativeTimeBucket(currentResult.savedAt) === "today" && (
+                      <Pressable
+                        onPress={() => router.push("/profile")}
+                        accessibilityRole="link"
+                        hitSlop={spacing[2]}
+                        style={{ marginTop: spacing[3] }}
+                      >
+                        <Text style={styles.keepReading}>{t("depths.keepReading")} →</Text>
+                      </Pressable>
                     )}
                   {/* The instruction lines that sat here — the path line and
                       "Tap a sphere to see what you said there" — were

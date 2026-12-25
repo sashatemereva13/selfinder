@@ -1,4 +1,5 @@
 import Groq from "groq-sdk";
+import { localizedSystemPrompt } from "../utils/replyLanguage.js";
 import { UNIVERSAL_RULES } from "../data/universalAIrules.js";
 import Crossing from "../models/Crossing.js";
 import Wish from "../models/Wish.js";
@@ -19,17 +20,12 @@ const CROSSING_MODEL = "openai/gpt-oss-120b";
 // test calls with this file's actual Crossing prompt shape.
 const CROSSING_REASONING_EFFORT = "low";
 
-// Same locale handling pattern as chatController.js (RUSSIAN_REPLY_INSTRUCTION)
+// Same locale handling as chatController.js (utils/replyLanguage.js)
 // — kept as its own narrow copy rather than importing chatController's
 // module-private helpers, same reasoning moderateWish.js already uses for
 // its own small Groq setup: this is a distinct feature with a distinct,
 // tightly-scoped prompt, not a general chat surface.
-const RUSSIAN_REPLY_INSTRUCTION =
-  "\n\nRespond in Russian. Write naturally as a fluent Russian speaker would — do not translate word-for-word from English; express the same voice and meaning in idiomatic Russian.";
 
-function localizedSystemPrompt(basePrompt, locale) {
-  return locale === "ru" ? basePrompt + RUSSIAN_REPLY_INSTRUCTION : basePrompt;
-}
 
 // The Crossing's ENTIRE safety model rests on this prompt never letting
 // the model assert a pattern, reason, or conclusion about the person —

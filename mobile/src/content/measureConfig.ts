@@ -171,6 +171,26 @@ export const VIBRATION_LEVELS: VibrationLevel[] = SHARED_VIBRATION_LEVELS;
 // already-saved reading's stored level name inconsistent with a
 // newly-translated one. getLocalizedLevelName resolves a display string
 // only, at the point of render.
+const LEVEL_NAMES_FR: Record<string, string> = {
+  shame: 'Honte',
+  guilt: 'Culpabilité',
+  apathy: 'Apathie',
+  grief: 'Chagrin',
+  fear: 'Peur',
+  desire: 'Désir',
+  anger: 'Colère',
+  pride: 'Fierté',
+  courage: 'Courage',
+  neutrality: 'Neutralité',
+  willingness: 'Bonne volonté',
+  acceptance: 'Acceptation',
+  reason: 'Raison',
+  love: 'Amour',
+  unconditionallove: 'Amour inconditionnel',
+  peace: 'Paix',
+  enlightenment: 'Illumination',
+};
+
 const LEVEL_NAMES_RU: Record<string, string> = {
   shame: 'Стыд',
   guilt: 'Вина',
@@ -192,7 +212,9 @@ const LEVEL_NAMES_RU: Record<string, string> = {
 };
 
 export function getLocalizedLevelName(level: VibrationLevel, locale: Locale): string {
-  return locale === 'ru' ? (LEVEL_NAMES_RU[level.slug] ?? level.name) : level.name;
+  if (locale === 'ru') return LEVEL_NAMES_RU[level.slug] ?? level.name;
+  if (locale === 'fr') return LEVEL_NAMES_FR[level.slug] ?? level.name;
+  return level.name;
 }
 
 // Position in the diamond grid: body=top, mind=right, heart=bottom, spirit=left

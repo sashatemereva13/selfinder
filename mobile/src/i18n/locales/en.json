@@ -5,7 +5,7 @@
     "notNow": "Not now"
   },
   "common": {
-    "wordmark": "Selfinder",
+    "wordmark": "SELFiNDER",
     "back": "← Back",
     "regulationLayer": "Regulation Layer",
     "stop": "Stop",
@@ -26,9 +26,9 @@
   },
   "you": {
     "profileIconLabel": "Profile and settings",
-    "groupSelfinder": "Selfinder",
+    "groupSelfinder": "SELFiNDER",
     "groupPreferences": "Preferences",
-    "howToUseLink": "How to use Selfinder →",
+    "howToUseLink": "How to use SELFiNDER →",
     "walkingWith": "Walking with",
     "changeWhoWalksBesideYou": "Change who walks beside you →",
     "chooseWhoWalksBesideYou": "Choose who walks beside you",
@@ -42,7 +42,8 @@
     "theme": "Appearance",
     "themeSystem": "System",
     "themeLight": "Light",
-    "themeDark": "Dark"
+    "themeDark": "Dark",
+    "languageFrench": "Français"
   },
   "account": {
     "kicker": "Account",
@@ -97,7 +98,7 @@
     "passwordChanged": "Password changed.",
     "failedToChangePassword": "Failed to change password.",
     "dataAndPrivacy": "Your data & privacy",
-    "exportCopy": "Export everything Selfinder holds about you as JSON — profile, consent records, saved readings and conversations.",
+    "exportCopy": "Export everything SELFiNDER holds about you as JSON — profile, consent records, saved readings and conversations.",
     "export": "Export",
     "exportPreparing": "Preparing…",
     "exportLoadingNote": "Gathering your data — this can take a moment.",
@@ -133,7 +134,8 @@
     "backToWholeReading": "Tap yourself to see the whole reading again",
     "askPhilosopher": "Ask {{name}}",
     "todayShifted": "Today, you shifted toward love.",
-    "todayUsed": "Today, you put {{level}} to use."
+    "todayUsed": "Today, you put {{level}} to use.",
+    "keepReading": "Create an account to keep this reading"
   },
   "cards": {
     "backLabel": "Draw again",
@@ -170,14 +172,14 @@
   },
   "sources": {
     "title": "Where this comes from",
-    "disclaimer": "Selfinder is a self-reflection practice, not medical advice, diagnosis, or treatment. The ideas here — including the map of seventeen states and the psychological concepts referenced on each level's page — are drawn from the named sources below. If you're struggling with your mental health, please talk to a doctor or a licensed mental health professional.",
+    "disclaimer": "SELFiNDER is a self-reflection practice, not medical advice, diagnosis, or treatment. The ideas here — including the map of seventeen states and the psychological concepts referenced on each level's page — are drawn from the named sources below. If you're struggling with your mental health, please talk to a doctor or a licensed mental health professional.",
     "sectionHeading": "Sources referenced in this app",
     "openLink": "Open source ↗",
-    "influencesHeading": "What shaped Selfinder's worldview",
-    "influencesIntro": "These aren't cited for any specific claim in the app the way the sources above are — they're the broader reading and thinking that shaped Selfinder's own tone and stance while it was being built. The five philosophers you walk with in the app (Socrates, Marcus Aurelius, Kierkegaard, Camus, Aristotle) belong here too, in spirit — they're not repeated below since they already have their own presence throughout the app."
+    "influencesHeading": "What shaped SELFiNDER's worldview",
+    "influencesIntro": "These aren't cited for any specific claim in the app the way the sources above are — they're the broader reading and thinking that shaped SELFiNDER's own tone and stance while it was being built. The five philosophers you walk with in the app (Socrates, Marcus Aurelius, Kierkegaard, Camus, Aristotle) belong here too, in spirit — they're not repeated below since they already have their own presence throughout the app."
   },
   "howToUse": {
-    "title": "How to use Selfinder",
+    "title": "How to use SELFiNDER",
     "intro": "A few ways of touching the app that aren't always obvious at a glance.",
     "saveHeading": "Keep any image",
     "saveBody": "Wherever you see a glowing image or figure — the aura on Depths, a Card, Feeling Lucky's message, the kaleidoscope on Your Arc — press and hold to save it to your own photo gallery.",
@@ -188,7 +190,7 @@
     "profileHeading": "Find settings and your account",
     "profileBody": "Language, theme, reminders, and your account now live behind the small figure icon in the top corner of Depths, Journeys, and Your Arc.",
     "mapHeading": "Find your way on the map",
-    "mapBody": "The bar at the bottom is a small map of Selfinder. Tap a place to go there, or tap “the map” to open all of it — every place you can go, and the one your philosopher suggests glowing."
+    "mapBody": "The bar at the bottom is a small map of SELFiNDER. Tap a place to go there, or tap “the map” to open all of it — every place you can go, and the one your philosopher suggests glowing."
   },
   "guide": {
     "chooseSomeone": "Choose who walks beside you in the You tab to begin.",
@@ -359,7 +361,7 @@
     "notificationsOff": "Notifications are off for {{appName}} — enable them in Settings to use this."
   },
   "tuneIn": {
-    "lockScreenArtist": "Selfinder — Tune In",
+    "lockScreenArtist": "SELFiNDER — Tune In",
     "play": "Play",
     "title": "Let a sound settle you",
     "introLine": "Two tones a few Hz apart, one per ear — your brain reads the gap as a single slow pulse. Needs stereo headphones.",
@@ -515,6 +517,59 @@
     "readAbout": "Read about {{name}} →",
     "howToExplore": "Drag around the ring to find a state. Tap its name to read about it."
   },
+  "turnOn": {
+    "lead": "turn on your deeper self",
+    "plain": "one message a day, from the part of you that already knows",
+    "button": "turn on",
+    "continue": "continue"
+  },
+  "sealed": {
+    "label": "a message for you",
+    "tap": "tap to open",
+    "yours": "only you can say what it means"
+  },
+  "deciding": {
+    "placeholder": "your own words",
+    "choosing": "what are you choosing between?",
+    "sense": "before you think about it: which way do you already lean?",
+    "alone": "if nobody would ever know what you chose, and nobody could be proud or disappointed, what changes?",
+    "want": "knowing that, what do you want?",
+    "next": "continue →",
+    "private": "nothing you write here is sent to us. it stays on this phone.",
+    "youSensed": "what you already sensed",
+    "youWant": "what you want",
+    "youWereChoosing": "you were choosing",
+    "youWanted": "what you wanted",
+    "onlyYou": "only you could have said that.",
+    "notKept": "this phone couldn’t keep your words. copy them if you want them later.",
+    "askBack": "ask me again in two weeks →",
+    "askBackOn": "in two weeks, you’ll be asked how it went.",
+    "askBackOff": "notifications are off, so we can’t ask you later. your words are still here.",
+    "notification": "two weeks ago, you were deciding something. what did you know back then?",
+    "noteQuestion": "what do you know now that you didn’t before?",
+    "noteWarning": "optional. this one line is sent to Selfinder without your name, and a person reads it. please leave out names and private details.",
+    "noteSend": "send this line →",
+    "noteSent": "thank you. it was sent.",
+    "noteFailed": "it didn’t send. you can try again.",
+    "deeper": "go further with a philosopher →",
+    "done": "done →",
+    "delete": "delete these words",
+    "whatDid": "what did you do?",
+    "whatKnew": "what did you know back then?",
+    "keep": "keep →",
+    "kept": "kept.",
+    "gone": "those words aren’t on this phone any more."
+  },
+  "invitation": {
+    "deciding": "deciding something? →",
+    "lead": "for a deeper dive",
+    "plain": "with a philosopher beside you",
+    "enter": "enter",
+    "tomorrow": "or come back tomorrow — another message will be waiting",
+    "daily": "one like this, each morning?",
+    "dailyOn": "a message will be waiting each morning, at 8",
+    "dailyOff": "turn off"
+  },
   "feelingLucky": {
     "talkAboutIt": "Talk to {{name}} about it →",
     "talkAboutItMessage": "This found me just now: \"{{message}}\" Can we talk about it?",
@@ -529,7 +584,7 @@
     "findHelpline": "Find a helpline near you",
     "findHelplineSublabel": "findahelpline.com — crisis lines in your country",
     "emergency": "In immediate danger? Call {{number}}",
-    "stay": "Stay in Selfinder",
+    "stay": "Stay in SELFiNDER",
     "continueToReading": "Continue to your reading",
     "lineHeavy": "If it ever feels like too much, there are people to talk to",
     "lineCrisis": "If you're in danger right now, people are there for you",
@@ -565,6 +620,8 @@
     "useActionHeavy": "Be with {{level}}"
   },
   "explore": {
+    "decidingLabel": "Deciding something?",
+    "decidingDescription": "Four questions, your own answers. No account needed",
     "title": "Explore",
     "breatheLabel": "Breathe",
     "breatheDescription": "A few minutes of slow breathing",
@@ -596,5 +653,20 @@
     "patternLabel": "A pattern",
     "shiftLabel": "Shift toward love",
     "shiftDescription": "Starts from today’s reading"
+  },
+  "factory": {
+    "title": "The factory",
+    "question": "What result do you want to see?",
+    "placeholder": "In a few words",
+    "send": "Put it in the box",
+    "sent": "Sent to the factory.",
+    "restIsUpToTheFactory": "The rest is up to the factory.",
+    "another": "Another wish",
+    "makeAWish": "Make a wish",
+    "keepSignedOut": "Sign in to keep your wishes",
+    "keepConsent": "Turn on “Save my readings to my account” to keep your wishes",
+    "inTheFactory": "In the factory",
+    "markCameTrue": "It came true",
+    "cameTrue": "Came true ✓"
   }
 }

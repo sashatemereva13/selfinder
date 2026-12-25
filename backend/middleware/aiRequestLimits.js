@@ -139,5 +139,5 @@ export function textWithin(value, maxLength) {
 }
 
 export function validLocale(locale) {
-  return locale === undefined || locale === "en" || locale === "ru";
+  return locale === undefined || locale === "en" || locale === "fr" || locale === "ru";
 }

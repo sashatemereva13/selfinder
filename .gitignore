@@ -46,6 +46,10 @@ mobile/*.aab
 mobile/*.apk
 mobile/*.apk.zip
 
+# Marketing work (presentations, reels) — kept on disk, never committed
+mobile/assets/presentation-*/
+mobile/assets/reel-*/
+
 # --------------------
 # IDE
 # --------------------

@@ -9,7 +9,17 @@ import User from "../models/User.js";
 // than via the shared requireConsent middleware (which assumes requireAuth
 // already ran and would throw on an anonymous request).
 export async function postFeedback(req, res) {
-  const { conversationId, philosopherId, rating, note } = req.body;
+  const { conversationId, philosopherId, rating, note, kind } = req.body;
+
+  // The optional line at the end of "Deciding something?" (mobile): never
+  // linked to an account, even if a token happens to be present.
+  if (kind === "decision") {
+    if (typeof note !== "string" || !note.trim() || note.length > 500) {
+      return res.status(400).json({ error: "note must be between 1 and 500 characters" });
+    }
+    const saved = await Feedback.create({ kind, note: note.trim(), submittedAt: new Date().toISOString() });
+    return res.json({ success: true, id: saved.id });
+  }
 
   if (!philosopherId || rating === undefined) {
     return res.status(400).json({ error: "philosopherId and rating are required" });

@@ -35,12 +35,12 @@ import { JourneyStage } from '../../types';
 // conversational text for now, the same way The Loop's PAST stage
 // gathers material for a Your-Arc integration that isn't wired up yet.
 export const WHOSE_VOICE_STAGES: JourneyStage[] = [
-  { id: 'statement', openingQuestion: 'What do you believe, or want? And is it a want, a should, a must, a need, or something you\'re "supposed to" do?' },
-  { id: 'consequence', openingQuestion: 'What do you imagine would happen if you didn\'t follow it — and what do you feel when you imagine that?' },
-  { id: 'origin', openingQuestion: 'When do you remember first encountering this idea, and who or what around you seemed to carry it?' },
-  { id: 'meaning', openingQuestion: 'What did it mean in that world, back then — and what does it mean to you now?' },
-  { id: 'remove', openingQuestion: 'Imagine nobody who knows you will ever find out what you chose, and nobody could be proud or disappointed — what remains?' },
-  { id: 'disagreement', openingQuestion: 'Who would you be disagreeing with if you let this belief go — and would it feel like leaving anything, or anyone, behind?' },
-  { id: 'integration', openingQuestion: 'Regardless of where it came from, do you endorse it today?' },
-  { id: 'my-voice', openingQuestion: 'In your own words, what do you believe?' },
+  { id: 'statement', openingQuestion: 'What do you believe, or want? And is it a want, a should, a must, a need, or something you\'re "supposed to" do?', openingQuestionTranslations: { fr: 'Que croyez-vous, ou que voulez-vous ? Et est-ce un désir, un « il faudrait », un « il faut », un besoin, ou quelque chose que vous êtes « censé » faire ?' } },
+  { id: 'consequence', openingQuestion: 'What do you imagine would happen if you didn\'t follow it — and what do you feel when you imagine that?', openingQuestionTranslations: { fr: 'Qu’imaginez-vous qu’il arriverait si vous ne le suiviez pas — et que ressentez-vous en l’imaginant ?' } },
+  { id: 'origin', openingQuestion: 'When do you remember first encountering this idea, and who or what around you seemed to carry it?', openingQuestionTranslations: { fr: 'Quand vous souvenez-vous d’avoir rencontré cette idée pour la première fois, et qui ou quoi autour de vous semblait la porter ?' } },
+  { id: 'meaning', openingQuestion: 'What did it mean in that world, back then — and what does it mean to you now?', openingQuestionTranslations: { fr: 'Que voulait-elle dire dans ce monde-là, à l’époque — et que veut-elle dire pour vous aujourd’hui ?' } },
+  { id: 'remove', openingQuestion: 'Imagine nobody who knows you will ever find out what you chose, and nobody could be proud or disappointed — what remains?', openingQuestionTranslations: { fr: 'Imaginez que personne qui vous connaît ne saura jamais ce que vous avez choisi, et que personne ne pourrait en être fier ou déçu — que reste-t-il ?' } },
+  { id: 'disagreement', openingQuestion: 'Who would you be disagreeing with if you let this belief go — and would it feel like leaving anything, or anyone, behind?', openingQuestionTranslations: { fr: 'Avec qui seriez-vous en désaccord si vous laissiez partir cette croyance — et auriez-vous l’impression de laisser quelque chose, ou quelqu’un, derrière vous ?' } },
+  { id: 'integration', openingQuestion: 'Regardless of where it came from, do you endorse it today?', openingQuestionTranslations: { fr: 'Peu importe d’où elle vient, y adhérez-vous aujourd’hui ?' } },
+  { id: 'my-voice', openingQuestion: 'In your own words, what do you believe?', openingQuestionTranslations: { fr: 'Avec vos propres mots, que croyez-vous ?' } },
 ];

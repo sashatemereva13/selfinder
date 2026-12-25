@@ -43,8 +43,8 @@ export default function CrisisSupportScreen() {
   const resources = crisisResources();
 
   useEffect(() => {
-    track('crisis_support_viewed', { from: from ?? 'other' });
-  }, [from]);
+    track('crisis_support_viewed');
+  }, []);
 
   const leave = () => {
     if (router.canGoBack()) router.back();

@@ -39,11 +39,11 @@ import { JourneyStage } from '../../types';
 // the person is trying to control, and it's what the ending's "You began
 // with" quote (JourneyReflection, control.tsx) reads from.
 export const CONTROL_STAGES: JourneyStage[] = [
-  { id: 'situation', openingQuestion: 'Think of a situation you wish would unfold differently. What’s happening?' },
-  { id: 'wish', openingQuestion: 'What do you wish happened instead?' },
-  { id: 'observable', openingQuestion: 'What would tell you that was happening?' },
-  { id: 'represents', openingQuestion: 'If that happened, what would it give you?' },
-  { id: 'separate', openingQuestion: 'Leave their choice out of it for a moment — if it stayed exactly as it is, what would still be yours to change?' },
-  { id: 'agency', openingQuestion: 'Place what you’ve said into where it actually belongs.', primitive: 'agency-sort' },
-  { id: 'recognition', openingQuestion: 'What do you see differently now?' },
+  { id: 'situation', openingQuestion: 'Think of a situation you wish would unfold differently. What’s happening?', openingQuestionTranslations: { fr: 'Pensez à une situation que vous aimeriez voir se dérouler autrement. Que se passe-t-il ?' } },
+  { id: 'wish', openingQuestion: 'What do you wish happened instead?', openingQuestionTranslations: { fr: 'Qu’auriez-vous souhaité qu’il se passe à la place ?' } },
+  { id: 'observable', openingQuestion: 'What would tell you that was happening?', openingQuestionTranslations: { fr: 'À quoi verriez-vous que c’est en train d’arriver ?' } },
+  { id: 'represents', openingQuestion: 'If that happened, what would it give you?', openingQuestionTranslations: { fr: 'Si cela arrivait, qu’est-ce que cela vous apporterait ?' } },
+  { id: 'separate', openingQuestion: 'Leave their choice out of it for a moment — if it stayed exactly as it is, what would still be yours to change?', openingQuestionTranslations: { fr: 'Laissez son choix de côté un instant — si cela restait exactement tel quel, qu’est-ce qui serait encore à vous de changer ?' } },
+  { id: 'agency', openingQuestion: 'Place what you’ve said into where it actually belongs.', openingQuestionTranslations: { fr: 'Rangez ce que vous avez dit là où il a vraiment sa place.' }, primitive: 'agency-sort' },
+  { id: 'recognition', openingQuestion: 'What do you see differently now?', openingQuestionTranslations: { fr: 'Que voyez-vous autrement, maintenant ?' } },
 ];

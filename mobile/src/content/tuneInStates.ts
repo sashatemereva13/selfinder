@@ -49,7 +49,7 @@ export interface TuneInState {
   // { state: ... })) and as this array's own React key, so a Russian
   // build's analytics aren't split into a separate set of state names from
   // English's. Use getLocalizedTuneInState() to get the display version.
-  translations?: { ru: { name: string; intent: string } };
+  translations?: Partial<Record<'ru' | 'fr', { name: string; intent: string }>>;
 }
 
 export const TUNE_IN_STATES: TuneInState[] = [
@@ -66,6 +66,10 @@ export const TUNE_IN_STATES: TuneInState[] = [
         name: 'Спокойствие',
         intent: 'Расслабленная, бодрая неподвижность — хорошо подходит, чтобы успокоиться до или после стрессового момента.',
       },
+      fr: {
+        name: 'Calme',
+        intent: 'Une immobilité détendue et alerte — idéale pour se poser avant ou après un moment stressant.',
+      },
     },
   },
   {
@@ -80,6 +84,10 @@ export const TUNE_IN_STATES: TuneInState[] = [
       ru: {
         name: 'Глубокий отдых',
         intent: 'Неподвижность на глубине медитации. Лучше всего с закрытыми глазами, не во время дел.',
+      },
+      fr: {
+        name: 'Repos profond',
+        intent: 'Une immobilité de méditation profonde. Idéal les yeux fermés, pas en pleine activité.',
       },
     },
   },
@@ -96,11 +104,15 @@ export const TUNE_IN_STATES: TuneInState[] = [
         name: 'Сон',
         intent: 'Самый медленный диапазон, связанный с глубоким сном. Лягте и дайте этому идти своим чередом.',
       },
+      fr: {
+        name: 'Sommeil',
+        intent: 'La bande la plus lente, associée au sommeil profond. Allongez-vous et laissez faire.',
+      },
     },
   },
 ];
 
 export function getLocalizedTuneInState(state: TuneInState, locale: Locale) {
-  const translation = locale === 'ru' ? state.translations?.ru : undefined;
+  const translation = locale !== 'en' ? state.translations?.[locale] : undefined;
   return translation ? { ...state, ...translation } : state;
 }

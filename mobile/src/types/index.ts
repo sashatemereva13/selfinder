@@ -55,12 +55,12 @@ export interface PhilosopherVoice {
 export interface Philosopher extends PhilosopherVoice {
   id: string;
   systemPrompt: string;
-  // Russian versions of every hand-authored voice field, keyed by locale
-  // code — currently only 'ru' exists since English is the base object
+  // Russian and French versions of every hand-authored voice field, keyed
+  // by locale code — English is the base object
   // itself. Resolved via getLocalizedPhilosopher(), not read directly by
   // consuming components (that would mean every one of the ~12 call sites
   // re-implementing the same locale-check).
-  translations?: Partial<Record<'ru', PhilosopherVoice>>;
+  translations?: Partial<Record<'ru' | 'fr', PhilosopherVoice>>;
 }
 
 export interface VibrationLevel {
@@ -193,6 +193,9 @@ export interface JourneyPurchase {
 export interface JourneyStage {
   id: string;
   openingQuestion: string;
+  // The opening question in other languages (2026-12-01 — French). Falls
+  // back to the English `openingQuestion` where missing.
+  openingQuestionTranslations?: Partial<Record<'fr' | 'ru', string>>;
   // Only present on a stage with a non-text answer UI (e.g. Control's
   // agency stage, the agency/influence/authorship sort) — extend as
   // future Journeys need new primitives.

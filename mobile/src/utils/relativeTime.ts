@@ -1,3 +1,4 @@
+import { DATE_LOCALE_TAG } from './localeTags';
 // Shared by Depths (the exact caption next to the kicker) and the Guide
 // nudges (which need a coarser bucket to pick philosopher copy by) — one
 // definition of "how long ago" so the two screens never drift into
@@ -13,7 +14,7 @@ import { Locale } from '../store/localeStore';
 // call site (JourneysPage) that needs Russian date formatting.
 export function formatDate(input: number | string, locale?: Locale): string {
   const date = typeof input === 'number' ? new Date(input) : new Date(input);
-  return date.toLocaleDateString(locale === 'ru' ? 'ru-RU' : undefined, {
+  return date.toLocaleDateString(locale && locale !== 'en' ? DATE_LOCALE_TAG[locale] : undefined, {
     month: 'short',
     day: 'numeric',
     year: 'numeric',

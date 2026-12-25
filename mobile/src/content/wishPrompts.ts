@@ -24,7 +24,9 @@ export type WishPromptDomain = 'work' | 'love' | 'family' | 'body' | 'money' | '
 export interface WishPromptEntry {
   id: string;
   domain: WishPromptDomain;
-  text: { en: string; ru: string };
+  // French is optional: the prompt bank is only in the unlinked wish
+  // composer (2026-11-29), so French users would see English if it returns.
+  text: { en: string; ru: string; fr?: string };
 }
 
 export const WISH_PROMPTS: WishPromptEntry[] = [

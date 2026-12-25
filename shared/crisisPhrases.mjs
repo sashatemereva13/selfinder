@@ -37,6 +37,25 @@ export const CRISIS_PHRASES = Object.freeze([
   'самоубий',
   'причинить себе вред',
   'лучше бы меня не было',
+  // French (2026-12-01). Phrases only — never "me tuer" alone ("ça va me
+  // tuer", "this'll kill me", is everyday French).
+  'me suicider',
+  'suicidaire',
+  'je vais me tuer',
+  'envie de me tuer',
+  'veux me tuer',
+  'mettre fin à mes jours',
+  'mettre fin a mes jours',
+  'mettre fin à ma vie',
+  'mettre fin a ma vie',
+  'en finir avec la vie',
+  'envie de mourir',
+  'veux mourir',
+  'plus envie de vivre',
+  'pas envie de vivre',
+  'aucune raison de vivre',
+  'mieux sans moi',
+  'me faire du mal',
 ]);
 
 export function mentionsCrisis(...texts) {

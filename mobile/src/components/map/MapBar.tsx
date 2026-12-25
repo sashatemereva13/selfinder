@@ -19,13 +19,20 @@ import type { Colors } from '../../theme/colors';
 import { fonts } from '../../theme/typography';
 import { spacing } from '../../theme/spacing';
 import { usePhilosopherStep } from '../../utils/usePhilosopherStep';
+import { useMeasureStore } from '../../store/measureStore';
+import { useShiftStore } from '../../store/shiftStore';
+import { useLocaleStore } from '../../store/localeStore';
+import { getLocalizedLevelName } from '../../content/measureConfig';
 import { useAppAccentRgb } from '../../utils/appAccent';
 import { track } from '../../utils/analytics';
 import { DepthsTabIcon, PracticeTabIcon, YourArcTabIcon } from '../shared/TabIcons';
 
 const SOFT_EASE = Easing.bezier(0.16, 1, 0.3, 1);
 const RING_R = 18;
-const STATION_W = 72;
+// Wide enough for the longest label in every language ("Votre chemin",
+// "Aujourd’hui" in French) on one line — 72 wrapped them. Stations sit
+// ≥120pt apart even on the narrowest phone, so 100 never overlaps.
+const STATION_W = 100;
 
 // The bottom menu (2026-10-09 — RULES.md, "Three places, one chain"):
 // Today · Explore · Your Arc, each in its own faint dashed ring, joined by
@@ -66,6 +73,20 @@ export function MapBar({ state, navigation, insets }: MapBarProps) {
   const handleLabel = step.state === 'firstMeasure' ? t('map.handleFirst') : step.actionLabel;
   const [width, setWidth] = useState(0);
   const pathname = usePathname();
+  // What was walked from today's reading — a plain sentence that sits just
+  // above the next step on Today (moved here from under Today's headline,
+  // 2026-11-30: it's about what you did, so it belongs with what's next).
+  const currentResult = useMeasureStore((s) => s.currentResult);
+  const sessions = useShiftStore((s) => s.sessions);
+  const locale = useLocaleStore((s) => s.locale);
+  const walked = currentResult
+    ? [...sessions].reverse().find((x) => x.readingAt === currentResult.savedAt)
+    : undefined;
+  const walkedLine = walked
+    ? walked.door === 'love'
+      ? t('depths.todayShifted')
+      : t('depths.todayUsed', { level: getLocalizedLevelName(currentResult!.vibrationLevel, locale).toLowerCase() })
+    : null;
 
   const stations = state.routes
     .filter((r) => stationForRoute(r.name))
@@ -106,6 +127,11 @@ export function MapBar({ state, navigation, insets }: MapBarProps) {
       {/* The philosopher's one step, done on tap. At rest it has nothing
           to do, so it's just words. */}
       <View style={styles.handle}>
+        {walkedLine && stationForRoute(focusedName ?? '') === 'today' && (
+          <Text style={styles.walkedText} numberOfLines={2}>
+            {walkedLine}
+          </Text>
+        )}
         <Pressable
           disabled={!step.hasAction}
           onPress={() => {
@@ -117,7 +143,7 @@ export function MapBar({ state, navigation, insets }: MapBarProps) {
           hitSlop={{ top: 8, bottom: 8, left: 12, right: 12 }}
         >
           {step.hasAction ? (
-            <Text style={[styles.handleText, { color: `rgb(${accentRgb})` }]} numberOfLines={1}>
+            <Text style={[styles.handleText, { color: `rgb(${accentRgb})` }]} numberOfLines={2}>
               {handleLabel} →
             </Text>
           ) : (
@@ -176,7 +202,9 @@ export function MapBar({ state, navigation, insets }: MapBarProps) {
                   )}
                   <Icon color={color} />
                 </View>
-                <Text style={[styles.stationLabel, { color }]}>{label}</Text>
+                <Text style={[styles.stationLabel, { color }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85}>
+                  {label}
+                </Text>
                 <View style={[styles.hereDot, { backgroundColor: isFocused ? `rgb(${accentRgb})` : 'transparent' }]} />
               </Pressable>
             );
@@ -238,6 +266,17 @@ function makeStyles(colors: Colors) {
       fontFamily: fonts.medium,
       fontSize: 11,
       letterSpacing: 0.3,
+      // French and Russian step names can run past one line ("Mettre
+      // l’état « amour inconditionnel » au travail") — two centred lines
+      // instead of a cut-off "…".
+      textAlign: 'center',
+    },
+    walkedText: {
+      color: colors.text.muted,
+      fontFamily: fonts.medium,
+      fontSize: 11,
+      textAlign: 'center',
+      marginBottom: 2,
     },
     restText: {
       color: colors.text.muted,

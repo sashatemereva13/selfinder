@@ -60,15 +60,35 @@ don't know which state they're in.
 > They already know what to do. They just can't reach that knowing from
 > where they are right now.
 
-## When they need Selfinder
+## When they need Selfinder (rewritten 2026-12-19)
 
-Random moments, any time of day. Their head gets loud with overthinking; they
-don't know how they feel, or what they should be doing next. Several times
-a day in a hard stretch, a few times a week in an easier one.
+This section used to say: random moments, several times a day in a hard
+stretch — the angry or loud-headed moment itself. That was the wish, not
+what happens. When Jess is angry, they don't reach for a reflection app;
+their attention is on whatever they're angry at, and nothing on their
+phone is going to talk them out of it. So Selfinder meets Jess at the two
+moments that really come:
+
+**Every day.** Morning, on the bus, when a notification lands — the
+moment their thumb opens Selfinder out of habit, in whatever state they
+happen to be. A message is waiting: short, strange, often impossible to
+make sense of with logic. Jess reads it and something in them answers
+before their head can. Ten seconds; most days that's the whole visit,
+and it's enough. Over time, this habit is what's there when the hard
+moments come — not because they opened the app *for* anger, but because
+opening it is already what their hand does.
+
+**When they feel lost.** Not a moment, a season — weeks or months when
+they can't tell which way to push: a plan stalls, a relationship ends,
+the ambition is there but the direction isn't. That's when Jess actually
+goes looking: they want to explore, to ask the bigger questions, to find
+out where they are and what it's asking of them. Then they stay longer —
+with their philosopher, in a Journey, on their own map, in their Arc.
 
 Because they use the practice to see clearly and act, not only to recover,
-they keep coming back when life is going *well* — that's when their ambitions
-are moving fastest. (Most journaling apps lose people exactly then.)
+they keep coming back when life is going *well* — the daily message is
+just as much theirs on a good day. (Most journaling apps lose people
+exactly then.)
 
 ## What they've tried, and why it didn't hold
 
@@ -84,15 +104,28 @@ are moving fastest. (Most journaling apps lose people exactly then.)
 
 ## How they actually get clear
 
-Words first, then clarity. When their head is full they need to pour out
-what's been bottled, and only then do they start to see. Then they can tell
-where they are, and choose what to do with it.
+Two ways, and Jess needs both.
+
+**A sentence that doesn't make sense.** Logic is the loud head; a line
+it can't decode slips past it. Jess reads a cryptic message and the
+meaning comes from somewhere underneath — intuitive, theirs, sometimes
+surprising. That's the daily way, and it asks nothing of them.
+
+**Words first, then clarity.** In a lost season, when their head is
+full, they need to pour out what's been bottled, and only then do they
+start to see. Then they can tell where they are, and choose what to do
+with it.
 
 ## The job
 
-> When my head gets loud and I can't tell what I feel, let me pour it out,
-> see where I am, and get to where I can see clearly — with nobody to
-> perform for — so I can act on what I already know.
+Two jobs, one for each moment:
+
+> **Every day:** give me one line that my thinking can't explain, so the
+> part of me under the thinking gets a word in.
+
+> **When I feel lost:** let me pour it out, see where I am, and ask the
+> bigger questions — with nobody to perform for — until I can see clearly
+> enough to act on what I already know.
 
 ## How Selfinder should feel to them
 
@@ -104,6 +137,16 @@ day: it has to be just as true on a bus at 10:00 as on the sofa at 23:00.
 
 ## What this means for the product
 
+- **The message comes first (2026-12-19).** The daily message is what
+  Jess opens Selfinder for, so it's the first thing they see and it asks
+  nothing of them. Everything deeper is one quiet line away ("Feeling
+  lost?"), never pushed (`RULES.md`, "The message comes first" and "Two
+  moments, two engines").
+- **Built for the lost season, not the angry minute.** The deep layer —
+  philosophers, Journeys, the 17 states, Your Arc — is designed for
+  someone who has come looking, with time and curiosity. The states are
+  for understanding where you are, not an emergency tool for a moment
+  nobody opens an app in.
 - **A mirror, never advice.** Jess's own sentence — the answers are already
   inside, other people are only a mirror — is the same as Selfinder's
   deepest rule (`RULES.md`, "The answers are already inside the person").
@@ -115,13 +158,17 @@ day: it has to be just as true on a bus at 10:00 as on the sofa at 23:00.
 - **Release, then clarity.** Spill (and Guide) aren't extras for Jess —
   they're how Jess clears enough to see. Spill's no-one-watching design is
   exactly their guard.
-- **Two equal doors.** Jess knows love is where they see clearly, and also knows anger has power they can use. "Use it / Shift toward love"
-  (`docs/shift-concept.md`) is Jess, word for word. Jess ranks love first for
-  themselves — and that's their choice to make, which is why the app never makes
-  it for anyone.
+- **Every state is asking for something.** Jess knows love is where they
+  see clearly, and also knows anger has power they can use — "Use it" is
+  Jess, word for word. Jess ranks love first for themselves, and that's
+  their choice to make, which is why the app never makes it for anyone
+  (since 2026-11-29 the state walk ends on what the state is asking for;
+  Shift toward love stays in Explore for whoever wants it).
 - **Being known over time.** Jess's close circle helps because they know
   Jess's history. The in-app equivalent is Your Arc: the record of where they've
   been is what lets the app feel like it knows Jess without ever claiming
   anything about them.
-- **Anytime, anywhere.** The path from loud head to one clear next step has
-  to work in a couple of minutes, mid-day, without needing a free evening.
+- **Anytime, anywhere.** The daily message has to work in ten seconds,
+  on a bus. The deep layer can ask for more — someone in a lost season
+  makes time — but its first step still has to work in a couple of
+  minutes, without needing a free evening.

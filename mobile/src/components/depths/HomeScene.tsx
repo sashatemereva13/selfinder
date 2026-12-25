@@ -1,8 +1,9 @@
-import { useMemo } from 'react';
+import { memo, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Svg, { Path, G } from 'react-native-svg';
+import Svg, { Path, G, Defs, Mask, Rect, Ellipse, RadialGradient, Stop } from 'react-native-svg';
 import { useThemeColors } from '../../theme/useThemeColors';
 import { GROUND_RX_RATIO, GROUND_RY_RATIO } from './AuraField';
+import { usePlaceId } from '../../dev/posePreview';
 import { usePhilosopherStore } from '../../store/philosopherStore';
 import { makeRng } from '../../utils/auraDots';
 
@@ -22,11 +23,28 @@ import { makeRng } from '../../utils/auraDots';
 // screen edge, a floor line broken behind the figure's legs — nothing
 // where the headline, the reflection, the spiral's labels or the ring sit.
 //
+// Every place fills the screen to its top edge (2026-11-30 — it used to
+// sit in the lower half, under an empty band): columns, scroll cases and
+// the citadel's wall rise to the top, Kierkegaard's doors carry wall
+// panels up to a cornice, and a distant mountain rises behind Sisyphus.
+// Two soft clearings keep the place off what you read and who you are:
+// one behind the headline and reflection, one around the figure.
+//
 // The state isn't shown here yet — the plan is for each state to become
 // the weather and light in the philosopher's place, never a different one.
 
 const W = 390;
-const PLACE_OPACITY = 0.7;
+const PLACE_OPACITY = 0.62;
+// Where the figure is, in this design space (2026-11-30): the place's lines
+// fade out as they approach it, so a door frame, a column or a floor ring
+// never crosses the body at full strength. Covers a standing figure from
+// head to feet and a sitting one with its seat.
+const FIGURE_CLEARING = { cx: 200, cy: 668, rx: 96, ry: 142 };
+// Behind the headline, the philosopher's name and the reflection, top-left:
+// the place fades there so its lines never cross the words.
+const TEXT_CLEARING = { cx: 160, cy: 128, rx: 190, ry: 92 };
+// The top of every place — the ceiling line, cornice or parapet.
+const TOP_Y = 30;
 const H = 844;
 // Each philosopher's place. Marcus Aurelius' is his inner citadel; Socrates', a
 // portico in the Athenian Agora; Aristotle's, his library at the Lyceum;
@@ -83,7 +101,9 @@ const FLOOR_FLATTEN = GROUND_RY_RATIO / GROUND_RX_RATIO;
 // rings, with the same flattening, so it curves toward you at the sides;
 // its top rim sits above eye level, so it curves the other way and rises
 // toward the sides. The wall looks taller where it's nearer.
-const WALL = { rx: 330, height: 230 };
+// Its height reaches the top of the screen at the back (2026-11-30 — was
+// 230, a low wall under an empty sky).
+const WALL = { rx: 330, height: 690.8 - (TOP_Y + 14) };
 const EYE_Y = 604; // eye level: the figure's chest
 // The gap in the wall's foot, behind the figure's legs.
 const LEGS = { l: 182, r: 218 };
@@ -110,8 +130,8 @@ function wallTopY(x: number) {
 // its swallowtail along one parallel to the wall's foot, so the outer side,
 // nearer to you, is taller than the inner one and the banner turns toward
 // the room; the sides stay vertical; the cone tilts with the cloth.
-const BANNER_TOP = 0.905; // as fractions of the wall's height at x
-const BANNER_BOTTOM = 0.11;
+const BANNER_TOP = 0.9; // as fractions of the wall's height at x
+const BANNER_BOTTOM = 0.04;
 
 function wallLevel(x: number, frac: number) {
   return wallFootY(x) - frac * (wallFootY(x) - wallTopY(x));
@@ -125,12 +145,12 @@ function banner(x0: number, x1: number) {
   const notch = bottom(mid) - w * 0.45;
   const cloth = `M${x0},${f(top(x0))} L${x0},${f(bottom(x0))} L${f(mid)},${f(notch)} L${x1},${f(bottom(x1))} L${x1},${f(top(x1))} Z`;
   const rod = `M${x0 - 4},${f(top(x0 - 4))} L${f(mid)},${f(top(mid))} L${x1 + 4},${f(top(x1 + 4))}`;
-  const apex = { x: mid, y: wallLevel(mid, 0.84) };
+  const apex = { x: mid, y: wallLevel(mid, 0.86) };
   const half = w * 0.3;
   const cone: string[] = [];
   for (let i = 0; i < 9; i++) {
     const bx = mid - half + (i / 8) * half * 2;
-    cone.push(`M${f(apex.x)},${f(apex.y)} L${f(bx)},${f(wallLevel(bx, 0.62))}`);
+    cone.push(`M${f(apex.x)},${f(apex.y)} L${f(bx)},${f(wallLevel(bx, 0.79))}`);
   }
   return { rod, cloth, emblem: cone.join(' ') };
 }
@@ -230,8 +250,8 @@ const COLUMNS = [
   { l: 12, r: 46 },
   { l: W - 46, r: W - 12 },
 ];
-const ENTABLATURE = { cornice: 440, dentilTop: 448, dentilBottom: 455, architrave: 466 };
-const CAPITAL_Y = 480; // the abacus, where the capital meets the architrave
+const ENTABLATURE = { cornice: TOP_Y, dentilTop: TOP_Y + 8, dentilBottom: TOP_Y + 15, architrave: TOP_Y + 26 };
+const CAPITAL_Y = TOP_Y + 40; // the abacus, where the capital meets the architrave
 const BASE_Y = 712; // the step the columns stand on
 
 // An Ionic volute: a spiral coiling inward, `dir` 1 to curl clockwise.
@@ -313,11 +333,11 @@ const CASES = [
   { l: 8, r: 56 },
   { l: W - 56, r: W - 8 },
 ];
-const SHELF_TOP = 452;
+const SHELF_TOP = TOP_Y + 12;
 const SHELF_STEP = 44;
 const FLOOR_Y = 712;
 // The right case's compartment that holds the sphere (counted from the top).
-const SPHERE_SHELF = 2;
+const SPHERE_SHELF = Math.round((540 - SHELF_TOP) / SHELF_STEP);
 
 function circlePath(cx: number, cy: number, r: number) {
   return `M${f(cx - r)},${f(cy)} a${r},${r} 0 1,0 ${2 * r},0 a${r},${r} 0 1,0 ${-2 * r},0`;
@@ -338,14 +358,14 @@ function ellipsePath(cx: number, cy: number, rx: number, ry: number, deg: number
 
 function buildLibrary() {
   const rng = makeRng('aristotle-library');
-  const beam = `M-10,436 L${W + 10},436 M-10,444 L${W + 10},444`;
+  const beam = `M-10,${TOP_Y - 4} L${W + 10},${TOP_Y - 4} M-10,${TOP_Y + 4} L${W + 10},${TOP_Y + 4}`;
   const frames: string[] = [];
   const scrolls: string[] = [];
   const cores: string[] = [];
   let sphere = '';
   CASES.forEach(({ l, r }, c) => {
     const mid = (l + r) / 2;
-    frames.push(`M${l},444 L${l},${FLOOR_Y} M${r},444 L${r},${FLOOR_Y}`);
+    frames.push(`M${l},${TOP_Y + 4} L${l},${FLOOR_Y} M${r},${TOP_Y + 4} L${r},${FLOOR_Y}`);
     for (let y = SHELF_TOP, k = 0; y < FLOOR_Y; y += SHELF_STEP, k++) {
       const bottom = Math.min(y + SHELF_STEP, FLOOR_Y);
       frames.push(`M${l},${bottom} L${r},${bottom}`);
@@ -401,7 +421,9 @@ function buildLibrary() {
 
 // The hillside: a straight, gentle incline under the text, starting clear
 // of "Mind" and passing above "Heart", rising off the right edge.
-const HILL_FROM = { x: 186, y: 508 };
+// Starts right of the figure's head (2026-11-30 — from x 186 it crossed
+// the figure's neck), on the same incline as before.
+const HILL_FROM = { x: 236, y: 492 };
 const HILL_TO = { x: W + 10, y: 440 };
 const GROUND_Y = 712;
 
@@ -416,12 +438,10 @@ function buildSlope() {
   const hill = `M${HILL_FROM.x},${HILL_FROM.y} L${HILL_TO.x},${HILL_TO.y}`;
   // A few faint strokes under the hillside, for its rock.
   const hatch: string[] = [];
-  for (let x = 204; x < W; x += 22 + rng() * 10) {
+  for (let x = 252; x < W; x += 22 + rng() * 10) {
     const p = hillAt(x);
     hatch.push(`M${f(p.x)},${f(p.y + 4)} L${f(p.x + 6)},${f(p.y + 11)}`);
   }
-  // Distant rounded hills on the left, low and faint, below "Spirit".
-  const ridge = 'M-10,664 C4,640 16,620 30,622 C42,624 46,604 58,602 C74,600 84,640 98,676 C104,692 108,704 114,712';
 
   // Along the hillside: `dir` points uphill, `up` away from the ground.
   const dl = Math.hypot(HILL_TO.x - HILL_FROM.x, HILL_TO.y - HILL_FROM.y);
@@ -463,7 +483,76 @@ function buildSlope() {
     `M${f(shoulders.x)},${f(shoulders.y - 1)} L${f(hands.x + up.x * 3)},${f(hands.y + up.y * 3)}`,
     circlePath(head.x, head.y, 3.2),
   ].join(' ');
-  return { ground, hill, hatch: hatch.join(' '), ridge, boulder, sisyphus };
+  // Sisyphus' mountain, filling the screen (2026-11-30 — the place was the
+  // most minimal of the five): a rock face rising up the left edge, the
+  // mountain's flank up the right, both to the top like the others'
+  // columns and cases; a far ridge across the top; a large faint sun —
+  // Camus' "invincible summer"; loose stones and scree at their feet. The
+  // gentle slope Sisyphus climbs stays the foothill between them, clear of
+  // the spheres' labels.
+  const jag = (pts: [number, number][]) => `M${pts.map(([x, y]) => `${x},${y}`).join(' L')}`;
+  const cliffEdge: [number, number][] = [
+    [56, GROUND_Y], [50, 652], [60, 604], [46, 546], [54, 478], [40, 410], [50, 340], [36, 262], [46, 190], [32, 120], [42, 52], [30, -10],
+  ];
+  const flankEdge: [number, number][] = [
+    [W + 10, 432], [368, 404], [376, 346], [360, 286], [372, 216], [356, 154], [366, 92], [350, 40], [358, -10],
+  ];
+  const edgeX = (edge: [number, number][], y: number) => {
+    for (let k = 1; k < edge.length; k++) {
+      const [x0, y0] = edge[k - 1];
+      const [x1, y1] = edge[k];
+      if ((y <= y0 && y >= y1) || (y >= y0 && y <= y1)) return x0 + ((x1 - x0) * (y - y0)) / (y1 - y0 || 1);
+    }
+    return edge[edge.length - 1][0];
+  };
+  const cliff = jag(cliffEdge);
+  const flank = jag(flankEdge);
+  // The rock's strata: short, slightly tilted strokes inside each face.
+  const strata: string[] = [];
+  for (let y = 70; y < GROUND_Y - 20; y += 34 + rng() * 14) {
+    const e = edgeX(cliffEdge, y);
+    strata.push(`M${f(2 + rng() * 6)},${f(y)} L${f(e - 8)},${f(y + 4 + rng() * 4)}`);
+  }
+  for (let y = 60; y < 420; y += 32 + rng() * 14) {
+    const e = edgeX(flankEdge, y);
+    strata.push(`M${f(e + 8)},${f(y + 3 + rng() * 4)} L${f(W - 2 - rng() * 6)},${f(y)}`);
+  }
+  // The far ridge across the top, between the two faces.
+  const farRidge = `M40,46 C80,62 132,96 176,90 C204,86 220,64 240,54 C262,44 290,66 316,60 C330,56 342,48 352,42`;
+  // The sun: a faint disc and its fine rays, high in the open sky.
+  const sunC = { x: 300, y: 404 };
+  const sunR = 22;
+  const sunRays: string[] = [];
+  for (let k = 0; k < 16; k++) {
+    const a = (k / 16) * Math.PI * 2;
+    sunRays.push(
+      `M${f(sunC.x + (sunR + 6) * Math.cos(a))},${f(sunC.y + (sunR + 6) * Math.sin(a))} L${f(sunC.x + (sunR + (k % 2 ? 11 : 16)) * Math.cos(a))},${f(sunC.y + (sunR + (k % 2 ? 11 : 16)) * Math.sin(a))}`,
+    );
+  }
+  const sun = `${circlePath(sunC.x, sunC.y, sunR)} ${sunRays.join(' ')}`;
+  // Loose stones at the feet of both faces, and scree strokes.
+  const stone = (cx: number, cy: number, r: number) => {
+    const pts: Pt[] = [];
+    for (let k = 0; k < 6; k++) {
+      const a = (k / 6) * Math.PI * 2 + rng() * 0.4;
+      const rr = r * (0.75 + rng() * 0.35);
+      pts.push({ x: cx + rr * Math.cos(a), y: cy + rr * Math.sin(a) * 0.6 });
+    }
+    return `${line(pts)} Z`;
+  };
+  const stones = [stone(20, 752, 9), stone(64, 794, 6), stone(36, 820, 4), stone(356, 744, 8), stone(382, 792, 11), stone(338, 820, 5)].join(' ');
+  const scree: string[] = [];
+  for (let k = 0; k < 7; k++) {
+    const x = 8 + rng() * 60;
+    const y = GROUND_Y + 6 + rng() * 26;
+    scree.push(`M${f(x)},${f(y)} L${f(x + 5)},${f(y + 2)}`);
+    const x2 = W - 70 + rng() * 62;
+    scree.push(`M${f(x2)},${f(y)} L${f(x2 + 5)},${f(y + 2)}`);
+  }
+  return {
+    ground, hill, hatch: hatch.join(' '), boulder, sisyphus,
+    cliff, flank, strata: strata.join(' '), farRidge, sun, stones, scree: scree.join(' '),
+  };
 }
 
 // ---- Kierkegaard: Either/Or ------------------------------------------------
@@ -509,22 +598,37 @@ function door(mirror: boolean) {
       return `M${X(x0)},${bottom + 2} L${X(x0 + 34 + k * 22)},${bottom + 28 + k * 6}`;
     })
     .join(' ');
-  return { frame, leaf, panels, gap, rays };
+  // Above the door, the wall rises to the cornice: the frame's sides carry
+  // on up as a tall panel, with a few panels inside it.
+  const wallPanels: string[] = [`M${X(outer)},${top} L${X(outer)},${TOP_Y + 7} M${X(inner)},${top} L${X(inner)},${TOP_Y + 7}`];
+  const panelTop = TOP_Y + 22;
+  const panelH = (top - 14 - panelTop) / 3;
+  for (let k = 0; k < 3; k++) {
+    const y0 = panelTop + k * panelH;
+    const y1 = y0 + panelH - 12;
+    wallPanels.push(`M${X(outer + 8)},${f(y0)} L${X(inner - 8)},${f(y0)} L${X(inner - 8)},${f(y1)} L${X(outer + 8)},${f(y1)} Z`);
+  }
+  return { frame, leaf, panels, gap, rays, wall: wallPanels.join(' ') };
 }
 
 function buildDoors() {
-  const lintel = `M-10,440 L${W + 10},440 M-10,447 L${W + 10},447`;
+  const lintel = `M-10,${TOP_Y} L${W + 10},${TOP_Y} M-10,${TOP_Y + 7} L${W + 10},${TOP_Y + 7}`;
   const threshold = `M-10,${DOOR.bottom} L${LEGS.l},${DOOR.bottom} M${LEGS.r},${DOOR.bottom} L${W + 10},${DOOR.bottom}`;
   return { lintel, threshold, doors: [door(false), door(true)] };
 }
 
-export function HomeScene({ lightRgb }: {
+// Memoized (2026-11-30): a full-screen drawing with a mask, it used to
+// redraw on every change to Today (a sphere tapped, the arrival) though it
+// only changes with the philosopher, the theme or the reading's colour.
+export const HomeScene = memo(HomeSceneDrawing);
+
+function HomeSceneDrawing({ lightRgb }: {
   // The reading's colour (or the ivory before any reading) — the banners'
   // emblem and cloth answer the light in the figure's chest.
   lightRgb: string;
 }) {
   const colors = useThemeColors();
-  const philosopherId = usePhilosopherStore((s) => s.philosopher?.id);
+  const philosopherId = usePlaceId(); // TEMP — the review switch's place, else the philosopher's
   const place = homePlaceFor(philosopherId);
   const field = useMemo(buildCitadelHall, []);
   const portico = useMemo(buildPortico, []);
@@ -538,6 +642,39 @@ export function HomeScene({ lightRgb }: {
     // next to the figure; the place is background, the figure the subject).
     <View style={[StyleSheet.absoluteFill, { opacity: PLACE_OPACITY }]} pointerEvents="none">
       <Svg width="100%" height="100%" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice">
+        <Defs>
+          <RadialGradient id="clearingFade" cx="50%" cy="50%" rx="50%" ry="50%">
+            <Stop offset="0" stopColor="#000" stopOpacity={0.92} />
+            <Stop offset="0.55" stopColor="#000" stopOpacity={0.8} />
+            <Stop offset="1" stopColor="#000" stopOpacity={0} />
+          </RadialGradient>
+          {/* Gentler behind the words: the place stays visible there,
+              just dimmer — it fills the screen, it just doesn't cross
+              the text at full strength. */}
+          <RadialGradient id="textFade" cx="50%" cy="50%" rx="50%" ry="50%">
+            <Stop offset="0" stopColor="#000" stopOpacity={0.6} />
+            <Stop offset="0.6" stopColor="#000" stopOpacity={0.45} />
+            <Stop offset="1" stopColor="#000" stopOpacity={0} />
+          </RadialGradient>
+          <Mask id="figureClearing" maskUnits="userSpaceOnUse" x={0} y={0} width={W} height={H}>
+            <Rect x={0} y={0} width={W} height={H} fill="#fff" />
+            <Ellipse
+              cx={TEXT_CLEARING.cx}
+              cy={TEXT_CLEARING.cy}
+              rx={TEXT_CLEARING.rx}
+              ry={TEXT_CLEARING.ry}
+              fill="url(#textFade)"
+            />
+            <Ellipse
+              cx={FIGURE_CLEARING.cx}
+              cy={FIGURE_CLEARING.cy}
+              rx={FIGURE_CLEARING.rx}
+              ry={FIGURE_CLEARING.ry}
+              fill="url(#clearingFade)"
+            />
+          </Mask>
+        </Defs>
+        <G mask="url(#figureClearing)">
         {place === 'citadel' && (
           <>
             <G fill="none" stroke={lineColor} strokeLinecap="round" strokeLinejoin="round">
@@ -579,7 +716,13 @@ export function HomeScene({ lightRgb }: {
         )}
         {place === 'slope' && (
           <G fill="none" stroke={lineColor} strokeLinecap="round" strokeLinejoin="round">
-            <Path d={slope.ridge} strokeOpacity={0.16} strokeWidth={1} />
+            <Path d={slope.farRidge} strokeOpacity={0.16} strokeWidth={1} />
+            <Path d={slope.sun} strokeOpacity={0.2} strokeWidth={0.9} />
+            <Path d={slope.cliff} strokeOpacity={0.36} strokeWidth={1.1} />
+            <Path d={slope.flank} strokeOpacity={0.34} strokeWidth={1.1} />
+            <Path d={slope.strata} strokeOpacity={0.15} strokeWidth={0.9} />
+            <Path d={slope.stones} strokeOpacity={0.3} strokeWidth={1} />
+            <Path d={slope.scree} strokeOpacity={0.2} strokeWidth={0.9} />
             <Path d={slope.ground} strokeOpacity={0.26} strokeWidth={1} />
             <Path d={slope.hill} strokeOpacity={0.34} strokeWidth={1.1} />
             <Path d={slope.hatch} strokeOpacity={0.16} strokeWidth={0.9} />
@@ -598,10 +741,12 @@ export function HomeScene({ lightRgb }: {
                 <Path d={d.frame} strokeOpacity={0.36} strokeWidth={1} />
                 <Path d={d.leaf} strokeOpacity={0.34} strokeWidth={1} />
                 <Path d={d.panels} strokeOpacity={0.18} strokeWidth={0.9} />
+                <Path d={d.wall} strokeOpacity={0.2} strokeWidth={0.9} />
               </G>
             ))}
           </G>
         )}
+        </G>
       </Svg>
     </View>
   );

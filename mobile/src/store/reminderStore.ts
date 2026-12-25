@@ -18,7 +18,7 @@ interface ReminderStore extends ReminderState {
   // Returns false if notification permission was denied — the caller (the
   // You tab) is responsible for reflecting that back to the user, since
   // this store has no UI of its own.
-  setReminder: (philosopher: Philosopher, hour: number, minute: number) => Promise<boolean>;
+  setReminder: (philosopher: Philosopher | null, hour: number, minute: number) => Promise<boolean>;
   clearReminder: () => Promise<void>;
   // Tops up the rolling window of scheduled one-off notifications (see
   // dailyReminder.ts) — called once per cold start from the root layout, a
@@ -26,14 +26,14 @@ interface ReminderStore extends ReminderState {
   // re-picked which fixed copy variant a single repeating notification
   // should show; there's no tone to refresh now that each notification is
   // its own random message.
-  refreshWindow: (philosopher: Philosopher) => Promise<void>;
+  refreshWindow: (philosopher: Philosopher | null) => Promise<void>;
   // Cancels and fully reschedules the window — unlike refreshWindow, this
   // rewrites every already-pending notification, not just gaps. Needed
   // when the notification body's language changes (a locale switch):
   // topUpDailyReminder alone would leave up to REMINDER_WINDOW_DAYS days
   // of already-scheduled notifications in the old language until they
   // naturally cycle out. A no-op if the reminder is off.
-  rescheduleWindow: (philosopher: Philosopher) => Promise<void>;
+  rescheduleWindow: (philosopher: Philosopher | null) => Promise<void>;
 }
 
 const DEFAULT_STATE: ReminderState = { enabled: false, hour: 18, minute: 0 };

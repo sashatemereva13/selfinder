@@ -1,9 +1,9 @@
 import { STATES } from "./states.js";
 import { MESSAGES, WORDS } from "./words.js";
 
-// Filled in once: App Store Connect > Analytics > Campaigns gives a provider
-// token. Until then Apple's link works, only without campaign numbers.
-const APPLE_PROVIDER_TOKEN = "";
+// From App Store Connect > Analytics > Campaigns. It says which developer the
+// link belongs to; the campaign name says where the visit came from.
+const APPLE_PROVIDER_TOKEN = "129109805";
 
 const $ = (id) => document.getElementById(id);
 const query = new URLSearchParams(location.search);

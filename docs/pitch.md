@@ -15,19 +15,84 @@ already experienced.
 
 ---
 
+## The lead (2026-12-21)
+
+> **Turn on your deeper self.**
+>
+> One message a day, from the part of you that already knows.
+
+This is what Selfinder leads with — the first screen of the app, the first
+line of every reel, the store page, any pitch. The same words everywhere,
+and the app is the source: the reels quote the app, never the other way
+round. It replaces "Master your energy state" (2026-11-30), which stays
+true one layer down, as the promise of the state walk inside the app (see
+below).
+
+Why these words:
+- **"Deeper", not "higher".** Depths was the first name of Today; the
+  answers are inside, further in. "Higher self" ranks a higher and a lower
+  you — and the phrase now belongs to manifestation culture and an app
+  literally called Higher Self. "Deeper" keeps the pull and drops both.
+- **"Turn on"** is playful and active, and asks no one to believe
+  anything.
+- **The plain line says what the app does** — one message a day — and
+  where its meaning comes from: the reader. The message is the founder's
+  writing; what it means to you is yours, and that part of you is the one
+  that "already knows". Never stretch it further into how it works ("sent
+  to you", "from the universe", "your higher self speaking").
+
+## What Selfinder is for (2026-12-21)
+
+Life has two halves: what happens around us, and the world inside us that
+makes any of it mean something. Most of the day, attention lives in the
+first. Selfinder turns it, gently, toward the second — the inner world,
+which is where the sense people are looking for when they ask what life is
+for actually lives.
+
+When people feel lost, they look for that meaning outside: a tarot card,
+a horoscope, a philosophy, a religion, a person they trust. All of those
+are good places to look, and Selfinder doesn't argue with any of them —
+it was partly born out of tarot. It adds the one voice that's easy to
+forget to ask: your own. A cryptic message can't be decoded logically, so
+the meaning has to come from the reader. Deciding what it means is the
+practice — a small, daily act of authorship. That's what Selfinder is
+for: **self-agency, felt rather than explained.**
+
+The founder's own ideas behind this — "you are the universe experiencing
+itself", "what's real depends on who's looking", "everybody lives in their
+own reality", "you are the program and the programmer" — are the soul of
+the product, and they live freely in the message list. In Selfinder's own
+voice they are shown, never stated: see the translation table below.
+
+Be gentle about the problem. Never "stop asking everyone else" — nobody
+did anything wrong by looking outside. Selfinder adds a voice; it doesn't
+take any away.
+
+**The two moments** (see `RULES.md`, "Two moments, two engines"): every
+day, the message — ten seconds, free forever. When someone feels lost —
+a season, not a minute — the deep layer: the philosophers, the Journeys,
+their state on the map, and their own record in Your Arc. **Master your
+energy state** (2026-11-30) is the deep layer's promise: find out which
+state you're in, and what it's asking for — when it gets what it asks
+for, it passes, and what comes next comes by itself. "Master" means
+knowing and using a state, never forcing it somewhere else; "energy" is a
+headline word, and screens keep saying "state".
+
 ## The 10-word version
 
-> A journal that asks questions back — and shows you where you stand.
+> Turn on your deeper self: one message a day, from within.
 
 ## The 30-second version (dinner party, stranger, your dad)
 
-> You know how, when a big decision is in front of you, you can't hear what
-> you actually think until someone asks the right question? Selfinder asks
-> those questions — the kind an old philosopher would ask — and shows you
-> where you stand today. And the things that have been quietly sitting on
-> you? This is where they finally get said out loud. Do it for a month and
-> you can see your inner weather change over time. It's the oldest practice
-> in the world — the examined life — in your pocket.
+> Every day, Selfinder gives you one message — short, strange, sometimes
+> impossible to make sense of with logic. So the sense comes from you:
+> you read it and something in you answers before your head does. That's
+> the whole app on most days, ten seconds. And when you want a deeper
+> dive, it goes there: five old philosophers who ask instead of tell, questions that
+> take you somewhere you wouldn't reach alone, a map of the states you
+> pass through. People look for the meaning of life in a lot of places.
+> Selfinder is the one that points inward. It's the oldest practice in
+> the world — the examined life — in your pocket.
 
 ## "Why not just talk to a human being?"
 
@@ -60,6 +125,12 @@ And the historical anchor, for someone who distrusts "this new world":
 | Tao, not messing with the flow | Stop fighting what's already true |
 | The only thing in your control is your vibration | You don't control events — only the state you meet them in *(this is textbook Stoicism; Marcus Aurelius would co-sign it, which is why it's credible)* |
 | Soul / love-as-energy / God | The part of you that knows what it actually wants *(religious listeners will hear soul; atheists will hear honesty; both are right)* |
+| Higher self | Your deeper self — the part of you that already knows |
+| You are the universe experiencing itself | No one else will read this the way you do |
+| What's real depends on who's looking | The same words mean something different to everyone *(the reel's "what message did you get?" shows it)* |
+| Everybody lives in their own reality | Your day looks the way your state sees it |
+| You are the program and the programmer | Notice what's running, then choose |
+| The meaning of life | The half of life that happens inside you |
 
 Note the pattern: every translation is *smaller* than what you mean. That's
 correct. A pitch is a door, and doors are smaller than rooms.
@@ -149,12 +220,12 @@ StoreKit/IAP integration exists as of this writing, see
 `mobile/docs/shipping.md`).
 
 **What's free and what's Selfinder+ (2026-10-10).** The daily ritual is
-free forever — measuring, understanding your state, choosing, and both
-practices, *including shifting toward love*, every day, with every
-philosopher. People come for "shift toward love"; they have to feel it to
+free forever — measuring, understanding your state, what it's good for
+(Use it), Shift toward love, and the factory, every day, with every
+philosopher. People come to master their state; they have to feel it to
 believe it, and nobody should meet a paywall between them and relief.
 Selfinder+ is everything that grows over time: your whole Arc (the free
-tier keeps the last 14 days), your intentions, all twelve Journeys (the
+tier keeps your last 14 readings), all twelve Journeys (the
 first is free), unlimited conversation with your philosopher, and a
 pattern from your history. One subscription, no separate purchases. Full
 detail: `RULES.md`, "The free/paid line".
@@ -218,7 +289,10 @@ though it's often an accurate description of who tries it first.
 
 ## The investor pitch (5 minutes)
 
-**Problem.** Most people spend their day thinking *about* their life instead of
+**Problem.** People look for meaning outside themselves — in tarot,
+horoscopes, philosophy, religion, the people they trust — and the inner
+world, where the meaning actually lives, gets the least of their
+attention. Most people spend their day thinking *about* their life instead of
 *inside* it — attention loops in the head, not located in what's actually
 being felt. That's not a flaw to fix; it's just where attention defaults to
 when nothing redirects it. Therapy is expensive, gated, and medical.
@@ -228,7 +302,12 @@ page doesn't ask anything, it waits. People need something that actually asks
 — that moves attention out of the loop and into the experience underneath it
 — and a way to see what that reveals change over time.
 
-**Product.** Selfinder: self-reflection as dialogue. Five philosophers —
+**Product.** Turn on your deeper self: one message a day, cryptic enough
+that its meaning has to come from the reader — the daily habit, ten
+seconds, free forever. Underneath, for whoever wants to go further,
+Selfinder helps you master your energy state: know which
+state you're in, understand it, and use it — every state is good for
+something. Self-reflection as dialogue: five philosophers —
 Socrates, Marcus Aurelius, Kierkegaard, Camus, Aristotle — each with a
 hand-written voice. Four questions become a reading: where you stand today on
 a 17-level map of emotional states. Around that core: open conversation,

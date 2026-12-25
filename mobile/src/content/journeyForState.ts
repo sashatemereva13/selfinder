@@ -44,22 +44,27 @@ export const JOURNEY_OFFER_GAP_DAYS = 7;
 const OFFER: Record<string, Record<Locale, string>> = {
   stoics: {
     en: 'If you want to go further with this one day, there is a longer walk:',
+    fr: 'Si un jour vous voulez aller plus loin avec cela, il existe un chemin plus long :',
     ru: 'Если однажды захотите пойти с этим дальше, есть путь подлиннее:',
   },
   socrates: {
     en: 'If you want to keep asking one day, there is a longer conversation:',
+    fr: 'Si un jour vous voulez continuer à questionner, il existe une conversation plus longue :',
     ru: 'Если однажды захотите спрашивать дальше, есть разговор подлиннее:',
   },
   kierkegaard: {
     en: 'If one day you want to go further, there is a longer path — walked alone, as every real one is:',
+    fr: 'Si un jour vous voulez aller plus loin, il existe un chemin plus long — que l’on parcourt seul, comme tout vrai chemin :',
     ru: 'Если однажды захотите пойти дальше, есть путь подлиннее — его проходят в одиночку, как и всякий настоящий:',
   },
   camus: {
     en: "If you ever want to stay with this longer, there's a longer walk:",
+    fr: 'Si un jour vous voulez rester plus longtemps avec cela, il existe un chemin plus long :',
     ru: 'Если когда-нибудь захотите побыть с этим подольше, есть путь подлиннее:',
   },
   aristotle: {
     en: 'If you want to go further, there is a longer inquiry:',
+    fr: 'Si vous voulez aller plus loin, il existe une recherche plus longue :',
     ru: 'Если захотите пойти дальше, есть исследование подлиннее:',
   },
 };

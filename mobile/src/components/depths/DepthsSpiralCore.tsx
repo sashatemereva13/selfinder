@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef } from "react";
 import { View, Text, Pressable, StyleSheet } from "react-native";
-import Svg, { Path } from "react-native-svg";
+import Svg, { Path, Defs, LinearGradient, Stop, Mask, Rect, G } from "react-native-svg";
 import Animated, {
+  useAnimatedReaction,
   useSharedValue,
   useAnimatedStyle,
   useAnimatedProps,
@@ -39,10 +40,9 @@ import {
   type SpiralSpherePoint,
 } from "./depthsSpiralGeometry";
 
-// The 17-level wheel's opacity while it rests on the whole reading, and how
-// long it stays fully lit after it starts to spin — VibrationSpectrum's own
-// ROTATE_DURATION_MS (1100) plus a moment once it has landed.
-const WHEEL_REST_OPACITY = 0.35;
+// How long the 17-level wheel stays fully lit after it starts to spin —
+// VibrationSpectrum's own ROTATE_DURATION_MS (1100) plus a moment once it
+// has landed. (At rest on the whole reading it is hidden — see restOpacity.)
 // The heartbeat's pulse on the spiral: a short stretch of line in the
 // reading's colour, like the light travelling through the figure.
 const PULSE_LENGTH = 44;
@@ -84,6 +84,7 @@ export function DepthsSpiralCore({
   auraChestOffsetFromTop,
   chestY,
   riseHeight,
+  wheelAnchor,
   wheelSize = WHEEL_SIZE,
   selectedWheelLevelSlug,
   selectedWheelLevelName,
@@ -121,11 +122,17 @@ export function DepthsSpiralCore({
   // dependency (geometry's own useMemo now needs wheelPos as an input) —
   // the two are identical (geometry.baseCx is exactly width/2, see
   // buildSpiralCoreGeometry's own first line).
+  // The wheel stays put whatever the pose (2026-11-30): when the spiral's
+  // bottom stretches down to a sitting figure's light, the wheel is still
+  // placed on the unstretched spiral (wheelAnchor), and the curve is
+  // trimmed at its edge as before.
+  const anchorChestY = wheelAnchor?.chestY ?? chestY;
+  const anchorRise = wheelAnchor?.riseHeight ?? riseHeight ?? chestY - TOP_MARGIN;
   const wheelPosOnCurve = pointForH(
     WHEEL_H,
     width / 2,
-    chestY,
-    riseHeight ?? chestY - TOP_MARGIN,
+    anchorChestY,
+    anchorRise,
     auraHalfWidth,
     auraHalfHeight,
     auraHalfWidth,
@@ -212,7 +219,9 @@ export function DepthsSpiralCore({
       const dy = y - windingCenterY;
       const dist = Math.hypot(dx, dy) || 1;
       const labelOffset =
-        (DOT_RADIUS + 6) / Math.max(ellipseScaleForH(h), 0.35);
+        // Right against the dot (2026-11-30 — was +6), so the dot and its
+        // label read as one thing.
+        (DOT_RADIUS + 2) / Math.max(ellipseScaleForH(h), 0.35);
       let labelX = x + (dx / dist) * labelOffset;
       let labelY = y + (dy / dist) * labelOffset;
       // If this label would land on/near the aura's own silhouette, push
@@ -443,13 +452,17 @@ export function DepthsSpiralCore({
   // wheel itself never disappears again.
   //
   // 2026-10-28 — quiet at rest, lit while it moves: showing the whole
-  // reading, the wheel rests at WHEEL_REST_OPACITY so the figure's light
+  // reading, the wheel rests (hidden since 2026-11-30) so the figure's light
   // stays the one thing the eye lands on; whenever it spins (a reading
   // arriving, or a tapped sphere turning it to that sphere's state) it
   // lights up fully and eases back once it has landed. While one sphere is
   // selected it stays fully lit — then it's what's being read.
   const hasWheelContent = Boolean(selectedWheelLevelSlug);
-  const restOpacity = isAggregateReading ? WHEEL_REST_OPACITY : 1;
+  // 2026-11-30 — hidden at rest: the headline already names the state,
+  // and a ring in the corner made a second centre on the screen. The
+  // wheel shows while it spins (a reading arriving) and while a sphere is
+  // selected — the only times it has something of its own to say.
+  const restOpacity = isAggregateReading ? 0 : 1;
   const wheelOpacity = useSharedValue(hasWheelContent ? restOpacity : 0);
   const EMPHASIS_DURATION_MS = 380;
   const prevWheelSlug = useRef(selectedWheelLevelSlug);
@@ -493,16 +506,52 @@ export function DepthsSpiralCore({
     lastWheelName.current = selectedWheelLevelName;
   }
   const strokeColor = `rgb(${accentRgb})`;
+  // Where the spiral's tail fades: fully there just above the highest
+  // sphere dot, gone a little higher.
+  const highestPointY = geometry.points.length ? Math.min(...geometry.points.map((p) => p.y)) : 0;
+  const spiralFadeBottom = highestPointY - 12;
+  const spiralFadeTop = highestPointY - 96;
+  // How far along the drawn path (from its start, at the wheel) the line
+  // is fully visible again — the moving pulse dims out over that stretch
+  // instead of being masked (a mask over an element that moves every
+  // frame is recomputed every frame).
+  const pulseFadeLength = useMemo(() => {
+    const pts = geometry.samples;
+    const start = pts.findIndex((p) => p.x === geometry.curveTouchPoint.x && p.y === geometry.curveTouchPoint.y);
+    let len = 0;
+    for (let i = Math.max(1, start + 1); i < pts.length; i++) {
+      len += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+      if (pts[i].y >= spiralFadeBottom) return len;
+    }
+    return len;
+  }, [geometry.samples, geometry.curveTouchPoint, spiralFadeBottom]);
   // The heartbeat's pulse along the spiral. The path runs from the ring
   // down to the feet, so the pulse runs it backwards: from the end (feet)
   // to the start (ring) over its stretch of the cycle.
   const spiralLength = useMemo(() => estimatePathLength(geometry.pathD), [geometry.pathD]);
+  // Efficiency (2026-12-21): the heartbeat ticks every frame of its whole
+  // 5.2s cycle, but the pulse is only on the spiral for 45% of it. Reading
+  // the clock directly sent the pulse new props every frame regardless —
+  // half of them an unchanged "invisible" — and each one redrew its canvas.
+  // The pulse's own value now changes only inside its window (once more on
+  // the way out, to hide it), so in the stillness nothing is sent at all.
+  const pulseT = useSharedValue(-1);
+  useAnimatedReaction(
+    () => {
+      const t = (heartbeat.value - HEARTBEAT_SPIRAL_START) / (HEARTBEAT_SPIRAL_END - HEARTBEAT_SPIRAL_START);
+      return t > 0 && t < 1 ? t : -1;
+    },
+    (t, prev) => {
+      if (t !== prev) pulseT.value = t;
+    },
+  );
   const pulseProps = useAnimatedProps(() => {
-    const t = (heartbeat.value - HEARTBEAT_SPIRAL_START) / (HEARTBEAT_SPIRAL_END - HEARTBEAT_SPIRAL_START);
+    const t = pulseT.value;
     if (t <= 0 || t >= 1) return { strokeOpacity: 0, strokeDashoffset: 0 };
     const at = spiralLength * (1 - t); // distance from the path's start
+    const fade = pulseFadeLength > 0 ? Math.min(1, Math.max(0, at / pulseFadeLength)) : 1;
     return {
-      strokeOpacity: 0.9 * Math.sin(t * Math.PI) + 0.1,
+      strokeOpacity: (0.9 * Math.sin(t * Math.PI) + 0.1) * fade,
       strokeDashoffset: -(at - PULSE_LENGTH / 2),
     };
   });
@@ -520,6 +569,27 @@ export function DepthsSpiralCore({
               its own line among the place's architecture), and the
               heartbeat travelling up it from the figure's feet to the
               ring. */}
+          {/* 2026-11-30 — the spiral means something from the light up
+              through the four spheres; above the highest one it fades
+              out instead of running on to the corner, so the eye isn't
+              led across the whole screen before it reaches the figure. */}
+          <Defs>
+            <LinearGradient
+              id="spiralTailFade"
+              x1="0"
+              y1={String(spiralFadeTop)}
+              x2="0"
+              y2={String(spiralFadeBottom)}
+              gradientUnits="userSpaceOnUse"
+            >
+              <Stop offset="0" stopColor="#fff" stopOpacity={0} />
+              <Stop offset="1" stopColor="#fff" stopOpacity={1} />
+            </LinearGradient>
+            <Mask id="spiralTail" maskUnits="userSpaceOnUse" x={0} y={0} width={width} height={height}>
+              <Rect x={0} y={0} width={width} height={height} fill="url(#spiralTailFade)" />
+            </Mask>
+          </Defs>
+          <G mask="url(#spiralTail)">
           <Path
             d={geometry.pathD}
             fill="none"
@@ -532,6 +602,20 @@ export function DepthsSpiralCore({
             // a path of energy, echoing the figure's star joints.
             strokeDasharray={[0.1, 6]}
           />
+          </G>
+        </Svg>
+        {/* The pulse on its own canvas (2026-12-21): an SVG redraws whole
+            whenever any of its shapes changes, so sharing one with the
+            dotted spiral and its fade mask (an offscreen pass) redrew
+            all of that every frame the pulse moved. Alone, a frame
+            redraws one short line. */}
+        <Svg
+          width={width}
+          height={height}
+          viewBox={`0 0 ${width} ${height}`}
+          style={StyleSheet.absoluteFill}
+          pointerEvents="none"
+        >
           <AnimatedPath
             d={geometry.pathD}
             fill="none"
@@ -651,13 +735,16 @@ export function DepthsSpiralCore({
           const { x, y } = geometry.points[i];
           const { labelX, labelY, align } = layout;
           const anySelected = points.some((p) => p.isSelected);
-          const dotColor = interactive ? point.color : `rgb(${accentRgb})`;
+          // 2026-11-30 — the figure is the only thing in full colour:
+          // the sphere dots rest in quiet ivory, and only a selected
+          // sphere shows its own colour.
+          const dotColor = interactive && point.isSelected ? point.color : colors.text.primary;
           const dotOpacity = interactive
             ? point.isSelected
               ? 1
               : anySelected
-                ? 0.85
-                : 0.55
+                ? 0.6
+                : 0.45
             : 0.45;
           // 2026-09-12, at the user's own request — selection used to be
           // opacity-only (1 vs 0.85/0.55 above), a single weak signal.
@@ -740,7 +827,7 @@ export function DepthsSpiralCore({
                   style={[
                     styles.pointLabel,
                     {
-                      color: interactive ? dotColor : colors.text.faint,
+                      color: interactive && point.isSelected ? dotColor : colors.text.muted,
                       // Same idle-quieting as dotOpacity above — dims
                       // ONLY while nothing is selected, keeping the
                       // sphere's own hue (still needed once someone DOES
@@ -748,9 +835,9 @@ export function DepthsSpiralCore({
                       // it away.
                       opacity:
                         interactive && !point.isSelected && !anySelected
-                          ? 0.6
+                          ? 0.75
                           : 1,
-                      fontSize: fontSizes.xs,
+                      fontSize: point.isSelected ? fontSizes.xs : fontSizes.xs - 1,
                       // Etude Noire's descenders (e.g. "Body"'s "y") sit
                       // slightly below what RN's default tight line-height
                       // reserves for this font, clipping visibly against
@@ -877,6 +964,9 @@ interface DepthsSpiralCoreProps {
   // stay pinned to a fixed pre-growth basis even as chestY itself is free
   // to move with the canvas's own height.
   riseHeight?: number;
+  // Where the wheel is placed, if not on this spiral: the unstretched
+  // spiral's chestY/riseHeight, so the wheel doesn't move with the pose.
+  wheelAnchor?: { chestY: number; riseHeight: number };
   // The wheel's own pixel diameter — was the module-level WHEEL_SIZE
   // constant (170), used directly; now passed explicitly by the caller
   // (2026-09-02) so it can scale down together with the rest of the

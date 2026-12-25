@@ -2,7 +2,7 @@
   "expo": {
     "name": "Selfinder",
     "slug": "selfinder-app",
-    "version": "1.0.2",
+    "version": "1.2.1",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "orientation": "portrait",
@@ -11,7 +11,8 @@
       "requireFullScreen": true,
       "bundleIdentifier": "com.selfinder.app",
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleDisplayName": "SELFiNDER"
       }
     },
     "android": {
@@ -89,7 +90,8 @@
           }
         }
       ],
-      "./plugins/withNoMacSupport"
+      "./plugins/withNoMacSupport",
+      "./plugins/withSceneLifecycle"
     ],
     "extra": {
       "router": {},

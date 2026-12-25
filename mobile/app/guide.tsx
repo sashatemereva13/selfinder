@@ -211,7 +211,7 @@ export default function GuideScreen() {
       <BackLink onPress={handleBack} style={[styles.backRow, { width: columnWidth, alignSelf: 'center' }]} />
 
       <View style={[styles.header, { width: columnWidth, alignSelf: 'center' }]}>
-        <View>
+        <View style={styles.headerMain}>
           <Text style={styles.headerMode}>{philosopher.mode}</Text>
           <Text style={[styles.headerName, { color: accentColor }]}>{philosopher.name}</Text>
         </View>
@@ -382,7 +382,11 @@ function makeStyles(colors: Colors) {
     textTransform: 'uppercase',
   },
   headerName: { fontFamily: fonts.medium, fontSize: fontSizes.lg, marginTop: spacing[1] },
-  headerSide: { alignItems: 'flex-end', gap: spacing[2] },
+  // The name side gives way first: a long French or Russian mode ("Celui
+  // qui crée du sens") wraps under itself instead of squeezing the
+  // always-there help link onto two lines.
+  headerMain: { flexShrink: 1, marginRight: spacing[4] },
+  headerSide: { alignItems: 'flex-end', gap: spacing[2], flexShrink: 0 },
   crisisLine: { marginTop: spacing[2], marginBottom: spacing[2] },
   clearLink: { color: colors.text.muted, fontFamily: fonts.light, fontSize: fontSizes.sm, marginTop: spacing[2] },
   scroll: { flex: 1 },

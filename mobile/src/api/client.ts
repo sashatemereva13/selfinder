@@ -26,64 +26,77 @@ export class ApiError extends SafeError {
   }
 }
 
-type Localized = { en: string; ru: string };
+type Localized = { en: string; fr: string; ru: string };
 
 // The server's messages a person can act on, each with its own wording in
 // both languages. Anything not here gets a generic message by status.
 const KNOWN_ERRORS: Record<string, Localized> = {
   'Invalid credentials': {
     en: "That username and password don't match.",
+    fr: 'Ce nom d’utilisateur et ce mot de passe ne correspondent pas.',
     ru: 'Имя пользователя и пароль не совпадают.',
   },
   'username and password are required': {
     en: 'Enter a username and password.',
+    fr: 'Saisissez un nom d’utilisateur et un mot de passe.',
     ru: 'Введите имя пользователя и пароль.',
   },
-  'Username already taken': { en: 'That username is taken.', ru: 'Это имя пользователя уже занято.' },
+  'Username already taken': { en: 'That username is taken.', fr: 'Ce nom d’utilisateur est déjà pris.', ru: 'Это имя пользователя уже занято.' },
   'Email already in use': {
     en: 'That email is already used by another account.',
+    fr: 'Cet e-mail est déjà utilisé par un autre compte.',
     ru: 'Этот email уже используется другим аккаунтом.',
   },
   'Password must be at least 8 characters': {
     en: 'The password needs at least 8 characters.',
+    fr: 'Le mot de passe doit contenir au moins 8 caractères.',
     ru: 'Пароль должен быть не короче 8 символов.',
   },
   'New password must be at least 8 characters': {
     en: 'The new password needs at least 8 characters.',
+    fr: 'Le nouveau mot de passe doit contenir au moins 8 caractères.',
     ru: 'Новый пароль должен быть не короче 8 символов.',
   },
   "That doesn't look like a valid email": {
     en: "That doesn't look like a valid email.",
+    fr: 'Cette adresse e-mail ne semble pas valide.',
     ru: 'Похоже, это неверный email.',
   },
-  'A valid email is required': { en: "That doesn't look like a valid email.", ru: 'Похоже, это неверный email.' },
+  'A valid email is required': { en: "That doesn't look like a valid email.", fr: 'Cette adresse e-mail ne semble pas valide.', ru: 'Похоже, это неверный email.' },
   'You must accept the privacy policy to create an account': {
     en: 'To create an account, accept the privacy policy.',
+    fr: 'Pour créer un compte, acceptez la politique de confidentialité.',
     ru: 'Чтобы создать аккаунт, примите политику конфиденциальности.',
   },
   'Current password is incorrect': {
     en: "The current password isn't right.",
+    fr: 'Le mot de passe actuel n’est pas le bon.',
     ru: 'Текущий пароль неверный.',
   },
   'Invalid or expired code': {
     en: "That code isn't right, or it has expired.",
+    fr: 'Ce code est incorrect ou a expiré.',
     ru: 'Код неверный или устарел.',
   },
   'Too many attempts — request a new code': {
     en: 'Too many attempts. Request a new code.',
+    fr: 'Trop de tentatives. Demandez un nouveau code.',
     ru: 'Слишком много попыток. Запросите новый код.',
   },
 };
 const SESSION_ENDED: Localized = {
   en: 'Your sign-in has ended. Sign in again to keep saving.',
+  fr: 'Votre session a expiré. Reconnectez-vous pour continuer à enregistrer.',
   ru: 'Вход истёк. Войдите снова, чтобы продолжить сохранять.',
 };
 const TOO_MANY: Localized = {
   en: 'Too many tries just now. Wait a moment and try again.',
+  fr: 'Trop d’essais à l’instant. Patientez un moment puis réessayez.',
   ru: 'Слишком много попыток. Подождите немного и попробуйте снова.',
 };
 const GENERIC: Localized = {
   en: 'Something went wrong. Try again.',
+  fr: 'Une erreur est survenue. Réessayez.',
   ru: 'Что-то пошло не так. Попробуйте ещё раз.',
 };
 
@@ -109,7 +122,8 @@ function safeMessage(status: number, serverMessage: string | null, sentToken: bo
 // the person can fix by reading a stack trace. This replaces that raw
 // message with an actionable, locale-aware one instead.
 const CONNECTION_ERROR_MESSAGE = {
-  en: "Couldn't connect. If you're using a VPN, try turning it off — Selfinder works in every country.",
+  en: "Couldn't connect. If you're using a VPN, try turning it off — SELFiNDER works in every country.",
+  fr: 'Connexion impossible. Si vous utilisez un VPN, essayez de le désactiver — SELFiNDER fonctionne dans tous les pays.',
   ru: 'Не удалось подключиться. Если вы используете VPN, попробуйте его отключить — НАЙТИСЬ работает в любой стране.',
 };
 
@@ -127,6 +141,7 @@ const CONNECTION_ERROR_MESSAGE = {
 const REQUEST_TIMEOUT_MS = 15000;
 const TIMEOUT_ERROR_MESSAGE = {
   en: "That's taking too long. Check your connection and try again.",
+  fr: 'Cela prend trop de temps. Vérifiez votre connexion et réessayez.',
   ru: 'Это занимает слишком много времени. Проверьте соединение и попробуйте снова.',
 };
 
