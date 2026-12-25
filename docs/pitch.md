@@ -15,7 +15,22 @@ already experienced.
 
 ---
 
-## The lead (2026-12-21)
+## The lead (2026-12-25)
+
+> **Inner clarity.**
+>
+> A journey inward.
+
+Replaces "Turn on your deeper self — one message a day, from the part of
+you that already knows" (2026-12-21, kept below for its reasoning). The
+shift is from fixing to understanding: someone opens Selfinder with a
+question about themselves or a situation in their life, finds the answer
+was already inside them, and leaves with the clarity that comes after
+inner conflict — a better understanding of their current state, and a
+way to explore it. The rest of this section still describes the
+2026-12-21 lead and needs rewriting to match.
+
+### The previous lead (2026-12-21)
 
 > **Turn on your deeper self.**
 >

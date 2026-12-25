@@ -38,9 +38,13 @@ Road Not Taken, Whose Voice?, Possible Selves… — the questions a lost
 person asks), their state on the 17-level map, and their own record in
 Your Arc — what Selfinder+ will sell. The deep layer is offered, never
 pushed: the message is not a gate to it, and stopping at the message is
-not a lesser use of the app. **The lead (2026-12-21): "Turn on your
-deeper self" — "One message a day, from the part of you that already
-knows."** The same words on the app's first screen, in every reel and on
+not a lesser use of the app. **The lead (2026-12-25 — replaces "Turn on
+your deeper self" / "One message a day, from the part of you that
+already knows", 2026-12-21): "Inner clarity" — "a journey inward."**
+Selfinder is about understanding, not fixing: someone arrives with a
+question about themselves or a situation and leaves understanding their
+state a little better, with a way to explore it — the answer was already
+theirs. The same words on the app's first screen, in every reel and on
 the store page; the app is the source (`docs/pitch.md`, "The lead").
 "Master your energy state" moves one layer down, as the promise of the
 state walk.
@@ -315,7 +319,7 @@ wrong regardless of how clean it looks in isolation.
   menu of other destinations.
 - **The first open (2026-12-19; rebuilt 2026-12-21).** One action on
   the screen: "turn on", at the eye of a thin spiral seen like a well,
-  under the lead ("turn on your deeper self" and its plain line). Not
+  under the lead ("Inner clarity", "a journey inward"). Not
   "Feeling lucky?": luck is a force outside you, and Selfinder is about
   the one inside. Tapping it pulls you into the spiral; at the bottom is
   a sealed note, "a message for you", that the person opens themselves —
@@ -337,8 +341,8 @@ wrong regardless of how clean it looks in isolation.
   someone chooses, not something that happens to them.
 - **The message arrives from no one (2026-12-19).** Not in a
   philosopher's voice or name (the notification's title is "SELFiNDER").
-  The lead's "from the part of you that already knows" (2026-12-21) is
-  about where its *meaning* comes from — the reader — and copy never
+  Its *meaning* comes from the reader (the old lead, 2026-12-21, said
+  "from the part of you that already knows"), and copy never
   stretches it into a mechanism: not "your higher self speaking", not
   "sent by the universe", not "chosen for you" — that would ask someone
   to believe something. It arrives; what it means is the reader's to
@@ -442,7 +446,8 @@ Selfinder is or why it costs money.
   footnote").
 - **Shift is the flagship — what Selfinder will sell (2026-09-26;
   superseded as the lead 2026-11-30 by "Master your energy state", and
-  that in turn by "Turn on your deeper self" on 2026-12-21, see "What
+  that by "Turn on your deeper self" on 2026-12-21, and that by "Inner
+  clarity" on 2026-12-25, see "What
   Selfinder is").**
   Measure tells you where you are; Shift, guided by your philosopher, is
   what you come back for; Your Arc shows it happened. Lead with "shift
@@ -471,7 +476,7 @@ Selfinder is or why it costs money.
   says otherwise. Shift toward love stays reachable on its own from
   Explore. **"Master your energy state" (decided 2026-11-30)** replaced
   "shift toward love" as the acquisition promise, and is now the state
-  walk's promise under the lead "Turn on your deeper self" (2026-12-21,
+  walk's promise under the lead "Inner clarity" (2026-12-25,
   `docs/pitch.md`, "The lead"); Shift toward love is one
   practice among the others, not the headline. `docs/store-listing.md`
   still leads with "shift toward love" and needs rewriting to the new
@@ -778,7 +783,7 @@ Selfinder is or why it costs money.
   title, `tuneIn.title`, `levels.wheelLabel` — were replaced by
   2026-10-12.) **Exception: the state walk's headline (2026-11-30).**
   **"Master your energy state"** (`docs/pitch.md`) — the founder's choice,
-  now the deep layer's promise under the lead "Turn on your deeper self".
+  now the deep layer's promise under the lead "Inner clarity".
   It stays a headline: it's always followed by the plain meaning (know your state,
   understand it, use it), "master" means knowing and using, never forcing
   a state, and screens inside the app keep saying "state". **One more
