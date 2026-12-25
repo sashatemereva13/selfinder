@@ -2,7 +2,7 @@
   "expo": {
     "name": "Selfinder",
     "slug": "selfinder-app",
-    "version": "1.2.1",
+    "version": "1.3.0",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "orientation": "portrait",
@@ -27,8 +27,7 @@
       "permissions": [
         "android.permission.MODIFY_AUDIO_SETTINGS",
         "android.permission.FOREGROUND_SERVICE",
-        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
-        "android.permission.WRITE_EXTERNAL_STORAGE"
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
       ]
     },
     "web": {

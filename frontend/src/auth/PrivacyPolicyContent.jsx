@@ -7,7 +7,7 @@ export default function PrivacyPolicyContent({ titleId }) {
       <p className="sf-kicker">Selfinder</p>
       <h2 id={titleId} className="privacyModalTitle">Privacy Policy</h2>
       <p className="privacyModalMeta">
-        Effective 24 December 2026 · Controller: Aleksandra Temereva, operating
+        Effective 25 December 2026 · Controller: Aleksandra Temereva, operating
         Selfinder as an individual · Contact:{" "}
         <a href="mailto:altem1309@gmail.com">altem1309@gmail.com</a>
       </p>
@@ -86,6 +86,22 @@ export default function PrivacyPolicyContent({ titleId }) {
             write. Kept entries are covered by the same export, deletion,
             and consent-withdrawal rights as your conversations and
             assessment results, described below.
+          </p>
+        </section>
+
+        <section>
+          <h3>A line about a decision (Deciding something?)</h3>
+          <p>
+            At the end of "Deciding something?" in the app you can choose
+            to send one line, of up to 500 characters, about what you
+            decided. It is optional, and sending it is a separate tap.
+            The line is saved without your name, your account or any
+            other identifier, even if you're signed in, and the person who
+            runs Selfinder reads it to understand how the feature is used.
+            Because it isn't linked to you, it can't be found, exported or
+            deleted on request, and deleting your account doesn't remove
+            it. Please leave out names and private details, as the app
+            asks.
           </p>
         </section>
 
@@ -172,6 +188,8 @@ export default function PrivacyPolicyContent({ titleId }) {
             so there's no way to look them up or delete them on request —
             we keep them indefinitely to understand which parts of
             Selfinder are actually useful over time.
+            Lines sent from "Deciding something?" are anonymous in the
+            same way and are kept indefinitely for the same reason.
           </p>
         </section>
 
