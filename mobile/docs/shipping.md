@@ -100,8 +100,8 @@ instead of hardcoding it here.
   field exists in `app.json` at all (a stale local value there is
   actively misleading — `eas build` prints a warning and ignores it).
   Confirm the real current values with `eas build:version:get --platform
-  ios` / `--platform android` if you ever need to know them (2026-08-26:
-  43 / 42). This still leaves Xcode's own signing-team selection exposed
+  ios` / `--platform android` if you ever need to know them (2026-12-25:
+  68 / 44, before the 1.3.0 builds). This still leaves Xcode's own signing-team selection exposed
   to `expo prebuild`'s regeneration — re-set it in Xcode after every
   prebuild if building locally there instead of EAS.
 - **`expo.version` (the marketing version string, e.g. "1.0.1") IS still

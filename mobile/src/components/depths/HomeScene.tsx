@@ -3,7 +3,6 @@ import { StyleSheet, View } from 'react-native';
 import Svg, { Path, G, Defs, Mask, Rect, Ellipse, RadialGradient, Stop } from 'react-native-svg';
 import { useThemeColors } from '../../theme/useThemeColors';
 import { GROUND_RX_RATIO, GROUND_RY_RATIO } from './AuraField';
-import { usePlaceId } from '../../dev/posePreview';
 import { usePhilosopherStore } from '../../store/philosopherStore';
 import { makeRng } from '../../utils/auraDots';
 
@@ -628,7 +627,7 @@ function HomeSceneDrawing({ lightRgb }: {
   lightRgb: string;
 }) {
   const colors = useThemeColors();
-  const philosopherId = usePlaceId(); // TEMP — the review switch's place, else the philosopher's
+  const philosopherId = usePhilosopherStore((s) => s.philosopher?.id);
   const place = homePlaceFor(philosopherId);
   const field = useMemo(buildCitadelHall, []);
   const portico = useMemo(buildPortico, []);

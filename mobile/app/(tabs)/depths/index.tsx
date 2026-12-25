@@ -69,7 +69,6 @@ import { AURA_NEUTRAL_COLOR } from "../../../src/components/shared/AuraFigure";
 import { EnergyBody } from "../../../src/components/shared/EnergyBody";
 import { pauseHeartbeat, resumeHeartbeat } from "../../../src/utils/heartbeat";
 import { ENERGY_BODY_VIEWBOX, getPosePlacement } from "../../../src/content/energyBodyPoses";
-import { PosePreviewSwitch, usePreviewSlug } from "../../../src/dev/posePreview"; // TEMP VISUAL-REVIEW SCAFFOLD — DO NOT SHIP
 import { HomeScene } from "../../../src/components/depths/HomeScene";
 import { useAppAccentRgb, useAppAccentTextRgb } from "../../../src/utils/appAccent";
 import { formatRelativeDay } from "../../../src/utils/relativeTime";
@@ -689,8 +688,7 @@ function DepthsContent() {
   // bottom follows the light down — its destination moves by the light's
   // offset, and its rise stretches so the point where it meets the
   // scrolling menu (h = H_CUT) stays exactly where it was.
-  const previewSlug = usePreviewSlug(); // TEMP VISUAL-REVIEW SCAFFOLD — DO NOT SHIP
-  const figureSlug = lastLevel ? (previewSlug ?? ringLevelSlug ?? lastLevel.slug) : null;
+  const figureSlug = lastLevel ? (ringLevelSlug ?? lastLevel.slug) : null;
   const figureUnitPx =
     Math.min(AURA_METRICS.width / ENERGY_BODY_VIEWBOX.width, AURA_METRICS.height / ENERGY_BODY_VIEWBOX.height) *
     FIGURE_SCALE;
@@ -721,8 +719,6 @@ function DepthsContent() {
       <Animated.View style={[StyleSheet.absoluteFill, placeArrivalStyle]} pointerEvents="none">
         <HomeScene lightRgb={levelRgb} />
       </Animated.View>
-      {/* TEMP VISUAL-REVIEW SCAFFOLD — DO NOT SHIP */}
-      <PosePreviewSwitch top={insets.top + 4} />
       {/* 2026-09-01 — replaces the old single root ScrollView with a
           fixed/scroll split (see the plan this implements: "the aura
           figure — 'the main event' — always on screen, never scrolled

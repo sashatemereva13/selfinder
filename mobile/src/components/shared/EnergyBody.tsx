@@ -25,7 +25,7 @@ import {
   getEnergyPose,
   getPosePlacement,
 } from '../../content/energyBodyPoses';
-import { usePlaceId } from '../../dev/posePreview'; // TEMP — the review switch's place
+import { usePhilosopherStore } from '../../store/philosopherStore';
 
 // The energy body (2026-10-27, replacing the pre-rendered AuraFigure images
 // on Depths) — a constellation carrying a burst of light in its chest:
@@ -109,7 +109,7 @@ function EnergyBodyFigure({ slug, width, height }: { slug: string | null; width:
   // floor line, its light centred; Today moves its spiral to meet the
   // light (getPosePlacement).
   const { dx, dy } = getPosePlacement(slug);
-  const philosopherId = usePlaceId();
+  const philosopherId = usePhilosopherStore((s) => s.philosopher?.id);
   // The place's own things (the seat, the floor's glow) are drawn in the
   // place's colour, not the figure's — the figure stays the one coloured
   // presence.
