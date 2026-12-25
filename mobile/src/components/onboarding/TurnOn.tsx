@@ -28,7 +28,7 @@ import { track } from '../../utils/analytics';
 
 // The first screen anyone sees (2026-12-21, RULES.md "The first open").
 //
-// The door: the lead — "turn on your deeper self" and its plain line —
+// The door: the lead — "Inner clarity", "a journey inward" (2026-12-25) —
 // and, below the centre, a thin spiral seen as if looking down a well,
 // "turn on" at its eye. One action, and the action is the promise.
 //
