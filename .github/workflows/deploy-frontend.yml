@@ -54,7 +54,7 @@ jobs:
         # Pinned to a commit, not a tag: this step receives the server's SSH
         # key, and a tag can be moved to different code by whoever controls
         # the action's repo. Renovate proposes SHA bumps as reviewed PRs.
-        uses: burnett01/rsync-deployments@66257cad6bfeb2171d3b6bfa6c9a22279dd9c3a1 # 8.0.5
+        uses: burnett01/rsync-deployments@f58abb38e67a4b7dc3dee6474d89519a36acc41a # 8.0.5
         with:
           switches: -avzr --delete
           path: frontend/dist/
