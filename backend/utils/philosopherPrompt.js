@@ -85,7 +85,10 @@ export function buildReadingNote(reading) {
   }
   return [
     `This conversation is about a Measure reading the person took with you on ${reading.date}.`,
-    `Overall it read as ${overall}, mostly in ${reading.dominantAxis}.${bySphere.length ? ` By sphere — ${bySphere.join(", ")}.` : ""}`,
+    // The axis isn't mentioned: since Measure is tapped (2026-12-30) it is
+    // only filled in from the state, so it would tell the philosopher
+    // something nobody said.
+    `Overall it read as ${overall}.${bySphere.length ? ` By sphere — ${bySphere.join(", ")}.` : ""}`,
     "Your reflection on it is already in the conversation above. Do not restate the reading or tell them what it says about them — follow what they bring.",
   ].join(" ");
 }

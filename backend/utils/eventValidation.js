@@ -53,6 +53,8 @@ const ms = (value) => Number.isInteger(value) && value >= 0 && value <= 3_600_00
 const messageId = (value) => Number.isInteger(value) && value >= 0 && value <= 100_000;
 const from = enumValue("reel", "story", "bio", "tiktok", "desktop", "other");
 
+const turnNumber = (value) => Number.isInteger(value) && value >= 1 && value <= 20;
+
 const OPTIONAL_FIELDS = {
   // The opening: door, message, invitation, daily offer
   first_open_viewed: {},
@@ -97,6 +99,10 @@ const OPTIONAL_FIELDS = {
   shift_session_finished: { door: id, from: id, to: id },
   shift_journey_offer_taken: { journey: label, level: id },
   state_use_taken: { level: id, action: id },
+  state_act_opened: { level: id, act: id },
+  state_act_finished: { level: id, act: id },
+  turn_opened: { turn: turnNumber },
+  turn_walked: { turn: turnNumber },
   map_step_taken: { from: label, state: id },
   philosopher_step_taken: { state: id },
   crisis_support_viewed: {},
