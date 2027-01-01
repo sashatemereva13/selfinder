@@ -32,7 +32,7 @@ const body = (state, overrides = {}) => ({
   philosopherId: "stoics",
   locale: "en",
   savedAt: new Date(Date.now() - 1000).toISOString(),
-  loudest: "heart",
+  overall: state,
   answers: MEASURE_SPHERES.map((sphere) => ({ sphere, question: "How is it?", answer: "A sentence.", state })),
   ...overrides,
 });
@@ -40,7 +40,7 @@ const body = (state, overrides = {}) => ({
 test("every state can be read, and stays itself when the reading is kept", async () => {
   assert.equal(Object.keys(STATE_FAMILY).length, 17);
   for (const { slug } of VIBRATION_LEVELS) {
-    const reading = buildTappedReading({ body: slug, mind: slug, heart: slug, spirit: slug }, "body");
+    const reading = buildTappedReading({ body: slug, mind: slug, heart: slug, spirit: slug }, slug);
     assert.equal(reading.vibrationLevel.slug, slug);
     created = [];
     const res = recorder();
@@ -51,9 +51,9 @@ test("every state can be read, and stays itself when the reading is kept", async
   }
 });
 
-test("the loudest sphere is the state of the whole reading, the others keep theirs", () => {
-  const reading = buildTappedReading({ body: "apathy", mind: "fear", heart: "love", spirit: "peace" }, "heart");
-  assert.equal(reading.vibrationLevel.slug, "love");
+test("the whole reading has a state of its own, the four keep theirs", () => {
+  const reading = buildTappedReading({ body: "apathy", mind: "fear", heart: "love", spirit: "peace" }, "acceptance");
+  assert.equal(reading.vibrationLevel.slug, "acceptance");
   assert.deepEqual(reading.lines.map((l) => l.vibrationLevel.slug), ["apathy", "fear", "love", "peace"]);
 });
 
@@ -76,7 +76,7 @@ test("a malformed tapped reading is refused", async () => {
   const good = body("love");
   for (const bad of [
     undefined,
-    { ...good, loudest: "soul" },
+    { ...good, overall: "soul" },
     { ...good, savedAt: "2020-01-01T00:00:00.000Z" },
     { ...good, answers: good.answers.slice(1) },
     { ...good, answers: [...good.answers].reverse() },
@@ -97,6 +97,13 @@ test("own words come back as one of the seventeen states", async () => {
   await postMeasureClosest({ body: own, log }, res);
   assert.equal(res.statusCode, 200);
   assert.equal(res.body.state, "apathy");
+});
+
+test("own words about the whole are read too", async () => {
+  reply = '{"state":"acceptance"}';
+  const res = recorder();
+  await postMeasureClosest({ body: { ...own, sphere: "overall" }, log }, res);
+  assert.equal(res.body.state, "acceptance");
 });
 
 test("an answer outside the list is never passed on", async () => {
