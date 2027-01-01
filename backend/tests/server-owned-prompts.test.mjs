@@ -65,7 +65,7 @@ const reading = {
 test("reading facts become a server-written note using the map's own names", () => {
   const note = buildReadingNote(reading);
   assert.match(note, /on 2026-11-07/);
-  assert.match(note, /Overall it read as Courage, mostly in clarity/);
+  assert.match(note, /Overall it read as Courage\./);
   assert.match(note, /body: Anger, mind: Reason, heart: Grief, spirit: Acceptance/);
 });
 
