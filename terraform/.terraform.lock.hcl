@@ -3,9 +3,20 @@
 
 provider "registry.terraform.io/hetznercloud/hcloud" {
   version     = "1.72.0"
-  constraints = "~> 1.0"
+  constraints = "~> 1.72"
   hashes = [
+    "h1:1/ATN3qyeffQ7eGqiSXI2M6z0wYeqWTMvdB/zi+xZqk=",
+    "h1:3Zyx6KfTJu8bXz0dHSGyxmr+AfAeRzm6lCwtYO19iKI=",
+    "h1:3tSSEOxsYqcltLAENWxDRNNgh6RtBCFCCZeJ53KDWJ8=",
+    "h1:9UFi/ex1A1zBhiDAdHaYpvtjjBZbzGGnalOfIQk4B/Y=",
+    "h1:NuJypc8IrB9NRCKBcG5evnTSoTf1REAiUF2JglmDkxw=",
+    "h1:PjmAaAtS8AKfEG87/RQatQFmeoBfK/VKp+bzoMUEy3Q=",
+    "h1:QfT64cLJrG6K+wP5Tx+sJmflGlEeB05Wzbc8GnwZo8Y=",
+    "h1:cCKunAQVXyNKYUnJNwz+hvIRW+JIzRJWSqVcb8j6xdU=",
+    "h1:jLegy3GwDzc1ond1uBNBgqFeBtxtZbCuBzyb2z0ssVo=",
+    "h1:qHb3+ArDpfMOiTzD6tPSd6VVlvI7NxFSQJiAkZassag=",
     "h1:tL9S3COYAtdZax+wCye0GVXzzJIet9NCiVlh4XJECDU=",
+    "h1:vHc7zbEuYED/QAikWNhNFeZ+n+37UZLZfepTNLGqot0=",
     "h1:y5zd9R7tWRPWWkjKY/niIWWuoWKueHvP471t9SacnyQ=",
     "zh:092d8ae79c4236bcb901dfe3f8c3e13cbdfaddf3bce5117460d454dac2e05514",
     "zh:156741cb9568fde7be99f9afd30eb0f9f45084d9b3e1e57b6438c4ee5cff8cfb",
