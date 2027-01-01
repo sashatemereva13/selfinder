@@ -351,9 +351,10 @@ function makeStyles(colors: Colors) {
     paddingVertical: spacing[3],
     paddingHorizontal: spacing[5],
     borderRadius: 999,
-    backgroundColor: colors.accent.buttonFill,
+    borderWidth: 1,
+    borderColor: colors.accent.buttonFill,
   },
-  getButtonText: { color: colors.onAccent, fontFamily: fonts.medium, fontSize: fontSizes.sm },
+  getButtonText: { color: colors.accent.buttonFill, fontFamily: fonts.medium, fontSize: fontSizes.sm },
   savedInYourArcNote: {
     color: colors.text.faint,
     fontFamily: fonts.light,

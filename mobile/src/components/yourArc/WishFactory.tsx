@@ -65,6 +65,8 @@ export function WishFactory({
   accentTextRgb,
   onSend,
   footer,
+  words,
+  onSent,
 }: {
   width: number;
   accentRgb: string;
@@ -75,6 +77,11 @@ export function WishFactory({
   // Shown under the question while writing (e.g. "sign in to keep your
   // wishes").
   footer?: React.ReactNode;
+  // Turn 6 (2026-12-30): words to tap in place of typing. The caller asks
+  // the question and says what comes after, so neither is shown here.
+  words?: string[];
+  // The factory has started working on it.
+  onSent?: () => void;
 }) {
   const { t } = useTranslation();
   const colors = useThemeColors();
@@ -148,11 +155,12 @@ export function WishFactory({
     at(T.sent, () => {
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       setStage('sent');
+      onSent?.();
     });
   };
 
-  const send = async () => {
-    const wish = text.trim();
+  const send = async (picked?: string) => {
+    const wish = (picked ?? text).trim();
     if (!wish || busy) return;
     setBusy(true);
     setRetry(false);
@@ -292,7 +300,23 @@ export function WishFactory({
         )}
       </View>
 
-      {stage === 'write' && (
+      {stage === 'write' && words && (
+        <View style={styles.words}>
+          {words.map((word) => (
+            <Pressable
+              key={word}
+              onPress={() => send(word)}
+              disabled={busy}
+              style={({ pressed }) => [styles.word, { borderColor: `rgba(${accentTextRgb},0.6)` }, pressed && styles.pressed]}
+              accessibilityRole="button"
+            >
+              <Text style={[styles.buttonText, { color: `rgb(${accentTextRgb})` }]}>{word}</Text>
+            </Pressable>
+          ))}
+        </View>
+      )}
+
+      {stage === 'write' && !words && (
         <View style={styles.compose}>
           <Text style={styles.question}>{t('factory.question')}</Text>
           <TextInput
@@ -310,17 +334,17 @@ export function WishFactory({
           />
           {retry && <Text style={styles.aside}>{t('measure.wishRetryNote')}</Text>}
           <Pressable
-            onPress={send}
+            onPress={() => send()}
             disabled={!text.trim() || busy}
             style={({ pressed }) => [
               styles.button,
-              { backgroundColor: `rgb(${accentRgb})` },
+              { borderWidth: 1, borderColor: `rgb(${accentTextRgb})` },
               (!text.trim() || busy) && styles.disabled,
               pressed && styles.pressed,
             ]}
             accessibilityRole="button"
           >
-            <Text style={[styles.buttonText, { color: colors.onAccent }]}>{busy ? '…' : t('factory.send')}</Text>
+            <Text style={[styles.buttonText, { color: `rgb(${accentTextRgb})` }]}>{busy ? '…' : t('factory.send')}</Text>
           </Pressable>
           {footer}
         </View>
@@ -330,9 +354,11 @@ export function WishFactory({
         <View style={styles.compose}>
           <Text style={styles.sent}>{t('factory.sent')}</Text>
           <Text style={styles.aside}>{t('factory.restIsUpToTheFactory')}</Text>
-          <Pressable onPress={another} accessibilityRole="button" hitSlop={spacing[2]} style={styles.anotherRow}>
-            <Text style={[styles.another, { color: `rgb(${accentTextRgb})` }]}>{t('factory.another')} →</Text>
-          </Pressable>
+          {!words && (
+            <Pressable onPress={another} accessibilityRole="button" hitSlop={spacing[2]} style={styles.anotherRow}>
+              <Text style={[styles.another, { color: `rgb(${accentTextRgb})` }]}>{t('factory.another')} →</Text>
+            </Pressable>
+          )}
         </View>
       )}
     </View>
@@ -370,6 +396,8 @@ function makeStyles(colors: Colors) {
       backgroundColor: colors.bg.elevated,
     },
     noteText: { color: colors.text.primary, fontFamily: fonts.medium, fontSize: fontSizes.xs, textAlign: 'center' },
+    words: { marginTop: spacing[4], flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: spacing[2] },
+    word: { minHeight: 44, justifyContent: 'center', borderWidth: 1, borderRadius: radius.full, paddingHorizontal: spacing[4] },
     compose: { marginTop: spacing[6], gap: spacing[3] },
     question: {
       color: colors.text.primary,

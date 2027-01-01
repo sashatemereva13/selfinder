@@ -50,19 +50,22 @@ const DOOR_H = 196;
 // How far the doorway's foot sits below the screen's centre.
 const BELOW_CENTRE = 120;
 
-type Geometry = { cx: number; baseY: number; ax: number; ay: number };
+// w × h: the doorway's size (DOOR_W × DOOR_H here; smaller where it rises
+// under the first message — TurnOn.tsx).
+export type DoorGeometry = { cx: number; baseY: number; ax: number; ay: number; w: number; h: number };
+type Geometry = DoorGeometry;
 
 // Every point is pushed away from the anchor (the middle of the doorway)
 // by the zoom — so the walk-through is geometry, not a scaled view (an
 // animated scale around an Svg made it vanish on iOS; see EnergyBody.tsx).
 function doorPath(g: Geometry, z: number) {
   'worklet';
-  const r = DOOR_W / 2;
+  const r = g.w / 2;
   const px = (x: number) => Math.round((g.ax + (x - g.ax) * z) * 10) / 10;
   const py = (y: number) => Math.round((g.ay + (y - g.ay) * z) * 10) / 10;
   const l = g.cx - r;
   const rt = g.cx + r;
-  const spring = g.baseY - DOOR_H + r;
+  const spring = g.baseY - g.h + r;
   const rr = Math.round(r * z * 10) / 10;
   return (
     'M' + px(l) + ',' + py(g.baseY) +
@@ -78,9 +81,9 @@ function groundPath(g: Geometry, z: number) {
   'worklet';
   const px = (x: number) => Math.round((g.ax + (x - g.ax) * z) * 10) / 10;
   const py = (y: number) => Math.round((g.ay + (y - g.ay) * z) * 10) / 10;
-  const r = DOOR_W / 2;
-  const floor = DOOR_W * 1.5;
-  const near = g.baseY + 120;
+  const r = g.w / 2;
+  const floor = g.w * 1.5;
+  const near = g.baseY + g.h * 0.6;
   return (
     'M' + px(g.cx - floor) + ',' + py(g.baseY) + ' L' + px(g.cx + floor) + ',' + py(g.baseY) +
     ' M' + px(g.cx - r * 0.55) + ',' + py(g.baseY) + ' L' + px(g.cx - r * 1.6) + ',' + py(near) +
@@ -96,7 +99,7 @@ function zoomOf(enter: number) {
 const AnimatedPath = Animated.createAnimatedComponent(Path);
 const AnimatedEllipse = Animated.createAnimatedComponent(Ellipse);
 
-function Doorway({
+export function Doorway({
   g,
   width,
   height,
@@ -113,8 +116,8 @@ function Doorway({
 }) {
   const line = `rgb(${lineRgb})`;
   const initial = useMemo(() => ({ door: doorPath(g, 1), ground: groundPath(g, 1) }), [g]);
-  const doorLength = 2 * (DOOR_H - DOOR_W / 2) + (Math.PI * DOOR_W) / 2;
-  const groundLength = DOOR_W * 3 + 2 * 130;
+  const doorLength = 2 * (g.h - g.w / 2) + (Math.PI * g.w) / 2;
+  const groundLength = g.w * 3 + 2 * g.h * 0.66;
 
   const doorProps = useAnimatedProps(() => {
     const props: { strokeDashoffset: number; strokeOpacity: number; strokeWidth: number; d?: string } = {
@@ -138,8 +141,8 @@ function Doorway({
   const lightProps = useAnimatedProps(() => {
     const z = zoomOf(enter.value);
     return {
-      rx: (DOOR_W / 2) * 0.95 * z,
-      ry: DOOR_H * 0.5 * z,
+      rx: (g.w / 2) * 0.95 * z,
+      ry: g.h * 0.5 * z,
       opacity: draw.value * (1 - Math.max(0, (enter.value - 0.7) / 0.3)),
     };
   });
@@ -157,8 +160,8 @@ function Doorway({
         animatedProps={lightProps}
         cx={g.ax}
         cy={g.ay}
-        rx={(DOOR_W / 2) * 0.95}
-        ry={DOOR_H * 0.5}
+        rx={(g.w / 2) * 0.95}
+        ry={g.h * 0.5}
         fill="url(#door-light)"
       />
       <AnimatedPath
@@ -226,7 +229,7 @@ export function Invitation({ onEnter }: { onEnter: () => void }) {
   const g = useMemo<Geometry>(() => {
     const cx = window.width / 2;
     const baseY = window.height / 2 + BELOW_CENTRE;
-    return { cx, baseY, ax: cx, ay: baseY - DOOR_H * 0.45 };
+    return { cx, baseY, ax: cx, ay: baseY - DOOR_H * 0.45, w: DOOR_W, h: DOOR_H };
   }, [window.width, window.height]);
 
   const draw = useSharedValue(reduceMotion ? 1 : 0);

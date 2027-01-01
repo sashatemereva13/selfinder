@@ -16,6 +16,8 @@ import { useGuideChatStore } from '../../../../src/store/guideChatStore';
 import { useEngagementStore } from '../../../../src/store/engagementStore';
 import { useLocaleStore } from '../../../../src/store/localeStore';
 import { BackLink } from '../../../../src/components/shared/BackLink';
+import { AmbientGlow } from '../../../../src/components/shared/AmbientGlow';
+import { useThemeStore } from '../../../../src/store/themeStore';
 
 // One message a day (2026-12-18). This screen shows today's message —
 // the same one the daily notification carries and, soon, the door on
@@ -27,6 +29,7 @@ import { BackLink } from '../../../../src/components/shared/BackLink';
 export default function FeelingLuckyScreen() {
   const { t } = useTranslation();
   const colors = useThemeColors();
+  const theme = useThemeStore((s) => s.theme);
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const locale = useLocaleStore((s) => s.locale);
   const router = useRouter();
@@ -62,6 +65,7 @@ export default function FeelingLuckyScreen() {
   // it, leaving the rest of the screen empty).
   return (
     <View style={[styles.root, { paddingTop: insets.top + spacing[4] }]}>
+      {theme === 'dark' && <AmbientGlow />}
       <BackLink style={styles.backRow} />
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>

@@ -16,6 +16,10 @@ import { useAuthStore } from '../../../src/store/authStore';
 import { useMeasureStore } from '../../../src/store/measureStore';
 import { getRelativeTimeBucket } from '../../../src/utils/relativeTime';
 import { useAppAccentTextRgb } from '../../../src/utils/appAccent';
+import { useActStore } from '../../../src/store/actStore';
+import { useLocaleStore } from '../../../src/store/localeStore';
+import { ACT_NAMES, getAct, say, type ActKind } from '../../../src/content/stateActs';
+import { useTurnStore } from '../../../src/store/turnStore';
 
 // Explore (2026-10-09 — RULES.md, "Three places, one chain"): every
 // experience someone visits on their own, outside Today's chain. Grouped
@@ -24,11 +28,20 @@ import { useAppAccentTextRgb } from '../../../src/utils/appAccent';
 // among eleven. The three small "signs" share one line: each is a moment,
 // not a place to stay. The Journeys are one row here, with their own
 // screen (journeys.tsx).
-type Room = { key: string; route: string };
+// Explore shows only what has been discovered (2026-12-27): a room appears
+// once the turn that opens it has been walked — nothing else counts, so
+// the list always matches the turns. Rooms without a turn yet stay hidden
+// until one is given to them. The account row is always there.
+type Room = { key: string; route: string; turn?: number };
 const GROUPS: { key: string; rooms: Room[] }[] = [
   {
     key: 'settle',
     rooms: [
+      // Use it, the guided practice of breath and sound (turn 5). It holds
+      // what Breathe and Tune In did, so since 2026-12-28 those two aren't
+      // part of any turn (their screens stay in the code). It starts from
+      // today's reading, so without one it opens Measure.
+      { key: 'useit', route: '/(tabs)/depths/session', turn: 5 },
       { key: 'breathe', route: '/(tabs)/explore/breathing' },
       { key: 'tunein', route: '/(tabs)/explore/tunein' },
       // Shift toward love, reachable on its own (2026-10-18) — in Today's
@@ -42,27 +55,50 @@ const GROUPS: { key: string; rooms: Room[] }[] = [
     rooms: [
       // Opened through the step's openConversation, so today's reading
       // joins the conversation the same way as anywhere else.
-      { key: 'talk', route: '/guide' },
-      { key: 'spill', route: '/(tabs)/explore/spill' },
+      { key: 'talk', route: '/guide', turn: 2 },
+      { key: 'spill', route: '/(tabs)/explore/spill', turn: 6 },
       { key: 'deciding', route: '/deciding' },
     ],
   },
   {
     key: 'understand',
     rooms: [
-      { key: 'levels', route: '/(tabs)/explore/levels' },
-      { key: 'journeys', route: '/(tabs)/explore/journeys' },
+      { key: 'levels', route: '/(tabs)/explore/levels', turn: 4 },
+      { key: 'journeys', route: '/(tabs)/explore/journeys', turn: 3 },
     ],
   },
 ];
-const SIGNS: Room[] = [
-  { key: 'message', route: '/(tabs)/explore/feeling-lucky' },
-  { key: 'symbol', route: '/(tabs)/explore/cards' },
-  { key: 'moon', route: '/(tabs)/explore/moon' },
-  // Center, the kaleidoscope — a new pattern from your history each time
-  // (moved from Your Arc 2026-10-09, docs/your-arc-concept.md §6).
-  { key: 'pattern', route: '/center' },
-];
+// Rooms that need someone to walk with: talking, Shift (it starts from a
+// reading, and Measure happens in the conversation) and the Journeys, which
+// the philosopher voices.
+const NEEDS_PHILOSOPHER = ['talk', 'useit', 'shift', 'journeys'];
+// The signs: since 2026-12-27 rows like every other room (a structured
+// list), no longer two lines of names. "A message" is where today's
+// message is reached once someone has a philosopher (Today's letter is gone
+// from that Today); the first message is also kept in Your Arc.
+GROUPS.push({
+  key: 'receive',
+  rooms: [
+    { key: 'message', route: '/(tabs)/explore/feeling-lucky', turn: 1 },
+    // The symbol cards moved into the Journeys (2026-12-28).
+    { key: 'moon', route: '/(tabs)/explore/moon' },
+    // Center, the kaleidoscope — a new pattern from your history each time
+    // (moved from Your Arc 2026-10-09, docs/your-arc-concept.md §6).
+    { key: 'pattern', route: '/center' },
+  ],
+});
+
+// What a state asked for (2026-12-30): one row for each act someone has
+// done in turn 6 or a later walk, the latest first; never the ones they
+// haven't met. An act several states share opens for the latest of them.
+function metActs(met: string[]) {
+  const rows: { kind: ActKind; state: string }[] = [];
+  for (const state of [...met].reverse()) {
+    const act = getAct(state);
+    if (act && !rows.some((r) => r.kind === act.kind)) rows.push({ kind: act.kind, state });
+  }
+  return rows;
+}
 
 export default function ExploreScreen() {
   const { t } = useTranslation();
@@ -77,13 +113,23 @@ export default function ExploreScreen() {
   const accent = `rgb(${accentTextRgb})`;
   const philosopherName = step.philosopher?.nameInstrumental ?? step.philosopher?.name ?? '';
 
+  const walked = useTurnStore((s) => s.walked);
+  const locale = useLocaleStore((s) => s.locale);
+  const met = useActStore((s) => s.met);
+  const acts = useMemo(() => metActs(met), [met]);
+  const isOpen = (room: Room) =>
+    (!NEEDS_PHILOSOPHER.includes(room.key) || !!step.philosopher) &&
+    (room.turn !== undefined && walked >= room.turn);
+  const groups = GROUPS.map((g) => ({ ...g, rooms: g.rooms.filter(isOpen) })).filter((g) => g.rooms.length > 0);
+  const everythingOpen = groups.reduce((n, g) => n + g.rooms.length, 0) === GROUPS.reduce((n, g) => n + g.rooms.length, 0);
+
   const currentResult = useMeasureStore((s) => s.currentResult);
   const hasTodaysReading = !!currentResult && getRelativeTimeBucket(currentResult.savedAt) === 'today';
   const open = (room: Room) => {
     if (room.key === 'talk') return step.openConversation();
-    if (room.key === 'shift') {
+    if (room.key === 'shift' || room.key === 'useit') {
       return hasTodaysReading
-        ? router.push({ pathname: '/(tabs)/depths/session', params: { door: 'love' } })
+        ? router.push({ pathname: '/(tabs)/depths/session', params: { door: room.key === 'useit' ? 'use' : 'love' } })
         : router.push('/(tabs)/depths/measure');
     }
     router.push(room.route as never);
@@ -135,7 +181,7 @@ export default function ExploreScreen() {
           </Pressable>
         </GatherIn>
 
-        {GROUPS.map((group, i) => (
+        {groups.map((group, i) => (
           <GatherIn key={group.key} delay={120 + i * 120}>
             <View style={styles.group}>
               <Text style={styles.groupLabel}>{t(`explore.group_${group.key}`)}</Text>
@@ -154,27 +200,32 @@ export default function ExploreScreen() {
           </GatherIn>
         ))}
 
-        <GatherIn delay={120 + GROUPS.length * 120}>
-          <View style={styles.group}>
-            <Text style={styles.groupLabel}>{t('explore.group_receive')}</Text>
-            {/* Two rows of two (2026-10-12) — one wrapping line put a
-                separator dot at the start of its second line. */}
-            {[SIGNS.slice(0, 2), SIGNS.slice(2, 4)].map((row, r) => (
-              <View key={r} style={styles.signs}>
-                {row.map((room, i) => (
-                  <View key={room.key} style={styles.signWrap}>
-                    {i > 0 && <Text style={styles.signDot}>·</Text>}
-                    <Pressable onPress={() => open(room)} accessibilityRole="button" hitSlop={spacing[2]}>
-                      {({ pressed }) => (
-                        <Text style={[styles.label, pressed && styles.pressed]}>{t(`explore.${room.key}Label`)}</Text>
-                      )}
-                    </Pressable>
-                  </View>
-                ))}
-              </View>
-            ))}
-          </View>
-        </GatherIn>
+        {acts.length > 0 && (
+          <GatherIn delay={120 + groups.length * 120}>
+            <View style={styles.group}>
+              <Text style={styles.groupLabel}>{t('explore.group_act')}</Text>
+              {acts.map(({ kind, state }) => (
+                <Pressable
+                  key={kind}
+                  onPress={() => router.push({ pathname: '/(tabs)/depths/act', params: { state, from: 'explore' } })}
+                  accessibilityRole="button"
+                  style={({ pressed }) => [styles.room, pressed && styles.pressed]}
+                >
+                  <Text style={styles.label}>{say(ACT_NAMES[kind].label, locale)}</Text>
+                  <Text style={styles.description}>{say(ACT_NAMES[kind].description, locale)}</Text>
+                </Pressable>
+              ))}
+            </View>
+          </GatherIn>
+        )}
+
+        {/* Said plainly, since real users miss what isn't (2026-12-27):
+            the list grows with the turns. */}
+        {!everythingOpen && (
+          <GatherIn delay={120 + groups.length * 120}>
+            <Text style={styles.more}>{t('explore.moreAhead')}</Text>
+          </GatherIn>
+        )}
       </ScrollView>
     </View>
   );
@@ -207,8 +258,12 @@ function makeStyles(colors: Colors) {
     pressed: { opacity: 0.6 },
     label: { color: colors.text.primary, fontFamily: fonts.medium, fontSize: fontSizes.base },
     description: { color: colors.text.muted, fontFamily: fonts.light, fontSize: fontSizes.xs },
-    signs: { flexDirection: 'row', alignItems: 'center' },
-    signWrap: { flexDirection: 'row', alignItems: 'center' },
-    signDot: { color: colors.text.faint, fontFamily: fonts.medium, fontSize: fontSizes.base, marginHorizontal: spacing[3] },
+    more: {
+      marginTop: spacing[10],
+      color: colors.text.faint,
+      fontFamily: fonts.light,
+      fontSize: fontSizes.xs,
+      lineHeight: fontSizes.xs * lineHeights.normal,
+    },
   });
 }

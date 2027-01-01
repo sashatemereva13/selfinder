@@ -24,6 +24,7 @@ import { spacing, radius } from '../../theme/spacing';
 import { useAppAccentRgb, useAppAccentTextRgb, useAppAccentButtonRgb } from '../../utils/appAccent';
 import { useLocaleStore } from '../../store/localeStore';
 import { PhilosopherObject } from './PhilosopherObject';
+import { useThemeStore } from '../../store/themeStore';
 
 const ICON_SIZE = 60;
 // Matches onboarding's RING_MORPH_RADIUS — when this picker follows that
@@ -134,6 +135,7 @@ function PhilosopherRingItem({
   state,
   accentRgb,
   accentTextRgb,
+  dimmedOpacity,
   onPress,
   styles,
 }: {
@@ -144,6 +146,9 @@ function PhilosopherRingItem({
   state: OrbState;
   accentRgb: string;
   accentTextRgb: string;
+  // How faint the others go while one is chosen — less on the light theme,
+  // where a faint gold all but disappears.
+  dimmedOpacity: number;
   onPress: () => void;
   styles: ReturnType<typeof makeStyles>;
 }) {
@@ -154,8 +159,8 @@ function PhilosopherRingItem({
 
   useEffect(() => {
     scale.value = withTiming(state === 'focused' ? 1.1 : state === 'dimmed' ? 0.88 : 1, { duration: 280 });
-    opacity.value = withTiming(state === 'dimmed' ? 0.3 : 1, { duration: 280 });
-  }, [state]);
+    opacity.value = withTiming(state === 'dimmed' ? dimmedOpacity : 1, { duration: 280 });
+  }, [state, dimmedOpacity]);
 
   // Idle affordance: a soft swell that travels the ring — each symbol
   // breathes in turn (stagger × item count === one full cycle, so the wave
@@ -254,8 +259,12 @@ export function PhilosopherPicker({
   const focused = focusedId ? getLocalizedPhilosopher(PHILOSOPHER_MAP[focusedId], locale) : null;
   // Decorative-only (PhilosopherObject's own SVG fill) — use
   // accentColor/accentTextRgb below for anything that colors Text.
-  const accentRgb = useAppAccentRgb();
   const accentTextRgb = useAppAccentTextRgb();
+  // On the light theme the symbols are drawn in the darker, readable gold
+  // (2026-12-27): the decorative gold was too faint on the ivory page.
+  const light = useThemeStore((s) => s.theme) === 'light';
+  const decorativeRgb = useAppAccentRgb();
+  const accentRgb = light ? accentTextRgb : decorativeRgb;
   const accentColor = `rgb(${accentTextRgb})`;
   const accentButtonColor = `rgb(${useAppAccentButtonRgb()})`;
 
@@ -390,6 +399,7 @@ export function PhilosopherPicker({
             labelSide={RING_LAYOUT[i].labelSide}
             state={focusedId === null ? 'idle' : focusedId === p.id ? 'focused' : 'dimmed'}
             accentRgb={accentRgb}
+            dimmedOpacity={light ? 0.6 : 0.3}
             accentTextRgb={accentTextRgb}
             onPress={() => setFocusedId(p.id)}
             styles={styles}
@@ -414,11 +424,11 @@ export function PhilosopherPicker({
           disabled={!focused}
           style={[
             styles.confirmButton,
-            { backgroundColor: accentButtonColor, opacity: focused ? 1 : 0 },
+            { borderWidth: 1, borderColor: accentButtonColor, opacity: focused ? 1 : 0 },
           ]}
           onPress={() => focused && onSelect(focused.id)}
         >
-          <Text style={styles.confirmText}>
+          <Text style={[styles.confirmText, { color: accentButtonColor }]}>
             {focused ? t('you.walkWith', { name: focused.nameInstrumental ?? focused.name }) : ' '}
           </Text>
         </Pressable>

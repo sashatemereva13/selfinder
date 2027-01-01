@@ -7,6 +7,7 @@ import Animated, {
   Easing,
   FadeIn,
   FadeOut,
+  useAnimatedProps,
   useAnimatedStyle,
   useSharedValue,
   withRepeat,
@@ -26,8 +27,6 @@ import { getLocalizedLevelName, useLevelColors, useLevelTextColors } from '../..
 import { buildSession } from '../../../src/content/shiftSession';
 import { getJourneyForState, getJourneyOfferLine, JOURNEY_OFFER_GAP_DAYS } from '../../../src/content/journeyForState';
 import { useEngagementStore } from '../../../src/store/engagementStore';
-import { getStateUse, getStateUseLine, stateUseLabelKey, stateUseRoute } from '../../../src/content/stateUses';
-import { usePhilosopherStep } from '../../../src/utils/usePhilosopherStep';
 import { HEAVY_STATES, mentionsCrisisOnDevice } from '../../../src/utils/safety';
 import { CrisisLine } from '../../../src/components/shared/CrisisLine';
 import type { ShiftDoor } from '../../../src/content/shiftContent';
@@ -38,16 +37,25 @@ import { ConsciousnessWheel } from '../../../src/components/depths/Consciousness
 import { SessionSound } from '../../../src/components/shift/SessionSound';
 import { ShiftMark } from '../../../src/components/shift/ShiftMark';
 import { BreathingLight } from '../../../src/components/shared/BreathingLight';
+import { useTurnStore } from '../../../src/store/turnStore';
 
 const SOFT_EASE = Easing.bezier(0.16, 1, 0.3, 1);
 // About six breaths a minute — five seconds in, five out.
 const HALF_BREATH_MS = 5000;
 const LIGHT = 200;
 
+// The thin ring that closes around the light over the session
+// (2026-12-28): how much is left, without numbers or steps. A closed ring,
+// never a bar (RULES: no bars).
+const RING_R = LIGHT / 2 + 14;
+const RING_BOX = RING_R * 2 + 4;
+const RING_LENGTH = 2 * Math.PI * RING_R;
+const AnimatedCircle = Animated.createAnimatedComponent(Circle);
+
 // A Shift session (docs/shift-concept.md, §4) — Use it, or Shift toward
 // love, chosen on Practice. The philosopher's cues arrive one at a time
-// over a breathing light in the destination's colour; there are no
-// timers or step counts, the light is the only sense of time. Cues move
+// over a breathing light in the destination's colour; no numbers or step
+// counts — a thin ring closing around the light is the only sense of time. Cues move
 // on by themselves (a tap moves on sooner); writing moments wait for the
 // person and can be skipped. At the end the person places themselves on
 // the ring — the before/after is theirs, never computed — and it's kept
@@ -85,14 +93,9 @@ export default function ShiftSessionScreen() {
   // The Journey that fits this state, offered under the closing line at
   // most once a week — decided once, when the session opens, so marking
   // it offered doesn't make it vanish while it's on screen.
-  // Use it ends on what this state is good for in the app (2026-11-29 —
-  // nobody has to move to any state, so Shift toward love is no longer
-  // offered here; it lives in Explore). One quiet line: the state's own
-  // "good for" sentence and the one experience it suits best
-  // (stateUses.ts). The weekly Journey offer is only for a Shift toward
-  // love walked from Explore, so only one quiet line ever shows.
-  const stateUse = door === 'use' ? getStateUse(fromSlug) : null;
-  const { openConversation } = usePhilosopherStep();
+  // Use it used to end on what this state is good for in the app
+  // (stateUses.ts); since 2026-12-28 it ends on the philosopher's closing
+  // line alone — the next thing to do belongs to a turn of its own.
   const journeyOffer = useRef(
     (() => {
       if (door === 'use') return null;
@@ -100,6 +103,12 @@ export default function ShiftSessionScreen() {
       const due = !last || Date.now() - new Date(last).getTime() > JOURNEY_OFFER_GAP_DAYS * 86_400_000;
       return due ? getJourneyForState(fromSlug) : null;
     })(),
+  ).current;
+  // Use it is turn 5 (2026-12-28 — it was turn 3's last beat): the first
+  // time it's walked, finishing it walks the turn; "done" goes back to
+  // Today, where the figure now breathes.
+  const closesTurn5 = useRef(
+    door === 'use' && useTurnStore.getState().walked >= 3 && useTurnStore.getState().walked < 5,
   ).current;
   const step = steps[index];
   const next = () => setIndex((i) => Math.min(i + 1, steps.length - 1));
@@ -111,6 +120,36 @@ export default function ShiftSessionScreen() {
     track('shift_session_started', { door, level: fromSlug });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Where each timed cue starts, in seconds of the whole session's cues —
+  // the ring's progress. Writing moments and the end don't count.
+  const cueTiming = useMemo(() => {
+    let total = 0;
+    const starts = steps.map((st) => {
+      const at = total;
+      if (st.kind === 'cue') total += st.seconds;
+      return at;
+    });
+    return { starts, total: Math.max(total, 1) };
+  }, [steps]);
+  const progress = useSharedValue(0);
+  useEffect(() => {
+    if (!step) return;
+    const from = cueTiming.starts[index] / cueTiming.total;
+    if (step.kind !== 'cue') {
+      progress.value = withTiming(step.kind === 'input' ? from : 1, { duration: 600 });
+      return;
+    }
+    progress.value = from;
+    progress.value = withTiming((cueTiming.starts[index] + step.seconds) / cueTiming.total, {
+      duration: step.seconds * 1000,
+      easing: Easing.linear,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [index]);
+  const ringProps = useAnimatedProps(() => ({
+    strokeDashoffset: RING_LENGTH * (1 - progress.value),
+  }));
 
   // Timed cues move on by themselves.
   useEffect(() => {
@@ -140,6 +179,17 @@ export default function ShiftSessionScreen() {
   }, []);
 
 
+  const keepRef = useRef<() => void>(() => {});
+  // Use it has no "where are you now" ring at the end (2026-12-28), so the
+  // session is kept as soon as its closing line arrives.
+  const kept = useRef(false);
+  useEffect(() => {
+    if (door !== 'use' || step?.kind !== 'closing' || kept.current) return;
+    kept.current = true;
+    keepRef.current();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [index]);
+
   if (!currentResult || !step) {
     return (
       <View style={[styles.root, { paddingTop: insets.top + spacing[4] }]}>
@@ -156,7 +206,7 @@ export default function ShiftSessionScreen() {
     next();
   };
 
-  const finish = () => {
+  const keep = () => {
     addSession({
       at: new Date().toISOString(),
       door,
@@ -166,6 +216,11 @@ export default function ShiftSessionScreen() {
       words,
     });
     track('shift_session_finished', { door, from: fromSlug, to: toSlugRef.current });
+    if (closesTurn5) useTurnStore.getState().walk(5);
+  };
+  keepRef.current = keep;
+  const finish = () => {
+    keep();
     next();
   };
 
@@ -183,6 +238,23 @@ export default function ShiftSessionScreen() {
       {showLight && (
         <View style={styles.lightWrap} pointerEvents="none">
           <BreathingLight breath={breath} rgb={rgb} />
+          <Svg width={RING_BOX} height={RING_BOX} style={styles.ring}>
+            <Circle cx={RING_BOX / 2} cy={RING_BOX / 2} r={RING_R} fill="none" stroke={colors.text.faint} strokeOpacity={0.35} strokeWidth={1} />
+            <AnimatedCircle
+              animatedProps={ringProps}
+              cx={RING_BOX / 2}
+              cy={RING_BOX / 2}
+              r={RING_R}
+              fill="none"
+              stroke={`rgb(${levelTextColors[door === 'love' ? 'love' : fromSlug] ?? rgb})`}
+              strokeOpacity={0.6}
+              strokeWidth={1}
+              strokeLinecap="round"
+              strokeDasharray={`${RING_LENGTH} ${RING_LENGTH}`}
+              // Starts at the top and closes clockwise.
+              transform={`rotate(-90 ${RING_BOX / 2} ${RING_BOX / 2})`}
+            />
+          </Svg>
           {step.kind === 'cue' && step.breathGuide && (
             <Animated.Text
               key={inhaling ? 'in' : 'out'}
@@ -251,34 +323,13 @@ export default function ShiftSessionScreen() {
           {/* What was just done: where the walk started and where the
               person placed themselves (2026-10-14) — the last thing seen
               is their own walk. */}
-          <View style={styles.closingMark}>
-            <ShiftMark fromSlug={fromSlug} toSlug={toSlugRef.current} />
-          </View>
-          {philosopher && <Text style={styles.name}>{philosopher.name}</Text>}
-          <Text style={styles.cue}>{step.text}</Text>
-          {stateUse && (
-            <View style={styles.journeyOffer}>
-              <Text style={styles.useLine}>{getStateUseLine(stateUse, locale)}</Text>
-              <Pressable
-                onPress={() => {
-                  track('state_use_taken', { level: fromSlug, action: stateUse.action.kind });
-                  const route = stateUseRoute(stateUse.action);
-                  router.dismissTo('/(tabs)/depths');
-                  if (route) router.push(route as never);
-                  else openConversation();
-                }}
-                accessibilityRole="link"
-                hitSlop={spacing[2]}
-              >
-                <Text style={[styles.journeyLink, { color: `rgb(${levelTextColors[fromSlug] ?? rgb})` }]}>
-                  {t(stateUseLabelKey(stateUse.action), {
-                    name: philosopher?.nameInstrumental ?? philosopher?.name ?? '',
-                  })}{' '}
-                  →
-                </Text>
-              </Pressable>
+          {door === 'love' && (
+            <View style={styles.closingMark}>
+              <ShiftMark fromSlug={fromSlug} toSlug={toSlugRef.current} />
             </View>
           )}
+          {philosopher && <Text style={styles.name}>{philosopher.name}</Text>}
+          <Text style={styles.cue}>{step.text}</Text>
           {journeyOffer && philosopher && (
             <JourneyOffer
               line={getJourneyOfferLine(philosopher.id, locale)}
@@ -352,6 +403,7 @@ function makeStyles(colors: Colors) {
     backRow: { alignSelf: 'flex-start', zIndex: 2 },
     lightWrap: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' },
     light: { width: LIGHT, height: LIGHT },
+    ring: { position: 'absolute', top: '50%', left: '50%', marginTop: -RING_BOX / 2, marginLeft: -RING_BOX / 2 },
     // Under the light, faint — the light carries the rhythm, the word only
     // names it for the first minute.
     breathWord: {

@@ -293,6 +293,19 @@ export function makeStyles(colors: Colors, geometry: DepthsGeometry) {
       alignItems: "flex-start",
       justifyContent: "flex-start",
     },
+    // Today after a reading (2026-12-28): the state's name, the philosopher
+    // and the reflection sit centred across the screen, clear of the
+    // place's columns at both edges, so the words don't fight the drawing.
+    readingWords: {
+      left: 0,
+      right: 0,
+      width: "100%",
+      paddingHorizontal: "14%",
+      alignItems: "center",
+    },
+    centred: {
+      textAlign: "center",
+    },
     // Deliberately not styled as a heading — this is the philosopher speaking,
     // a reflection to read, not a screen title to scan. Lighter weight than
     // a real title (see lastReadingLabel/kicker above it) keeps it quiet and
@@ -343,6 +356,13 @@ export function makeStyles(colors: Colors, geometry: DepthsGeometry) {
       lineHeight: fontSizes.base * 1.45,
       marginTop: spacing[2],
     },
+    // As tall as two lines of `title`.
+    reflectionWaiting: {
+      height: fontSizes.base * 1.45 * 2,
+      marginTop: spacing[2],
+      alignItems: "center",
+      justifyContent: "center",
+    },
     reflectionByline: {
       flexDirection: "row",
       alignItems: "center",
@@ -366,11 +386,57 @@ export function makeStyles(colors: Colors, geometry: DepthsGeometry) {
       fontFamily: fonts.medium,
       fontSize: fontSizes.xs,
     },
+    // A tapped sphere's state, centred above the figure (2026-12-28).
+    // The sphere's state name, right-aligned against the wheel's marker.
+    sphereStateWrap: {
+      position: "absolute",
+      left: 0,
+      justifyContent: "center",
+      alignItems: "flex-end",
+    },
+    // The four spheres, a quiet row under the reflection (2026-12-28).
+    sphereRow: {
+      flexDirection: "row",
+      justifyContent: "center",
+      gap: spacing[4],
+      marginHorizontal: -spacing[8],
+      marginTop: spacing[5],
+    },
+    sphereTab: {
+      alignItems: "center",
+      gap: spacing[1],
+    },
+    sphereTabDot: {
+      width: 6,
+      height: 6,
+      borderRadius: 3,
+    },
+    sphereTabLabel: {
+      fontFamily: fonts.medium,
+      fontSize: fontSizes.xs,
+    },
+    sphereStateName: {
+      fontFamily: fonts.medium,
+      fontSize: fontSizes.lg,
+      textAlign: "center",
+    },
+    // Under the reflection: the one gesture on Today, said out loud
+    // (2026-12-28).
+    sphereHint: {
+      marginTop: spacing[4],
+      color: colors.text.muted,
+      fontFamily: fonts.light,
+      fontSize: fontSizes.xs,
+    },
     // "Create an account to keep this reading" — quiet, a link not a button.
     keepReading: {
       color: colors.text.muted,
       fontFamily: fonts.medium,
       fontSize: fontSizes.xs,
+    },
+    // The arrow after Today's headline: it opens the state's page.
+    headlineArrow: {
+      fontSize: fontSizes.lg,
     },
     // Today's headline: the overall state's name, read first (2026-10-12).
     headline: {

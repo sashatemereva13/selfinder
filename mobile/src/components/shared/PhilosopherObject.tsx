@@ -1,6 +1,7 @@
 import { ReactNode } from 'react';
 import Svg, { Defs, RadialGradient, Stop, Ellipse, Line, Circle, Path } from 'react-native-svg';
 import { makeRng } from '../../utils/auraDots';
+import { useThemeStore } from '../../store/themeStore';
 
 // Thin-line wireframe forms, not flat illustrations — each still maps to the
 // philosopher's own idea rather than being an arbitrary geometric primitive:
@@ -137,6 +138,7 @@ export function PhilosopherObject({
   size?: number;
 }) {
   const color = `rgb(${rgb})`;
+  const light = useThemeStore((s) => s.theme) === 'light';
   const cx = 100;
   const cy = 100;
 
@@ -255,7 +257,10 @@ export function PhilosopherObject({
           <Stop offset="1" stopColor={color} stopOpacity={0} />
         </RadialGradient>
       </Defs>
-      <Circle cx={cx} cy={cy} r={92} fill={`url(#core-${id})`} />
+      {/* The soft glow behind the mark — dark theme only (2026-12-27): on
+          the light theme's ivory page a glow in the mark's gold darkens the
+          page and reads as a shadow. */}
+      {!light && <Circle cx={cx} cy={cy} r={92} fill={`url(#core-${id})`} />}
       {content}
     </Svg>
   );

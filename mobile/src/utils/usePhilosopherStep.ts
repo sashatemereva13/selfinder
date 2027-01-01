@@ -6,12 +6,14 @@ import { useMeasureStore } from '../store/measureStore';
 import { useEngagementStore } from '../store/engagementStore';
 import { useGuideChatStore } from '../store/guideChatStore';
 import { useShiftStore } from '../store/shiftStore';
+import { useActStore } from '../store/actStore';
 import { useLocaleStore } from '../store/localeStore';
 import { getSeamLine, getSeamState, SeamState } from '../content/depthsSeam';
 import { getLocalizedLevelName } from '../content/measureConfig';
 import { buildReadingContext } from './readingContext';
 import { HEAVY_STATES } from './safety';
 import { track } from './analytics';
+import { useTurnStore } from '../store/turnStore';
 
 // The philosopher's one next step (RULES.md, "The philosopher always points
 // to exactly one next step") — the minimap handle's label, and the way
@@ -27,8 +29,12 @@ export function usePhilosopherStep() {
   // chain; it lives in Explore).
   const sessions = useShiftStore((s) => s.sessions);
   const hydrateShifts = useShiftStore((s) => s.hydrate);
+  // Whether the state's act (turn 6) has been done for this reading.
+  const actedFor = useActStore((s) => s.actedFor);
+  const hydrateActs = useActStore((s) => s.hydrate);
   useEffect(() => {
     hydrateShifts();
+    hydrateActs();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const usedFor = !!currentResult && sessions.some((x) => x.readingAt === currentResult.savedAt && x.door === 'use');
@@ -36,11 +42,46 @@ export function usePhilosopherStep() {
   const addReading = useGuideChatStore((s) => s.addReading);
   const locale = useLocaleStore((s) => s.locale);
 
-  const state: SeamState = getSeamState(currentResult, { levelPageSeenFor, usedFor });
-  const line = philosopher ? getSeamLine(philosopher.id, state, locale, currentResult?.savedAt) : '';
+  const state: SeamState = getSeamState(currentResult, { levelPageSeenFor, usedFor, actedFor });
+  // The next turn, lit (2026-12-27): once a turn is walked and the state
+  // walk has nothing new to ask (Measure again), the one next step is the
+  // next turn, through its opening screen. Built so far: turns 4 and 5.
+  const walked = useTurnStore((s) => s.walked);
+  // Before a philosopher, the next turn is always turn 2: choosing one.
+  // Turn 3 (2026-12-27): right after choosing, Today's step is turn 3 —
+  // Measure, through its opening screen (measure/index.tsx shows it while
+  // two turns are walked).
+  // The turns (2026-12-28 — renumbered): 3 Measure, ending on Today with
+  // the reading; 4 your state's page; 5 Use it, the guided practice of
+  // breath and sound; 6 the state's act, something
+  // to do with it (2026-12-30: it was Spill); 7 a Journey.
+  const nextTurn = !philosopher
+    ? 2
+    : walked === 2 && state === 'firstMeasure'
+      ? 3
+      : walked === 3 && state === 'learn'
+        ? 4
+        : // Turn 4 counts as walked once the page has been read, even if
+          // someone left it another way than "Back to Today".
+          (walked === 3 || walked === 4) && state === 'use'
+          ? 5
+          : walked === 5 && (state === 'act' || state === 'measureAgain')
+            ? 6
+            : // 7, your question (2026-12-28): a Journey, once the main
+              // practices are walked. Journeys are open in Explore from
+              // turn 3; this is where they're offered.
+              walked === 6 && state === 'measureAgain'
+              ? 7
+              : null;
+  const line = nextTurn
+    ? t(`turns.${nextTurn}.invite`, { defaultValue: '' })
+    : philosopher
+      ? getSeamLine(philosopher.id, state, locale, currentResult?.savedAt)
+      : '';
   const philosopherName = philosopher?.nameInstrumental ?? philosopher?.name ?? '';
 
   const actionLabel = (() => {
+    if (nextTurn) return t('turns.deeperTo', { name: t(`turns.${nextTurn}.title`) });
     switch (state) {
       case 'firstMeasure':
         return t('depths.measureLabel');
@@ -58,6 +99,8 @@ export function usePhilosopherStep() {
         return t(HEAVY_STATES.includes(currentResult?.vibrationLevel.slug ?? '') ? 'shift.useActionHeavy' : 'shift.useAction', {
           level: currentResult ? getLocalizedLevelName(currentResult.vibrationLevel, locale).toLowerCase() : '',
         });
+      case 'act':
+        return t('turns.6.action');
       case 'shift':
         return t('shift.loveLabel');
     }
@@ -85,7 +128,20 @@ export function usePhilosopherStep() {
   };
 
   const run = () => {
-    track('philosopher_step_taken', { state });
+    track('philosopher_step_taken', { state: nextTurn ? `turn${nextTurn}` : state });
+    if (nextTurn === 2) {
+      // Turn 2 lives in onboarding: its opening screen, then the choice.
+      router.push({ pathname: '/onboarding', params: { step: 'turn2' } });
+      return;
+    }
+    if (nextTurn === 3) {
+      router.push('/(tabs)/depths/measure');
+      return;
+    }
+    if (nextTurn) {
+      router.push({ pathname: '/(tabs)/depths/turn', params: { n: String(nextTurn) } });
+      return;
+    }
     switch (state) {
       case 'firstMeasure':
       case 'measureAgain':
@@ -102,11 +158,14 @@ export function usePhilosopherStep() {
       case 'use':
         router.push({ pathname: '/(tabs)/depths/session', params: { door: 'use' } });
         break;
+      case 'act':
+        router.push('/(tabs)/depths/act');
+        break;
       case 'shift':
         router.push({ pathname: '/(tabs)/depths/session', params: { door: 'love' } });
         break;
     }
   };
 
-  return { philosopher, state, line, actionLabel, hasAction, run, openConversation };
+  return { philosopher, state, nextTurn, line, actionLabel, hasAction, run, openConversation };
 }

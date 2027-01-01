@@ -5,7 +5,7 @@ import {
   StyleSheet,
   Platform,
 } from "react-native";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useIsFocused, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -28,6 +28,8 @@ import Animated, {
   interpolate,
   Extrapolation,
   type SharedValue,
+  FadeIn,
+  FadeOut,
 } from "react-native-reanimated";
 import { useThemeColors } from "../../../src/theme/useThemeColors";
 import { useThemeStore } from "../../../src/store/themeStore";
@@ -35,6 +37,7 @@ import { spacing } from "../../../src/theme/spacing";
 import { useWideColumnWidth } from "../../../src/theme/responsive";
 import { useMeasureStore } from "../../../src/store/measureStore";
 import { usePhilosopherStore } from "../../../src/store/philosopherStore";
+import { BeforePhilosopher } from "../../../src/components/depths/BeforePhilosopher";
 import {
   getLevelBySlug,
   getLocalizedLevel,
@@ -58,6 +61,7 @@ import { useShiftStore } from "../../../src/store/shiftStore";
 import { CrisisLine } from "../../../src/components/shared/CrisisLine";
 import { useEngagementStore } from "../../../src/store/engagementStore";
 import { getRelativeTimeBucket, formatDate } from "../../../src/utils/relativeTime";
+import { TypingDots } from "../../../src/components/shared/TypingDots";
 import { PhilosopherObject } from "../../../src/components/shared/PhilosopherObject";
 import { PhilosopherEnergy } from "../../../src/components/depths/PhilosopherEnergy";
 import {
@@ -73,6 +77,7 @@ import { HomeScene } from "../../../src/components/depths/HomeScene";
 import { useAppAccentRgb, useAppAccentTextRgb } from "../../../src/utils/appAccent";
 import { formatRelativeDay } from "../../../src/utils/relativeTime";
 import { DepthsSpiralCore } from "../../../src/components/depths/DepthsSpiralCore";
+import { VibrationSpectrum, levelIndex, restingMarkerPosition } from "../../../src/components/depths/VibrationSpectrum";
 import { AURA_FIGURE_SIZE, BASE_AURA_DISPLAY_SIZE as COMPOSITION_SIZE } from "../../../src/components/depths/depthsGeometry";
 // The figure's size relative to the composition it stands in.
 const FIGURE_SCALE = AURA_FIGURE_SIZE / COMPOSITION_SIZE;
@@ -94,6 +99,7 @@ import {
 } from "../../../src/components/depths/depthsGeometry";
 import { makeStyles } from "../../../src/components/depths/depthsStyles";
 import { useAuthStore } from "../../../src/store/authStore";
+import { useTurnStore } from "../../../src/store/turnStore";
 
 // Same slow-decelerate easing as onboarding's own "gather, condense,
 // become" motion (see app/onboarding/index.tsx's SOFT_EASE) — reused here
@@ -101,6 +107,19 @@ import { useAuthStore } from "../../../src/store/authStore";
 // Depths feels like the same hand as the very first bloom-in, not a
 // separate, unrelated animation system.
 const SOFT_EASE = Easing.bezier(0.16, 1, 0.3, 1);
+// After a reading, the figure and its place sit this much lower than
+// before one (2026-12-28), leaving air between the sphere row and the
+// figure for a tapped sphere's state name.
+const READING_DROP = 28;
+// The 17-state wheel shown while a sphere is selected.
+const READING_WHEEL = 300;
+// Where the wheel rests the sphere's state: upper left, so its name sits
+// in the air above the figure's head.
+const WHEEL_REST_ANGLE = (215 * Math.PI) / 180;
+// The height of the box the sphere's state name is centred in.
+const SPHERE_NAME_BOX = 40;
+// The four spheres' order in the row under the reflection.
+const SPHERE_ROW: SphereKey[] = ["body", "mind", "heart", "spirit"];
 
 // Today's arrival (2026-10-28): when the screen opens, only the figure's
 // light is there at first — the spark ignites and the figure draws itself
@@ -186,6 +205,9 @@ export default function DepthsScreen() {
   const justCompleted = useMeasureStore((s) => s.justCompleted);
   const isFocused = useIsFocused();
   const colors = useThemeColors();
+  // Entered, no philosopher yet (2026-12-26): only the figure, and "next".
+  const philosopher = usePhilosopherStore((s) => s.philosopher);
+  if (!philosopher) return <BeforePhilosopher />;
   if (justCompleted && !isFocused) {
     return <View style={{ flex: 1, backgroundColor: colors.bg.base }} />;
   }
@@ -220,7 +242,7 @@ function DepthsContent() {
   const accentRgb = useAppAccentRgb();
   // Text-safe variant — this screen's sphere/point labels and the
   // pre-reading neutral point color are both real Text, not decoration
-  // (see spherePoints/neutralSpherePoints below), so they read through
+  // (see spherePoints below), so they read through
   // useAppAccentTextRgb() instead of the decorative-only accentRgb.
   const accentTextRgb = useAppAccentTextRgb();
   const accentColor = `rgb(${accentTextRgb})`;
@@ -285,6 +307,23 @@ function DepthsContent() {
   // then reset back to false once onSettled fires (see the Pressable
   // wrapping AuraArrival below).
   const [skipArrival, setSkipArrival] = useState(reduceMotion);
+  // Once a sphere has been tapped, the figure switches poses at once —
+  // drawing itself in again left its legs missing for a moment, as if it
+  // floated (2026-12-28).
+  const [poseSwitched, setPoseSwitched] = useState(false);
+  // A sphere tapped in the row under the reflection: its pose shows at
+  // once, and its state appears under its name; tapping it again goes back
+  // to the whole reading.
+  // Where the words at the top end and where the figure's canvas starts,
+  // both inside the reading row: the wheel's marker (and the state's name
+  // beside it) always rests below the sphere row, however tall the words.
+  const [wordsBottom, setWordsBottom] = useState(0);
+  const [coreTop, setCoreTop] = useState(0);
+  const selectSphere = (key: SphereKey) => {
+    if (!currentResult?.qaPairs?.length) return;
+    setPoseSwitched(true);
+    setSelectedSphere((s) => (s === key ? null : key));
+  };
 
   // Today's arrival — see ARRIVAL_AGAIN_MS. `arrival` runs 0 → 1 as the rest
   // of the screen fades in; `arrivalKey` makes the figure draw itself again.
@@ -378,7 +417,8 @@ function DepthsContent() {
   // right below in wheel form, restating their relationship in words was
   // just saying aloud what the rows already show — the wheel is the "actions
   // speak louder than words" version of that idea, not a sentence.
-  const headlineMessage = lastLevel
+  const reflectionPending = useMeasureStore((s) => s.reflectionPending);
+  const headlineMessage = lastLevel && !reflectionPending
     ? (currentResult?.combinationMessage ??
       lastLevel.personalFrame ??
       lastLevel.frame)
@@ -489,23 +529,6 @@ function DepthsContent() {
     [sphereColors, selectedSphere, t],
   );
 
-  // Pre-reading equivalent — points still render (position continuity with
-  // the post-reading render), just neutral-colored and non-interactive,
-  // since no per-sphere data exists yet. `color`/`isSelected` are unused by
-  // DepthsSpiral when `interactive` is false (it falls back to the accent
-  // color and a flat dim opacity itself), kept here only to satisfy the
-  // prop type.
-  const neutralSpherePoints: SpiralSpherePoint[] = useMemo(
-    () =>
-      SLOT_ORDER.map((key) => ({
-        key,
-        label: t(SPHERE_LABEL_KEYS[key] ?? key),
-        color: accentColor,
-        isSelected: false,
-      })),
-    [t, accentColor],
-  );
-
   // A quick confirmation pulse plays from the tapped point down into the
   // aura's chest, THEN selectedSphere toggles (see onPulseSettled below) —
   // so AuraField's ring-dimming reads as caused by the pulse landing, not
@@ -569,6 +592,17 @@ function DepthsContent() {
   // (this plays on EVERY fresh arrival now, not just someone's very first
   // reading ever, which is what the old aura→Levels travel marker was
   // gated on).
+  // A fresh reading: a short stillness, then the figure draws itself in
+  // (this waited on the floor spiral's colour before it was removed).
+  useEffect(() => {
+    if (!isArriving) return;
+    const id = setTimeout(() => {
+      setIsArriving(false);
+      setSkipArrival(false);
+    }, reduceMotion ? 0 : 600);
+    return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const playArrivalDescent = isArriving && !skipArrival;
 
   const goToLevel = (slug: string) => {
@@ -681,6 +715,13 @@ function DepthsContent() {
   );
   const CORE_GEOMETRY = geometry.core;
   const AURA_METRICS = geometry.auraMetrics;
+  // The 17-state wheel's box beside the figure, and where its marker rests.
+  const wheelLeft = CORE_GEOMETRY.width - READING_WHEEL * 0.42;
+  const wheelMarker = restingMarkerPosition(READING_WHEEL, 0.7, WHEEL_REST_ANGLE);
+  const baseWheelTop = CORE_GEOMETRY.groundY - AURA_METRICS.height * 0.12 - READING_WHEEL * 1.47;
+  const wheelTop =
+    baseWheelTop +
+    Math.max(0, wordsBottom + spacing[4] + SPHERE_NAME_BOX / 2 - (coreTop + baseWheelTop + wheelMarker.y));
   const SPIRAL_AURA_HALF_WIDTH = geometry.spiralAuraHalfWidth;
   const SPIRAL_AURA_HALF_HEIGHT = geometry.spiralAuraHalfHeight;
   // The figure stands on the floor (2026-11-30), so a sitting or curled
@@ -716,9 +757,19 @@ function DepthsContent() {
     >
       {theme === "dark" && <AmbientGlow />}
       {/* Where the figure is — the chosen philosopher's place. */}
-      <Animated.View style={[StyleSheet.absoluteFill, placeArrivalStyle]} pointerEvents="none">
+      <Animated.View
+        style={[
+          StyleSheet.absoluteFill,
+          currentResult && { transform: [{ translateY: READING_DROP }] },
+          placeArrivalStyle,
+        ]}
+        pointerEvents="none"
+      >
         <HomeScene lightRgb={levelRgb} />
       </Animated.View>
+      {/* Today's message used to lie here as a letter (2026-12-27); it
+          left the same day — against the philosopher's place it fought
+          with Today's step. It's in Explore ("A message"). */}
       {/* 2026-09-01 — replaces the old single root ScrollView with a
           fixed/scroll split (see the plan this implements: "the aura
           figure — 'the main event' — always on screen, never scrolled
@@ -875,97 +926,84 @@ function DepthsContent() {
                 time, without adding a visible "skip" button that would
                 compete with the reveal itself. No-op once settled (the
                 Pressable stops intercepting taps via pointerEvents below). */}
-                <View style={styles.auraCoreWrap}>
-                  <Animated.View style={[styles.spiralOverlay, spiralArrivalStyle]} pointerEvents="box-none">
-                    <DepthsSpiralCore
-                      width={CORE_GEOMETRY.width}
-                      height={CORE_GEOMETRY.totalHeight}
-                      points={spherePoints}
-                      accentRgb={accentRgb}
-                      onPointPress={handleSpherePointPress}
-                      interactive
-                      playArrivalDescent={playArrivalDescent}
-                      arrivalDescentDelayMs={COLOR_START_MS}
-                      arrivalDescentDurationMs={ARRIVAL_DURATION_MS}
-                      pulseToSphere={pulsingSphere}
-                      onPulseSettled={handlePulseSettled}
-                      auraHalfWidth={SPIRAL_AURA_HALF_WIDTH}
-                      auraHalfHeight={SPIRAL_AURA_HALF_HEIGHT}
-                      auraFigureHeight={AURA_METRICS.height}
-                      auraChestOffsetFromTop={AURA_METRICS.chestY}
-                      chestY={spiralChestY}
-                      riseHeight={spiralRiseHeight}
-                      wheelAnchor={{ chestY: CORE_GEOMETRY.chestY, riseHeight: CORE_GEOMETRY.riseHeight }}
-                      wheelSize={CORE_GEOMETRY.wheelSize}
-                      selectedWheelLevelSlug={wheelLevelSlug}
-                      selectedWheelLevelName={wheelLevelName}
-                      isAggregateReading={!selectedSphere}
-                      hideIdleWheelLabel
-                      invitePulse={!isArriving && !sphereAnswerSeen && !todaysShift && !!currentResult?.qaPairs?.length}
-                      onWheelLevelPress={
-                        wheelLevelSlug
-                          ? () => goToLevel(wheelLevelSlug)
-                          : undefined
-                      }
-                    />
-                  </Animated.View>
-                  {/* Once settled, tapping the aura figure itself clears a
-                      selected sphere — the way back from "one sphere's own
-                      reading" to "the whole reading," the same body the
-                      four spiral dots narrow FROM. No-op, and no hit
-                      target at all (pointerEvents "none" below), once
-                      nothing is selected — this never competes with taps
-                      meant for the spiral dots layered above it, and there
-                      is nothing to clear when the wheel is already showing
-                      the aggregate. The aggregate state itself already
-                      reads visually: AnimatedAuraField's own emphasis
-                      logic holds all four rings at full brightness when
-                      selectedSphere is null (see its own comment), only
-                      dimming the other three once one is tapped — the
-                      "whole vs. one part" distinction was already carried
-                      by the rings, this just adds a real way back. */}
-                  <Pressable
-                    style={styles.arrivalSkipWrap}
-                    pointerEvents={
-                      isArriving ? "auto" : selectedSphere ? "auto" : "none"
-                    }
-                    onPress={() => {
-                      if (isArriving) {
-                        setSkipArrival(true);
-                      } else if (selectedSphere) {
-                        setSelectedSphere(null);
-                      }
-                    }}
-                  >
-                    <AuraArrival
-                      arriving={isArriving}
-                      skip={skipArrival}
-                      onSettled={() => {
-                        setIsArriving(false);
-                        setSkipArrival(false);
-                      }}
-                      ringOnlySlugs={sphereColors}
-                      sphereScores={sphereScores}
-                      selectedSphere={selectedSphere}
+                {/* 2026-12-28 — the figure stands on the place's own floor,
+                    with nothing under it (the floor spiral, ReadingSpiral.tsx,
+                    was tried and removed the same day; the four rings and
+                    the rising curve stay in the code, unused here). */}
+                <View style={styles.auraCoreWrap} onLayout={(e) => setCoreTop(e.nativeEvent.layout.y)}>
+                  <View style={[styles.groundWrap, { transform: [{ translateY: READING_DROP }] }]} pointerEvents="none">
+                    <AuraWithDots
+                      slug={isArriving ? null : figureSlug}
+                      drawKey={arrivalKey}
+                      overlay
                       geometry={geometry}
-                      neutralAura={
-                        <AuraWithDots
-                          slug={null}
-                          drawKey={arrivalKey}
-                          overlay
-                          geometry={geometry}
-                        />
-                      }
-                      settledAura={
-                        <AuraWithDots
-                          slug={figureSlug}
-                          drawKey={arrivalKey}
-                          overlay
-                          geometry={geometry}
-                        />
-                      }
+                      instant={poseSwitched}
                     />
-                  </Pressable>
+                  </View>
+                  {/* The 17-state wheel (2026-12-28 — back, on its own now
+                      that the rising curve it hung from is gone): it shows
+                      only while a sphere is selected, to the right of the
+                      figure, mostly off the screen's edge, its tick on the
+                      sphere's state. The state's name beside it opens that
+                      state's page. */}
+                  {selectedSphere && wheelLevelSlug && (
+                    <Animated.View
+                      key={wheelLevelSlug}
+                      entering={FadeIn.duration(500)}
+                      exiting={FadeOut.duration(300)}
+                      pointerEvents="box-none"
+                      style={{
+                        position: "absolute",
+                        width: READING_WHEEL,
+                        height: READING_WHEEL,
+                        left: wheelLeft,
+                        top: wheelTop,
+                      }}
+                    >
+                      <VibrationSpectrum
+                        levelSlug={wheelLevelSlug}
+                        size={READING_WHEEL}
+                        rotateToIndex={levelIndex(wheelLevelSlug)}
+                        restAngle={WHEEL_REST_ANGLE}
+                        dotScale={0.7}
+                      />
+                    </Animated.View>
+                  )}
+                  {/* The sphere's state, named right beside the wheel's
+                      marker and pointing at it (2026-12-28), so the name,
+                      the dot and the sphere above read as one. Tapping it
+                      opens the state's page. */}
+                  {selectedSphere && wheelLevelSlug && wheelLevelName && (
+                    <Animated.View
+                      key={`name-${wheelLevelSlug}`}
+                      entering={FadeIn.duration(500)}
+                      exiting={FadeOut.duration(200)}
+                      pointerEvents="box-none"
+                      style={[
+                        styles.sphereStateWrap,
+                        {
+                          right: CORE_GEOMETRY.width - (wheelLeft + wheelMarker.x - wheelMarker.r - spacing[2]),
+                          top: wheelTop + wheelMarker.y - SPHERE_NAME_BOX / 2,
+                          height: SPHERE_NAME_BOX,
+                        },
+                      ]}
+                    >
+                      <Pressable
+                        onPress={() => goToLevel(wheelLevelSlug)}
+                        accessibilityRole="link"
+                        hitSlop={spacing[3]}
+                      >
+                        <Text
+                          numberOfLines={1}
+                          adjustsFontSizeToFit
+                          minimumFontScale={0.7}
+                          style={[styles.sphereStateName, { color: sphereColors[selectedSphere], textAlign: "right" }]}
+                        >
+                          {wheelLevelName.charAt(0).toUpperCase() + wheelLevelName.slice(1)} →
+                        </Text>
+                      </Pressable>
+                    </Animated.View>
+                  )}
                 </View>
                 {/* The quote overlays the canvas's own top-left, in front of
                   it (rendered after auraCoreWrap so it paints on top) —
@@ -1003,51 +1041,56 @@ function DepthsContent() {
                   wheel's own bleed never occupied in the first place —
                   reverify this is still true (screenshot-check the wheel
                   edge) if the column is ever widened again. */}
-                <Animated.View style={[styles.quoteBubbleWrap, wordsArrivalStyle]} pointerEvents="box-none">
+                <Animated.View
+                  style={[styles.quoteBubbleWrap, styles.readingWords, wordsArrivalStyle]}
+                  pointerEvents="box-none"
+                  onLayout={(e) => setWordsBottom(e.nativeEvent.layout.y + e.nativeEvent.layout.height)}
+                >
                   {/* The headline (2026-10-12): the overall state, the one
                       answer to "where am I" — read first, before the
                       philosopher's reflection holds all four together. */}
+                  {/* Tapping the state's name opens its page (2026-12-28). */}
                   {lastLevel && (
-                    <Text style={[styles.headline, { color: levelColor }]} accessibilityRole="header">
-                      {getLocalizedLevelName(currentResult!.vibrationLevel, locale).charAt(0).toUpperCase() +
-                        getLocalizedLevelName(currentResult!.vibrationLevel, locale).slice(1)}
-                    </Text>
+                    <Pressable
+                      onPress={() => goToLevel(currentResult!.vibrationLevel.slug)}
+                      accessibilityRole="link"
+                      hitSlop={spacing[2]}
+                    >
+                      <Text style={[styles.headline, styles.centred, { color: levelColor }]} accessibilityRole="header">
+                        {getLocalizedLevelName(currentResult!.vibrationLevel, locale).charAt(0).toUpperCase() +
+                          getLocalizedLevelName(currentResult!.vibrationLevel, locale).slice(1)}{" "}
+                        <Text style={styles.headlineArrow}>→</Text>
+                      </Text>
+                    </Pressable>
                   )}
                   {/* 2026-10-08 — who said it, and when. With the seam gone
                       nothing else on Depths names the philosopher, and a
                       reflection can be days old; only shown when it really
                       is their reflection (not the level's own description,
                       the fallback when none was generated). */}
-                  {selectedAnswer && selectedSphere && selectedLine ? (
-                    // One sphere selected: only what was said for it, the
-                    // words its reading was based on lit, and the
-                    // philosopher's one question (see SphereAnswer).
-                    <SphereAnswer
-                      answer={selectedAnswer.answer}
-                      evidence={selectedLine.evidence}
-                      color={sphereColors[selectedSphere]}
-                      philosopherId={philosopher?.id}
-                      philosopherRgb={accentTextRgb}
-                      question={answerQuestion}
-                      showBackHint={showAnswerBackHint}
-                      backHint={t("depths.backToWholeReading")}
-                      askLabel={t("depths.askPhilosopher", { name: philosopher?.name ?? "" })}
-                      onAsk={askAboutAnswer}
-                    />
-                  ) : (
+                  {/* 2026-12-28 — only the state's name, the philosopher's
+                      name and the reflection stay on this screen; the
+                      details of a reading (what was said for each sphere,
+                      when) are kept in Your Arc. A tapped sphere answers on
+                      the wheel instead (its state's name). SphereAnswer
+                      stays in the code, unused here. */}
                   <>
-                  {currentResult?.combinationMessage && philosopher && (
+                  {(currentResult?.combinationMessage || reflectionPending) && philosopher && (
                     <View style={styles.reflectionByline}>
                       <PhilosopherObject id={philosopher.id} rgb={accentRgb} size={14} />
                       <Text style={[styles.reflectionName, { color: levelColor }]}>
                         {philosopher.name}
                       </Text>
-                      <Text style={styles.reflectionWhen}>
-                        {reflectionWhen}
-                      </Text>
                     </View>
                   )}
-                  {headlineMessage ? (
+                  {reflectionPending ? (
+                    // The reading is here at once (2026-12-30); the words
+                    // on it take a moment. Two lines are held for them, so
+                    // nothing below moves when they arrive.
+                    <View style={styles.reflectionWaiting}>
+                      <TypingDots color={levelColor} />
+                    </View>
+                  ) : headlineMessage ? (
                     <LongPressToSave
                       message={headlineMessage}
                       accentRgb={levelRgb}
@@ -1057,8 +1100,8 @@ function DepthsContent() {
                           light stays the one thing the eye lands on; a tap
                           opens the rest, and folds it again. */}
                       <Text
-                        numberOfLines={reflectionOpen ? 5 : 2}
-                        style={[styles.title, { color: levelColor }]}
+                        numberOfLines={reflectionOpen ? 6 : 3}
+                        style={[styles.title, styles.centred, { color: levelColor }]}
                       >
                         {headlineMessage}
                       </Text>
@@ -1066,7 +1109,7 @@ function DepthsContent() {
                   ) : (
                     <Text
                       numberOfLines={2}
-                      style={[styles.title, { color: levelColor }]}
+                      style={[styles.title, styles.centred, { color: levelColor }]}
                     >
                       {headlineMessage}
                     </Text>
@@ -1084,29 +1127,64 @@ function DepthsContent() {
                     getRelativeTimeBucket(currentResult.savedAt) === "today" && (
                       <CrisisLine kind="heavy" style={{ marginTop: spacing[3] }} />
                     )}
-                  {/* Signed out, today's reading isn't kept in the record
-                      yet — one quiet line says how (2026-11-29: keeping a
-                      reading needs an account). Creating the account keeps
-                      this one (authStore.register → keepCurrent). */}
-                  {currentResult &&
-                    !session &&
-                    !currentKept &&
-                    getRelativeTimeBucket(currentResult.savedAt) === "today" && (
-                      <Pressable
-                        onPress={() => router.push("/profile")}
-                        accessibilityRole="link"
-                        hitSlop={spacing[2]}
-                        style={{ marginTop: spacing[3] }}
-                      >
-                        <Text style={styles.keepReading}>{t("depths.keepReading")} →</Text>
-                      </Pressable>
-                    )}
-                  {/* The instruction lines that sat here — the path line and
-                      "Tap a sphere to see what you said there" — were
-                      removed 2026-10-12: the handle walks the path, and the
-                      spheres pulse once on arrival to invite a tap. */}
+                  {/* The four spheres (2026-12-28 — moved up from the
+                      floor spiral): a quiet row under the reflection. The
+                      tapped one takes its colour and its state appears
+                      right under its name, so the two read as one pair. */}
+                  {currentResult?.qaPairs?.length ? (
+                    <>
+                      <View style={styles.sphereRow}>
+                        {/* The whole reading — chosen when no sphere is;
+                            tapping it goes back from a sphere. */}
+                        <Pressable
+                          onPress={() => {
+                            if (!selectedSphere) return;
+                            setPoseSwitched(true);
+                            setSelectedSphere(null);
+                          }}
+                          accessibilityRole="button"
+                          accessibilityState={{ selected: !selectedSphere }}
+                          hitSlop={spacing[2]}
+                          style={[styles.sphereTab, { opacity: selectedSphere ? 0.45 : 1 }]}
+                        >
+                          <View style={[styles.sphereTabDot, { backgroundColor: levelColor }]} />
+                          <Text
+                            style={[
+                              styles.sphereTabLabel,
+                              { color: !selectedSphere ? levelColor : colors.text.secondary },
+                            ]}
+                          >
+                            {t("common.sphereOverall")}
+                          </Text>
+                        </Pressable>
+                        {SPHERE_ROW.map((key) => {
+                          const isSelected = selectedSphere === key;
+                          const dimmed = !!selectedSphere && !isSelected;
+                          return (
+                            <Pressable
+                              key={key}
+                              onPress={() => selectSphere(key)}
+                              accessibilityRole="button"
+                              accessibilityState={{ selected: isSelected }}
+                              hitSlop={spacing[2]}
+                              style={[styles.sphereTab, { opacity: dimmed ? 0.45 : 1 }]}
+                            >
+                              <View style={[styles.sphereTabDot, { backgroundColor: sphereColors[key] }]} />
+                              <Text
+                                style={[
+                                  styles.sphereTabLabel,
+                                  { color: isSelected ? sphereColors[key] : colors.text.secondary },
+                                ]}
+                              >
+                                {t(SPHERE_LABEL_KEYS[key] ?? key)}
+                              </Text>
+                            </Pressable>
+                          );
+                        })}
+                      </View>
+                    </>
+                  ) : null}
                   </>
-                  )}
                 </Animated.View>
               </View>
             </>
@@ -1141,29 +1219,10 @@ function DepthsContent() {
                 spiral coincides with the aura's own center by
                 construction, not by measurement. */}
               <View style={styles.auraCoreWrap}>
-                <Animated.View style={[styles.spiralOverlay, spiralArrivalStyle]} pointerEvents="box-none">
-                  <DepthsSpiralCore
-                    width={CORE_GEOMETRY.width}
-                    height={CORE_GEOMETRY.totalHeight}
-                    points={neutralSpherePoints}
-                    accentRgb={accentRgb}
-                    onPointPress={() => {}}
-                    interactive={false}
-                    playArrivalDescent={false}
-                    arrivalDescentDelayMs={0}
-                    arrivalDescentDurationMs={0}
-                    pulseToSphere={null}
-                    auraHalfWidth={SPIRAL_AURA_HALF_WIDTH}
-                    auraHalfHeight={SPIRAL_AURA_HALF_HEIGHT}
-                    auraFigureHeight={AURA_METRICS.height}
-                    auraChestOffsetFromTop={AURA_METRICS.chestY}
-                    chestY={CORE_GEOMETRY.chestY}
-                    riseHeight={CORE_GEOMETRY.riseHeight}
-                    wheelSize={CORE_GEOMETRY.wheelSize}
-                    selectedWheelLevelSlug={null}
-                    selectedWheelLevelName={null}
-                  />
-                </Animated.View>
+                {/* No spiral of the four spheres before a reading
+                    (2026-12-27): it names body, mind, heart and spirit,
+                    which only mean something once they've been measured
+                    — it arrives with turn 3. */}
                 <View style={styles.groundWrap}>
                   <AuraWithDots
                     slug={null}
@@ -1722,9 +1781,12 @@ function AuraWithDots({
   drawKey = 0,
   overlay = false,
   geometry,
+  instant = false,
 }: {
   // The level slug whose pose to show, or null before any reading.
   slug: string | null;
+  // Switch poses at once, without the draw-in (a tapped sphere).
+  instant?: boolean;
   // Changing it makes the figure draw itself in again (Today's arrival).
   drawKey?: number;
   overlay?: boolean;
@@ -1758,14 +1820,50 @@ function AuraWithDots({
           ],
         }}
       >
-        <EnergyBody
-          key={drawKey}
-          slug={slug}
-          width={AURA_METRICS.width}
-          height={AURA_METRICS.height}
-        />
+        <BreathingFigure>
+          <EnergyBody
+            key={drawKey}
+            slug={slug}
+            width={AURA_METRICS.width}
+            height={AURA_METRICS.height}
+            instant={instant}
+          />
+        </BreathingFigure>
       </View>
     </View>
   );
+}
+
+// The change turn 4 leaves on Today (2026-12-27): once the breath has been
+// walked, the figure breathes in its rhythm — its light rises for four
+// seconds and settles for eight. Barely there, like the ambient glow; the
+// figure is alive, not decorated. Still under Reduce Motion.
+const BREATH_IN_MS = 4000;
+const BREATH_OUT_MS = 8000;
+function BreathingFigure({ children }: { children: ReactNode }) {
+  const breathes = useTurnStore((s) => s.walked >= 5);
+  const reduceMotion = useReducedMotion();
+  const breath = useSharedValue(0);
+  useEffect(() => {
+    if (!breathes || reduceMotion) {
+      cancelAnimation(breath);
+      breath.value = withTiming(0, { duration: 600 });
+      return;
+    }
+    breath.value = withRepeat(
+      withSequence(
+        withTiming(1, { duration: BREATH_IN_MS, easing: Easing.inOut(Easing.sin) }),
+        withTiming(0, { duration: BREATH_OUT_MS, easing: Easing.inOut(Easing.sin) }),
+      ),
+      -1,
+    );
+    return () => cancelAnimation(breath);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [breathes, reduceMotion]);
+  const style = useAnimatedStyle(() => ({
+    opacity: 0.86 + 0.14 * breath.value,
+    transform: [{ scale: 1 + 0.012 * breath.value }],
+  }));
+  return <Animated.View style={style}>{children}</Animated.View>;
 }
 

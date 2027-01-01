@@ -10,10 +10,13 @@ import { MoonPhaseDisc } from '../../../../src/components/depths/MoonPhaseDisc';
 import { BackLink } from '../../../../src/components/shared/BackLink';
 import { getMoonPhaseFraction, getMoonPhaseInfo, getMoonPhaseContent, getMoonPhaseName } from '../../../../src/content/moonConfig';
 import { useLocaleStore } from '../../../../src/store/localeStore';
+import { AmbientGlow } from '../../../../src/components/shared/AmbientGlow';
+import { useThemeStore } from '../../../../src/store/themeStore';
 
 export default function MoonScreen() {
   const { t } = useTranslation();
   const colors = useThemeColors();
+  const theme = useThemeStore((s) => s.theme);
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const insets = useSafeAreaInsets();
   const locale = useLocaleStore((s) => s.locale);
@@ -31,8 +34,10 @@ export default function MoonScreen() {
   // boxes, the boxed sections, and the links on to other places (a second
   // menu — RULES.md, "no screen keeps its own menu") are gone.
   return (
+    <View style={{ flex: 1, backgroundColor: colors.bg.base }}>
+      {theme === 'dark' && <AmbientGlow />}
     <ScrollView
-      style={styles.root}
+      style={[styles.root, { backgroundColor: 'transparent' }]}
       contentContainerStyle={[styles.content, { paddingTop: insets.top + spacing[4] }]}
     >
       <BackLink style={styles.backRow} />
@@ -56,6 +61,7 @@ export default function MoonScreen() {
         </View>
       ))}
     </ScrollView>
+    </View>
   );
 }
 

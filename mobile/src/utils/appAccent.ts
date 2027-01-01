@@ -42,6 +42,11 @@ export function useAppAccentTextRgb(): string {
   return levelTextColors[slug] ?? colors.accent.ivoryTextRgb;
 }
 
+// Buttons are outlined, not filled (2026-12-27): this colour is now both a
+// button's thin border and its label, so it's the TEXT-safe accent — the
+// same value as useAppAccentTextRgb(). (Before, it was a filled button's
+// background, and the comment below describes that.)
+//
 // Same neutral-before-first-reading / level-color-after logic as
 // useAppAccentRgb, but for filled-button backgrounds specifically — once
 // a reading exists this is identical to useAppAccentRgb (a level color is
@@ -51,9 +56,5 @@ export function useAppAccentTextRgb(): string {
 // fill with dark text read heavy/muddy — see colors.ts's own comment on
 // buttonFill for where this was confirmed via screenshot.
 export function useAppAccentButtonRgb(): string {
-  const slug = useMeasureStore((s) => s.currentResult?.vibrationLevel.slug ?? null);
-  const colors = useThemeColors();
-  const levelColors = useLevelColors();
-  if (!slug) return colors.accent.buttonFillRgb;
-  return levelColors[slug] ?? colors.accent.buttonFillRgb;
+  return useAppAccentTextRgb();
 }

@@ -24,6 +24,7 @@ import { ensureAIConsent } from '../../store/aiDisclosureStore';
 import { useLocaleStore } from '../../store/localeStore';
 import { JourneyKey, JourneyStage, JourneySessionDTO, AgencySortResult } from '../../types';
 import { TypingDots } from '../shared/TypingDots';
+import { useTurnStore } from '../../store/turnStore';
 import { AmbientGlow } from '../shared/AmbientGlow';
 import { useWideColumnWidth, useIsLargeScreen } from '../../theme/responsive';
 
@@ -78,6 +79,12 @@ export function JourneyWizard({ journey, purchaseId, stages, renderStageInput, o
   const theme = useThemeStore((s) => s.theme);
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const authToken = useAuthStore((s) => s.session?.token);
+  // A Journey finished once Spill (turn 6) is walked closes turn 7, your
+  // question (2026-12-28) — whichever Journey it was.
+  const completeJourney = (session: JourneySessionDTO) => {
+    if (useTurnStore.getState().walked === 6) useTurnStore.getState().walk(7);
+    onComplete(session);
+  };
   // Text-safe — every use in this file colors real dialogue/progress Text.
   const accentRgb = useAppAccentTextRgb();
   const accentColor = `rgb(${accentRgb})`;
@@ -132,7 +139,7 @@ export function JourneyWizard({ journey, purchaseId, stages, renderStageInput, o
       const session = await getJourneySession(purchaseId, authToken);
       if (cancelled) return;
       if (session?.completedAt) {
-        onComplete(session);
+        completeJourney(session);
         return;
       }
       if (session) {
@@ -260,7 +267,7 @@ export function JourneyWizard({ journey, purchaseId, stages, renderStageInput, o
 
       if (exchange.isComplete) {
         const session = await getJourneySession(purchaseId, authToken);
-        if (session) onComplete(session);
+        if (session) completeJourney(session);
         return;
       }
 
@@ -392,11 +399,11 @@ export function JourneyWizard({ journey, purchaseId, stages, renderStageInput, o
               editable={!isAcknowledging}
             />
             <Pressable
-              style={[styles.sendButton, { backgroundColor: accentButtonColor, opacity: input.trim() && !isAcknowledging ? 1 : 0.4 }]}
+              style={[styles.sendButton, { borderWidth: 1, borderColor: accentButtonColor, opacity: input.trim() && !isAcknowledging ? 1 : 0.4 }]}
               onPress={handleSend}
               disabled={!input.trim() || isAcknowledging}
             >
-              <Text style={styles.sendButtonText}>↑</Text>
+              <Text style={[styles.sendButtonText, { color: accentButtonColor }]}>↑</Text>
             </Pressable>
           </View>
         </View>

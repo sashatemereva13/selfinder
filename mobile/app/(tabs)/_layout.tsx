@@ -30,6 +30,9 @@ export default function TabsLayout() {
       // tab bar's space as a small copy of the full map. The icons/labels
       // below still describe each tab for anything that reads them (and
       // MapBar reuses the same icon components).
+      // The bar is there from the first Today (2026-12-27 — it used to wait
+      // for a philosopher): Today is home from the start, almost empty at
+      // first, and its handle carries the next turn.
       tabBar={(props) => <MapBar {...(props as unknown as MapBarProps)} />}
       screenOptions={{
         headerShown: false,

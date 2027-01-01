@@ -88,9 +88,10 @@ export function makeStyles(colors: Colors) {
     paddingVertical: spacing[4],
     borderRadius: radius.full,
     alignItems: 'center',
-    backgroundColor: colors.accent.buttonFill,
+    borderWidth: 1,
+    borderColor: colors.accent.buttonFill,
   },
-  submitButtonText: { color: colors.onAccent, fontFamily: fonts.medium, fontSize: fontSizes.base },
+  submitButtonText: { color: colors.accent.buttonFill, fontFamily: fonts.medium, fontSize: fontSizes.base },
   signedInAs: { color: colors.text.primary, fontFamily: fonts.light, fontSize: fontSizes.base },
   consentToggleRow: {
     flexDirection: 'row',
@@ -116,7 +117,8 @@ export function makeStyles(colors: Colors) {
     paddingHorizontal: spacing[4],
     paddingVertical: spacing[2],
     borderRadius: radius.full,
-    backgroundColor: colors.bg.elevated,
+    borderWidth: 1,
+    borderColor: colors.bg.border,
   },
   consentToggleButtonText: { color: colors.text.secondary, fontFamily: fonts.medium, fontSize: fontSizes.sm },
   consentTimestamp: { color: colors.text.muted, fontFamily: fonts.light, fontSize: fontSizes.xs, marginTop: -spacing[1] },
@@ -158,7 +160,8 @@ export function makeStyles(colors: Colors) {
     paddingHorizontal: spacing[4],
     paddingVertical: spacing[2],
     borderRadius: radius.full,
-    backgroundColor: colors.danger,
+    borderWidth: 1,
+    borderColor: colors.danger,
   },
   // Without this, a disabled Pressable renders pixel-identical to an
   // enabled one (RN's disabled prop blocks onPress but changes nothing
@@ -166,7 +169,7 @@ export function makeStyles(colors: Colors) {
   // pressable while actually inert, with no way to tell why taps did
   // nothing (2026-08-14 bug report).
   dangerButtonDisabled: { opacity: 0.4 },
-  dangerButtonText: { color: colors.onAccent, fontFamily: fonts.medium, fontSize: fontSizes.sm },
+  dangerButtonText: { color: colors.danger, fontFamily: fonts.medium, fontSize: fontSizes.sm },
   deleteConfirmBlock: { gap: spacing[3] },
   deleteConfirmRow: { flexDirection: 'row', gap: spacing[3] },
   signOutButton: { alignItems: 'center', paddingTop: spacing[3] },

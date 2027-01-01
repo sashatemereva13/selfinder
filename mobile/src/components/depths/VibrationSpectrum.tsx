@@ -89,6 +89,16 @@ export function vibrationSpectrumDotPosition(levelSlug: string, size: number) {
   return polarToXY(center, r, angle);
 }
 
+// Where a rotating ring (rotateToIndex) rests its marker, inside a ring of
+// this size: the point a caller can line a label up with (Today's sphere
+// state name points straight at it, 2026-12-28).
+export function restingMarkerPosition(size: number, dotScale = 1, restAngle = VISIBLE_ANGLE) {
+  const baseSize = (RING_RADIUS + TICK_LENGTH) * 2 + MARKER_RADIUS * 2;
+  const scale = size / baseSize;
+  const p = polarToXY(size / 2, RING_RADIUS * scale, restAngle);
+  return { ...p, r: MARKER_RADIUS * scale * dotScale };
+}
+
 export function VibrationSpectrum({
   levelSlug,
   compact = false,
@@ -98,6 +108,7 @@ export function VibrationSpectrum({
   centerLabel,
   onCenterLabelPress,
   rotateToIndex,
+  restAngle = VISIBLE_ANGLE,
   labelOffset,
   dotScale = 1,
   isAggregate = false,
@@ -160,6 +171,9 @@ export function VibrationSpectrum({
   // static exactly as before this prop existed — this is strictly
   // additive, never a behavior change for an existing call site.
   rotateToIndex?: number;
+  // Where rotateToIndex brings the active level to (radians, screen
+  // convention: 0 is due right, increasing clockwise).
+  restAngle?: number;
   // Paired with rotateToIndex — where centerLabel renders when the ring
   // is in rotating mode, since the ring's own true center may now be
   // off-canvas (Depths' own bled wheel). Caller computes this in ITS OWN
@@ -210,7 +224,7 @@ export function VibrationSpectrum({
   useEffect(() => {
     if (rotateToIndex === undefined) return;
     const targetAngle = angleFor(rotateToIndex, total);
-    const targetDeg = ((VISIBLE_ANGLE - targetAngle) * 180) / Math.PI;
+    const targetDeg = ((restAngle - targetAngle) * 180) / Math.PI;
     // Skip the animated transition on the very first render this prop
     // is provided (nothing to animate FROM yet — a spin out of nowhere
     // on mount would read as an unmotivated flourish, not a response to
@@ -226,7 +240,7 @@ export function VibrationSpectrum({
     }
     prevRotateToIndex.current = rotateToIndex;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [rotateToIndex, total]);
+  }, [rotateToIndex, total, restAngle]);
   const rotateStyle = useAnimatedStyle(() => ({
     transform: [{ rotate: `${rotation.value}deg` }],
   }));

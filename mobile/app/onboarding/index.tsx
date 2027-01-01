@@ -9,7 +9,8 @@ import {
   StyleSheet,
 } from "react-native";
 import Svg, { Path, Circle as SvgCircle } from "react-native-svg";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { useFirstOpenStore } from "../../src/store/firstOpenStore";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import * as Haptics from "expo-haptics";
 import Animated, {
@@ -44,6 +45,8 @@ import { PhilosopherObject } from "../../src/components/shared/PhilosopherObject
 import { PHILOSOPHER_MAP, getLocalizedPhilosopher } from "../../src/content/philosophers";
 import { useGuideChatStore } from "../../src/store/guideChatStore";
 import { useAppAccentRgb, useAppAccentTextRgb, useAppAccentButtonRgb } from "../../src/utils/appAccent";
+import { TurnIntro } from "../../src/components/onboarding/TurnIntro";
+import { useTurnStore } from "../../src/store/turnStore";
 import { TurnOn } from '../../src/components/onboarding/TurnOn';
 import { Invitation } from '../../src/components/onboarding/Invitation';
 import { AmbientGlow } from "../../src/components/shared/AmbientGlow";
@@ -672,7 +675,12 @@ export default function OnboardingScreen() {
   // "door" first (2026-12-21): the lead, "turn on", the first message —
   // see TurnOn.tsx. Then "invite", the way in (Invitation.tsx), then
   // choosing a philosopher.
-  const [step, setStep] = useState<"door" | "invite" | "greet" | "intro" | "choose" | "meet">("door");
+  // `?step=choose` (2026-12-26): Today's "next", once someone has entered
+  // the app, opens straight on choosing a philosopher.
+  const { step: startStep } = useLocalSearchParams<{ step?: string }>();
+  const [step, setStep] = useState<"door" | "turn2" | "invite" | "greet" | "intro" | "choose" | "meet">(
+    startStep === "choose" ? "choose" : startStep === "turn2" ? "turn2" : "door",
+  );
   // A tap anywhere during the intro jumps the whole timeline to its settled
   // state instead of being ignored — first-open attention is scarce, and an
   // unresponsive screen reads as slow rather than calm.
@@ -1044,13 +1052,33 @@ export default function OnboardingScreen() {
   // chosen philosopher speaks first (RULES.md, "The philosopher is a
   // constant presence": the conversation starts at the moment of choosing,
   // not on a separate screen afterward).
+  // Straight to Today (2026-12-27): choosing ends turn 2 there, where the
+  // philosopher's place appears around the figure — the change turn 2
+  // leaves — and Today's button opens turn 3. The meet step (their first
+  // line, "Come in") is no longer on the path; its line still opens the
+  // conversation (seedOpening).
   const handleSelect = (id: string) => {
+    if (isLeaving) return;
     if (Platform.OS !== "web") {
-      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     }
     setPendingId(id);
-    setStep("meet");
-    track("onboarding_meet_shown", { philosopher: id });
+    finishChoice(id);
+  };
+
+  const finishChoice = async (id: string) => {
+    setIsLeaving(true);
+    const chosen = getLocalizedPhilosopher(PHILOSOPHER_MAP[id], locale);
+    await select(id);
+    markMet(id);
+    useTurnStore.getState().walk(2);
+    useGuideChatStore.getState().seedOpening(id, chosen.firstMeeting);
+    track("onboarding_completed", { philosopher: id, choice: "today" });
+    // Opened from Today (turn 2's button) this screen sits on top of it:
+    // go back down to that Today, not a second copy over it. Opened as the
+    // app's first screen, there's nothing under it, so replace.
+    if (router.canGoBack()) router.dismissTo("/(tabs)/depths");
+    else router.replace("/(tabs)/depths");
   };
 
   // The choice is saved only here, on the way out, not when it was tapped:
@@ -1072,6 +1100,7 @@ export default function OnboardingScreen() {
     // repeat it; the line opens the conversation instead, where the
     // person first heard it.
     markMet(pendingId);
+    useTurnStore.getState().walk(2);
     useGuideChatStore.getState().seedOpening(pendingId, meetPhilosopher.firstMeeting);
     track("onboarding_completed", { philosopher: pendingId, choice });
     router.replace("/(tabs)/depths");
@@ -1255,7 +1284,27 @@ export default function OnboardingScreen() {
   // directly, so a shared trailing sibling can be added once at the bottom.
   let content: React.ReactNode;
   if (step === "door") {
-    content = <TurnOn onDone={() => setStep("invite")} />;
+    // After the message (2026-12-27 — was straight into turn 2): the dive
+    // lands on Today, where the figure stands alone with the message as a
+    // letter beside it and the next turn lit (BeforePhilosopher.tsx). Every
+    // turn ends back on Today, and each leaves a visible change there.
+    // `entered` is marked now, so someone who closes the app here comes back
+    // to the same Today, not to the door. (The invitation, Invitation.tsx,
+    // is no longer on this path.)
+    content = (
+      <TurnOn
+        onDone={() => {
+          useFirstOpenStore.getState().mark("entered");
+          useTurnStore.getState().walk(1);
+          router.replace("/(tabs)/depths");
+        }}
+      />
+    );
+  } else if (step === "turn2") {
+    // The threshold of turn 2 (2026-12-26): like a game's next level, a few
+    // seconds on why a philosopher comes now and what that opens, so the
+    // choice that follows makes sense.
+    content = <TurnIntro turn={2} onBegin={() => setStep("choose")} />;
   } else if (step === "invite") {
     // After the message, the way in (2026-12-21) — it replaces the old
     // greet/intro beats ("what you feel is an experience"), which stay in
@@ -1631,24 +1680,16 @@ export default function OnboardingScreen() {
             entering={FadeIn.duration(700).delay(1400).easing(SOFT_EASE)}
             style={styles.meetActions}
           >
+            {/* One way on (2026-12-27): back to Today, where the
+                philosopher's place now stands around the figure — the
+                change turn 2 leaves. Measure is the next turn, from there. */}
             <Pressable
-              style={[styles.meetPrimary, { backgroundColor: accentButtonColor }]}
-              disabled={isLeaving}
-              onPress={() => handleMeetChoice("measure")}
-              accessibilityRole="button"
-              accessibilityHint={t("onboarding.measureCaption")}
-            >
-              <Text style={styles.meetPrimaryText}>{t("guide.takeMeasure")}</Text>
-            </Pressable>
-            <Text style={styles.meetCaption}>{t("onboarding.measureCaption")}</Text>
-            <Pressable
+              style={[styles.meetPrimary, { borderWidth: 1, borderColor: accentButtonColor }]}
               disabled={isLeaving}
               onPress={() => handleMeetChoice("explore")}
               accessibilityRole="button"
-              hitSlop={spacing[3]}
-              style={styles.meetSecondaryHit}
             >
-              <Text style={styles.meetSecondaryText}>{t("onboarding.lookAroundFirst")}</Text>
+              <Text style={[styles.meetPrimaryText, { color: accentButtonColor }]}>{t("onboarding.meetEnter")}</Text>
             </Pressable>
           </Animated.View>
         </View>

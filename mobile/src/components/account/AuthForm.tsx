@@ -148,7 +148,7 @@ export function AuthForm({
           disabled={loading || (mode === 'forgot-request' ? !username.trim() : !code.trim() || !newPassword)}
         >
           {loading ? (
-            <ActivityIndicator color={colors.onAccent} />
+            <ActivityIndicator color={colors.accent.buttonFill} />
           ) : (
             <Text style={styles.submitButtonText}>
               {mode === 'forgot-request' ? t('account.sendCode') : t('account.resetPassword')}
@@ -245,7 +245,7 @@ export function AuthForm({
         disabled={loading || !username.trim() || !password}
       >
         {loading ? (
-          <ActivityIndicator color={colors.onAccent} />
+          <ActivityIndicator color={colors.accent.buttonFill} />
         ) : (
           <Text style={styles.submitButtonText}>{mode === 'login' ? t('account.logIn') : t('account.createAccount')}</Text>
         )}

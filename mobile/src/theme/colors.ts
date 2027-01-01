@@ -19,7 +19,7 @@ const GOLD_RGB = '180,140,60';
 // consciousness" title on Levels), and pushing the base hue itself darker
 // (not just raising opacity) is what makes the rest of the ladder read as
 // genuinely darker ink rather than merely less see-through.
-const TEXT_GOLD_RGB = '120,90,40';
+const TEXT_GOLD_RGB = '100,74,32'; // was 120,90,40 — darkened 2026-12-27, same hue
 
 // Converts a plain 6-digit hex color (e.g. colors.bg.base) to an rgba()
 // string at a given alpha. Exists specifically for LinearGradient fades
@@ -69,6 +69,11 @@ export interface Colors {
     // this only diverges in light mode.
     ivoryText: string;
     ivoryTextRgb: string;
+    // A glow's colour (2026-12-27) — light that brightens what's under it.
+    // In dark mode that's ivory itself; in light mode it must be lighter
+    // than the ivory page, a warm near-white, or a glow drawn in `ivory`
+    // (gold there) darkens the page and reads as a shadow.
+    glowRgb: string;
   };
   // Text color for content sitting on a filled colors.accent.ivory (or
   // LEVEL_COLORS) surface — e.g. a filled button's label. Deliberately NOT
@@ -114,6 +119,7 @@ export const darkColors: Colors = {
     buttonFillRgb: IVORY_RGB,
     ivoryText: '#efe3cf',
     ivoryTextRgb: IVORY_RGB,
+    glowRgb: IVORY_RGB,
   },
   onAccent: '#06060d',
   text: {
@@ -161,14 +167,17 @@ export const lightColors: Colors = {
     // toggle pills and Measure's CTA button). Lighter fill + a soft
     // shadow (see the shared button style comment in each screen) gives
     // the pill real lift instead of sitting as a flat color block.
-    buttonFill: '#d6b26c',
-    buttonFillRgb: '214,178,108',
+    // Outlined buttons (2026-12-27): border and label in one readable gold
+    // — the same as ivoryText below. (Was the lighter fill '#d6b26c'.)
+    buttonFill: '#7e622a',
+    buttonFillRgb: '126,98,42',
     // Same hue/saturation as `ivory` above, darkened in HSL space until
     // contrast against bg.base reached 4.5:1 (WCAG AA, normal text) —
     // `ivory` itself measures only 2.45:1. Same value as `ivory` in dark
     // mode (already AA-safe there).
     ivoryText: '#7e622a',
     ivoryTextRgb: '126,98,42',
+    glowRgb: '255,251,243',
   },
   // Same dark ink AuraFigure's body gradient uses (rgb(30,27,40)) — not
   // bg.base, which is ivory in this theme (see the Colors interface's own

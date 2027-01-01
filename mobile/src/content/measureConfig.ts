@@ -69,24 +69,30 @@ export const LEVEL_COLORS_DARK: Record<string, string> = {
 // darker and a little more saturated — not maximally saturated (an early
 // pass at ~3.8:1 contrast read as a bold rainbow, well outside the app's
 // muted register) but enough for real ~2.9:1 contrast against bg.base.
+// Softened 2026-12-28: the earlier run (same hues, darker and more
+// saturated) read as a bright rainbow on ivory — acceptance's green above
+// all clashed with the page. Each stop is now the dark-mode colour (the
+// palette the founder likes) mixed 15% toward a warm brown (110,82,52),
+// then darkened in HSL, hue and saturation held, to ~2.6:1 against the
+// page. Dusty and warm, every hue still recognisable.
 export const LEVEL_COLORS_LIGHT: Record<string, string> = {
-  shame:              '169,105,97',
-  guilt:              '187,110,103',
-  apathy:             '199,108,86',
-  grief:              '201,108,69',
-  fear:               '198,110,58',
-  desire:             '191,115,55',
-  anger:              '182,120,53',
-  pride:              '165,128,48',
-  courage:            '142,136,41',
-  neutrality:         '108,145,49',
-  willingness:        '59,151,79',
-  acceptance:         '44,150,107',
-  reason:             '46,148,138',
-  love:               '54,142,182',
-  unconditionallove:  '99,131,210',
-  peace:              '132,121,216',
-  enlightenment:      '160,111,213',
+  shame:              '152,108,98',
+  guilt:              '168,113,103',
+  apathy:             '184,126,109',
+  grief:              '194,124,93',
+  fear:               '198,123,75',
+  desire:             '198,124,63',
+  anger:              '193,127,54',
+  pride:              '175,135,59',
+  courage:            '153,143,68',
+  neutrality:         '131,148,82',
+  willingness:        '102,154,99',
+  acceptance:         '84,155,117',
+  reason:             '87,153,141',
+  love:               '104,148,164',
+  unconditionallove:  '128,140,178',
+  peace:              '146,134,189',
+  enlightenment:      '166,126,192',
 };
 
 // A second light-mode run, TEXT ONLY — LEVEL_COLORS_LIGHT's own ~2.9:1
@@ -111,24 +117,26 @@ export const LEVEL_COLORS_LIGHT: Record<string, string> = {
 // from LEVEL_COLORS_DARK. Dark mode needs no equivalent — its own worst
 // case (shame) already measures ~4.8:1 against bg.base, since a light
 // color on a near-black background is the easy direction.
+// Regenerated 2026-12-28 from the softened run above, same method:
+// lightness lowered until 4.5:1 against #efe3cf.
 export const LEVEL_COLORS_LIGHT_TEXT: Record<string, string> = {
-  shame:              '145,86,79',
-  guilt:              '159,78,71',
-  apathy:             '164,76,55',
-  grief:              '159,80,46',
-  fear:               '153,84,44',
-  desire:             '147,88,42',
-  anger:              '140,92,41',
-  pride:              '127,98,37',
-  courage:            '109,104,32',
-  neutrality:         '83,111,38',
-  willingness:        '45,116,61',
-  acceptance:         '34,115,82',
-  reason:             '35,113,106',
-  love:               '42,109,140',
-  unconditionallove:  '56,97,196',
-  peace:              '98,84,205',
-  enlightenment:      '132,69,201',
+  shame:              '132,93,85',
+  guilt:              '140,89,80',
+  apathy:             '145,87,71',
+  grief:              '151,85,57',
+  fear:               '148,87,47',
+  desire:             '145,89,43',
+  anger:              '140,92,39',
+  pride:              '126,98,43',
+  courage:            '111,103,49',
+  neutrality:         '95,107,60',
+  willingness:        '74,111,72',
+  acceptance:         '61,112,85',
+  reason:             '63,111,102',
+  love:               '72,107,120',
+  unconditionallove:  '88,101,144',
+  peace:              '107,91,166',
+  enlightenment:      '132,80,165',
 };
 
 // The theme-aware accessor every DECORATIVE call site (a wheel segment,
