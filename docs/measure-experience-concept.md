@@ -13,8 +13,14 @@ default for everyone" (the founder's call).
 3. **The closest sentence:** one per state, four to six at a time, in a
    new order each time, the state's name never shown. Pride appears under
    both charged and steady, because it feels good from the inside.
-4. **The ninth tap:** which of the four is loudest. That one is the state
-   of the whole reading. Skipped when all four are the same.
+4. **The whole (2027-01-01):** the whole figure lights up: "Now step back.
+   From where you're standing, how does everything look?" The same two
+   taps, with a sentence for each of the seventeen states. That is the
+   state of the whole reading: the one someone is looking from, while the
+   four are what they see from there. It can be a fifth state. Hawkins
+   describes each level by how the world looks from it. It replaced "which
+   is loudest", and it is never an average: grief, fear, love and
+   acceptance average out near neutrality, which nobody there feels.
 
 **None of these** offers another feeling, then the person's own words. The
 AI picks the closest of the seventeen by name (`POST /measure/closest`),
@@ -34,7 +40,7 @@ and his muscle testing are left out. Guilt and enlightenment in the body
 lean most on interpretation: he says little about them.
 
 **Later:** a second set of sentences against repetition, once there are
-daily users; the four feelings and the ninth tap may change after testing.
+daily users; the four feelings and the last question may change after testing.
 `/measure/interview` and `/measure/exchange` stay for older app versions.
 
 ---

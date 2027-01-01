@@ -1,5 +1,6 @@
 import request from './client';
-import { MeasureResult, QAPair, Sphere } from '../types';
+import { MeasureResult, QAPair } from '../types';
+import type { MeasurePart } from '../content/measureSentences';
 import { useLocaleStore } from '../store/localeStore';
 import { requireAIConsent } from '../store/aiDisclosureStore';
 
@@ -18,7 +19,7 @@ export interface MeasureAnswer extends QAPair {
 // account and "save my readings" on, keeping it. Never raises the consent
 // sheet; the caller checks hasAIConsent first.
 export async function requestReflection(
-  reading: { answers: MeasureAnswer[]; loudest: Sphere; savedAt: string },
+  reading: { answers: MeasureAnswer[]; overall: string; savedAt: string },
   philosopherId: string,
   token?: string | null
 ) {
@@ -31,7 +32,7 @@ export async function requestReflection(
 
 // "None of these", in someone's own words: which state is closest. null
 // when it couldn't be told. `crisis` is the server's check of the words.
-export async function findClosestState(sphere: Sphere, question: string, answer: string) {
+export async function findClosestState(sphere: MeasurePart, question: string, answer: string) {
   await requireAIConsent();
   return request<{ state: string | null; crisis: boolean }>(
     '/measure/closest',

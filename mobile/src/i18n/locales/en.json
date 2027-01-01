@@ -483,7 +483,8 @@
       "body": "Right now, your body feels…",
       "mind": "Right now, your mind feels…",
       "heart": "Right now, your heart feels…",
-      "spirit": "Right now, your spirit feels…"
+      "spirit": "Right now, your spirit feels…",
+      "overall": "Taken all together, it looks…"
     },
     "feeling": {
       "heavy": "Heavy",
@@ -499,7 +500,7 @@
     "ownPlaceholder": "A few words are enough…",
     "send": "That’s it",
     "ownFailed": "That couldn’t be read just now. Try again, or go back to the sentences.",
-    "loudest": "Which one is loudest right now?",
+    "stepBack": "Now step back. From where you’re standing, how does everything look?",
     "wishQuestion": "If this could feel like anything you wanted, what would that be?",
     "wishGroundRule": "A feeling that's yours alone.",
     "wishPlaceholder": "Say what you'd want, if you had it…",
@@ -652,6 +653,8 @@
     "useActionHeavy": "Be with {{level}}"
   },
   "explore": {
+    "measureLabel": "Measure",
+    "measureDescription": "See where you are right now",
     "decidingLabel": "Deciding something?",
     "decidingDescription": "Four questions, your own answers. No account needed",
     "title": "Explore",

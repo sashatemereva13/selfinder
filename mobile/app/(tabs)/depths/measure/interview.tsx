@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   KeyboardAvoidingView,
@@ -11,7 +11,7 @@ import {
   View,
   useWindowDimensions,
 } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useRouter, useFocusEffect } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 import Animated, { Easing, FadeIn, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
@@ -35,7 +35,7 @@ import { useGuideChatStore } from '../../../../src/store/guideChatStore';
 import { useLocaleStore } from '../../../../src/store/localeStore';
 import { hasAIConsent } from '../../../../src/store/aiDisclosureStore';
 import { findClosestState, keepReading, requestReflection, type MeasureAnswer } from '../../../../src/api/measure';
-import { FEELINGS, sentenceOptions, type SentenceOption } from '../../../../src/content/measureSentences';
+import { FEELINGS, sentenceOptions, type SentenceOption, type MeasurePart } from '../../../../src/content/measureSentences';
 import type { MeasureResult, Sphere } from '../../../../src/types';
 import { AmbientGlow } from '../../../../src/components/shared/AmbientGlow';
 import { BackLink } from '../../../../src/components/shared/BackLink';
@@ -46,8 +46,11 @@ import { MeasureFigure } from '../../../../src/components/depths/MeasureFigure';
 // AI). For each part, body, mind, heart, spirit: the philosopher asks and
 // that part of the figure lights up; how it feels (four kinds, placed
 // around the figure, never in a row that reads as a ladder); then the
-// closest of a few plain sentences, each belonging to one state. The ninth
-// tap says which of the four is loudest, and that one is the state.
+// closest of a few plain sentences, each belonging to one state. Last,
+// the whole figure lights up and the same two taps ask how everything looks
+// from where they stand: that's the state of the whole reading, the one
+// they're looking from, and it can be one that none of the four is
+// (2027-01-01; it used to be whichever of the four was loudest).
 //
 // "None of these" is always there: another feeling first, then the
 // person's own words, the only moment here that asks for typing.
@@ -62,7 +65,7 @@ const SOFT_EASE = Easing.bezier(0.16, 1, 0.3, 1);
 // A second tap this soon is the same tap: it would land on whatever just
 // appeared under the finger.
 const TAP_GAP_MS = 350;
-const LOUDEST = MEASURE_SPHERES.length;
+const PARTS = [...MEASURE_SPHERES, 'overall'] as MeasurePart[];
 
 const LABEL_KEYS: Record<Sphere, string> = {
   body: 'common.sphereBody',
@@ -83,7 +86,7 @@ type Stage = 'feeling' | 'sentence' | 'none' | 'own';
 async function finishInBackground(
   reading: MeasureResult,
   answers: MeasureAnswer[],
-  loudest: Sphere,
+  overall: string,
   philosopherId: string | undefined,
   token: string | null | undefined,
 ) {
@@ -91,7 +94,7 @@ async function finishInBackground(
   const store = useMeasureStore.getState();
   if (philosopherId && hasAIConsent()) {
     try {
-      const added = await requestReflection({ answers, loudest, savedAt }, philosopherId, token);
+      const added = await requestReflection({ answers, overall, savedAt }, philosopherId, token);
       // Signed out, or measured again, while this was on its way.
       if (useMeasureStore.getState().currentResult?.savedAt !== savedAt) return;
       await store.finishReading(savedAt, added);
@@ -129,7 +132,7 @@ export default function InterviewScreen() {
   const saveResult = useMeasureStore((s) => s.saveResult);
   const recordMeasure = useEngagementStore((s) => s.recordMeasure);
 
-  // Which part is being asked about; LOUDEST is the ninth tap.
+  // Which part is being asked about; the whole comes last.
   const [index, setIndex] = useState(0);
   const [stage, setStage] = useState<Stage>('feeling');
   // Per part, so stepping back finds everything as it was left.
@@ -148,8 +151,12 @@ export default function InterviewScreen() {
     };
   }, []);
 
-  const sphere = MEASURE_SPHERES[index] as Sphere | undefined;
-  const question = philosopher?.measureQuestions.find((q) => q.sphere === sphere)?.question;
+  const sphere = PARTS[index];
+  const question =
+    sphere === 'overall'
+      ? t('measure.stepBack')
+      : philosopher?.measureQuestions.find((q) => q.sphere === sphere)?.question;
+  const lit = sphere === 'overall' ? 'all' : sphere;
 
   // Every choice goes through here: one tap, one step.
   const tap = (action: () => void) => () => {
@@ -161,7 +168,6 @@ export default function InterviewScreen() {
   };
 
   const chooseFeeling = (feeling: StateFamily) => {
-    if (!sphere) return;
     setOptions((all) => {
       const next = [...all];
       next[index] = sentenceOptions(sphere, feeling, locale);
@@ -171,22 +177,19 @@ export default function InterviewScreen() {
   };
 
   const answer = (state: string, text: string) => {
-    if (!sphere) return;
+    if (sphere === 'overall') return finish(answers, state);
     const next = [...answers];
     next[index] = { sphere, question: question ?? t(`measure.rightNow.${sphere}`), answer: text, state };
     setAnswers(next);
     setDraft('');
     setOwnFailed(false);
     setStage('feeling');
-    // The same state in all four: nothing is louder than anything else, so
-    // there's nothing to ask.
-    if (index === LOUDEST - 1 && next.every((a) => a.state === state)) finish(next, 'body');
-    else setIndex(index + 1);
+    setIndex(index + 1);
   };
 
   const sendOwnWords = async () => {
     const text = draft.trim();
-    if (!text || !sphere || reading) return;
+    if (!text || reading) return;
     setReading(true);
     setOwnFailed(false);
     let state: string | null = null;
@@ -200,22 +203,33 @@ export default function InterviewScreen() {
     }
     if (!mounted.current) return;
     setReading(false);
-    if (state) answer(state, text);
+    // The whole is the last answer, and finishing goes back to Today, which
+    // would close the crisis screen on them: wait until they've closed it.
+    if (state && crisis && sphere === 'overall') held.current = () => finish(answers, state);
+    else if (state) answer(state, text);
     else setOwnFailed(true);
     // Straight away, not after the last question (crisis safety net). What
     // was answered is still here underneath.
     if (crisis) router.push('/crisis-support');
   };
 
+  const held = useRef<(() => void) | null>(null);
+  useFocusEffect(
+    useCallback(() => {
+      held.current?.();
+      held.current = null;
+    }, []),
+  );
+
   const exitFade = useSharedValue(0);
   const exitFadeStyle = useAnimatedStyle(() => ({ opacity: exitFade.value }));
 
-  async function finish(all: MeasureAnswer[], loudest: Sphere) {
+  async function finish(all: MeasureAnswer[], overall: string) {
     if (finishing.current) return;
     finishing.current = true;
     const states = Object.fromEntries(all.map((a) => [a.sphere, a.state])) as Record<Sphere, string>;
     const saved: MeasureResult = {
-      ...buildTappedReading(states, loudest),
+      ...buildTappedReading(states, overall),
       combinationMessage: null,
       qaPairs: all.map(({ sphere: key, question: asked, answer: said }) => ({ sphere: key, question: asked, answer: said })),
       savedAt: new Date().toISOString(),
@@ -233,7 +247,7 @@ export default function InterviewScreen() {
         context: buildReadingContext(saved),
       });
     }
-    finishInBackground(saved, all, loudest, philosopher?.id, authToken);
+    finishInBackground(saved, all, overall, philosopher?.id, authToken);
     await recordMeasure(saved.vibrationScore, saved.vibrationLevel.name, saved.savedAt);
     track('measure_completed');
     await new Promise((resolve) => setTimeout(resolve, FADE_OUT_MS + BLACK_HOLD_MS));
@@ -300,7 +314,7 @@ export default function InterviewScreen() {
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        {sphere && stage === 'feeling' && (
+        {stage === 'feeling' && (
           <Animated.View key={`feeling-${index}`} entering={FadeIn.duration(600).easing(SOFT_EASE)} style={styles.step}>
             {philosopher && question && (
               <View style={styles.asking}>
@@ -312,16 +326,16 @@ export default function InterviewScreen() {
                 layers): what the four words are about. */}
             <Text style={styles.plain}>{t(`measure.rightNow.${sphere}`)}</Text>
             <View style={[styles.around, { height: bigFigure }]}>
-              <MeasureFigure height={bigFigure} lit={sphere} answered={answered} />
+              <MeasureFigure height={bigFigure} lit={lit} answered={answered} />
               <View style={[styles.side, styles.left]}>{LEFT.map(feelingPill)}</View>
               <View style={[styles.side, styles.right]}>{RIGHT.map(feelingPill)}</View>
             </View>
           </Animated.View>
         )}
 
-        {sphere && stage === 'sentence' && (
+        {stage === 'sentence' && (
           <Animated.View key={`sentence-${index}`} entering={FadeIn.duration(500).easing(SOFT_EASE)} style={styles.step}>
-            <MeasureFigure height={smallFigure} lit={sphere} answered={answered} />
+            <MeasureFigure height={smallFigure} lit={lit} answered={answered} />
             <Text style={styles.plain}>{t('measure.closest')}</Text>
             <View style={styles.list}>
               {(options[index] ?? []).map((option) => (
@@ -341,9 +355,9 @@ export default function InterviewScreen() {
           </Animated.View>
         )}
 
-        {sphere && stage === 'none' && (
+        {stage === 'none' && (
           <Animated.View key={`none-${index}`} entering={FadeIn.duration(500).easing(SOFT_EASE)} style={styles.step}>
-            <MeasureFigure height={smallFigure} lit={sphere} answered={answered} />
+            <MeasureFigure height={smallFigure} lit={lit} answered={answered} />
             <Text style={styles.plain}>{t('measure.noneTitle')}</Text>
             <Pressable onPress={tap(() => setStage('feeling'))} style={[styles.pill, outline(true)]} accessibilityRole="button">
               <Text style={[styles.pillText, buttonText]}>{t('measure.anotherFeeling')}</Text>
@@ -354,7 +368,7 @@ export default function InterviewScreen() {
           </Animated.View>
         )}
 
-        {sphere && stage === 'own' && (
+        {stage === 'own' && (
           <Animated.View key={`own-${index}`} entering={FadeIn.duration(500).easing(SOFT_EASE)} style={styles.step}>
             <Text style={styles.plain}>{t(`measure.rightNow.${sphere}`)}</Text>
             <TextInput
@@ -381,28 +395,6 @@ export default function InterviewScreen() {
               </Pressable>
             )}
             {ownFailed && <Text style={styles.plain}>{t('measure.ownFailed')}</Text>}
-          </Animated.View>
-        )}
-
-        {index === LOUDEST && (
-          <Animated.View key="loudest" entering={FadeIn.duration(700).easing(SOFT_EASE)} style={styles.step}>
-            <MeasureFigure height={smallFigure} lit="all" />
-            <Text style={[styles.question, { color: accentColor }]}>{t('measure.loudest')}</Text>
-            <View style={styles.list}>
-              {answers.map((a) => (
-                <Pressable
-                  key={a.sphere}
-                  onPress={tap(() => finish(answers, a.sphere))}
-                  style={({ pressed }) => [styles.sentence, outline(), pressed && styles.pressed]}
-                  accessibilityRole="button"
-                >
-                  <Text style={styles.sentenceSphere}>{t(LABEL_KEYS[a.sphere])}</Text>
-                  <Text style={styles.sentenceText} numberOfLines={3}>
-                    {a.answer}
-                  </Text>
-                </Pressable>
-              ))}
-            </View>
           </Animated.View>
         )}
       </ScrollView>
@@ -476,12 +468,6 @@ function makeStyles(colors: Colors) {
       fontFamily: fonts.light,
       fontSize: fontSizes.base,
       lineHeight: fontSizes.base * 1.35,
-      textAlign: 'center',
-    },
-    sentenceSphere: {
-      color: colors.text.muted,
-      fontFamily: fonts.light,
-      fontSize: fontSizes.xs,
       textAlign: 'center',
     },
     pressed: { opacity: 0.6 },

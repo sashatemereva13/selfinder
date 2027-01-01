@@ -483,7 +483,8 @@
       "body": "En ce moment, dans votre corps, c’est…",
       "mind": "En ce moment, dans votre tête, c’est…",
       "heart": "En ce moment, dans votre cœur, c’est…",
-      "spirit": "En ce moment, dans votre esprit, c’est…"
+      "spirit": "En ce moment, dans votre esprit, c’est…",
+      "overall": "Dans l’ensemble, tout paraît…"
     },
     "feeling": {
       "heavy": "Lourd",
@@ -499,7 +500,7 @@
     "ownPlaceholder": "Quelques mots suffisent…",
     "send": "C’est ça",
     "ownFailed": "Impossible de le lire pour l’instant. Réessayez, ou revenez aux phrases.",
-    "loudest": "Laquelle est la plus forte en ce moment ?",
+    "stepBack": "Maintenant, prenez du recul. De là où vous êtes, à quoi tout ressemble-t-il ?",
     "wishQuestion": "Si cela pouvait avoir le goût de ce que vous voulez, quel serait-il ?",
     "wishGroundRule": "Un ressenti qui n’appartient qu’à vous.",
     "wishPlaceholder": "Dites ce que vous voudriez, si vous l’aviez…",
@@ -652,6 +653,8 @@
     "useActionHeavy": "Être avec l’état « {{level}} »"
   },
   "explore": {
+    "measureLabel": "Où j’en suis",
+    "measureDescription": "Voir où vous en êtes en ce moment",
     "decidingLabel": "Une décision à prendre ?",
     "decidingDescription": "Quatre questions, vos propres réponses. Sans compte",
     "title": "Explorer",

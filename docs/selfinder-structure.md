@@ -473,6 +473,11 @@ screen (`depths/act.tsx`), and "close this turn" ends on Today.
 | Peace | A light for each good thing today |
 | Enlightenment | The moon |
 
+**A new day starts with Measure (2027-01-01).** Turns 4 to 7 are only offered
+on a reading from today. Someone who stopped after turn 5 and comes back
+tomorrow measures first, then gets turn 6 for today's state. Measure is also
+in Explore from turn 3 on, for measuring again on the same day.
+
 After turn 6, the act is the step that follows Use it for each new reading.
 Explore lists the acts someone has done, under "What a state asked for".
 Spill still opens in Explore at turn 6, but belongs to no turn.

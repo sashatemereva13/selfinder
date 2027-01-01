@@ -338,13 +338,16 @@ wrong regardless of how clean it looks in isolation.
   a genuinely different job (a record, not another mirror). The reading's
   reflection also joins the conversation with the philosopher — that is
   the same words continuing, not a second mirror.
-- **Measure is tapped, not typed (2026-12-30).** Nine taps at most, and
-  the keyboard only for someone who asks for it. For each sphere the
+- **Measure is tapped, not typed (2026-12-30).** Ten taps, and the
+  keyboard only for someone who asks for it. For each sphere the
   philosopher asks and that part of the figure lights up; someone taps how
   it feels (heavy, charged, steady, open — placed around the figure, never
-  as a ladder), then the closest of a few plain sentences; the last tap
-  says which of the four is loudest, and that one is the state. Each
-  sentence belongs to one state (`mobile/src/content/measureSentences.ts`)
+  as a ladder), then the closest of a few plain sentences; then
+  the whole figure lights up and the same two taps ask how everything
+  looks from where they stand. **The overall state is the one someone is
+  looking from; the four are what they see from there (2027-01-01 —
+  replaces "which is loudest").** It's asked, never worked out from the
+  four, so it can be one that none of them is. Each sentence belongs to one state (`mobile/src/content/measureSentences.ts`)
   and the state's name is never shown beside it. **What someone taps is
   the reading:** nothing is scored or averaged, so all seventeen states can
   come out and mixed ones stay mixed. "None of these" is always there:
@@ -633,7 +636,10 @@ Selfinder is or why it costs money.
   Use it (which ends on what the state is good for); once it's walked →
   Measure again (2026-11-29: Shift toward love left this list). **The day never ends** (2026-10-18): there is
   always a next step to come back to, because on a hard day she comes
-  back several times; returning after days → Measure. Talking is never a
+  back several times; **a new day starts with Measure
+  (2027-01-01)** — then the next turn continues from where someone left
+  off, with today's state, never yesterday's. On the same day Measure is
+  in Explore, from the first reading on; nothing pushes it. Talking is never a
   gate between these (2026-10-08) — it stays the first place in Explore.
 - **Journeys are generated experiences, standalone from Your
   Arc — an open-ended, growing family, not a fixed set.** Every Journey

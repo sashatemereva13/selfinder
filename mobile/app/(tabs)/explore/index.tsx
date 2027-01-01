@@ -63,6 +63,9 @@ const GROUPS: { key: string; rooms: Room[] }[] = [
   {
     key: 'understand',
     rooms: [
+      // Measure, any time, once the first one has been done (turn 3,
+      // 2027-01-01): a state can change within the day.
+      { key: 'measure', route: '/(tabs)/depths/measure', turn: 3 },
       { key: 'levels', route: '/(tabs)/explore/levels', turn: 4 },
       { key: 'journeys', route: '/(tabs)/explore/journeys', turn: 3 },
     ],

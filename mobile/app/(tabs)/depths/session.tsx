@@ -1,21 +1,19 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View, Text, Pressable, TextInput, StyleSheet, KeyboardAvoidingView, Platform } from 'react-native';
+import { View, Text, Pressable, TextInput, StyleSheet, KeyboardAvoidingView, Platform, useWindowDimensions } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Animated, {
   Easing,
   FadeIn,
   FadeOut,
-  useAnimatedProps,
-  useAnimatedStyle,
   useSharedValue,
   withRepeat,
   withSequence,
   withTiming,
 } from 'react-native-reanimated';
-import Svg, { Circle, Defs, RadialGradient, Stop } from 'react-native-svg';
 import { useThemeColors } from '../../../src/theme/useThemeColors';
+import { useThemeStore } from '../../../src/store/themeStore';
 import type { Colors } from '../../../src/theme/colors';
 import { fonts, fontSizes } from '../../../src/theme/typography';
 import { spacing, radius } from '../../../src/theme/spacing';
@@ -23,7 +21,7 @@ import { useMeasureStore } from '../../../src/store/measureStore';
 import { usePhilosopherStore } from '../../../src/store/philosopherStore';
 import { useLocaleStore } from '../../../src/store/localeStore';
 import { useShiftStore } from '../../../src/store/shiftStore';
-import { getLocalizedLevelName, useLevelColors, useLevelTextColors } from '../../../src/content/measureConfig';
+import { getLocalizedLevelName, useLevelTextColors } from '../../../src/content/measureConfig';
 import { buildSession } from '../../../src/content/shiftSession';
 import { getJourneyForState, getJourneyOfferLine, JOURNEY_OFFER_GAP_DAYS } from '../../../src/content/journeyForState';
 import { useEngagementStore } from '../../../src/store/engagementStore';
@@ -36,21 +34,15 @@ import { BackLink } from '../../../src/components/shared/BackLink';
 import { ConsciousnessWheel } from '../../../src/components/depths/ConsciousnessWheel';
 import { SessionSound } from '../../../src/components/shift/SessionSound';
 import { ShiftMark } from '../../../src/components/shift/ShiftMark';
-import { BreathingLight } from '../../../src/components/shared/BreathingLight';
+import { BreathCircle } from '../../../src/components/shift/BreathCircle';
 import { useTurnStore } from '../../../src/store/turnStore';
 
 const SOFT_EASE = Easing.bezier(0.16, 1, 0.3, 1);
 // About six breaths a minute — five seconds in, five out.
 const HALF_BREATH_MS = 5000;
-const LIGHT = 200;
-
-// The thin ring that closes around the light over the session
-// (2026-12-28): how much is left, without numbers or steps. A closed ring,
-// never a bar (RULES: no bars).
-const RING_R = LIGHT / 2 + 14;
-const RING_BOX = RING_R * 2 + 4;
-const RING_LENGTH = 2 * Math.PI * RING_R;
-const AnimatedCircle = Animated.createAnimatedComponent(Circle);
+// The words' room under the circle, always the same: enough for the longest
+// cue and for the ending with its button, so the circle never moves.
+const WORDS_H = 276;
 
 // A Shift session (docs/shift-concept.md, §4) — Use it, or Shift toward
 // love, chosen on Practice. The philosopher's cues arrive one at a time
@@ -64,9 +56,10 @@ export default function ShiftSessionScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const { width, height } = useWindowDimensions();
   const colors = useThemeColors();
+  const theme = useThemeStore((s) => s.theme);
   const styles = useMemo(() => makeStyles(colors), [colors]);
-  const levelColors = useLevelColors();
   const levelTextColors = useLevelTextColors();
   const { door: doorParam } = useLocalSearchParams<{ door?: string }>();
   const door: ShiftDoor = doorParam === 'use' ? 'use' : 'love';
@@ -94,7 +87,7 @@ export default function ShiftSessionScreen() {
   // most once a week — decided once, when the session opens, so marking
   // it offered doesn't make it vanish while it's on screen.
   // Use it used to end on what this state is good for in the app
-  // (stateUses.ts); since 2026-12-28 it ends on the philosopher's closing
+  // (stateActs.ts now, as turn 6); since 2026-12-28 it ends on the philosopher's closing
   // line alone — the next thing to do belongs to a turn of its own.
   const journeyOffer = useRef(
     (() => {
@@ -113,7 +106,6 @@ export default function ShiftSessionScreen() {
   const step = steps[index];
   const next = () => setIndex((i) => Math.min(i + 1, steps.length - 1));
 
-  const rgb = door === 'love' ? levelColors.love : levelColors[fromSlug];
 
   useEffect(() => {
     hydrateShifts();
@@ -147,10 +139,6 @@ export default function ShiftSessionScreen() {
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index]);
-  const ringProps = useAnimatedProps(() => ({
-    strokeDashoffset: RING_LENGTH * (1 - progress.value),
-  }));
-
   // Timed cues move on by themselves.
   useEffect(() => {
     if (step?.kind !== 'cue') return;
@@ -193,7 +181,7 @@ export default function ShiftSessionScreen() {
   if (!currentResult || !step) {
     return (
       <View style={[styles.root, { paddingTop: insets.top + spacing[4] }]}>
-        <AmbientGlow />
+        {theme === 'dark' && <AmbientGlow />}
         <BackLink style={styles.backRow} />
       </View>
     );
@@ -224,61 +212,60 @@ export default function ShiftSessionScreen() {
     next();
   };
 
-  const showLight = step.kind === 'cue' || step.kind === 'input';
+  // Use it ends on the same picture, its ring closed.
+  const showCircle = step.kind === 'cue' || (step.kind === 'closing' && door === 'use');
+  const textRgb = levelTextColors[door === 'love' ? 'love' : fromSlug];
+  const circleSize = Math.min(width * 0.68, height * 0.36, 300);
 
   return (
     <KeyboardAvoidingView
       style={[styles.root, { paddingTop: insets.top + spacing[4], paddingBottom: insets.bottom + spacing[6] }]}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
-      <AmbientGlow />
+      {theme === 'dark' && <AmbientGlow />}
       <SessionSound door={door} stage={step.kind === 'return' || step.kind === 'closing' ? step.kind : step.stage} />
-      {step.kind !== 'closing' && <BackLink style={styles.backRow} />}
+      <View style={styles.header}>{step.kind !== 'closing' && <BackLink style={styles.backRow} />}</View>
 
-      {showLight && (
-        <View style={styles.lightWrap} pointerEvents="none">
-          <BreathingLight breath={breath} rgb={rgb} />
-          <Svg width={RING_BOX} height={RING_BOX} style={styles.ring}>
-            <Circle cx={RING_BOX / 2} cy={RING_BOX / 2} r={RING_R} fill="none" stroke={colors.text.faint} strokeOpacity={0.35} strokeWidth={1} />
-            <AnimatedCircle
-              animatedProps={ringProps}
-              cx={RING_BOX / 2}
-              cy={RING_BOX / 2}
-              r={RING_R}
-              fill="none"
-              stroke={`rgb(${levelTextColors[door === 'love' ? 'love' : fromSlug] ?? rgb})`}
-              strokeOpacity={0.6}
-              strokeWidth={1}
-              strokeLinecap="round"
-              strokeDasharray={`${RING_LENGTH} ${RING_LENGTH}`}
-              // Starts at the top and closes clockwise.
-              transform={`rotate(-90 ${RING_BOX / 2} ${RING_BOX / 2})`}
-            />
-          </Svg>
-          {step.kind === 'cue' && step.breathGuide && (
-            <Animated.Text
-              key={inhaling ? 'in' : 'out'}
-              entering={FadeIn.duration(600)}
-              exiting={FadeOut.duration(400)}
-              style={styles.breathWord}
-            >
-              {inhaling ? t('shift.breatheIn') : t('shift.breatheOut')}
-            </Animated.Text>
-          )}
+      {/* The circle above, the words below it (2027-01-01: they used to
+          share the centre and ran into each other). */}
+      {showCircle && (
+        <View style={styles.circleArea} pointerEvents="none">
+          <BreathCircle size={circleSize} breath={breath} progress={progress} rgb={textRgb}>
+            {step.kind === 'cue' && step.breathGuide && (
+              <Animated.Text
+                key={inhaling ? 'in' : 'out'}
+                entering={FadeIn.duration(600)}
+                exiting={FadeOut.duration(400)}
+                style={styles.breathWord}
+              >
+                {inhaling ? t('shift.breatheIn') : t('shift.breatheOut')}
+              </Animated.Text>
+            )}
+          </BreathCircle>
         </View>
       )}
 
       {step.kind === 'cue' && (
-        <Pressable style={styles.cueArea} onPress={next} accessibilityHint={t('shift.tapToContinue')}>
-          <Animated.Text
-            key={index}
-            entering={FadeIn.duration(900).easing(SOFT_EASE)}
-            exiting={FadeOut.duration(500)}
-            style={styles.cue}
-          >
-            {step.text}
-          </Animated.Text>
-        </Pressable>
+        <>
+          <View style={styles.cueArea}>
+            <Animated.Text
+              key={index}
+              entering={FadeIn.duration(900).easing(SOFT_EASE)}
+              exiting={FadeOut.duration(500)}
+              style={styles.cue}
+            >
+              {step.text}
+            </Animated.Text>
+          </View>
+          {/* A tap anywhere moves on sooner. */}
+          <Pressable
+            style={StyleSheet.absoluteFill}
+            onPress={next}
+            accessibilityRole="button"
+            accessibilityLabel={step.text}
+            accessibilityHint={t('shift.tapToContinue')}
+          />
+        </>
       )}
 
       {step.kind === 'input' && (
@@ -296,10 +283,10 @@ export default function ShiftSessionScreen() {
           />
           <Pressable
             onPress={() => submitWords(step.id)}
-            style={({ pressed }) => [styles.button, pressed && styles.pressed]}
+            style={({ pressed }) => [styles.button, { borderColor: `rgb(${textRgb})` }, pressed && styles.pressed]}
             accessibilityRole="button"
           >
-            <Text style={styles.buttonText}>{draft.trim() ? t('shift.continue') : t('shift.skip')}</Text>
+            <Text style={[styles.buttonText, { color: `rgb(${textRgb})` }]}>{draft.trim() ? t('shift.continue') : t('shift.skip')}</Text>
           </Pressable>
         </Animated.View>
       )}
@@ -310,16 +297,16 @@ export default function ShiftSessionScreen() {
           <ConsciousnessWheel initialSlug={fromSlug} onChange={(slug) => (toSlugRef.current = slug)} />
           <Pressable
             onPress={finish}
-            style={({ pressed }) => [styles.button, pressed && styles.pressed]}
+            style={({ pressed }) => [styles.button, { borderColor: `rgb(${textRgb})` }, pressed && styles.pressed]}
             accessibilityRole="button"
           >
-            <Text style={styles.buttonText}>{t('shift.hereNow')}</Text>
+            <Text style={[styles.buttonText, { color: `rgb(${textRgb})` }]}>{t('shift.hereNow')}</Text>
           </Pressable>
         </Animated.View>
       )}
 
       {step.kind === 'closing' && (
-        <Animated.View entering={FadeIn.duration(900).easing(SOFT_EASE)} style={styles.closingArea}>
+        <Animated.View entering={FadeIn.duration(900).easing(SOFT_EASE)} style={door === 'use' ? styles.useClosing : styles.closingArea}>
           {/* What was just done: where the walk started and where the
               person placed themselves (2026-10-14) — the last thing seen
               is their own walk. */}
@@ -355,10 +342,10 @@ export default function ShiftSessionScreen() {
           <Pressable
             // Back to Today, past the doors — the chain is complete.
             onPress={() => router.dismissTo('/(tabs)/depths')}
-            style={({ pressed }) => [styles.button, pressed && styles.pressed]}
+            style={({ pressed }) => [styles.button, { borderColor: `rgb(${textRgb})` }, pressed && styles.pressed]}
             accessibilityRole="button"
           >
-            <Text style={styles.buttonText}>{t('shift.done')}</Text>
+            <Text style={[styles.buttonText, { color: `rgb(${textRgb})` }]}>{t('shift.done')}</Text>
           </Pressable>
         </Animated.View>
       )}
@@ -400,22 +387,18 @@ function JourneyOffer({
 function makeStyles(colors: Colors) {
   return StyleSheet.create({
     root: { flex: 1, backgroundColor: colors.bg.base, paddingHorizontal: spacing[6] },
+    // Above the tap area that covers the rest; its room stays at the end.
+    header: { height: 24, zIndex: 2 },
     backRow: { alignSelf: 'flex-start', zIndex: 2 },
-    lightWrap: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' },
-    light: { width: LIGHT, height: LIGHT },
-    ring: { position: 'absolute', top: '50%', left: '50%', marginTop: -RING_BOX / 2, marginLeft: -RING_BOX / 2 },
-    // Under the light, faint — the light carries the rhythm, the word only
-    // names it for the first minute.
+    circleArea: { flex: 1, alignItems: 'center', justifyContent: 'center' },
     breathWord: {
       position: 'absolute',
-      top: '50%',
-      marginTop: LIGHT / 2 + spacing[2],
-      color: colors.text.faint,
+      color: colors.text.secondary,
       fontFamily: fonts.light,
-      fontSize: fontSizes.xs,
-      letterSpacing: 2,
+      fontSize: fontSizes.sm,
+      letterSpacing: 1.5,
     },
-    cueArea: { flex: 1, justifyContent: 'center' },
+    cueArea: { height: WORDS_H },
     cue: {
       color: colors.text.primary,
       fontFamily: fonts.voice,
@@ -445,6 +428,7 @@ function makeStyles(colors: Colors) {
     },
     returnArea: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: spacing[6] },
     closingArea: { flex: 1, justifyContent: 'center', gap: spacing[4] },
+    useClosing: { minHeight: WORDS_H, gap: spacing[4] },
     closingCrisis: { alignSelf: 'center' },
     closingMark: { alignItems: 'center', marginBottom: spacing[6] },
     journeyOffer: { alignItems: 'center', gap: spacing[1], marginTop: spacing[4] },
@@ -455,14 +439,16 @@ function makeStyles(colors: Colors) {
     journeyLink: { color: colors.text.secondary, fontFamily: fonts.medium, fontSize: fontSizes.sm, textAlign: 'center' },
     name: { color: colors.text.muted, fontFamily: fonts.medium, fontSize: fontSizes.xs, textAlign: 'center' },
     button: {
-      backgroundColor: colors.bg.elevated,
-      alignSelf: 'stretch',
+      borderWidth: 1,
+      alignSelf: 'center',
+      minHeight: 48,
+      justifyContent: 'center',
       borderRadius: radius.full,
-      paddingVertical: spacing[4],
+      paddingHorizontal: spacing[8],
       alignItems: 'center',
       marginTop: spacing[2],
     },
     pressed: { opacity: 0.6 },
-    buttonText: { color: colors.text.primary, fontFamily: fonts.medium, fontSize: fontSizes.base },
+    buttonText: { fontFamily: fonts.medium, fontSize: fontSizes.base },
   });
 }

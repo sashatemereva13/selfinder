@@ -1,4 +1,5 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { AppState } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useRouter } from 'expo-router';
 import { usePhilosopherStore } from '../store/philosopherStore';
@@ -11,6 +12,7 @@ import { useLocaleStore } from '../store/localeStore';
 import { getSeamLine, getSeamState, SeamState } from '../content/depthsSeam';
 import { getLocalizedLevelName } from '../content/measureConfig';
 import { buildReadingContext } from './readingContext';
+import { getRelativeTimeBucket } from './relativeTime';
 import { HEAVY_STATES } from './safety';
 import { track } from './analytics';
 import { useTurnStore } from '../store/turnStore';
@@ -37,6 +39,15 @@ export function usePhilosopherStep() {
     hydrateActs();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  // Left open overnight, the app comes back on a new day without anything
+  // else changing: look at the date again each time it does.
+  const [, setReturned] = useState(0);
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (next) => {
+      if (next === 'active') setReturned((n) => n + 1);
+    });
+    return () => sub.remove();
+  }, []);
   const usedFor = !!currentResult && sessions.some((x) => x.readingAt === currentResult.savedAt && x.door === 'use');
   const recordTalkAboutIt = useEngagementStore((s) => s.recordTalkAboutIt);
   const addReading = useGuideChatStore((s) => s.addReading);
@@ -45,7 +56,7 @@ export function usePhilosopherStep() {
   const state: SeamState = getSeamState(currentResult, { levelPageSeenFor, usedFor, actedFor });
   // The next turn, lit (2026-12-27): once a turn is walked and the state
   // walk has nothing new to ask (Measure again), the one next step is the
-  // next turn, through its opening screen. Built so far: turns 4 and 5.
+  // next turn, through its opening screen.
   const walked = useTurnStore((s) => s.walked);
   // Before a philosopher, the next turn is always turn 2: choosing one.
   // Turn 3 (2026-12-27): right after choosing, Today's step is turn 3 —
@@ -55,24 +66,29 @@ export function usePhilosopherStep() {
   // the reading; 4 your state's page; 5 Use it, the guided practice of
   // breath and sound; 6 the state's act, something
   // to do with it (2026-12-30: it was Spill); 7 a Journey.
+  // A new day starts with Measure (2027-01-01): a turn is only offered on a
+  // reading from today, so nobody is handed the act yesterday's state asked
+  // for. Once measured, the next turn continues from wherever they left
+  // off, with today's state.
+  const readToday = !!currentResult && getRelativeTimeBucket(currentResult.savedAt) === 'today';
   const nextTurn = !philosopher
     ? 2
     : walked === 2 && state === 'firstMeasure'
       ? 3
-      : walked === 3 && state === 'learn'
-        ? 4
-        : // Turn 4 counts as walked once the page has been read, even if
-          // someone left it another way than "Back to Today".
-          (walked === 3 || walked === 4) && state === 'use'
-          ? 5
-          : walked === 5 && (state === 'act' || state === 'measureAgain')
-            ? 6
-            : // 7, your question (2026-12-28): a Journey, once the main
-              // practices are walked. Journeys are open in Explore from
-              // turn 3; this is where they're offered.
-              walked === 6 && state === 'measureAgain'
-              ? 7
-              : null;
+      : !readToday
+        ? null
+        : walked === 3
+          ? // Turn 4 counts as walked once the page has been read, even if
+            // someone left it another way than "Back to Today".
+            state === 'learn'
+            ? 4
+            : 5
+          : // 7, your question (2026-12-28): a Journey, once the main
+            // practices are walked. Journeys are open in Explore from turn
+            // 3; this is where they're offered.
+            walked >= 4 && walked <= 6
+            ? walked + 1
+            : null;
   const line = nextTurn
     ? t(`turns.${nextTurn}.invite`, { defaultValue: '' })
     : philosopher

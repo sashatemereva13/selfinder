@@ -20,7 +20,10 @@ import type { Sphere } from '../types';
 type Line = Record<Locale, string>;
 const l = (en: string, fr: string, ru: string): Line => ({ en, fr, ru });
 
-const SENTENCES: Record<Sphere, Record<string, Line>> = {
+// A part of the reading, or the whole of it.
+export type MeasurePart = Sphere | 'overall';
+
+const SENTENCES: Record<MeasurePart, Record<string, Line>> = {
   body: {
     shame: l('Head down. I’d rather not be seen.', 'La tête baissée. J’aimerais mieux qu’on ne me voie pas.', 'Голова опущена. Лучше бы меня не видели.'),
     guilt: l('Weighed down by something I did.', 'Quelque chose que j’ai fait me pèse.', 'Мне тяжело из-за моего поступка.'),
@@ -97,6 +100,28 @@ const SENTENCES: Record<Sphere, Record<string, Line>> = {
     peace: l('There’s nowhere else I need to be.', 'Je n’ai besoin d’être nulle part ailleurs.', 'Мне больше никуда не нужно.'),
     enlightenment: l('It’s all one, and I’m in it.', 'Tout est un, et j’en fais partie.', 'Всё едино, и я внутри этого.'),
   },
+  // The whole (2027-01-01): the state someone is looking from. The four
+  // parts say what they feel; these say how everything looks from there,
+  // so the reading's own state can be one that none of the four is.
+  overall: {
+    shame: l('Everyone else seems to have something I don’t.', 'Les autres semblent tous avoir quelque chose que je n’ai pas.', 'У всех вокруг словно есть что-то, чего нет у меня.'),
+    guilt: l('Whatever I look at, I think I should have done better.', 'Où que je regarde, je me dis que j’aurais dû mieux faire.', 'На что ни посмотрю — кажется, надо было сделать лучше.'),
+    apathy: l('It all looks grey and far away.', 'Tout paraît gris et lointain.', 'Всё какое-то серое и далёкое.'),
+    grief: l('Everything reminds me of what’s gone.', 'Tout me rappelle ce qui n’est plus là.', 'Всё напоминает о том, чего больше нет.'),
+    fear: l('Anything could go wrong.', 'Tout pourrait mal tourner.', 'Что угодно может пойти не так.'),
+    desire: l('Everything would be fine if I just had that one thing.', 'Tout irait bien si j’avais seulement cette chose-là.', 'Всё было бы хорошо, будь у меня только это одно.'),
+    anger: l('Everything’s in my way today.', 'Tout se met en travers de mon chemin aujourd’hui.', 'Сегодня всё мне мешает.'),
+    pride: l('I see it better than most people do.', 'Je vois les choses mieux que la plupart des gens.', 'Я вижу всё лучше, чем большинство.'),
+    courage: l('It looks hard, and I can do it.', 'Ça a l’air difficile, et j’en suis capable.', 'Выглядит трудно, но мне это по силам.'),
+    neutrality: l('It’s all fine, whichever way it goes.', 'Tout me va, quoi qu’il arrive.', 'Как бы ни вышло, меня всё устроит.'),
+    willingness: l('There’s so much I could do here.', 'Il y a tant de choses que je pourrais faire ici.', 'Здесь столько всего можно сделать.'),
+    acceptance: l('It’s a lot, and I’m letting it be.', 'Ça fait beaucoup, et je laisse les choses être.', 'Всего много, и пусть оно будет.'),
+    reason: l('I can see how it all fits together.', 'Je vois comment tout s’assemble.', 'Я вижу, как всё складывается вместе.'),
+    love: l('I see the good in people today.', 'Aujourd’hui, je vois ce qu’il y a de bon chez les gens.', 'Сегодня я вижу в людях хорошее.'),
+    unconditionallove: l('Everything looks lit up, even the ordinary things.', 'Tout semble éclairé, même les choses ordinaires.', 'Всё будто светится, даже самое обычное.'),
+    peace: l('It’s all right, exactly as it is.', 'Tout est bien, exactement comme c’est.', 'Всё хорошо — именно так, как есть.'),
+    enlightenment: l('There’s no “me” looking. There’s just this.', 'Il n’y a pas de « moi » qui regarde. Il y a juste ceci.', 'Нет никакого «меня», кто смотрит. Есть только это.'),
+  },
 };
 
 export const FEELINGS: StateFamily[] = ['heavy', 'charged', 'steady', 'open'];
@@ -116,7 +141,7 @@ export interface SentenceOption {
 
 // In a different order each time: a fixed one would favour whichever state
 // always came first, and the map's own order would read as a ladder.
-export function sentenceOptions(sphere: Sphere, feeling: StateFamily, locale: Locale): SentenceOption[] {
+export function sentenceOptions(sphere: MeasurePart, feeling: StateFamily, locale: Locale): SentenceOption[] {
   const states = statesFor(feeling);
   for (let i = states.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
