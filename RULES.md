@@ -88,8 +88,8 @@ asking others.
 The deep layer is built around dialogue with five philosophers —
 Socrates, Marcus Aurelius, Kierkegaard, Camus, Aristotle — each with a
 hand-written voice true to what they actually taught (`mobile/src/content/
-philosophers.ts`). Its loop: **Measure** (four questions, one per
-sphere — body/mind/heart/spirit — answered by tapping, see "Measure is
+philosophers.ts`). Its loop: **Measure** (the four spheres —
+body/mind/heart/spirit — then the whole, answered by tapping, see "Measure is
 tapped") produces a reading — where you stand right
 now on a 17-level map of emotional states, shame to peace/enlightenment.
 Then **Shift** (2026-09-26, the flagship): your philosopher guides you

@@ -632,7 +632,7 @@
     "walkButton": "walk",
     "lookAroundFirst": "Look around first",
     "chooseSomeoneElse": "← Choose someone else",
-    "measureCaption": "Four short questions — body, mind, heart, spirit.",
+    "measureCaption": "A few taps — body, mind, heart, spirit.",
     "meetEnter": "Come in"
   },
   "map": {
@@ -723,7 +723,7 @@
     },
     "3": {
       "title": "Your state",
-      "why": "Four questions, to see where you are right now."
+      "why": "A few taps, to see where you are right now."
     },
     "nextWaits": "The next turn waits, whenever you're ready.",
     "later": "tap to close",

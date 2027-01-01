@@ -632,7 +632,7 @@
     "walkButton": "marcher",
     "lookAroundFirst": "D’abord jeter un œil",
     "chooseSomeoneElse": "← Choisir quelqu’un d’autre",
-    "measureCaption": "Quatre courtes questions — corps, mental, cœur, esprit.",
+    "measureCaption": "Quelques touches — corps, mental, cœur, esprit.",
     "meetEnter": "Entrez"
   },
   "map": {
@@ -723,7 +723,7 @@
     },
     "3": {
       "title": "Votre état",
-      "why": "Quatre questions, pour voir où vous en êtes en ce moment."
+      "why": "Quelques touches, pour voir où vous en êtes en ce moment."
     },
     "nextWaits": "Le tour suivant vous attend, quand vous voudrez.",
     "later": "touchez pour fermer",

@@ -144,7 +144,7 @@ exist; nothing new needs writing except the short integrate lines.
 |---|---|---|---|---|
 | **1. A message** | The spiral, the gather, the sealed message | "The sense won't come from logic. Notice what you feel." | Take one line into your day. The daily message offer belongs here ("one like this, each morning?") | Free |
 | **2. Someone beside you** | Choose a philosopher | Talk with them about the message (the "talk about it" conversation already exists) | The philosopher's one question to carry | Free |
-| **3. Your state** | Measure: four questions, and the figure takes your state's colour | Your state's page: what it is and what it's asking for | Use it: the state at work in your day | Free |
+| **3. Your state** | Measure: a few taps, and the figure takes your state's colour | Your state's page: what it is and what it's asking for | Use it: the state at work in your day | Free |
 | **4. Knowing your state** (2026-12-28) | Your state's page: what it is, what it's for | | Back to Today | Free |
 | **5. Putting it to use** (2026-12-28) | Use it: a guided practice of breath and sound with the philosopher, in the state's colour (it stands in for Breathe and Tune In) | | Today, where the figure now breathes | Free |
 | **6. What it asks for** (2026-12-30 — was Spill) | The state's own act (`stateActs.ts`): tapped or drawn, never typed | The other acts, as other states come | | Free |
@@ -190,7 +190,8 @@ its name, one sentence on why it comes now, and what's new.
   yourself." New: a philosopher to talk to, any time.
 
 **Turn 3 · Your state**
-- **Does:** answers four questions, one per sphere. The figure takes the
+- **Does:** taps how each of the four spheres feels, then how everything
+  looks from where they stand. The figure takes the
   state's colour. Reads the state's page, then Use it.
 - **Comes away with:** a name and a colour for something that was only a
   vague feeling, and a sense that the state is asking for something
@@ -199,7 +200,7 @@ its name, one sentence on why it comes now, and what's new.
   in the head; the state itself is felt in the chest and shoulders.
   That's turn 4.
 - **Threshold:** "Your state". "You've heard a message and someone beside
-  you. Now you: four questions, and you see where you are right now." New:
+  you. Now you: a few taps, and you see where you are right now." New:
   your state, on a map of seventeen.
 
 **Turn 4 · Settling**
@@ -426,8 +427,7 @@ who used Selfinder before is settled from what they've already done. Turn
 screen, the first time only — the philosopher's line on top, the figure
 with its four spheres standing at the eye of the spiral of turns (the
 spiral lies under it, as on Today), then "Turn 3 · Your state",
-"Four questions, to see where you are right now", and "Begin the
-conversation". Measuring again later is the same screen without the spiral
+"A few taps, to see where you are right now", and "Begin". Measuring again later is the same screen without the spiral
 and the turn's name.
 Measure, your state, its page and Use it are the existing state walk, and
 the first Use it ends with turn 3's pause (`TurnPause.tsx`). Turn 2 still
