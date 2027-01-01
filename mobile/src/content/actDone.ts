@@ -6,6 +6,7 @@ import { getAct, say, type ActKind } from './stateActs';
 const DONE: Record<ActKind, Record<Locale, string>> = {
   burn: { en: 'You threw it into the fire.', fr: 'Vous l’avez jeté au feu.', ru: 'Вы бросили это в огонь.' },
   small: { en: 'You chose one small thing for the day.', fr: 'Vous avez choisi une petite chose pour la journée.', ru: 'Вы выбрали одно маленькое дело на день.' },
+  sort: { en: 'You looked at how close it really was.', fr: 'Vous avez regardé à quelle distance c’était vraiment.', ru: 'Вы посмотрели, насколько это близко на самом деле.' },
   spill: { en: 'You wrote out everything in your head.', fr: 'Vous avez écrit tout ce que vous aviez en tête.', ru: 'Вы выписали всё, что было в голове.' },
   friend: { en: 'You heard what you would say to a friend.', fr: 'Vous avez entendu ce que vous diriez à un ami.', ru: 'Вы услышали то, что сказали бы другу.' },
   candle: { en: 'You lit a candle.', fr: 'Vous avez allumé une bougie.', ru: 'Вы зажгли свечу.' },

@@ -7,10 +7,10 @@ import { mentionsCrisisOnDevice } from '../../utils/safety';
 import { fonts, fontSizes } from '../../theme/typography';
 import { spacing } from '../../theme/spacing';
 import { SPILL, say } from '../../content/stateActs';
-import { SortAct } from './ChoiceActs';
+import { SmallAct } from './ChoiceActs';
 import { ActButton, SOFT_EASE, Words, type ActProps } from './parts';
 
-// Fear, and a mind that won't stop (2027-01-01; it used to be Spill, a
+// Guilt, and what keeps replaying (2027-01-01; it used to be Spill, a
 // feature of its own): one minute of writing without looking back. Only the
 // word being written is ever shown. Around it a tangled line opens, over the
 // minute, into one plain ring: that's the clock. The words stay in this
@@ -44,7 +44,7 @@ function tangle(size: number, c: number) {
 
 export function SpillAct(props: ActProps) {
   const { locale, rgb, textRgb, width, height, onDone } = props;
-  const [phase, setPhase] = useState<'ready' | 'write' | 'gone' | 'closer'>('ready');
+  const [phase, setPhase] = useState<'ready' | 'write' | 'gone' | 'putRight'>('ready');
   const [text, setText] = useState('');
   const [end, setEnd] = useState({ empty: false, danger: false });
   const latest = useRef('');
@@ -94,7 +94,7 @@ export function SpillAct(props: ActProps) {
   const words = useMemo(() => text.split(/\s+/), [text]);
   const word = words[words.length - 1];
 
-  if (phase === 'closer') return <SortAct {...props} />;
+  if (phase === 'putRight') return <SmallAct {...props} />;
 
   return (
     <View style={{ width, height, alignItems: 'center' }}>
@@ -150,7 +150,7 @@ export function SpillAct(props: ActProps) {
         <>
           <Words line={say(end.empty ? SPILL.empty : SPILL.gone, locale)} hint={end.empty ? undefined : say(SPILL.goneHint, locale)} />
           {end.danger && <CrisisLine kind="crisis" style={styles.crisis} />}
-          <ActButton quiet label={say(SPILL.closer, locale)} rgb={textRgb} onPress={() => setPhase('closer')} />
+          <ActButton quiet label={say(SPILL.putRight, locale)} rgb={textRgb} onPress={() => setPhase('putRight')} />
           <ActButton quiet label={say(SPILL.more, locale)} rgb={textRgb} onPress={() => setPhase('write')} />
         </>
       )}

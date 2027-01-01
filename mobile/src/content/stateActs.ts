@@ -4,7 +4,7 @@ import type { Locale } from '../store/localeStore';
 // after that the last step of every walk. Each of the seventeen states asks
 // for something different, so each gets something different to do: anger is
 // scribbled out and thrown into a fire, grief lights a candle, neutrality
-// picks one ordinary task. Everything is tapped or drawn, except fear's minute
+// picks one ordinary task. Everything is tapped or drawn, except guilt's minute
 // of writing,
 // and nothing anyone draws or chooses here is stored (except the
 // factory's word, which joins their wishes when they keep them).
@@ -14,18 +14,18 @@ import type { Locale } from '../store/localeStore';
 
 type Line = Record<Locale, string>;
 
-export type ActKind = 'burn' | 'small' | 'spill' | 'friend' | 'candle' | 'factory' | 'dream' | 'lean' | 'lights' | 'moon';
+export type ActKind = 'burn' | 'small' | 'sort' | 'spill' | 'friend' | 'candle' | 'factory' | 'dream' | 'lean' | 'lights' | 'moon';
 
 export const say = (line: Line, locale: Locale) => line[locale] ?? line.en;
 
 const ACTS: Record<string, { kind: ActKind; asks: Line }> = {
   shame: { kind: 'friend', asks: { en: 'Shame is asking for the kindness you would give a friend.', fr: 'La honte demande la douceur que vous auriez pour un ami.', ru: 'Стыд просит той доброты, с которой вы отнеслись бы к другу.' } },
-  guilt: { kind: 'small', asks: { en: 'Guilt is asking for one thing to be put right.', fr: 'La culpabilité demande qu’une chose soit réparée.', ru: 'Вина просит исправить что-то одно.' } },
+  // What keeps replaying, written out (the founder, 2027-01-01): the one act
+  // that is typed. Choosing one thing to put right can follow it.
+  guilt: { kind: 'spill', asks: { en: 'Guilt is asking to be let out of your head.', fr: 'La culpabilité demande à sortir de votre tête.', ru: 'Вина просит выпустить её из головы.' } },
   apathy: { kind: 'small', asks: { en: 'Apathy is asking for something very small.', fr: 'L’apathie demande quelque chose de tout petit.', ru: 'Апатия просит чего-то совсем маленького.' } },
   grief: { kind: 'candle', asks: { en: 'Grief is asking for a moment with what you loved.', fr: 'Le chagrin demande un moment avec ce que vous avez aimé.', ru: 'Горе просит побыть немного с тем, что вы любили.' } },
-  // The state of a mind that won't stop (the founder, 2027-01-01): the one
-  // act that is typed. Looking at one fear closely can follow it.
-  fear: { kind: 'spill', asks: { en: 'Fear is asking for all its what-ifs to be let out.', fr: 'La peur demande à laisser sortir tous ses « et si ».', ru: 'Страх просит выпустить все его «а вдруг».' } },
+  fear: { kind: 'sort', asks: { en: 'Fear is asking for a closer look at what it is watching.', fr: 'La peur demande qu’on regarde de plus près ce qu’elle guette.', ru: 'Страх просит присмотреться к тому, за чем он следит.' } },
   desire: { kind: 'factory', asks: { en: 'Desire is asking to be named.', fr: 'Le désir demande à être nommé.', ru: 'Желание просит, чтобы его назвали.' } },
   anger: { kind: 'burn', asks: { en: 'Anger is asking for somewhere to go.', fr: 'La colère demande un endroit où aller.', ru: 'Гнев просит выхода.' } },
   pride: { kind: 'small', asks: { en: 'Pride is asking to go into something done well.', fr: 'La fierté demande à passer dans quelque chose de bien fait.', ru: 'Гордость просит вложить её в хорошо сделанное дело.' } },
@@ -52,6 +52,10 @@ export const ACT_NAMES: Record<ActKind, { label: Line; description: Line }> = {
   small: {
     label: { en: 'One small thing', fr: 'Une petite chose', ru: 'Одно маленькое дело' },
     description: { en: 'Choose one thing for today', fr: 'En choisir une pour aujourd’hui', ru: 'Выбрать что-то одно на сегодня' },
+  },
+  sort: {
+    label: { en: 'Now, or maybe', fr: 'Maintenant, ou peut-être', ru: 'Сейчас или может быть' },
+    description: { en: 'See how close a fear really is', fr: 'Voir à quelle distance se trouve une peur', ru: 'Увидеть, насколько близко то, чего боитесь' },
   },
   spill: {
     label: { en: 'Write it all out', fr: 'Tout écrire', ru: 'Выписать всё' },
@@ -144,7 +148,7 @@ export const BURN = {
   another: { en: 'Throw in another', fr: 'En jeter un autre', ru: 'Бросить ещё один' },
 };
 
-// Fear. Written, and let go of: the words are never shown back, never sent
+// Guilt. Written, and let go of: the words are never shown back, never sent
 // and never stored.
 export const SPILL = {
   ask: { en: 'What’s going round in your head?', fr: 'Qu’est-ce qui tourne dans votre tête ?', ru: 'Что крутится у вас в голове?' },
@@ -155,7 +159,7 @@ export const SPILL = {
   goneHint: { en: 'Not a word of it was kept.', fr: 'Aucun mot n’a été gardé.', ru: 'Ни одно слово не сохранилось.' },
   empty: { en: 'A minute with no words.', fr: 'Une minute sans mots.', ru: 'Минута без слов.' },
   more: { en: 'Write some more', fr: 'Écrire encore', ru: 'Написать ещё' },
-  closer: { en: 'Look at one fear up close', fr: 'Regarder une peur de plus près', ru: 'Присмотреться к одному страху' },
+  putRight: { en: 'Choose one thing to put right', fr: 'Choisir une chose à réparer', ru: 'Выбрать, что исправить' },
 };
 
 type Choice = { id: string; text: Line };
