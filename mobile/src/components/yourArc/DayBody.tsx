@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import Svg, { Circle, G, Path } from 'react-native-svg';
-import { getEnergyPose, getPosePlacement } from '../../content/energyBodyPoses';
+import { ENERGY_BODY_FLOOR_Y, getEnergyPose, getPosePlacement } from '../../content/energyBodyPoses';
 import { Seat } from '../shared/EnergyBody';
 
 // One day as its body (2027-01-01, the founder's favourite part of Your
@@ -9,7 +9,8 @@ import { Seat } from '../shared/EnergyBody';
 // other ray is left out so the light stays readable at this size.
 
 const TOP = 40;
-const BOX = { width: 240, height: 362 };
+// Down to just under the floor, so the feet are always in the picture.
+const BOX = { width: 240, height: ENERGY_BODY_FLOOR_Y + 12 - TOP };
 export const dayBodyHeight = (width: number) => (width * BOX.height) / BOX.width;
 
 const dot = (x: number, y: number, r: number) => `M${x - r},${y}a${r},${r} 0 1,0 ${2 * r},0a${r},${r} 0 1,0 ${-2 * r},0`;

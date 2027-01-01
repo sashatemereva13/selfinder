@@ -1829,27 +1829,28 @@ function AuraWithDots({
       pointerEvents="none"
     >
       {/* Drawn at AURA_FIGURE_SIZE within the box the composition was laid
-          out for — scaled from its feet, so it stays standing on the same
-          ground at the centre of its rings. */}
-      <View
-        style={{
-          width: AURA_METRICS.width,
-          height: AURA_METRICS.height,
-          transform: [
-            { translateY: (AURA_METRICS.height * (0.76 - FIGURE_SCALE)) / 2 },
-            { scale: FIGURE_SCALE },
-          ],
-        }}
-      >
-        <BreathingFigure>
-          <EnergyBody
-            key={drawKey}
-            slug={slug}
-            width={AURA_METRICS.width}
-            height={AURA_METRICS.height}
-            instant={instant}
-          />
-        </BreathingFigure>
+          out for, its feet on the same ground at the centre of its rings.
+          At its real size, never enlarged by a transform (2027-01-01): iOS
+          stretches the finished picture, and the figure came out blurry. */}
+      <View style={{ width: AURA_METRICS.width, height: AURA_METRICS.height }}>
+        <View
+          style={{
+            position: "absolute",
+            left: (AURA_METRICS.width * (1 - FIGURE_SCALE)) / 2,
+            top: (AURA_METRICS.height * (1.76 - 2 * FIGURE_SCALE)) / 2,
+          }}
+        >
+          <BreathingFigure>
+            <EnergyBody
+              key={drawKey}
+              slug={slug}
+              width={AURA_METRICS.width * FIGURE_SCALE}
+              height={AURA_METRICS.height * FIGURE_SCALE}
+              weight={FIGURE_SCALE}
+              instant={instant}
+            />
+          </BreathingFigure>
+        </View>
       </View>
     </View>
   );
@@ -1883,7 +1884,8 @@ function BreathingFigure({ children }: { children: ReactNode }) {
   }, [breathes, reduceMotion]);
   const style = useAnimatedStyle(() => ({
     opacity: 0.86 + 0.14 * breath.value,
-    transform: [{ scale: 1 + 0.012 * breath.value }],
+    // Up to its drawn size, never past it, so it stays sharp.
+    transform: [{ scale: 0.988 + 0.012 * breath.value }],
   }));
   return <Animated.View style={style}>{children}</Animated.View>;
 }

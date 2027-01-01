@@ -46,6 +46,8 @@ export interface ArcSources {
   journeys: JourneySessionDTO[];
   wishes: SavedWish[];
   writing: SavedSpillEntry[];
+  // The very first message, kept on the phone.
+  first: { id: number; at: number } | null;
 }
 
 // The same reading on the phone and on the account.
@@ -122,10 +124,16 @@ export function buildDays(sources: ArcSources): ArcDay[] {
   for (const w of sources.wishes) day(keyOf(w.savedAt)).wishes.push(w);
   for (const w of sources.writing) day(keyOf(w.savedAt)).writing.push(w);
 
-  return [...days.values()]
+  const firstKey = sources.first ? keyOf(sources.first.at) : null;
+  if (sources.first && days.size > 0) day(firstKey!).messageId ??= sources.first.id;
+
+  const lived = [...days.values()]
     // A day with only its message left no body of its own.
-    .filter((d) => d.readings.length || d.acts.length || d.practices.length || d.journeys.length || d.wishes.length || d.writing.length)
-    .sort((a, b) => (a.key < b.key ? 1 : -1));
+    .filter((d) => d.readings.length || d.acts.length || d.practices.length || d.journeys.length || d.wishes.length || d.writing.length);
+  // Except the day it all began: the body before any state.
+  const began = firstKey ? days.get(firstKey) : undefined;
+  if (began && lived.length > 0 && !lived.includes(began)) lived.push(began);
+  return lived.sort((a, b) => (a.key < b.key ? 1 : -1));
 }
 
 // The word a finished Journey left: the one kept, or for a Journey from

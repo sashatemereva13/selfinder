@@ -13,7 +13,7 @@ import { useArcStore } from '../../../src/store/arcStore';
 import { useLocaleStore } from '../../../src/store/localeStore';
 import { usePhilosopherStore } from '../../../src/store/philosopherStore';
 import { useLevelColors } from '../../../src/content/measureConfig';
-import { useAppAccentTextRgb } from '../../../src/utils/appAccent';
+import { useAppAccentButtonRgb, useAppAccentTextRgb } from '../../../src/utils/appAccent';
 import { useArcDays } from '../../../src/utils/useArcDays';
 import { journeyWord, type ArcDay } from '../../../src/utils/arcDays';
 import { dayLabel } from '../../../src/utils/dayLabel';
@@ -21,6 +21,7 @@ import { stateName } from '../../../src/utils/stateName';
 import { track } from '../../../src/utils/analytics';
 import { AmbientGlow } from '../../../src/components/shared/AmbientGlow';
 import { ArcRecord } from '../../../src/components/yourArc/ArcRecord';
+import { ActButton } from '../../../src/components/acts/parts';
 import { DayBody } from '../../../src/components/yourArc/DayBody';
 import { Plain, Said } from '../../../src/components/yourArc/arcText';
 import { JOURNEY_LABEL_KEYS } from '../../../src/components/yourArc/moments';
@@ -31,8 +32,8 @@ import type { JourneyKey } from '../../../src/types';
 // there), by question (the word each Journey left). Days without a reading
 // leave no gap and nothing is counted. Several states' colours share this
 // one screen on purpose, as on the map of the seventeen states (RULES.md).
-// The record of the first message and who walks beside you sits at the end,
-// where it happened: the beginning.
+// Under the days: how to keep them, when they aren't kept, and who walks
+// beside you, in one row. The first message is on the day it came.
 
 type View3 = 'days' | 'states' | 'questions';
 const VIEWS: View3[] = ['days', 'states', 'questions'];
@@ -53,6 +54,7 @@ export default function YourArcScreen() {
   const place = usePhilosopherStore((s) => s.philosopher?.id ?? null);
   const levelColors = useLevelColors();
   const accent = `rgb(${useAppAccentTextRgb()})`;
+  const buttonRgb = useAppAccentButtonRgb();
   const days = useArcDays();
   const [view, setView] = useState<View3>('days');
 
@@ -134,12 +136,17 @@ export default function YourArcScreen() {
         <>
           {days.length === 0 && <Plain style={styles.ahead}>{t('arc.daysAhead')}</Plain>}
           {keepLine && (
-            <Pressable onPress={() => router.push('/profile')} accessibilityRole="link" hitSlop={spacing[2]} style={styles.keep}>
-              <Plain style={{ color: accent }}>{keepLine} →</Plain>
-            </Pressable>
+            <View style={styles.keep}>
+              <Plain style={styles.keepLine}>{keepLine}</Plain>
+              <ActButton
+                label={t(session ? 'arc.openSettings' : 'arc.keepMine')}
+                rgb={buttonRgb}
+                onPress={() => router.push('/profile')}
+              />
+            </View>
           )}
           <View style={styles.record}>
-            <ArcRecord />
+            <ArcRecord withMessage={days.length === 0} />
           </View>
         </>
       )}
@@ -231,7 +238,8 @@ function makeStyles(colors: Colors) {
     pressed: { opacity: 0.6 },
     footer: { paddingHorizontal: spacing[2] },
     ahead: { marginTop: spacing[2] },
-    keep: { marginTop: spacing[4], minHeight: 44, justifyContent: 'center' },
+    keep: { marginTop: spacing[6], gap: spacing[4], alignItems: 'center' },
+    keepLine: { textAlign: 'center' },
     record: { marginTop: spacing[8] },
     question: { marginTop: spacing[4], marginBottom: spacing[6], gap: spacing[1] },
     word: { flexDirection: 'row', alignItems: 'center', gap: spacing[3], minHeight: 44 },

@@ -376,20 +376,23 @@ wrong regardless of how clean it looks in isolation.
   (2026-12-30, turn 6; `mobile/src/content/stateActs.ts`,
   `app/(tabs)/depths/act.tsx`).** Anger: scribble it out, crumple it,
   throw it into the fire. Guilt, apathy, pride, courage, neutrality,
-  willingness: choose one small thing for today. Fear: is it here now, or
-  might it come, then one step. Shame: what you'd say to a friend, said to
+  willingness: choose one small thing for today. Fear, the state of
+  a mind that won't stop: one minute of writing it all out (2027-01-01),
+  then, for whoever wants it, one fear up close. Shame: what you'd say to a friend, said to
   you. Grief: light a candle. Desire and acceptance: one word for the
   factory. Love and unconditional love: send a light up. Reason: which way
   you lean, asked twice. Peace: a light for each good thing. Enlightenment:
-  the moon. The rules for all of them: tapped or drawn, never typed; no
+  the moon. The rules for all of them: tapped or drawn, never typed (fear's minute is the
+  one exception, and its words are never shown back, sent or kept); no
   photos or uploads; the fire is a picture, and nothing ever tells anyone
   to burn something; nothing drawn or chosen is stored (only the factory's
   word, for those who keep wishes); no promise about what it will bring.
   After turn 6 it's the step after Use it for every new reading. Explore
   lists one under "What a state asked for" from the first time someone
   opens it (2027-01-01), never before. **Spill is no longer a feature of its
-  own (2027-01-01):** letting it all out is what anger asks for, and it's
-  reached by being angry once. Its screens stay in the code, unlinked.
+  own (2027-01-01):** free writing belongs to one state only, fear, and
+  it's reached by being in it once. Spill's old screens stay in the code,
+  unlinked.
 - **Three places: the message, the deep layer, the record (2026-12-19 —
   replaces "Three places, one chain", 2026-10-09; drafted, being built —
   until it is, the app still opens on the state walk).** The goal is

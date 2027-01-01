@@ -339,12 +339,11 @@
     "momentWhere": "Où cela pourrait mener",
     "coneIntroEmpty": "Chaque fois que vous faites le point, un point se dépose ici — en bas, là où vous êtes passé ; en haut, ce vers quoi vous tendez.",
     "pastEmpty": "Chaque fois que vous faites le point, le moment est gardé ici — ce que vous avez dit, et ce que vous en avez fait.",
-    "recordKicker": "Jusqu’ici",
     "firstMessage": "Le premier message",
     "walkingWith": "En chemin avec {{name}}",
     "beginBody": "Ce qui se passe sur votre chemin intérieur est gardé ici, dans l’ordre où cela s’est passé.",
     "pointsAhead": "Chaque fois que vous voyez où vous en êtes, un point s’ajoute ici.",
-    "keepWithAccount": "Un compte garde ce récit"
+    "keepWithAccount": "Un compte garde ce récit."
   },
   "saveMessage": {
     "saveImageLabel": "Enregistrer l’image",
@@ -806,8 +805,12 @@
     "practiceUse": "Un moment avec cet état, souffle après souffle.",
     "practiceLove": "Un pas vers l’amour.",
     "daysAhead": "Chaque jour où vous voyez où vous en êtes est gardé ici, avec le corps qu’il avait.",
-    "onlyToday": "Il n’y a qu’aujourd’hui ici. Un compte garde tous les jours",
-    "turnOnSaving": "Activez « Enregistrer mes lectures sur mon compte » pour garder aussi ce que vous avez dit",
-    "questionsEmpty": "Chaque parcours terminé laisse son mot ici, à côté de la question posée."
+    "onlyToday": "Il n’y a qu’aujourd’hui ici. Un compte garde tous les jours.",
+    "turnOnSaving": "Activez « Enregistrer mes lectures sur mon compte » pour garder aussi ce que vous avez dit.",
+    "questionsEmpty": "Chaque parcours terminé laisse son mot ici, à côté de la question posée.",
+    "since": "Depuis le {{date}}",
+    "change": "Changer",
+    "keepMine": "Garder mes jours",
+    "openSettings": "Ouvrir les réglages"
   }
 }

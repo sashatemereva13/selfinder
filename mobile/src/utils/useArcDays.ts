@@ -2,6 +2,7 @@ import { useEffect, useMemo } from 'react';
 import { useAuthStore } from '../store/authStore';
 import { useArcStore } from '../store/arcStore';
 import { useDayStore } from '../store/dayStore';
+import { useFirstOpenStore } from '../store/firstOpenStore';
 import { useMeasureStore } from '../store/measureStore';
 import { useShiftStore } from '../store/shiftStore';
 import { localDateKey } from '../content/dailyMessages';
@@ -16,6 +17,7 @@ export function useArcDays(): ArcDay[] {
   const waiting = useDayStore((s) => s.waiting);
   const log = useMeasureStore((s) => s.readingLog);
   const current = useMeasureStore((s) => s.currentResult);
+  const first = useFirstOpenStore((s) => s.firstMessage);
   const sessions = useShiftStore((s) => s.sessions);
 
   useEffect(() => {
@@ -34,8 +36,9 @@ export function useArcDays(): ArcDay[] {
       journeys: own ? arc.journeys : [],
       wishes: own ? arc.wishes : [],
       writing: own ? arc.writing : [],
+      first: first ? { id: first.id, at: first.at } : null,
     });
     const today = localDateKey();
     return session ? days : days.filter((d) => d.key === today);
-  }, [session, arc, waiting, log, current, sessions]);
+  }, [session, arc, waiting, log, current, sessions, first]);
 }

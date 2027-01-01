@@ -3,22 +3,25 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useThemeColors } from '../../theme/useThemeColors';
 import type { Colors } from '../../theme/colors';
-import { fonts, fontSizes, letterSpacings, lineHeights } from '../../theme/typography';
+import { fonts, fontSizes, lineHeights } from '../../theme/typography';
 import { spacing } from '../../theme/spacing';
 import { useFirstOpenStore } from '../../store/firstOpenStore';
 import { usePhilosopherStore } from '../../store/philosopherStore';
 import { useLocaleStore } from '../../store/localeStore';
 import { getMessageText } from '../../content/dailyMessages';
-import { useAppAccentTextRgb } from '../../utils/appAccent';
+import { useAppAccentRgb, useAppAccentTextRgb } from '../../utils/appAccent';
+import { PhilosopherObject } from '../shared/PhilosopherObject';
 import { GatherIn } from '../shared/GatherIn';
 import { PhilosopherPicker } from '../shared/PhilosopherPicker';
 
-// Your Arc's record of what happened before any reading (2026-12-27): the
-// first message and the philosopher someone walks with, in the order they
-// happened. It's memory, not analysis — the date and the thing itself,
-// nothing said about the person. The philosopher is changed here, and only
+// Who walks beside you, in one row (2027-01-01), and before there are any
+// days the first message above it. Once there are days, the first message
+// is on the day it came. It's memory, not analysis: the date and the thing
+// itself, nothing said about the person. The philosopher is changed here, and only
 // here (it moved from the account screen the same day): who walks beside
 // you is part of your story, not a setting.
+
+const SYMBOL = 44;
 
 const formatDate = (at: number, locale: string) => {
   try {
@@ -28,7 +31,7 @@ const formatDate = (at: number, locale: string) => {
   }
 };
 
-export function ArcRecord() {
+export function ArcRecord({ withMessage }: { withMessage: boolean }) {
   const { t } = useTranslation();
   const colors = useThemeColors();
   const styles = useMemo(() => makeStyles(colors), [colors]);
@@ -38,12 +41,13 @@ export function ArcRecord() {
   const chosenAt = usePhilosopherStore((s) => s.chosenAt);
   const select = usePhilosopherStore((s) => s.select);
   const accent = `rgb(${useAppAccentTextRgb()})`;
+  const symbolRgb = useAppAccentRgb();
   const [changing, setChanging] = useState(false);
   // Some messages run long; three lines keep the rest of the record in view,
   // and a tap opens the whole message.
   const [messageOpen, setMessageOpen] = useState(false);
 
-  const messageText = firstMessage ? getMessageText(firstMessage.id, locale) : null;
+  const messageText = withMessage && firstMessage ? getMessageText(firstMessage.id, locale) : null;
   if (!messageText && !philosopher) return null;
 
   if (changing) {
@@ -66,8 +70,6 @@ export function ArcRecord() {
 
   return (
     <GatherIn key="record">
-      <Text style={styles.kicker} accessibilityRole="header">{t('yourArc.recordKicker')}</Text>
-
       {messageText && firstMessage && (
         <View style={styles.entry}>
           <Text style={styles.date}>{formatDate(firstMessage.at, locale)}</Text>
@@ -81,16 +83,21 @@ export function ArcRecord() {
       )}
 
       {philosopher && (
-        <View style={styles.entry}>
-          {chosenAt ? <Text style={styles.date}>{formatDate(chosenAt, locale)}</Text> : null}
-          <Text style={styles.label}>
-            {t('yourArc.walkingWith', { name: philosopher.nameInstrumental ?? philosopher.name })}
-          </Text>
-          <Text style={styles.mode}>{philosopher.mode}</Text>
-          <Pressable onPress={() => setChanging(true)} accessibilityRole="button" hitSlop={spacing[2]}>
-            <Text style={[styles.link, { color: accent }]}>{t('you.changeWhoWalksBesideYou')}</Text>
-          </Pressable>
-        </View>
+        <Pressable
+          onPress={() => setChanging(true)}
+          accessibilityRole="button"
+          accessibilityLabel={t('you.changeWhoWalksBesideYou').replace(' →', '')}
+          style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+        >
+          <PhilosopherObject id={philosopher.id} rgb={symbolRgb} size={SYMBOL} />
+          <View style={styles.who}>
+            <Text style={styles.label}>
+              {t('yourArc.walkingWith', { name: philosopher.nameInstrumental ?? philosopher.name })}
+            </Text>
+            {chosenAt ? <Text style={styles.date}>{t('arc.since', { date: formatDate(chosenAt, locale) })}</Text> : null}
+          </View>
+          <Text style={[styles.change, { color: accent }]}>{t('arc.change')}</Text>
+        </Pressable>
       )}
     </GatherIn>
   );
@@ -98,16 +105,8 @@ export function ArcRecord() {
 
 function makeStyles(colors: Colors) {
   return StyleSheet.create({
-    kicker: {
-      color: colors.text.faint,
-      fontFamily: fonts.medium,
-      fontSize: 10,
-      letterSpacing: letterSpacings.kicker,
-      textTransform: 'uppercase',
-      marginBottom: spacing[4],
-    },
     entry: { marginBottom: spacing[6], gap: spacing[1] },
-    date: { color: colors.text.faint, fontFamily: fonts.light, fontSize: fontSizes.xs },
+    date: { color: colors.text.secondary, fontFamily: fonts.light, fontSize: fontSizes.xs },
     label: { color: colors.text.primary, fontFamily: fonts.medium, fontSize: fontSizes.base },
     message: {
       color: colors.text.secondary,
@@ -116,7 +115,19 @@ function makeStyles(colors: Colors) {
       lineHeight: fontSizes.base * lineHeights.normal,
       marginTop: spacing[1],
     },
-    mode: { color: colors.text.muted, fontFamily: fonts.light, fontSize: fontSizes.xs },
+    // A thin line above it: the days end here.
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing[3],
+      minHeight: 72,
+      paddingVertical: spacing[3],
+      borderTopWidth: StyleSheet.hairlineWidth,
+      borderTopColor: colors.text.faint,
+    },
+    pressed: { opacity: 0.6 },
+    who: { flex: 1, gap: 2 },
+    change: { fontFamily: fonts.medium, fontSize: fontSizes.sm },
     link: { color: colors.text.muted, fontFamily: fonts.light, fontSize: fontSizes.sm, marginTop: spacing[2] },
     chooseTitle: {
       color: colors.text.secondary,

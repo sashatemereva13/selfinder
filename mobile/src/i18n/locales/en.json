@@ -339,12 +339,11 @@
     "momentWhere": "Where it could go",
     "coneIntroEmpty": "Each time you measure, a point gathers here — below, where you have been; above, what you are reaching toward.",
     "pastEmpty": "Each time you measure, the moment is kept here — what you said, and what you did with it.",
-    "recordKicker": "So far",
     "firstMessage": "The first message",
     "walkingWith": "Walking with {{name}}",
     "beginBody": "What happens on your journey inward is kept here, in the order it happened.",
     "pointsAhead": "Each time you see where you are, it adds a point here.",
-    "keepWithAccount": "An account keeps this record"
+    "keepWithAccount": "An account keeps this record."
   },
   "saveMessage": {
     "saveImageLabel": "Save image",
@@ -806,8 +805,12 @@
     "practiceUse": "You stayed with it for a while, breath by breath.",
     "practiceLove": "You shifted toward love.",
     "daysAhead": "Each day you see where you are is kept here, as the body it was.",
-    "onlyToday": "Only today is here. An account keeps every day",
-    "turnOnSaving": "Turn on “Save my readings to my account” to keep what you said, too",
-    "questionsEmpty": "Each Journey you finish leaves its word here, next to the question you asked."
+    "onlyToday": "Only today is here. An account keeps every day.",
+    "turnOnSaving": "Turn on “Save my readings to my account” to keep what you said, too.",
+    "questionsEmpty": "Each Journey you finish leaves its word here, next to the question you asked.",
+    "since": "Since {{date}}",
+    "change": "Change",
+    "keepMine": "Keep my days",
+    "openSettings": "Open settings"
   }
 }

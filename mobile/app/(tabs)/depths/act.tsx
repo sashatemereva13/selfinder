@@ -24,13 +24,14 @@ import { CrisisLine } from '../../../src/components/shared/CrisisLine';
 import { ActButton, SOFT_EASE, type ActProps } from '../../../src/components/acts/parts';
 import { BurnAct } from '../../../src/components/acts/BurnAct';
 import { CandleAct } from '../../../src/components/acts/CandleAct';
-import { FactoryAct, FriendAct, SmallAct, SortAct } from '../../../src/components/acts/ChoiceActs';
+import { FactoryAct, FriendAct, SmallAct } from '../../../src/components/acts/ChoiceActs';
+import { SpillAct } from '../../../src/components/acts/SpillAct';
 import { DreamAct, LeanAct, LightsAct, MoonAct } from '../../../src/components/acts/LightActs';
 
 const SCREENS: Record<ActKind, ComponentType<ActProps>> = {
   burn: BurnAct,
   small: SmallAct,
-  sort: SortAct,
+  spill: SpillAct,
   friend: FriendAct,
   candle: CandleAct,
   factory: FactoryAct,

@@ -128,7 +128,7 @@ function makeStyles(colors: Colors) {
       borderRadius: radius.full,
       paddingHorizontal: spacing[6],
     },
-    buttonText: { fontFamily: fonts.medium, fontSize: fontSizes.base },
+    buttonText: { fontFamily: fonts.medium, fontSize: fontSizes.base, textAlign: 'center' },
     disabled: { opacity: 0.35 },
     pressed: { opacity: 0.6 },
     list: { alignSelf: 'stretch', gap: spacing[2] },

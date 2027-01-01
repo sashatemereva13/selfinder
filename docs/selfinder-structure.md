@@ -147,7 +147,7 @@ exist; nothing new needs writing except the short integrate lines.
 | **3. Your state** | Measure: a few taps, and the figure takes your state's colour | Your state's page: what it is and what it's asking for | Use it: the state at work in your day | Free |
 | **4. Knowing your state** (2026-12-28) | Your state's page: what it is, what it's for | | Back to Today | Free |
 | **5. Putting it to use** (2026-12-28) | Use it: a guided practice of breath and sound with the philosopher, in the state's colour (it stands in for Breathe and Tune In) | | Today, where the figure now breathes | Free |
-| **6. What it asks for** (2026-12-30 — was Spill) | The state's own act (`stateActs.ts`): tapped or drawn, never typed | The other acts, as other states come | | Free |
+| **6. What it asks for** (2026-12-30 — was Spill) | The state's own act (`stateActs.ts`): tapped or drawn, never typed, except fear's minute of writing | The other acts, as other states come | | Free |
 | **6. The map** | The 17 states, explored by dragging | The symbols, one drawn | Where you've been on the map (your readings as points). The moon goes here or is parked | Free |
 | **7. Your question** (2026-12-28 — built) | The Journey that fits the state (`journeyForState.ts`), named on the turn's screen as its question; all of them where none fits. Journeys are open in Explore from turn 3; turn 7 is where they're offered. Finishing any Journey after turn 6 walks it | Its result | What it showed you, kept in Your Arc | First Journey free, then paid (payments not built — free for now) |
 | **8 onward. Deeper questions** | One Journey per turn, as many as there are | Its result | What it showed you, kept in Your Arc | Paid |
