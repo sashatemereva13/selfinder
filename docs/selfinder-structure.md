@@ -427,7 +427,9 @@ who used Selfinder before is settled from what they've already done. Turn
 screen, the first time only — the philosopher's line on top, the figure
 with its four spheres standing at the eye of the spiral of turns (the
 spiral lies under it, as on Today), then "Turn 3 · Your state",
-"A few taps, to see where you are right now", and "Begin". Measuring again later is the same screen without the spiral
+"A few taps, to see where you are right now", and "Begin" (2027-01-01:
+the figure is the same line figure as everywhere else, with a soft,
+edgeless light coming from its chest). Measuring again later is the same screen without the spiral
 and the turn's name.
 Measure, your state, its page and Use it are the existing state walk, and
 the first Use it ends with turn 3's pause (`TurnPause.tsx`). Turn 2 still

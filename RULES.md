@@ -352,7 +352,20 @@ wrong regardless of how clean it looks in isolation.
   the reading:** nothing is scored or averaged, so all seventeen states can
   come out and mixed ones stay mixed. "None of these" is always there:
   another feeling first, then their own words, where the AI only picks the
-  closest state by name. The reading is there at once; the philosopher's
+  closest state by name. **The figure stands in one thin ring with the four
+  feelings on its diagonals (2027-01-01)**, like choosing a philosopher.
+  For the second tap the ring opens: the figure steps to the left, the same
+  size, and the sentences stand on the ring's edge beside it, each with a
+  small circle carrying the feeling just tapped (no boxes around them; the
+  circle is the button's outline). Places come from the screen,
+  never from a question's length, so nothing moves between questions.
+  **Each feeling is its own kind of light
+  (2027-01-01):** charged is two spiky outlines, heavy sags, steady is
+  level rings, open reaches out: wire drawings like the philosopher symbols,
+  all the same size and strength. It's on the button,
+  and the part it was said about keeps it, so the figure becomes a portrait
+  of the answers. The glow around it grows with every tap and stays warm
+  ivory until the last one; only then does it take the state's colour. The reading is there at once; the philosopher's
   reflection follows. No sentence may be something a person in danger
   could also mean.
 - **What a state asks for is done, and it's different for each state

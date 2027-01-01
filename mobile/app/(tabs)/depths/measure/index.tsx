@@ -3,7 +3,6 @@ import { useTranslation } from "react-i18next";
 import {
   View,
   Text,
-  Pressable,
   StyleSheet,
   useWindowDimensions,
 } from "react-native";
@@ -17,12 +16,12 @@ import {
   fontSizes,
   lineHeights,
 } from "../../../../src/theme/typography";
-import { spacing, radius } from "../../../../src/theme/spacing";
+import { spacing } from "../../../../src/theme/spacing";
 import { usePhilosopherStore } from "../../../../src/store/philosopherStore";
 import { ensureAIConsent } from "../../../../src/store/aiDisclosureStore";
-import { useAppAccentButtonRgb } from "../../../../src/utils/appAccent";
 import { AmbientGlow } from "../../../../src/components/shared/AmbientGlow";
 import { BackLink } from "../../../../src/components/shared/BackLink";
+import { NextStep } from "../../../../src/components/shared/NextStep";
 import { MeasureSpheres } from "../../../../src/components/depths/MeasureSpheres";
 import { track } from "../../../../src/utils/analytics";
 import { TurnSpiral } from "../../../../src/components/depths/TurnSpiral";
@@ -59,15 +58,16 @@ export default function TodayScreen() {
     if (inTurn) track("turn_opened", { turn: 3 });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
+  // Smaller on short phones, so the words keep clear of the button.
+  const figureSize = Math.max(96, Math.min(150, height * 0.178));
+  const gap = height < 740 ? spacing[5] : spacing[8];
   const levelColors = useLevelColors();
   const stateRgbs = useMemo(
     () => VIBRATION_LEVELS.map((l) => levelColors[l.slug]),
     [levelColors],
   );
   const mapH = width * 0.26;
-  const accentRgb = useAppAccentButtonRgb();
-  const accentColor = `rgb(${accentRgb})`;
 
   // Consent is asked here, before anything is chosen. "Not now" still opens
   // Measure (2026-12-30): the reading is made on the phone from what's
@@ -108,7 +108,7 @@ export default function TodayScreen() {
           {/* The philosopher's line opens the screen, the turn's name sits
               under the figure and its spiral (2026-12-28). */}
           {philosopher?.scanPhrases?.[0]?.phrase && (
-            <Text style={styles.scanPhrase}>
+            <Text style={[styles.scanPhrase, { marginBottom: gap }]}>
               {philosopher.scanPhrases[0].phrase}
             </Text>
           )}
@@ -130,7 +130,7 @@ export default function TodayScreen() {
                   height={mapH}
                   cx={width / 2}
                   cy={mapH / 2}
-                  rOut={width * 0.34}
+                  rOut={width * 0.34 * (figureSize / 150)}
                   rIn={14}
                   walked={2}
                   stateRgbs={stateRgbs}
@@ -138,17 +138,20 @@ export default function TodayScreen() {
                 />
               </View>
             )}
-            <MeasureSpheres />
+            <MeasureSpheres size={figureSize} />
           </View>
           {inTurn && (
-            <Text style={styles.turnLabel}>
-              {t("turns.label", { n: 3 })} · {t("turns.3.title")}
-            </Text>
+            <>
+              <Text style={[styles.turnLabel, { marginTop: gap }]}>
+                {t("turns.label", { n: 3 })}
+              </Text>
+              <Text style={styles.title}>{t("turns.3.title")}</Text>
+            </>
           )}
           {/* The plain line under the philosopher's voice (RULES.md, two
               layers) — moved up from under the button (2026-10-16), which
               left the bottom of the screen crowded. */}
-          <Text style={styles.caption}>
+          <Text style={[styles.caption, !inTurn && { marginTop: gap }]}>
             {inTurn ? t("turns.3.why") : t("measureIntro.caption")}
           </Text>
           {/* "Last time, you read as …" was removed (2026-10-16): it primed
@@ -167,15 +170,8 @@ export default function TodayScreen() {
           },
         ]}
       >
-        <Pressable
-          style={[styles.button, { borderWidth: 1, borderColor: accentColor }]}
-          onPress={handleBegin}
-          accessibilityRole="button"
-        >
-          <Text style={[styles.buttonText, { color: accentColor }]}>
-            {t("measureIntro.beginConversation")}
-          </Text>
-        </Pressable>
+        {/* Hugs its words, like the button on Today that led here. */}
+        <NextStep action={t("measureIntro.beginConversation")} onPress={handleBegin} />
 
         {/* The Spill link that sat here is gone (2026-10-18): Spill isn't a
             way into Measure — it clears the head, and stands on its own. */}
@@ -201,6 +197,16 @@ function makeStyles(colors: Colors) {
       letterSpacing: 2,
       textTransform: "uppercase",
     },
+    // The same three sizes as every other turn's opening (TurnIntro.tsx):
+    // small capitals, the name large, one plain line.
+    title: {
+      color: colors.text.primary,
+      fontFamily: fonts.light,
+      fontSize: fontSizes.lg,
+      lineHeight: fontSizes.lg * lineHeights.normal,
+      textAlign: "center",
+      marginTop: spacing[1],
+    },
     figure: { alignItems: "center" },
     // Centred on the figure's feet: half of it behind them, half in front.
     spiral: { position: "absolute", left: "50%", bottom: -SPIRAL_BELOW },
@@ -214,7 +220,6 @@ function makeStyles(colors: Colors) {
       flex: 1,
       alignItems: "center",
       justifyContent: "center",
-      gap: spacing[5],
     },
     footer: {
       paddingHorizontal: spacing[6],
@@ -224,7 +229,7 @@ function makeStyles(colors: Colors) {
     // longer renders that component at all, but this screen inherits its
     // one surviving job — the philosopher's wordless-arrival line).
     scanPhrase: {
-      color: colors.text.primary,
+      color: colors.text.secondary,
       fontFamily: fonts.voice,
       fontSize: fontSizes.base,
       lineHeight: fontSizes.base * 1.4,
@@ -234,26 +239,16 @@ function makeStyles(colors: Colors) {
       maxWidth: 260,
     },
 
-    button: {
-      paddingVertical: spacing[4],
-      borderRadius: radius.full,
-      alignItems: "center",
-    },
-    buttonText: {
-      color: colors.onAccent,
-      fontFamily: fonts.medium,
-      fontSize: fontSizes.base,
-    },
     // The one instruction worth keeping from the old paragraph — plain
     // layer, directly under the button it's about.
     caption: {
-      color: colors.text.muted,
+      color: colors.text.secondary,
       fontFamily: fonts.light,
-      fontSize: fontSizes.xs,
-      lineHeight: fontSizes.xs * lineHeights.normal,
+      fontSize: fontSizes.sm,
+      lineHeight: fontSizes.sm * lineHeights.normal,
       textAlign: "center",
-      marginTop: -spacing[2],
-      maxWidth: 260,
+      marginTop: spacing[2],
+      maxWidth: 280,
       alignSelf: "center",
     },
   });

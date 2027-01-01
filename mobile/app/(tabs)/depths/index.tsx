@@ -1768,7 +1768,7 @@ function ArrivalReveal({
 // The figure itself — since 2026-10-27 the energy body (EnergyBody.tsx):
 // the reading's state as a pose, its light in the reading's color, or the
 // ivory figure before any reading. It replaced the pre-baked AuraFigure
-// PNGs (auraLevelImages.ts, still used by AuraSettle) and draws in the same
+// PNGs (auraLevelImages.ts, no longer used on a screen) and draws in the same
 // 240x420 box with its light on the same chest point, so the rings and the
 // spiral around it didn't move.
 // `overlay` positions it absolutely, centered — for layering on top of
