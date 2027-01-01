@@ -29,6 +29,7 @@ import { HEAVY_STATES, mentionsCrisisOnDevice } from '../../../src/utils/safety'
 import { CrisisLine } from '../../../src/components/shared/CrisisLine';
 import type { ShiftDoor } from '../../../src/content/shiftContent';
 import { track } from '../../../src/utils/analytics';
+import { noteMoment } from '../../../src/utils/noteMoment';
 import { AmbientGlow } from '../../../src/components/shared/AmbientGlow';
 import { BackLink } from '../../../src/components/shared/BackLink';
 import { ConsciousnessWheel } from '../../../src/components/depths/ConsciousnessWheel';
@@ -203,6 +204,8 @@ export default function ShiftSessionScreen() {
       toSlug: toSlugRef.current,
       words,
     });
+    // The words written here stay on this phone.
+    noteMoment({ kind: 'practice', door, fromState: fromSlug, toState: toSlugRef.current });
     track('shift_session_finished', { door, from: fromSlug, to: toSlugRef.current });
     if (closesTurn5) useTurnStore.getState().walk(5);
   };

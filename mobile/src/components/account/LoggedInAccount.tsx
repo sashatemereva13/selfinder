@@ -6,6 +6,7 @@ import { View, Text, TextInput, Pressable, Share, Linking } from 'react-native';
 import { useThemeColors } from '../../theme/useThemeColors';
 import { fonts } from '../../theme/typography';
 import { useLocaleStore } from '../../store/localeStore';
+import { useDayStore } from '../../store/dayStore';
 import { getMe, grantConsent, withdrawConsent, exportMyData, deleteAccount, updateEmail } from '../../api/user';
 import { changePassword as changePasswordApi } from '../../api/auth';
 import { useAuthStore } from '../../store/authStore';
@@ -84,7 +85,10 @@ export function LoggedInAccount({
     setConsentBusy(true);
     try {
       if (consentGiven) await withdrawConsent(session.token);
-      else await grantConsent(session.token);
+      else {
+        await grantConsent(session.token);
+        useDayStore.getState().sync(session);
+      }
       await refreshProfile();
     } catch {
       // best-effort

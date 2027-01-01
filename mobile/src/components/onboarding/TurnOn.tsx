@@ -38,6 +38,7 @@ import { useDailyMessageStore } from "../../store/dailyMessageStore";
 import { useFirstOpenStore } from "../../store/firstOpenStore";
 import { useLocaleStore } from "../../store/localeStore";
 import { track } from "../../utils/analytics";
+import { noteMoment } from "../../utils/noteMoment";
 
 // The first screen anyone sees (2026-12-21, RULES.md "The first open").
 //
@@ -290,6 +291,7 @@ export function TurnOn({ onDone }: { onDone: () => void }) {
     });
     useFirstOpenStore.getState().mark("messageOpened");
     useFirstOpenStore.getState().keepFirstMessage(messageId);
+    noteMoment({ kind: "message", messageId });
     if (TRANSITION === "gather" && !figureSlot) {
       // The message is yours alone to read: the figure steps back.
       figureOut.value = reduceMotion

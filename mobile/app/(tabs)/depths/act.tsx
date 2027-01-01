@@ -17,6 +17,7 @@ import { useLevelColors, useLevelTextColors } from '../../../src/content/measure
 import { getAct, type ActKind } from '../../../src/content/stateActs';
 import { HEAVY_STATES } from '../../../src/utils/safety';
 import { track } from '../../../src/utils/analytics';
+import { noteMoment } from '../../../src/utils/noteMoment';
 import { AmbientGlow } from '../../../src/components/shared/AmbientGlow';
 import { BackLink } from '../../../src/components/shared/BackLink';
 import { CrisisLine } from '../../../src/components/shared/CrisisLine';
@@ -75,6 +76,7 @@ export default function ActScreen() {
     setDone(true);
     const sameState = currentResult?.vibrationLevel.slug === slug;
     useActStore.getState().finish(slug, sameState ? currentResult.savedAt : null);
+    noteMoment({ kind: 'act', state: slug });
     track('state_act_finished', { level: slug, act: act.kind });
     if (closesTurn) {
       useTurnStore.getState().walk(6);

@@ -16,6 +16,11 @@ export interface ExportedAccountData {
   measureResults: unknown[];
   spillEntries: unknown[];
   feedback: unknown[];
+  journeys: unknown[];
+  dayMoments: unknown[];
+  wishes: unknown[];
+  crossings: unknown[];
+  arcLines: unknown[];
 }
 
 export function exportMyData(token: string): Promise<ExportedAccountData> {

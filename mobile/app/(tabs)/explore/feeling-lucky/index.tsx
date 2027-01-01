@@ -11,6 +11,7 @@ import { getMessageText } from '../../../../src/content/dailyMessages';
 import { useDailyMessageStore } from '../../../../src/store/dailyMessageStore';
 import { LongPressToSave } from '../../../../src/components/shared/LongPressToSave';
 import { track } from '../../../../src/utils/analytics';
+import { noteMoment } from '../../../../src/utils/noteMoment';
 import { usePhilosopherStore } from '../../../../src/store/philosopherStore';
 import { useGuideChatStore } from '../../../../src/store/guideChatStore';
 import { useEngagementStore } from '../../../../src/store/engagementStore';
@@ -49,6 +50,8 @@ export default function FeelingLuckyScreen() {
 
   useEffect(() => {
     track('feeling_lucky_viewed', { messageId, fromNotification: idParam !== undefined });
+    // An older notification's message belongs to its own day.
+    if (messageId === todayId()) noteMoment({ kind: 'message', messageId });
   }, []);
 
   const handleTalkAboutIt = () => {

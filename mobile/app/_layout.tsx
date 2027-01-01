@@ -14,6 +14,7 @@ import { useAuthStore } from '../src/store/authStore';
 import { useReminderStore } from '../src/store/reminderStore';
 import { useDailyMessageStore } from '../src/store/dailyMessageStore';
 import { useFirstOpenStore } from '../src/store/firstOpenStore';
+import { useDayStore } from '../src/store/dayStore';
 import { useTurnStore } from '../src/store/turnStore';
 import { useDecisionStore } from '../src/store/decisionStore';
 import { useEngagementStore } from '../src/store/engagementStore';
@@ -172,7 +173,11 @@ export default function RootLayout() {
   // swapped for a fresh 30-day one (a no-op otherwise, and when signed out).
   useEffect(() => {
     if (!authHydrated) return;
-    const refresh = () => useAuthStore.getState().refreshIfStale();
+    const refresh = async () => {
+      await useAuthStore.getState().refreshIfStale();
+      // Then anything from a day without a connection joins Your Arc.
+      await useDayStore.getState().sync(useAuthStore.getState().session);
+    };
     refresh();
     const sub = AppState.addEventListener('change', (state) => {
       if (state === 'active') refresh();

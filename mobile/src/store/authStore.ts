@@ -10,6 +10,7 @@ import { useEngagementStore } from './engagementStore';
 import { useReminderStore } from './reminderStore';
 import { useShiftStore } from './shiftStore';
 import { useActStore } from './actStore';
+import { useDayStore } from './dayStore';
 
 const STORAGE_KEY = 'selfinder_auth_session';
 // Tokens last 30 days (backend/controllers/authController.js). The app
@@ -76,6 +77,7 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
       }
     }
     await useMeasureStore.getState().keepCurrent(session.token);
+    await useDayStore.getState().sync(session);
   },
 
   login: async (username, password) => {
@@ -99,6 +101,7 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
     // repopulation below brings it back rather than replacing it.
     await useMeasureStore.getState().keepCurrent(session.token);
     await useMeasureStore.getState().repopulateFromServer(session.token);
+    await useDayStore.getState().sync(session);
   },
 
   refreshIfStale: async () => {
@@ -158,6 +161,7 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
     await useEngagementStore.getState().resetAll();
     await useShiftStore.getState().resetAll();
     await useActStore.getState().resetAll();
+    await useDayStore.getState().resetAll();
     // Not personal reading content, but still wrong-owner state: the
     // previous account's chosen reminder time/schedule shouldn't carry
     // over to whoever signs in (or stays signed out) next. Cancels the
