@@ -60,7 +60,7 @@ test("the whole reading has a state of its own, the four keep theirs", () => {
 test("a tapped reading gets its reflection and is kept once", async () => {
   created = [];
   reply = "Four quiet rooms.";
-  const request = body("shame");
+  const request = body("shame", { overallAnswer: "I’d rather not be seen." });
   for (let i = 0; i < 2; i++) {
     const res = recorder();
     await postMeasureReading({ user: { id: "u1" }, body: request, log }, res);
@@ -70,6 +70,7 @@ test("a tapped reading gets its reflection and is kept once", async () => {
   assert.equal(created.length, 1);
   assert.equal(created[0].vibrationLevel.slug, "shame");
   assert.equal(created[0].savedAt, request.savedAt);
+  assert.equal(created[0].overallAnswer, "I’d rather not be seen.");
 });
 
 test("a malformed tapped reading is refused", async () => {

@@ -7,6 +7,11 @@ Journeys. The governing rules are in `RULES.md` ("Three places, one
 chain", "The answers are already inside the person", "History is the
 product").
 
+**Replaced 2027-01-01.** Your Arc is now a body for each day, with a page
+for one day, one state and one question (`RULES.md`, "Three places";
+`mobile/src/utils/arcDays.ts`). The cone below is parked, not deleted: the
+founder likes how it shows time, and it waits for a use.
+
 Status (2026-10-21): the entry cone and the Past page are built; the
 Future page (intentions) is not. The 2026-10-09 version put the dial on
 the entry; it moved to the Past page so the entry is only about time.

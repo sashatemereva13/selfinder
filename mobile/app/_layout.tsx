@@ -222,7 +222,7 @@ export default function RootLayout() {
       'control', 'the-choice', 'the-loop', 'whose-voice', 'the-road-not-taken',
       'letting-go', 'the-mirror', 'the-unsaid', 'becoming', 'the-threshold',
       'possible-selves', 'enough',
-      'your-arc', 'your-arc-past', 'your-arc-future', 'level', 'crisis-support',
+      'your-arc', 'your-arc-past', 'your-arc-future', 'your-arc-day', 'your-arc-state', 'level', 'crisis-support',
       'journeys-grounding', 'deciding',
     ].includes(segments[0] as string);
     // Onboarding is excluded from the second branch: it saves the chosen
@@ -281,6 +281,8 @@ export default function RootLayout() {
           <Stack.Screen name="possible-selves" />
           <Stack.Screen name="enough"     />
           <Stack.Screen name="your-arc"   />
+          <Stack.Screen name="your-arc-day" />
+          <Stack.Screen name="your-arc-state" />
           <Stack.Screen name="your-arc-past" />
           <Stack.Screen name="your-arc-future" />
           <Stack.Screen name="crisis-support" />

@@ -107,6 +107,8 @@ export interface MeasureResult {
    * null if generation failed or no philosopher context was sent. */
   combinationMessage?: string | null;
   lines: MeasureLine[];
+  // What was said about the whole (2027-01-01); qaPairs holds the four parts.
+  overallAnswer?: string | null;
   /** Added client-side on save — not part of the API response. */
   savedAt: string;
   /** Added client-side on save — the actual conversation this reading came from. */
@@ -315,5 +317,7 @@ export interface SavedMeasureResult {
   combinationMessage: string | null;
   recommendedPhilosopher: string | null;
   qaPairs: QAPair[];
+  // Absent on readings from before 2027-01-01.
+  overallAnswer?: string | null;
   savedAt: string;
 }

@@ -199,7 +199,6 @@
     "clear": "Effacer",
     "measureExplainer": "Une courte conversation sur votre corps, votre mental, votre cœur et votre esprit. À la fin, {{name}} vous renvoie l’état qui se dégage de vos réponses.",
     "takeMeasure": "Faire le point →",
-    "writeItOutInstead": "Plutôt l’écrire →",
     "inputPlaceholder": "Dites ce qui est vrai en ce moment…",
     "afterYourReading": "Après votre lecture · {{date}}"
   },
@@ -662,8 +661,6 @@
     "breatheDescription": "Quelques minutes de respiration lente",
     "tuneinLabel": "S’accorder",
     "tuneinDescription": "Un son pour se poser",
-    "spillLabel": "Déverser",
-    "spillDescription": "Une minute d’écriture, jamais jugée",
     "levelsLabel": "Les dix-sept états",
     "levelsDescription": "Ce qu’est chacun, et à quoi il sert",
     "messageLabel": "Un message",
@@ -789,5 +786,28 @@
     "youKept": "Vous avez gardé",
     "backToday": "Retour à Aujourd’hui",
     "readingFailed": "Les mots ne sont pas arrivés. Vous pouvez continuer quand même."
+  },
+  "arc": {
+    "days": "Jours",
+    "states": "États",
+    "questions": "Questions",
+    "today": "Aujourd’hui",
+    "beenHere": "Vous connaissez cet endroit",
+    "eachTime": "Ce que vous avez dit, chaque fois.",
+    "message": "Le message de ce jour-là",
+    "did": "Ce que vous avez fait",
+    "wish": "Ce que vous avez envoyé à la fabrique",
+    "didItComeTrue": "C’est arrivé",
+    "cameTrue": "C’est arrivé ✓",
+    "word": "Le mot que vous avez gardé",
+    "youKept": "Vous avez gardé : {{word}}",
+    "earlier": "Plus tôt ce jour-là",
+    "openConversation": "Ouvrir la conversation",
+    "practiceUse": "Un moment avec cet état, souffle après souffle.",
+    "practiceLove": "Un pas vers l’amour.",
+    "daysAhead": "Chaque jour où vous voyez où vous en êtes est gardé ici, avec le corps qu’il avait.",
+    "onlyToday": "Il n’y a qu’aujourd’hui ici. Un compte garde tous les jours",
+    "turnOnSaving": "Activez « Enregistrer mes lectures sur mon compte » pour garder aussi ce que vous avez dit",
+    "questionsEmpty": "Chaque parcours terminé laisse son mot ici, à côté de la question posée."
   }
 }

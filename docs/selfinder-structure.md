@@ -482,7 +482,8 @@ in Explore from turn 3 on, for measuring again on the same day.
 
 After turn 6, the act is the step that follows Use it for each new reading.
 Explore lists the acts someone has done, under "What a state asked for".
-Spill still opens in Explore at turn 6, but belongs to no turn.
+Spill left Explore on 2027-01-01: an act appears there once it has been
+opened, and Spill is no longer a feature of its own.
 
 Turn 4 (2026-12-27, shortened the same day): once turn 3 is walked, the
 philosopher's step (the minimap handle) becomes "One turn deeper:

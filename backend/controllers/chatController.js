@@ -699,7 +699,7 @@ async function requestRawInterviewScores(scoringPrompt) {
 // `savedAt` is the reading's own moment, when the app sends it: the same
 // reading arriving twice (a retry, or /measure/keep after a timeout) is
 // then kept once.
-async function saveMeasureResultIfConsented(userPayload, interpretation, qaPairs, savedAt = null) {
+async function saveMeasureResultIfConsented(userPayload, interpretation, qaPairs, savedAt = null, overallAnswer = null) {
   if (!userPayload?.id) return null;
 
   try {
@@ -725,6 +725,7 @@ async function saveMeasureResultIfConsented(userPayload, interpretation, qaPairs
       combinationMessage: interpretation.combinationMessage ?? null,
       recommendedPhilosopher: recommendPhilosopher(interpretation.vibrationScore),
       qaPairs: Array.isArray(qaPairs) ? qaPairs : [],
+      overallAnswer,
       savedAt: savedAt ?? new Date().toISOString(),
     });
 
@@ -879,7 +880,8 @@ export async function postMeasureKeep(req, res) {
   });
 
   const combinationMessage = optionalText(reading.combinationMessage, 1000);
-  if (combinationMessage === undefined) {
+  const overallAnswer = optionalText(reading.overallAnswer, 4000);
+  if (combinationMessage === undefined || overallAnswer === undefined) {
     return res.status(400).json({ error: "Invalid reading" });
   }
 
@@ -915,6 +917,7 @@ export async function postMeasureKeep(req, res) {
       combinationMessage,
       recommendedPhilosopher: recommendPhilosopher(vibrationScore),
       qaPairs,
+      overallAnswer,
       savedAt,
     });
     res.status(201).json({ id: saved.id });
@@ -931,6 +934,7 @@ export async function postMeasureKeep(req, res) {
 // keeping it on the account (same consent gate as always).
 export async function postMeasureReading(req, res) {
   const { answers, overall, locale, savedAt } = req.body ?? {};
+  const overallAnswer = optionalText(req.body?.overallAnswer, 4000);
   const philosopher = resolvePhilosopher(req.body ?? {});
   const savedAtMs = readingTime(savedAt);
 
@@ -938,7 +942,7 @@ export async function postMeasureReading(req, res) {
       answers.length !== MEASURE_SPHERES.length ||
       !answers.every((a, i) => a?.sphere === MEASURE_SPHERES[i] && isState(a.state) &&
         textWithin(a.question, 1000) && textWithin(a.answer, 4000)) ||
-      !isState(overall)) {
+      !isState(overall) || overallAnswer === undefined) {
     return res.status(400).json({ error: "Invalid reading" });
   }
 
@@ -949,7 +953,7 @@ export async function postMeasureReading(req, res) {
 
   const qaPairs = answers.map(({ sphere, question, answer }) => ({ sphere, question, answer }));
   const measureResultId = await saveMeasureResultIfConsented(
-    req.user, reading, qaPairs, new Date(savedAtMs).toISOString(),
+    req.user, reading, qaPairs, new Date(savedAtMs).toISOString(), overallAnswer,
   );
   res.json({ combinationMessage: reading.combinationMessage, measureResultId });
 }

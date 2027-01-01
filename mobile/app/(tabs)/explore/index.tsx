@@ -56,7 +56,6 @@ const GROUPS: { key: string; rooms: Room[] }[] = [
       // Opened through the step's openConversation, so today's reading
       // joins the conversation the same way as anywhere else.
       { key: 'talk', route: '/guide', turn: 2 },
-      { key: 'spill', route: '/(tabs)/explore/spill', turn: 6 },
       { key: 'deciding', route: '/deciding' },
     ],
   },
@@ -92,8 +91,9 @@ GROUPS.push({
 });
 
 // What a state asked for (2026-12-30): one row for each act someone has
-// done in turn 6 or a later walk, the latest first; never the ones they
-// haven't met. An act several states share opens for the latest of them.
+// opened in turn 6 or a later walk, the latest first; never the ones they
+// haven't met. Spill is no longer a room of its own (2027-01-01): letting it
+// all out is what anger asks for, and it's here once anger has been met. An act several states share opens for the latest of them.
 function metActs(met: string[]) {
   const rows: { kind: ActKind; state: string }[] = [];
   for (const state of [...met].reverse()) {

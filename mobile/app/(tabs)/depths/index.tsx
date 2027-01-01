@@ -61,6 +61,7 @@ import { useShiftStore } from "../../../src/store/shiftStore";
 import { CrisisLine } from "../../../src/components/shared/CrisisLine";
 import { useEngagementStore } from "../../../src/store/engagementStore";
 import { getRelativeTimeBucket, formatDate } from "../../../src/utils/relativeTime";
+import { localDateKey } from "../../../src/content/dailyMessages";
 import { TypingDots } from "../../../src/components/shared/TypingDots";
 import { PhilosopherObject } from "../../../src/components/shared/PhilosopherObject";
 import { PhilosopherEnergy } from "../../../src/components/depths/PhilosopherEnergy";
@@ -238,6 +239,12 @@ function DepthsContent() {
     if (!c || c.measureResultId) return true;
     const ts = Date.parse(c.savedAt);
     return s.readingLog.some((e) => e.ts === ts);
+  });
+  const beenHere = useMeasureStore((s) => {
+    const c = s.currentResult;
+    if (!session || !c || HEAVY_STATES.includes(c.vibrationLevel.slug)) return false;
+    const day = localDateKey(new Date(c.savedAt));
+    return s.readingLog.some((e) => e.levelSlug === c.vibrationLevel.slug && localDateKey(new Date(e.ts)) < day);
   });
   const accentRgb = useAppAccentRgb();
   // Text-safe variant — this screen's sphere/point labels and the
@@ -1127,6 +1134,20 @@ function DepthsContent() {
                     getRelativeTimeBucket(currentResult.savedAt) === "today" && (
                       <CrisisLine kind="heavy" style={{ marginTop: spacing[3] }} />
                     )}
+                  {/* Been here before (2027-01-01): one quiet way to what
+                      was said the other times. Never for a heavy state: old
+                      words from there only come to someone who goes looking
+                      for them, in Your Arc. */}
+                  {beenHere && currentResult && (
+                    <Pressable
+                      onPress={() => router.push({ pathname: "/your-arc-state", params: { slug: currentResult.vibrationLevel.slug } })}
+                      accessibilityRole="link"
+                      hitSlop={spacing[3]}
+                      style={{ marginTop: spacing[3] }}
+                    >
+                      <Text style={styles.beenHere}>{t("arc.beenHere")} →</Text>
+                    </Pressable>
+                  )}
                   {/* The four spheres (2026-12-28 — moved up from the
                       floor spiral): a quiet row under the reflection. The
                       tapped one takes its colour and its state appears

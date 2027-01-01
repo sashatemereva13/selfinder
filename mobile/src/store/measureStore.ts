@@ -94,6 +94,7 @@ function toMeasureResult(saved: SavedMeasureResult): MeasureResult | null {
     lines: saved.lines,
     savedAt: saved.savedAt,
     qaPairs: saved.qaPairs,
+    overallAnswer: saved.overallAnswer ?? null,
     measureResultId: saved.id,
   };
 }

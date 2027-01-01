@@ -438,7 +438,7 @@ function Star({
 // chair between Kierkegaard's doors. Drawn in the place's faint lines, in
 // the pose's own coordinates, so it is always exactly under the hips: seat
 // top at SEAT_Y, feet on the floor, back edge at backX, front at frontX.
-function Seat({
+export function Seat({
   place,
   backX,
   frontX,

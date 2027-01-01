@@ -11,7 +11,9 @@ export function recommendPhilosopher(vibrationScore) {
 export async function getMeasureHistory(req, res) {
   const results = await MeasureResult.find({ userId: req.user.id })
     .sort({ savedAt: -1 })
-    .limit(50);
+    // Your Arc reaches all the way back: more than a year of daily
+    // readings, matching the phone's own log.
+    .limit(400);
 
   res.json(results);
 }

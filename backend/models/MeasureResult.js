@@ -29,6 +29,9 @@ const measureResultSchema = new mongoose.Schema({
   // no separate opt-in. Lets a user reread what they said, not just the
   // resulting score.
   qaPairs: { type: [qaPairSchema], default: [] },
+  // What was said about the whole, which qaPairs (the four spheres) leaves
+  // out (2027-01-01). Your Arc's page for a state is made of these.
+  overallAnswer: { type: String, default: null },
   savedAt: { type: String, required: true },
 });
 

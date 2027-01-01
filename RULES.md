@@ -227,7 +227,10 @@ wrong regardless of how clean it looks in isolation.
   reading's color. The Levels/"map of consciousness" screen is
   the one deliberate exception — it legitimately shows all 17 colors at
   once, because it's a map of the whole territory, not a reading of one
-  moment. Never let several different readings' colors compete on one
+  moment. **Your Arc's first screen is the second
+  (2027-01-01):** each small body keeps its own day's colour, a map of
+  someone's own days. One day's page and one state's page go back to a single
+  colour. Never let several different readings' colors compete on one
   screen (that's the actual thing that read as noise) — that's different
   from "no color allowed."
 - **Depths' own ring (`VibrationSpectrum` via its `onlySlugs` prop) shows
@@ -253,7 +256,8 @@ wrong regardless of how clean it looks in isolation.
   state's page). The four rings
   and the rising curve are gone from this screen (their components stay in
   the code). **The only words on it are the state's name, the
-  philosopher's name and the reflection** (founder's call, 2026-12-28):
+  philosopher's name and the reflection** (and, since 2027-01-01, "You've
+  been here before" when it applies, see Your Arc below) (founder's call, 2026-12-28):
   the details of a reading — what was said, when — are kept in Your Arc,
   and the "Create an account to keep this reading" line left Today too
   (Your Arc's own "An account keeps this record" says it). The heavy
@@ -382,7 +386,10 @@ wrong regardless of how clean it looks in isolation.
   to burn something; nothing drawn or chosen is stored (only the factory's
   word, for those who keep wishes); no promise about what it will bring.
   After turn 6 it's the step after Use it for every new reading. Explore
-  lists only the ones someone has already done.
+  lists one under "What a state asked for" from the first time someone
+  opens it (2027-01-01), never before. **Spill is no longer a feature of its
+  own (2027-01-01):** letting it all out is what anger asks for, and it's
+  reached by being angry once. Its screens stay in the code, unlinked.
 - **Three places: the message, the deep layer, the record (2026-12-19 —
   replaces "Three places, one chain", 2026-10-09; drafted, being built —
   until it is, the app still opens on the state walk).** The goal is
@@ -405,19 +412,34 @@ wrong regardless of how clean it looks in isolation.
     footnote"), the Journeys, **your state** — the walk that used to be
     Today (Measure → your state → its page → Use it, which ends on what
     the state is asking for; the `depths/` screens), and the practices
-    (Breathe, Tune In, Spill, the moon, Shift toward love — the cards
+    (Breathe, Tune In, the moon, Shift toward love — Spill left Explore on
+    2027-01-01, see "What a state asks for is done"; the cards
     moved into the Journeys, 2026-12-28).
     Grouped by what someone needs, each group a verb, nothing pushed.
     Inside the state walk, each screen's one action is still the next
     step, and the philosopher's step on the minimap's handle is still the
     way back into it.
-  - **Your Arc** — what happened: readings, Journey results, wishes, and
-    the messages that found you (the ones someone kept). A record, never
-    a reward; it only ever grows.
+  - **Your Arc** — what happened, a day at a time. A record, never
+    a reward; it only ever grows. **Each day is the body it was
+    (2027-01-01 — replaces the cone, which is parked):** a small figure
+    per day, in that day's pose and colour, newest first. Three ways in:
+    **days** (one day whole: its message, what was said, what was done,
+    the word a Journey left), **states** ("been here before": every time
+    someone was in one state, and what they said), **questions** (each
+    Journey's question with the word kept each time). Days without a
+    reading leave no gap; nothing is counted, ranked or pointed out, and
+    states are listed by when they were last met, never in the map's order.
+    The app says nothing about what the pages show. Today carries one quiet
+    "You've been here before" when a state returns on another day — never
+    for shame, guilt, apathy or grief: old words from there only come to
+    someone who goes looking for them. What a day keeps of an act or a
+    practice is only that it happened; words written in a practice stay on
+    the phone. Signed out, only today is here. The wish factory belongs to
+    desire and acceptance (turn 6); a wish shows on its day.
     **Before the first reading (2026-12-27)** it is the record of what has
     happened so far — the first message and the philosopher someone walks
-    with, each with its date — and one plain line on what adds a point; the
-    cone arrives with the first point. **Who walks beside you is changed
+    with, each with its date — and one plain line on what adds a day; the
+    bodies arrive with the first one. **Who walks beside you is changed
     here, not in settings** — it's part of someone's story.
   The account and settings open Explore, first and unmistakable (your
   initial in a ring and your name — or "Sign in" and what it's for), the
@@ -815,9 +837,9 @@ Selfinder is or why it costs money.
     Selfinder+ (decided 2026-11-29 — replaces "the last 14 days").**
     The account half is live: signed out, a reading is today's reading on
     the state screen (Today until the message took that name) but isn't
-    added to Your Arc; one quiet line says how to keep it ("Create an
-    account to keep this reading" on Today until 2026-12-28, now Your Arc's
-    "An account keeps this record") — creating one (with "save
+    kept: Your Arc shows today only, and one quiet line there says how to
+    keep the rest ("Only today is here. An account keeps every day",
+    2027-01-01) — creating one (with "save
     my readings", asked at sign-up and never pre-ticked) keeps that very
     reading (`POST /measure/keep`). The 14-reading half is built together
     with real payments, not before — no buy button can exist until

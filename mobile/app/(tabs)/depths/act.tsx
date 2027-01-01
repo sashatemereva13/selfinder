@@ -66,7 +66,8 @@ export default function ActScreen() {
   const [room, setRoom] = useState(0);
 
   useEffect(() => {
-    useActStore.getState().hydrate();
+    // Opened once, it's in Explore from then on.
+    useActStore.getState().hydrate().then(() => useActStore.getState().meet(slug));
     track('state_act_opened', { level: slug, act: act.kind });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

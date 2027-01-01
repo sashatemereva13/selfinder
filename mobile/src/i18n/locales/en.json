@@ -199,7 +199,6 @@
     "clear": "Clear",
     "measureExplainer": "A short conversation about your body, mind, heart, and spirit. At the end, {{name}} reflects the state emerging from your answers.",
     "takeMeasure": "Take Measure →",
-    "writeItOutInstead": "Write it out instead →",
     "inputPlaceholder": "Say what's true right now…",
     "afterYourReading": "After your reading · {{date}}"
   },
@@ -662,8 +661,6 @@
     "breatheDescription": "A few minutes of slow breathing",
     "tuneinLabel": "Tune In",
     "tuneinDescription": "Sound to settle into",
-    "spillLabel": "Spill",
-    "spillDescription": "A minute of writing, never judged",
     "levelsLabel": "The seventeen states",
     "levelsDescription": "What each one is, and what it is for",
     "messageLabel": "A message",
@@ -789,5 +786,28 @@
     "youKept": "You kept",
     "backToday": "Back to Today",
     "readingFailed": "The words didn’t come through. You can go on anyway."
+  },
+  "arc": {
+    "days": "Days",
+    "states": "States",
+    "questions": "Questions",
+    "today": "Today",
+    "beenHere": "You’ve been here before",
+    "eachTime": "What you said, each time.",
+    "message": "The message that day",
+    "did": "What you did",
+    "wish": "What you sent to the factory",
+    "didItComeTrue": "It came true",
+    "cameTrue": "It came true ✓",
+    "word": "The word you kept",
+    "youKept": "You kept: {{word}}",
+    "earlier": "Earlier that day",
+    "openConversation": "Open the conversation",
+    "practiceUse": "You stayed with it for a while, breath by breath.",
+    "practiceLove": "You shifted toward love.",
+    "daysAhead": "Each day you see where you are is kept here, as the body it was.",
+    "onlyToday": "Only today is here. An account keeps every day",
+    "turnOnSaving": "Turn on “Save my readings to my account” to keep what you said, too",
+    "questionsEmpty": "Each Journey you finish leaves its word here, next to the question you asked."
   }
 }
