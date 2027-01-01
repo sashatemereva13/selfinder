@@ -39,13 +39,17 @@ import { useTurnStore } from '../../store/turnStore';
 import { useAppAccentButtonRgb, useAppAccentTextRgb } from '../../utils/appAccent';
 import { sendMessage, type ChatCompletionMessage } from '../../api/chat';
 import { checkTextForCrisis } from '../../utils/safety';
+import { keepJourney } from '../../api/journeys';
+import { useAuthStore } from '../../store/authStore';
+import type { JourneyKey } from '../../types';
 import { track } from '../../utils/analytics';
 
 // A Journey in the feeling-first shape (2026-12-28): short, easy, felt
 // rather than thought. Bring it to mind → where you feel it → a card for
 // what is happening (the philosopher reads it; does it feel true?; say a
 // few words if you like) → a card for what is yours → three breaths to let
-// go → one word to keep. Typing is never required to move on. The
+// go → one word to keep. Every Journey but Center has this shape since
+// 2027-01-01; only the words and the two cards' meanings differ. Typing is never required to move on. The
 // questions are authored; only the two card readings and the one reply
 // are live, through the philosopher's ordinary conversation.
 
@@ -77,7 +81,21 @@ function dealThree(exclude: string[]): CardEntry[] {
   return out;
 }
 
-export function FeelingJourneyFlow({ journey, journeyKey }: { journey: FeelingJourney; journeyKey: string }) {
+// A card's reading is read, not studied. The philosopher is asked for 30
+// words; if more come, whole sentences are kept up to about 45.
+const MAX_WORDS = 45;
+function short(text: string): string {
+  const sentences = text.trim().match(/[^.!?…]+(?:[.!?…]+["”»’)]*|$)/g) ?? [text];
+  let out = '';
+  for (const sentence of sentences) {
+    const next = `${out} ${sentence.trim()}`.trim();
+    if (out && next.split(/\s+/).length > MAX_WORDS) break;
+    out = next;
+  }
+  return out;
+}
+
+export function FeelingJourneyFlow({ journey, journeyKey }: { journey: FeelingJourney; journeyKey: Exclude<JourneyKey, 'center'> }) {
   const { t } = useTranslation();
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -102,6 +120,9 @@ export function FeelingJourneyFlow({ journey, journeyKey }: { journey: FeelingJo
   const [failed, setFailed] = useState(false);
   const [word, setWord] = useState<string | null>(null);
   const [ownWord, setOwnWord] = useState('');
+  const session = useAuthStore((s) => s.session);
+  const [saved, setSaved] = useState<'saving' | 'kept' | 'noConsent' | 'failed' | 'signedOut'>('saving');
+  const finishedAt = useRef<string | null>(null);
   // The conversation so far, so the second card's reading and the reply
   // know what came before.
   const history = useRef<ChatCompletionMessage[]>([]);
@@ -134,12 +155,14 @@ export function FeelingJourneyFlow({ journey, journeyKey }: { journey: FeelingJo
       content:
         `I'm walking the Journey "${journey.question.en}". ${index === 0 ? placeLine() : ''} ` +
         `I drew a symbol card for ${journey.cards[index].meaning}: "${card.name.en}" — "${card.line.en}". ` +
-        'In one or two short sentences, in your own voice, say what this card could be saying about that — ' +
-        'tentatively ("could", "perhaps"), about my situation, never a verdict about who I am, never a prediction. ' +
+        'In your own voice, say what this card could be saying about that: one or two short sentences, ' +
+        "30 words at most in total, one picture, plain words, without repeating the card's name. " +
+        'Tentatively ("could", "perhaps"), about my situation, never a verdict about who I am, never a prediction. ' +
+        `${journey.care} ` +
         'Do not ask me a question; I will tell you whether it feels true.',
     };
     try {
-      const { reply: text } = await sendMessage([...history.current, ask], philosopher);
+      const text = short((await sendMessage([...history.current, ask], philosopher)).reply);
       history.current = [...history.current, ask, { role: 'assistant', content: text }];
       setReadings((r) => {
         const next = [...r];
@@ -176,20 +199,19 @@ export function FeelingJourneyFlow({ journey, journeyKey }: { journey: FeelingJo
 
   const sendWords = async () => {
     const text = draft.trim();
+    if (text) checkTextForCrisis(text).then((c) => c && setCrisis(true));
     if (!text || !philosopher) {
-      setDeal(dealThree(drawn.map((c) => c.id)));
-      setStep('draw1');
+      toSecondCard();
       return;
     }
     setStep('reply');
     setReply(null);
-    checkTextForCrisis(text).then((c) => c && setCrisis(true));
     const msg: ChatCompletionMessage = {
       role: 'user',
-      content: `${text}\n\n(Answer in one or two short, warm sentences. No new question.)`,
+      content: `${text}\n\n(Answer in one or two short, warm sentences, 30 words at most. No new question. ${journey.care})`,
     };
     try {
-      const { reply: answer } = await sendMessage([...history.current, msg], philosopher);
+      const answer = short((await sendMessage([...history.current, msg], philosopher)).reply);
       history.current = [...history.current, { role: 'user', content: text }, { role: 'assistant', content: answer }];
       setReply(answer);
     } catch {
@@ -220,7 +242,35 @@ export function FeelingJourneyFlow({ journey, journeyKey }: { journey: FeelingJo
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [step]);
 
+  // A finished Journey joins Your Arc, for someone with an account who
+  // keeps their readings. Otherwise one quiet line says how.
+  const save = async (finalWord: string) => {
+    if (!session) {
+      setSaved('signedOut');
+      return;
+    }
+    setSaved('saving');
+    finishedAt.current ??= new Date().toISOString();
+    setSaved(
+      await keepJourney(
+        {
+          journey: journeyKey,
+          completedAt: finishedAt.current,
+          place,
+          cards: drawn.map((card, i) => ({ id: card.id, name: say(card.name), reading: readings[i] || null, felt: felt[i] })),
+          said: draft.trim() || null,
+          reply: reply || null,
+          word: finalWord,
+        },
+        session.token,
+      ),
+    );
+  };
+
   const keepIt = () => {
+    const own = ownWord.trim();
+    if (own) checkTextForCrisis(own).then((c) => c && setCrisis(true));
+    save(own || word || '');
     track('journey_completed', {
       journey: journeyKey,
       shape: 'feeling',
@@ -367,7 +417,6 @@ export function FeelingJourneyFlow({ journey, journeyKey }: { journey: FeelingJo
             ) : (
               <Text style={styles.quiet}>{t('journeyFlow.readingFailed')}</Text>
             )}
-            {crisis && <CrisisLine kind="crisis" />}
             {reply !== null && (
               <Pressable onPress={toSecondCard} style={outline(true)} accessibilityRole="button">
                 <Text style={pillText()}>{t('journeyFlow.continue')}</Text>
@@ -438,7 +487,16 @@ export function FeelingJourneyFlow({ journey, journeyKey }: { journey: FeelingJo
             ) : (
               <>
                 <Text style={[styles.keptWord, { color: `rgb(${accentTextRgb})` }]}>{ownWord.trim() || word}</Text>
-                <Text style={styles.quiet}>{t('journeyFlow.kept')}</Text>
+                {saved !== 'saving' && (
+                  <Animated.Text entering={FadeIn.duration(500)} style={styles.quiet}>
+                    {t(`journeyFlow.${saved}`)}
+                  </Animated.Text>
+                )}
+                {saved === 'failed' && (
+                  <Pressable onPress={() => save(ownWord.trim() || word || '')} style={outline()} accessibilityRole="button">
+                    <Text style={pillText()}>{t('journeyFlow.tryAgain')}</Text>
+                  </Pressable>
+                )}
                 <Pressable onPress={() => router.dismissTo('/(tabs)/depths')} style={outline(true)} accessibilityRole="button">
                   <Text style={pillText()}>{t('journeyFlow.backToday')}</Text>
                 </Pressable>
@@ -446,6 +504,7 @@ export function FeelingJourneyFlow({ journey, journeyKey }: { journey: FeelingJo
             )}
           </Animated.View>
         )}
+        {crisis && step !== 'say' && <CrisisLine kind="crisis" />}
       </ScrollView>
     </KeyboardAvoidingView>
   );

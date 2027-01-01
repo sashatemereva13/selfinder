@@ -1,16 +1,9 @@
-import { JourneyScreenShell } from '../src/components/journeys/JourneyScreenShell';
-import { BECOMING_STAGES } from '../src/content/journeys/becoming';
+import { FeelingJourneyFlow } from '../src/components/journeys/FeelingJourneyFlow';
+import { BECOMING_FEELING } from '../src/content/journeys/feeling/becoming';
 
-// Becoming — "who am I becoming?" Ninth Journey built on the engine (see
-// docs/journeys-concept.md). Structurally identical to the other
-// conversational-only Journeys — no custom renderStageInput — so it's
-// just stages + title handed to the shared JourneyScreenShell.
+// "Who am I becoming?" in the feeling-first shape (2027-01-01). The written
+// path it replaces (src/content/journeys/becoming.ts) stays in the code,
+// unlinked.
 export default function BecomingScreen() {
-  return (
-    <JourneyScreenShell
-      journeyKey="becoming"
-      stages={BECOMING_STAGES}
-      titleKey="products.becomingLabel"
-    />
-  );
+  return <FeelingJourneyFlow journey={BECOMING_FEELING} journeyKey="becoming" />;
 }

@@ -1,16 +1,9 @@
-import { JourneyScreenShell } from '../src/components/journeys/JourneyScreenShell';
-import { ENOUGH_STAGES } from '../src/content/journeys/enough';
+import { FeelingJourneyFlow } from '../src/components/journeys/FeelingJourneyFlow';
+import { ENOUGH_FEELING } from '../src/content/journeys/feeling/enough';
 
-// Enough — "what would actually be enough for me?" Twelfth Journey in
-// the current catalog (see docs/journeys-concept.md). Structurally
-// identical to the other conversational-only Journeys — no custom
-// renderStageInput.
+// "What would actually be enough for me?" in the feeling-first shape (2027-01-01). The written
+// path it replaces (src/content/journeys/enough.ts) stays in the code,
+// unlinked.
 export default function EnoughScreen() {
-  return (
-    <JourneyScreenShell
-      journeyKey="enough"
-      stages={ENOUGH_STAGES}
-      titleKey="products.enoughLabel"
-    />
-  );
+  return <FeelingJourneyFlow journey={ENOUGH_FEELING} journeyKey="enough" />;
 }

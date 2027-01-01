@@ -1,15 +1,9 @@
-import { JourneyScreenShell } from '../src/components/journeys/JourneyScreenShell';
-import { THE_LOOP_STAGES } from '../src/content/journeys/theLoop';
+import { FeelingJourneyFlow } from '../src/components/journeys/FeelingJourneyFlow';
+import { THE_LOOP_FEELING } from '../src/content/journeys/feeling/theLoop';
 
-// The Loop — built on the engine (see docs/journeys-concept.md).
-// Structurally identical to The Choice — no custom renderStageInput, no
-// authored reveal — every stage is a plain conversational exchange.
+// "Why does this keep happening to me?" in the feeling-first shape (2027-01-01). The written
+// path it replaces (src/content/journeys/theLoop.ts) stays in the code,
+// unlinked.
 export default function TheLoopScreen() {
-  return (
-    <JourneyScreenShell
-      journeyKey="the-loop"
-      stages={THE_LOOP_STAGES}
-      titleKey="products.theLoopLabel"
-    />
-  );
+  return <FeelingJourneyFlow journey={THE_LOOP_FEELING} journeyKey="the-loop" />;
 }

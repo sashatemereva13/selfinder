@@ -683,9 +683,9 @@
     "group_understand": "Comprendre",
     "group_receive": "Recevoir",
     "journeysLabel": "Questions profondes",
-    "journeysDescription": "Douze chemins plus longs, avec votre philosophe",
+    "journeysDescription": "Douze parcours courts, avec votre philosophe",
     "deeperTitle": "Questions profondes",
-    "deeperIntro": "Chacune est un chemin plus long — une suite de questions vers ce qu’une seule question n’atteindrait pas.",
+    "deeperIntro": "Quelques minutes chacun : deux cartes, ce que votre philosophe y voit, et un mot à garder.",
     "patternLabel": "Un motif",
     "shiftLabel": "Cheminer vers l’amour",
     "shiftDescription": "À partir de la lecture du jour",
@@ -756,7 +756,7 @@
       "question": "« {{question}} »",
       "walk": "Un Parcours suit cette question avec vous, pas à pas — la réponse reste la vôtre.",
       "opens": "Les Parcours : les questions avec lesquelles vous êtes venu.",
-      "invite": "Votre état tourne autour d’une question. Il existe un chemin plus long pour elle."
+      "invite": "Votre état tourne autour d’une question. Il existe un parcours pour elle."
     },
     "backToday": "Retour à Aujourd’hui →"
   },
@@ -780,7 +780,13 @@
     "tapToGoOn": "touchez pour continuer",
     "ownWord": "ou votre propre mot",
     "keepIt": "Le garder",
-    "kept": "Gardé.",
+    "kept": "Gardé dans Votre chemin.",
+    "signedOut": "Avec un compte, vos parcours restent dans Votre chemin.",
+    "noConsent": "Pour garder vos parcours, activez « Enregistrer mes lectures sur mon compte ».",
+    "failed": "L’enregistrement n’a pas abouti.",
+    "tryAgain": "Réessayer",
+    "youSaid": "Vous avez dit",
+    "youKept": "Vous avez gardé",
     "backToday": "Retour à Aujourd’hui",
     "readingFailed": "Les mots ne sont pas arrivés. Vous pouvez continuer quand même."
   }

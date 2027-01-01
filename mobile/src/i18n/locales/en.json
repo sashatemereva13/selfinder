@@ -683,9 +683,9 @@
     "group_understand": "Understand",
     "group_receive": "Receive",
     "journeysLabel": "Deeper questions",
-    "journeysDescription": "Twelve longer walks, with your philosopher",
+    "journeysDescription": "Twelve short walks, with your philosopher",
     "deeperTitle": "Deeper questions",
-    "deeperIntro": "Each one is a longer walk — a path of questions toward something one question alone would not reach.",
+    "deeperIntro": "A few minutes each: two cards, what your philosopher sees in them, and one word to keep.",
     "patternLabel": "A pattern",
     "shiftLabel": "Shift toward love",
     "shiftDescription": "Starts from today’s reading",
@@ -756,7 +756,7 @@
       "question": "“{{question}}”",
       "walk": "A Journey walks this question with you, one step at a time — the answer stays yours.",
       "opens": "Journeys: the questions you came with.",
-      "invite": "Your state keeps circling one question. There's a longer walk for it."
+      "invite": "Your state keeps circling one question. There’s a walk for it."
     },
     "backToday": "Back to Today →"
   },
@@ -780,7 +780,13 @@
     "tapToGoOn": "tap to go on",
     "ownWord": "or your own word",
     "keepIt": "Keep it",
-    "kept": "Kept.",
+    "kept": "Kept in Your Arc.",
+    "signedOut": "With an account, your Journeys stay in Your Arc.",
+    "noConsent": "To keep your Journeys, turn on “Save my readings to my account”.",
+    "failed": "It wasn’t saved this time.",
+    "tryAgain": "Try again",
+    "youSaid": "You said",
+    "youKept": "You kept",
     "backToday": "Back to Today",
     "readingFailed": "The words didn’t come through. You can go on anyway."
   }

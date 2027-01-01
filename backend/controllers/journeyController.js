@@ -1111,3 +1111,65 @@ export async function postJourneyPurchase(req, res) {
   const saved = user.journeyPurchases[user.journeyPurchases.length - 1];
   res.json({ id: saved.id, journey: saved.journey, source: saved.source, purchasedAt: saved.purchasedAt, seedNonce: saved.seedNonce });
 }
+
+const FELT = ["yes", "little", "no"];
+const PLACES = ["head", "throat", "chest", "stomach", "everywhere", "nowhere"];
+const KEEP_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+
+// Absent is fine (null); present but not text within the limit is not (undefined).
+function optionalWords(value, max) {
+  if (value == null || value === "") return null;
+  return textWithin(value, max) ? value : undefined;
+}
+
+// POST /api/journeys/keep: a finished feeling-first Journey joins the
+// person's record in Your Arc (2027-01-01). Only with "save my readings"
+// on, the same consent gate as a reading. Each walk gets its own free
+// journeyPurchases[] entry, as the written Journeys did.
+export async function postJourneyKeep(req, res) {
+  const { journey, completedAt, place, cards, said, reply, word } = req.body ?? {};
+  const at = typeof completedAt === "string" ? Date.parse(completedAt) : NaN;
+  const now = Date.now();
+  const words = optionalWords(said, 400);
+  const answer = optionalWords(reply, 4000);
+  const readings = Array.isArray(cards) ? cards.map((c) => optionalWords(c?.reading, 4000)) : [];
+
+  if (!JOURNEY_KEYS.includes(journey) || journey === "center" ||
+      !Number.isFinite(at) || at > now + 5 * 60 * 1000 || now - at > KEEP_MAX_AGE_MS ||
+      (place != null && !PLACES.includes(place)) ||
+      readings.length !== 2 || readings.includes(undefined) ||
+      !cards.every((c) => textWithin(c?.id, 60) && textWithin(c?.name, 120) && FELT.includes(c?.felt)) ||
+      words === undefined || answer === undefined || !textWithin(word, 60)) {
+    return res.status(400).json({ error: "Invalid Journey" });
+  }
+
+  const user = await User.findOne({ id: req.user.id });
+  if (!user?.consent?.psychologicalData?.given) {
+    return res.status(403).json({ error: "Consent required" });
+  }
+
+  const when = new Date(at).toISOString();
+  // Sent twice (a retry): keep it once.
+  const existing = await JourneySession.findOne({ userId: req.user.id, journey, completedAt: when });
+  if (existing) return res.json({ id: existing.id });
+
+  user.journeyPurchases.push({ journey, source: "free", purchasedAt: when, seedNonce: now });
+  await user.save();
+  const purchaseId = user.journeyPurchases[user.journeyPurchases.length - 1].id;
+
+  const saved = await JourneySession.create({
+    userId: req.user.id,
+    journey,
+    purchaseId,
+    startedAt: when,
+    completedAt: when,
+    feeling: {
+      place: place ?? null,
+      cards: cards.map((c, i) => ({ id: c.id, name: c.name, reading: readings[i], felt: c.felt })),
+      said: words,
+      reply: answer,
+      word: word.trim(),
+    },
+  });
+  res.status(201).json({ id: saved.id });
+}

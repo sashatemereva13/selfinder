@@ -1,15 +1,9 @@
-import { JourneyScreenShell } from '../src/components/journeys/JourneyScreenShell';
-import { POSSIBLE_SELVES_STAGES } from '../src/content/journeys/possibleSelves';
+import { FeelingJourneyFlow } from '../src/components/journeys/FeelingJourneyFlow';
+import { POSSIBLE_SELVES_FEELING } from '../src/content/journeys/feeling/possibleSelves';
 
-// Possible Selves — built on the engine (see docs/journeys-concept.md).
-// Structurally identical to the other conversational-only Journeys — no
-// custom renderStageInput.
+// "Which future actually feels like mine?" in the feeling-first shape (2027-01-01). The written
+// path it replaces (src/content/journeys/possibleSelves.ts) stays in the code,
+// unlinked.
 export default function PossibleSelvesScreen() {
-  return (
-    <JourneyScreenShell
-      journeyKey="possible-selves"
-      stages={POSSIBLE_SELVES_STAGES}
-      titleKey="products.possibleSelvesLabel"
-    />
-  );
+  return <FeelingJourneyFlow journey={POSSIBLE_SELVES_FEELING} journeyKey="possible-selves" />;
 }

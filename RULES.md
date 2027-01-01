@@ -725,13 +725,19 @@ Selfinder is or why it costs money.
   by asking whether it rings true, and replies to whatever the person
   says — agreement, disagreement, or something else. What the person says
   back is the answer; the card only gave them something to push against.
-  **The feeling-first shape (2026-12-28, piloted on Control):** a
-  Journey is short and felt rather than thought — bring it to mind (no
+  **The feeling-first shape (2026-12-28; all twelve since 2027-01-01,
+  `mobile/src/content/journeys/feeling/`):** a Journey is short and felt rather than thought — bring it to mind (no
   need to say it), where you feel it, a card for what is happening, a card
   for what is yours, three breaths to let go, one word to keep. Tapping is
   enough to move on; typing is always optional. The philosopher reads each
   card in a sentence or two and asks nothing; "does it feel true?" is the
-  app's own question (yes / a little / no).
+  app's own question (yes / a little / no). The steps are the same in
+  every Journey; the words, what each card stands for and the six words to
+  keep are its own, and so is the one thing its philosopher must never say
+  (`care`: Letting Go never says it's time to let go, The Mirror never says
+  who the other person is). A reading stays around 30 words. A finished
+  Journey is kept in Your Arc, whole, only for someone with an account and
+  "save my readings" on.
   The guardrails that keep it Selfinder:
   - The interpretation is tentative and about the question — "this card,
     for what you asked, could be saying…" — never a diagnosis, a

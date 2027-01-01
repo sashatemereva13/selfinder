@@ -8,8 +8,9 @@ import type { Locale } from '../../../store/localeStore';
 // back. A card's reading is an offer to agree or disagree with, never a
 // verdict (RULES.md, "Symbol cards live in Journeys").
 //
-// The old written path (CONTROL_STAGES, control.ts) stays in the code,
-// unlinked, while this shape is tried.
+// Every Journey has this shape since 2027-01-01, one file each beside this
+// one. The old written paths (CONTROL_STAGES and the others) stay in the
+// code, unlinked.
 
 type Line = Record<Locale, string>;
 
@@ -27,6 +28,9 @@ export interface FeelingJourney {
   question: Line;
   bring: Line;
   cards: [FeelingCardStep, FeelingCardStep];
+  // What the philosopher must never say in this Journey (English, sent
+  // along with each card and each answer).
+  care: string;
   // After the first card: an invitation to say more, depending on how
   // true it felt.
   sayIfTrue: Line;
@@ -40,7 +44,7 @@ export interface FeelingJourney {
 export const CONTROL_FEELING: FeelingJourney = {
   question: {
     en: 'What am I really trying to control?',
-    fr: 'Qu’est-ce que j’essaie vraiment de contrôler ?',
+    fr: 'Qu’est-ce que j’essaie vraiment de contrôler ?',
     ru: 'Что я на самом деле пытаюсь контролировать?',
   },
   bring: {
@@ -66,14 +70,15 @@ export const CONTROL_FEELING: FeelingJourney = {
       meaning: 'what is truly theirs to hold — what is in their own hands, as opposed to someone else’s',
     },
   ],
+  care: 'Never say they control too much or that they have to give it up. Holding on may be right.',
   sayIfTrue: {
     en: 'What would you say about it, if you could?',
-    fr: 'Qu’en diriez-vous, si vous le pouviez ?',
+    fr: 'Qu’en diriez-vous, si vous le pouviez ?',
     ru: 'Что бы вы об этом сказали, если бы могли?',
   },
   sayIfNot: {
     en: 'What feels truer?',
-    fr: 'Qu’est-ce qui vous semble plus juste ?',
+    fr: 'Qu’est-ce qui vous semble plus juste ?',
     ru: 'Что ощущается вернее?',
   },
   letGo: {
@@ -83,7 +88,7 @@ export const CONTROL_FEELING: FeelingJourney = {
   },
   keep: {
     en: 'One word to take with you?',
-    fr: 'Un mot à emporter avec vous ?',
+    fr: 'Un mot à emporter avec vous ?',
     ru: 'Одно слово, которое вы возьмёте с собой?',
   },
   words: [

@@ -237,8 +237,8 @@ its name, one sentence on why it comes now, and what's new.
   together." New: the seventeen states, and where you've been on them.
 
 **Turn 7 onward · Deeper questions**
-- **Does:** walks one Journey, a sequence of questions around one life
-  question.
+- **Does:** walks one Journey: one life question, two cards, what the
+  philosopher sees in them, three breaths, one word to keep (2027-01-01).
 - **Comes away with:** somewhere they wouldn't have reached by asking
   themselves directly.
 - **Wants next:** the next question, and to keep what this one showed.
