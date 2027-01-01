@@ -38,7 +38,7 @@ jobs:
       - name: setup terraform
         uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
         with:
-          terraform_version: "1.15.8"
+          terraform_version: "v1.17.3"
           cli_config_credentials_token: ${{ secrets.TFC_API_TOKEN }}
 
       - name: terraform init
@@ -86,7 +86,7 @@ jobs:
       - name: setup terraform
         uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
         with:
-          terraform_version: "1.15.8"
+          terraform_version: "v1.17.3"
           cli_config_credentials_token: ${{ secrets.TFC_API_TOKEN }}
 
       - name: terraform init
