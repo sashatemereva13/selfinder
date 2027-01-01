@@ -12,7 +12,7 @@ export interface MeasureQuestion {
 // of Measure's four questions (see docs/measure-experience-concept.md §1).
 // That per-sphere interruption was cut (see measure/index.tsx's own
 // comment): scanPhrases[0] (the body-sphere line) is now the only one
-// still shown, as the companion line under AuraSettle on Measure's single
+// still shown, as the companion line above the figure on Measure's single
 // merged intro screen. Indices 1-3 (mind/heart/spirit) are unused but
 // still authored per-philosopher (philosophers.ts) — kept on the type in
 // case a future per-sphere cue returns, rather than deleting real content.

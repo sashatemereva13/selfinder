@@ -6,41 +6,48 @@ import { useThemeColors } from '../../theme/useThemeColors';
 import type { Colors } from '../../theme/colors';
 import { fonts } from '../../theme/typography';
 import { auraBodyToPixel, getAuraFigureMetrics } from '../shared/AuraFigure';
-import { AuraSettle } from './AuraSettle';
+import { EnergyBody } from '../shared/EnergyBody';
+import { FigureLight } from './FigureLight';
 
 const SOFT_EASE = Easing.bezier(0.16, 1, 0.3, 1);
-// AuraSettle draws the figure at this size (keep in step with it).
-const FIGURE_SIZE = 140;
-const FIGURE = getAuraFigureMetrics(FIGURE_SIZE);
+// The empty part of the figure's box above its head.
+const ABOVE_HEAD = 0.25;
 // Room either side of the figure for the names.
-const WIDTH = 300;
-const OFFSET_X = (WIDTH - FIGURE.width) / 2;
+const WIDTH = 320;
 
 // Where each sphere sits around the figure, in AuraFigure's 200×380 body
 // space — roughly where Today shows them after a reading.
 const SPHERES: { key: 'mind' | 'heart' | 'spirit' | 'body'; x: number; y: number; side: 'left' | 'right' }[] = [
-  { key: 'mind', x: 30, y: 10, side: 'left' },
-  { key: 'heart', x: 178, y: 112, side: 'right' },
-  { key: 'spirit', x: -6, y: 168, side: 'left' },
-  { key: 'body', x: 196, y: 262, side: 'right' },
+  { key: 'mind', x: 38, y: 72, side: 'left' },
+  { key: 'heart', x: 178, y: 140, side: 'right' },
+  { key: 'spirit', x: 10, y: 196, side: 'left' },
+  { key: 'body', x: 182, y: 268, side: 'right' },
 ];
 
-// Measure's opening (2026-10-16): the figure, with the four spheres the
-// four questions are about gathering in around it one after another —
-// where they'll sit on Today once the reading exists. The screen shows
-// "four questions — body, mind, heart, spirit" instead of saying it.
-export function MeasureSpheres() {
+// Measure's opening: the figure, with the four spheres gathering in around
+// it one after another, each beside its own part. Since 2027-01-01 it's the
+// same line figure as on Today and through Measure (one figure, always you),
+// with a soft light coming from the chest. A presence, not a character: the
+// light keeps the wide shape of the app's first aura body, without its edge.
+export function MeasureSpheres({ size }: { size: number }) {
+  const figure = getAuraFigureMetrics(size);
+  const offsetX = (WIDTH - figure.width) / 2;
   const { t } = useTranslation();
   const colors = useThemeColors();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   return (
-    <View style={{ width: WIDTH, height: FIGURE.height }}>
-      <View style={{ position: 'absolute', left: OFFSET_X, top: 0 }}>
-        <AuraSettle />
+    <View style={{ width: WIDTH, height: figure.height, marginTop: -size * ABOVE_HEAD }}>
+      <View style={{ position: 'absolute', left: offsetX, top: 0 }}>
+        {/* The fade is on a view around the picture: an entering fade on the
+            picture itself overrides its own opacity on a phone. */}
+        <Animated.View entering={FadeIn.duration(1400).easing(SOFT_EASE)} style={StyleSheet.absoluteFill}>
+          <FigureLight width={figure.width} />
+        </Animated.View>
+        <EnergyBody slug={null} width={figure.width} height={figure.height} />
       </View>
       {SPHERES.map((sphere, i) => {
-        const p = auraBodyToPixel(FIGURE_SIZE, sphere.x, sphere.y);
-        const x = OFFSET_X + p.x;
+        const p = auraBodyToPixel(size, sphere.x, sphere.y);
+        const x = offsetX + p.x;
         return (
           <Animated.View
             key={sphere.key}
