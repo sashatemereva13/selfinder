@@ -16,6 +16,7 @@ import Animated, {
   type SharedValue,
 } from 'react-native-reanimated';
 import { useThemeColors } from '../../theme/useThemeColors';
+import { useThemeStore } from '../../store/themeStore';
 import { useLevelColors } from '../../content/measureConfig';
 import { heartbeat, startHeartbeat, HEARTBEAT_BODY_END } from '../../utils/heartbeat';
 import {
@@ -78,21 +79,41 @@ function EnergyBodyRoot({
   slug,
   width,
   height,
+  instant = false,
 }: {
   // A level slug, or null before any reading.
   slug: string | null;
   width: number;
   height: number;
+  // Shown whole at once, without drawing itself in (2026-12-28) — for a
+  // pose switched by a tap (a sphere on Today), where a slow draw-in left
+  // the legs missing for a moment and the figure looked like it floated.
+  instant?: boolean;
 }) {
   // A new state is a new figure — remount so it draws itself in again
   // rather than morphing one pose into another.
-  return <EnergyBodyFigure key={slug ?? 'none'} slug={slug} width={width} height={height} />;
+  return <EnergyBodyFigure key={slug ?? 'none'} slug={slug} width={width} height={height} instant={instant} />;
 }
 
-function EnergyBodyFigure({ slug, width, height }: { slug: string | null; width: number; height: number }) {
+function EnergyBodyFigure({
+  slug,
+  width,
+  height,
+  instant,
+}: {
+  slug: string | null;
+  width: number;
+  height: number;
+  instant: boolean;
+}) {
   const colors = useThemeColors();
+  // The floor glow is light on the ground: near-white and stronger on the
+  // light theme's ivory page, where a faint one would barely register.
+  const theme = useThemeStore((s) => s.theme);
   const levelColors = useLevelColors();
   const reduceMotion = useReducedMotion();
+  // The draw-in is skipped under Reduce Motion, or when asked for at once.
+  const drawNow = reduceMotion || instant;
   const pose = getEnergyPose(slug);
   const lightRgb = (slug && levelColors[slug]) || colors.accent.ivoryRgb;
   const light = `rgb(${lightRgb})`;
@@ -115,16 +136,19 @@ function EnergyBodyFigure({ slug, width, height }: { slug: string | null; width:
   // presence.
   const placeColor = colors.text.primary;
 
-  const spark = useSharedValue(reduceMotion ? 1 : 0);
+  const spark = useSharedValue(drawNow ? 1 : 0);
   const breath = useSharedValue(0.5);
   const wave = heartbeat;
 
   useEffect(() => {
-    if (reduceMotion) return;
+    if (drawNow) {
+      if (!reduceMotion) startHeartbeat(0);
+      return;
+    }
     spark.value = withTiming(1, { duration: SPARK_MS, easing: SOFT_EASE });
     startHeartbeat(SETTLED_MS);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reduceMotion]);
+  }, [drawNow]);
   // The light breathes only while its screen is in view (2026-11-30) — an
   // endless breath kept redrawing the figure behind other tabs.
   const focused = useIsFocused();
@@ -155,8 +179,8 @@ function EnergyBodyFigure({ slug, width, height }: { slug: string | null; width:
       <Svg width={width} height={height} viewBox={viewBox}>
         <Defs>
           <RadialGradient id="floorGlow" cx="50%" cy="50%" rx="50%" ry="50%">
-            <Stop offset="0" stopColor={colors.accent.ivory} stopOpacity={0.22} />
-            <Stop offset="1" stopColor={colors.accent.ivory} stopOpacity={0} />
+            <Stop offset="0" stopColor={`rgb(${colors.accent.glowRgb})`} stopOpacity={theme === 'light' ? 0.9 : 0.22} />
+            <Stop offset="1" stopColor={`rgb(${colors.accent.glowRgb})`} stopOpacity={0} />
           </RadialGradient>
         </Defs>
         <G transform={`translate(${dx}, ${dy})`}>
@@ -188,7 +212,7 @@ function EnergyBodyFigure({ slug, width, height }: { slug: string | null; width:
               color={lineColor}
               opacity={0.45}
               delay={BONES_START_MS + i * BONE_STAGGER_MS}
-              reduceMotion={reduceMotion}
+              reduceMotion={drawNow}
             />
           ))}
 
@@ -202,7 +226,7 @@ function EnergyBodyFigure({ slug, width, height }: { slug: string | null; width:
             delay={HEAD_MS}
             wave={wave}
             phase={WAVE_SPREAD * 0.5}
-            reduceMotion={reduceMotion}
+            reduceMotion={drawNow}
           />
 
           {pose.joints.map((j, i) => (
@@ -217,7 +241,7 @@ function EnergyBodyFigure({ slug, width, height }: { slug: string | null; width:
               delay={STARS_START_MS + i * STAR_STAGGER_MS}
               wave={wave}
               phase={(i / Math.max(1, pose.joints.length - 1)) * WAVE_SPREAD}
-              reduceMotion={reduceMotion}
+              reduceMotion={drawNow}
             />
           ))}
 
@@ -231,7 +255,7 @@ function EnergyBodyFigure({ slug, width, height }: { slug: string | null; width:
                 color={light}
                 opacity={ray.opacity * 0.6}
                 delay={RAYS_START_MS + i * RAY_STAGGER_MS}
-                reduceMotion={reduceMotion}
+                reduceMotion={drawNow}
               />
             ))}
           </G>
@@ -244,7 +268,7 @@ function EnergyBodyFigure({ slug, width, height }: { slug: string | null; width:
               color={light}
               opacity={l.opacity}
               delay={BONES_START_MS + 600}
-              reduceMotion={reduceMotion}
+              reduceMotion={drawNow}
             />
           ))}
           {pose.dots?.map((dot, i) => (
@@ -256,7 +280,7 @@ function EnergyBodyFigure({ slug, width, height }: { slug: string | null; width:
               color={light}
               opacity={dot.opacity}
               delay={STARS_START_MS + i * 30}
-              reduceMotion={reduceMotion}
+              reduceMotion={drawNow}
             />
           ))}
           <AnimatedCircle cx={pose.burst.x} cy={pose.burst.y} fill="#fffaf0" animatedProps={sparkProps} />

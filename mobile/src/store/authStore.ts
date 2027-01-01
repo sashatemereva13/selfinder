@@ -9,6 +9,7 @@ import { useMeasureStore } from './measureStore';
 import { useEngagementStore } from './engagementStore';
 import { useReminderStore } from './reminderStore';
 import { useShiftStore } from './shiftStore';
+import { useActStore } from './actStore';
 
 const STORAGE_KEY = 'selfinder_auth_session';
 // Tokens last 30 days (backend/controllers/authController.js). The app
@@ -152,11 +153,11 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
     // guarantee the old account's choice doesn't leak forward.
     usePhilosopherStore.getState().resetMet();
     useGuideChatStore.getState().resetAll();
-    useMeasureStore.getState().resetInterview();
     await useMeasureStore.getState().resetSavedResults();
     await usePhilosopherStore.getState().resetSelection();
     await useEngagementStore.getState().resetAll();
     await useShiftStore.getState().resetAll();
+    await useActStore.getState().resetAll();
     // Not personal reading content, but still wrong-owner state: the
     // previous account's chosen reminder time/schedule shouldn't carry
     // over to whoever signs in (or stays signed out) next. Cancels the

@@ -14,6 +14,7 @@ import { useAuthStore } from '../src/store/authStore';
 import { useReminderStore } from '../src/store/reminderStore';
 import { useDailyMessageStore } from '../src/store/dailyMessageStore';
 import { useFirstOpenStore } from '../src/store/firstOpenStore';
+import { useTurnStore } from '../src/store/turnStore';
 import { useDecisionStore } from '../src/store/decisionStore';
 import { useEngagementStore } from '../src/store/engagementStore';
 import { useLocaleStore } from '../src/store/localeStore';
@@ -62,7 +63,10 @@ export default function RootLayout() {
   const dailyMessageHydrated = useDailyMessageStore((s) => s.hydrated);
   const hydrateDailyMessage = useDailyMessageStore((s) => s.hydrate);
   const firstOpenHydrated = useFirstOpenStore((s) => s.hydrated);
+  const entered = useFirstOpenStore((s) => s.entered);
   const hydrateFirstOpen = useFirstOpenStore((s) => s.hydrate);
+  const turnsHydrated = useTurnStore((s) => s.hydrated);
+  const hydrateTurns = useTurnStore((s) => s.hydrate);
   const decisionsHydrated = useDecisionStore((s) => s.hydrated);
   const hydrateDecisions = useDecisionStore((s) => s.hydrate);
   const router   = useRouter();
@@ -92,12 +96,23 @@ export default function RootLayout() {
     hydrateDailyMessage();
     hydrateFirstOpen();
     hydrateDecisions();
+    hydrateTurns();
   }, []);
 
   const ready =
     fontsLoaded && philoHydrated && measureHydrated && authHydrated && reminderHydrated
     && engagementHydrated && localeHydrated && themeHydrated && aiDisclosureHydrated
-    && dailyMessageHydrated && firstOpenHydrated && decisionsHydrated;
+    && dailyMessageHydrated && firstOpenHydrated && decisionsHydrated && turnsHydrated;
+
+  // The turns (turnStore.ts) are newer than the app: for someone with none
+  // stored, what they've already been through counts as walked — a reading
+  // means the first three, a philosopher the first two, having entered the
+  // first one.
+  useEffect(() => {
+    if (!ready) return;
+    const already = useMeasureStore.getState().currentResult ? 3 : philosopher ? 2 : entered ? 1 : 0;
+    useTurnStore.getState().settle(already);
+  }, [ready]);
 
   // Tops up the reminder's rolling window of scheduled notifications once
   // per cold start — a no-op inside refreshWindow itself if the reminder
@@ -136,13 +151,13 @@ export default function RootLayout() {
     return () => sub.remove();
   }, []);
   useEffect(() => {
-    if (pendingMessageId === null || !ready || !philosopher) return;
+    if (pendingMessageId === null || !ready || !(philosopher || entered)) return;
     const first = segments[0] as string | undefined;
     if (!first || first === 'onboarding') return;
     track('daily_message_opened_from_notification');
     router.push({ pathname: '/(tabs)/explore/feeling-lucky', params: { id: String(pendingMessageId) } });
     setPendingMessageId(null);
-  }, [pendingMessageId, ready, philosopher, segments]);
+  }, [pendingMessageId, ready, philosopher, entered, segments]);
 
   // "How did it go?", two weeks after a decision — open to someone with no
   // philosopher too, so it only waits for the first screen to settle.
@@ -212,12 +227,15 @@ export default function RootLayout() {
     // drop the Measure screen it just pushed.
     // Open before a philosopher is chosen: deciding something, and help.
     const openToAll = ['deciding', 'crisis-support'].includes(segments[0] as string);
-    if (!philosopher && !inOnboarding && !openToAll) {
+    // Inside once you've walked through the door after the first message
+    // (2026-12-26) — a philosopher is chosen later, from Today.
+    const inside = !!philosopher || entered;
+    if (!inside && !inOnboarding && !openToAll) {
       router.replace('/onboarding');
-    } else if (philosopher && !inTabs && !inStandaloneRoute && !inOnboarding) {
+    } else if (inside && !inTabs && !inStandaloneRoute && !inOnboarding) {
       router.replace('/(tabs)/depths');
     }
-  }, [ready, philosopher, segments]);
+  }, [ready, philosopher, entered, segments]);
 
   const base = theme === 'dark' ? DarkTheme : DefaultTheme;
   const navigationTheme = {

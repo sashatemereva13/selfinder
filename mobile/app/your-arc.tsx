@@ -13,6 +13,8 @@ import { useShiftStore } from '../src/store/shiftStore';
 import { VIBRATION_LEVELS, useLevelColors } from '../src/content/measureConfig';
 import { useAppAccentRgb } from '../src/utils/appAccent';
 import { track } from '../src/utils/analytics';
+import { AmbientGlow } from '../src/components/shared/AmbientGlow';
+import { useThemeStore } from '../src/store/themeStore';
 
 // Your Arc's entry (2026-10-21 — docs/your-arc-concept.md §3): only the
 // cone, about time itself — the past narrows into now, the future opens
@@ -86,6 +88,7 @@ export default function YourArcRoute() {
 
 function YourArcScreen() {
   const colors = useThemeColors();
+  const theme = useThemeStore((s) => s.theme);
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -112,6 +115,7 @@ function YourArcScreen() {
 
   return (
     <View style={[styles.root, { paddingTop: insets.top + spacing[4], paddingBottom: spacing[4] }]}>
+      {theme === 'dark' && <AmbientGlow />}
       <View style={styles.coneArea} onLayout={(e) => setConeAreaHeight(e.nativeEvent.layout.height)}>
         {coneAreaHeight > 0 && (
           <GatherIn style={styles.coneArea} delay={60}>

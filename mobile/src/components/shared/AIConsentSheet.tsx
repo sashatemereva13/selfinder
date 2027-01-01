@@ -114,10 +114,11 @@ function makeStyles(colors: Colors) {
       paddingVertical: spacing[3],
       paddingHorizontal: spacing[5],
       borderRadius: radius.full,
-      backgroundColor: colors.accent.buttonFill,
+      borderWidth: 1,
+    borderColor: colors.accent.buttonFill,
     },
     buttonText: {
-      color: colors.onAccent,
+      color: colors.accent.buttonFill,
       fontFamily: fonts.medium,
       fontSize: fontSizes.sm,
     },

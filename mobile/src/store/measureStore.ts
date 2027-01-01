@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import * as SecureStore from 'expo-secure-store';
-import { MeasureResult, ChatMessage, QAPair, SavedMeasureResult } from '../types';
+import { MeasureResult, SavedMeasureResult } from '../types';
 import { usePhilosopherStore } from './philosopherStore';
 import { getMe, getMeasureHistory } from '../api/user';
 import { keepReading } from '../api/measure';
@@ -27,10 +27,6 @@ interface MeasureStore {
   currentResult:  MeasureResult | null;
   previousResult: MeasureResult | null;
   readingLog:     ReadingLogEntry[];
-  // Active interview session
-  messages:    ChatMessage[];
-  qaPairs:     QAPair[];
-  sphereIndex: number;
   hydrated:    boolean;
   // In-memory only, never persisted — true for the one Depths mount right
   // after a reading finishes, so Depths can play its arrival animation
@@ -38,20 +34,25 @@ interface MeasureStore {
   // clears it in one call so a later re-render of Depths (tab switch, app
   // reopen) never replays it.
   justCompleted: boolean;
+  // In-memory only: the reading is on screen and the philosopher's
+  // reflection on it is still on its way (2026-12-30). Today leaves its
+  // place empty until then, rather than showing one line and swapping it.
+  reflectionPending: boolean;
 
   hydrate: () => Promise<void>;
   // keep: whether this reading joins the record (Your Arc). Since
   // 2026-11-29 a reading is kept only with an account — signed out, it
   // stays as today's reading on Today, and keepCurrent() can add it to
   // the record once an account exists.
-  saveResult: (result: MeasureResult, opts?: { keep?: boolean }) => Promise<void>;
+  saveResult: (result: MeasureResult, opts?: { keep?: boolean; reflectionPending?: boolean }) => Promise<void>;
+  // Adds what came back from the server to the reading taken at `savedAt`,
+  // if it's still the current one. With nothing, just stops waiting.
+  finishReading: (
+    savedAt: string,
+    added?: { combinationMessage?: string | null; measureResultId?: string | null },
+  ) => Promise<void>;
   isCurrentKept: () => boolean;
   keepCurrent: (token: string) => Promise<void>;
-  addMessage: (msg: ChatMessage) => void;
-  addQAPair:  (pair: QAPair) => void;
-  advanceSphere: () => void;
-  goToPreviousSphere: () => void;
-  resetInterview: () => void;
   resetSavedResults: () => Promise<void>;
   consumeJustCompleted: () => boolean;
   repopulateFromServer: (token: string) => Promise<void>;
@@ -101,11 +102,9 @@ export const useMeasureStore = create<MeasureStore>((set, get) => ({
   currentResult:  null,
   previousResult: null,
   readingLog:     [],
-  messages:    [],
-  qaPairs:     [],
-  sphereIndex: 0,
   hydrated:    false,
   justCompleted: false,
+  reflectionPending: false,
 
   hydrate: async () => {
     let cur: string | null = null;
@@ -157,26 +156,35 @@ export const useMeasureStore = create<MeasureStore>((set, get) => ({
       previousResult: prev ?? get().previousResult,
       readingLog: log,
       justCompleted: true,
+      reflectionPending: opts?.reflectionPending ?? false,
     });
   },
 
-  addMessage:   (msg)  => set((s) => ({ messages:  [...s.messages,  msg]  })),
-  addQAPair:    (pair) => set((s) => ({ qaPairs:   [...s.qaPairs,   pair] })),
-  advanceSphere:  () => set((s) => ({ sphereIndex: s.sphereIndex + 1 })),
-  // Drops the most recently answered sphere's pair and steps the index back,
-  // so `measureQuestions[sphereIndex]` naturally re-surfaces as the current
-  // question again — a no-op if there's nothing before the current sphere.
-  goToPreviousSphere: () => set((s) => {
-    if (s.sphereIndex === 0 || s.qaPairs.length === 0) return {};
-    return { qaPairs: s.qaPairs.slice(0, -1), sphereIndex: s.sphereIndex - 1 };
-  }),
-  resetInterview: () => set({ messages: [], qaPairs: [], sphereIndex: 0 }),
+  finishReading: async (savedAt, added) => {
+    const current = get().currentResult;
+    if (current?.savedAt !== savedAt) return;
+    if (!added) {
+      set({ reflectionPending: false });
+      return;
+    }
+    const next: MeasureResult = {
+      ...current,
+      combinationMessage: added.combinationMessage ?? current.combinationMessage,
+      measureResultId: added.measureResultId ?? current.measureResultId,
+    };
+    set({ currentResult: next, reflectionPending: false });
+    try {
+      await SecureStore.setItemAsync(KEY_CURRENT, JSON.stringify(next));
+    } catch {
+      // SecureStore unavailable: kept in memory for this run.
+    }
+  },
 
   // Used on sign-out/account-switch (see authStore.ts) — without this,
   // Depths keeps showing the last real reading even after Guide's
   // met-status and conversations are cleared.
   resetSavedResults: async () => {
-    set({ currentResult: null, previousResult: null, readingLog: [] });
+    set({ currentResult: null, previousResult: null, readingLog: [], reflectionPending: false });
     try {
       await Promise.all([
         SecureStore.deleteItemAsync(KEY_CURRENT),

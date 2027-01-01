@@ -2,9 +2,9 @@ import { VIBRATION_LEVELS } from './vibrationLevels.mjs';
 
 // A Measure reading, built straight from the states someone chose
 // (2026-12-30, docs/measure-experience-concept.md, "Tap-first"). Each of
-// the four sentences they tapped belongs to one state, and the loudest of
-// the four is the state of the whole reading, so nothing is scored,
-// averaged or guessed. The app builds it at once, with no wait; the server
+// the four sentences they tapped belongs to one state, and a fifth, about
+// how everything looks from where they stand, is the state of the whole
+// reading (2027-01-01), so nothing is scored, averaged or guessed. The app builds it at once, with no wait; the server
 // builds the same one from the same choices when it keeps it.
 export const MEASURE_SPHERES = ['body', 'mind', 'heart', 'spirit'];
 
@@ -61,12 +61,14 @@ function readState(slug) {
 }
 
 // states: { body: slug, mind: slug, heart: slug, spirit: slug }
-export function buildTappedReading(states, loudest) {
-  if (!MEASURE_SPHERES.includes(loudest) || !MEASURE_SPHERES.every((key) => isState(states?.[key]))) {
+// overall: the slug of the state they're looking from, asked on its own,
+// so it can be one that none of the four is.
+export function buildTappedReading(states, overall) {
+  if (!isState(overall) || !MEASURE_SPHERES.every((key) => isState(states?.[key]))) {
     throw new Error('Invalid reading');
   }
   return {
-    ...readState(states[loudest]),
+    ...readState(overall),
     lines: MEASURE_SPHERES.map((key) => ({
       key,
       label: key,

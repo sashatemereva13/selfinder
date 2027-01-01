@@ -45,5 +45,5 @@ interface TappedState {
 }
 export declare function buildTappedReading(
   states: Record<MeasureSphere, string>,
-  loudest: MeasureSphere,
+  overall: string,
 ): TappedState & { lines: (TappedState & { key: MeasureSphere; label: string; helper: string })[] };

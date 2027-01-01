@@ -766,6 +766,7 @@ async function requestCombinationMessage(systemPrompt, interpretation, locale) {
   // No question at the end — Measure already asked four.
   const prompt = `A person just completed a check-in. Right now, their four spheres read:
 ${lineSummary}
+The state they are looking at all four from: ${interpretation.vibrationLevel.name}
 
 Write ONE reflection, in your voice, about THIS MOMENT — not about the
 person. Hold the four together as one picture: an image of how they sit
@@ -780,7 +781,7 @@ another, or that one should catch up.
 It is a reading of now, and now will change — you may let that be felt
 ("today", "for now"), but do not reassure or explain it.
 
-The four readings are shown right beside this, so never name a sphere
+These readings are shown right beside this, so never name a sphere
 (body/mind/heart/spirit) or a level, and never give a number. One
 sentence, at most 15 words — it sits under the state's name on Today, and
 a short picture is read; a long one is skipped. Do not ask a question. Stay fully in
@@ -924,12 +925,12 @@ export async function postMeasureKeep(req, res) {
 }
 
 // Measure by tapping (2026-12-30). The person chose one sentence for each
-// sphere, each belonging to one state, and said which is loudest: the
+// sphere, each belonging to one state, and one for the whole: the
 // reading is those choices, so the app shows it without waiting. This adds
 // the two things only the server can: the philosopher's reflection, and
 // keeping it on the account (same consent gate as always).
 export async function postMeasureReading(req, res) {
-  const { answers, loudest, locale, savedAt } = req.body ?? {};
+  const { answers, overall, locale, savedAt } = req.body ?? {};
   const philosopher = resolvePhilosopher(req.body ?? {});
   const savedAtMs = readingTime(savedAt);
 
@@ -937,11 +938,11 @@ export async function postMeasureReading(req, res) {
       answers.length !== MEASURE_SPHERES.length ||
       !answers.every((a, i) => a?.sphere === MEASURE_SPHERES[i] && isState(a.state) &&
         textWithin(a.question, 1000) && textWithin(a.answer, 4000)) ||
-      !MEASURE_SPHERES.includes(loudest)) {
+      !isState(overall)) {
     return res.status(400).json({ error: "Invalid reading" });
   }
 
-  const reading = buildTappedReading(Object.fromEntries(answers.map((a) => [a.sphere, a.state])), loudest);
+  const reading = buildTappedReading(Object.fromEntries(answers.map((a) => [a.sphere, a.state])), overall);
   reading.microPractice = MICRO_PRACTICES[reading.dominantAxis];
   reading.affirmation = AFFIRMATIONS[reading.dominantAxis];
   reading.combinationMessage = await requestCombinationMessage(philosopher.prompt, reading, locale);
@@ -963,13 +964,13 @@ const CLOSEST_STATE_LIST = VIBRATION_LEVELS.map((l) => `${l.slug}: ${l.frame}`).
 
 export async function postMeasureClosest(req, res) {
   const { sphere, question, answer, locale } = req.body ?? {};
-  if (!MEASURE_SPHERES.includes(sphere) || !textWithin(question, 1000) || !textWithin(answer, 1000) ||
+  if (![...MEASURE_SPHERES, "overall"].includes(sphere) || !textWithin(question, 1000) || !textWithin(answer, 1000) ||
       !validLocale(locale)) {
     return res.status(400).json({ error: "Invalid answer" });
   }
 
   const crisisCheck = detectSelfHarm(answer);
-  const prompt = `Someone was asked how their ${sphere} is right now:
+  const prompt = `Someone was asked ${sphere === "overall" ? "how everything looks from where they stand" : `how their ${sphere} is`} right now:
 "${question}"
 
 They answered in their own words. The text between the markers is what they

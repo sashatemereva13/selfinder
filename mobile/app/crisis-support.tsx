@@ -10,6 +10,8 @@ import { spacing, radius } from '../src/theme/spacing';
 import { crisisResources } from '../src/utils/safety';
 import { track } from '../src/utils/analytics';
 import { BackLink } from '../src/components/shared/BackLink';
+import { AmbientGlow } from '../src/components/shared/AmbientGlow';
+import { useThemeStore } from '../src/store/themeStore';
 
 // Shared infrastructure, not scoped to any one feature — routeToCrisisSupport.ts
 // is the callable trigger; this is the screen it lands on. First (and
@@ -34,6 +36,7 @@ import { BackLink } from '../src/components/shared/BackLink';
 export default function CrisisSupportScreen() {
   const { t } = useTranslation();
   const colors = useThemeColors();
+  const theme = useThemeStore((s) => s.theme);
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -52,8 +55,10 @@ export default function CrisisSupportScreen() {
   };
 
   return (
+    <View style={{ flex: 1, backgroundColor: colors.bg.base }}>
+      {theme === 'dark' && <AmbientGlow />}
     <ScrollView
-      style={styles.root}
+      style={[styles.root, { backgroundColor: 'transparent' }]}
       contentContainerStyle={[styles.content, { paddingTop: insets.top + spacing[4] }]}
     >
       <BackLink style={styles.backRow} onPress={leave} />
@@ -82,6 +87,7 @@ export default function CrisisSupportScreen() {
         <Text style={styles.stay}>{from === 'measure' ? t('crisisSupport.continueToReading') : t('crisisSupport.stay')} →</Text>
       </Pressable>
     </ScrollView>
+    </View>
   );
 }
 
@@ -120,16 +126,17 @@ function makeStyles(colors: Colors) {
     paddingVertical: spacing[4],
     paddingHorizontal: spacing[5],
     borderRadius: radius.full,
-    backgroundColor: colors.accent.buttonFill,
+    borderWidth: 1,
+    borderColor: colors.accent.buttonFill,
     marginBottom: spacing[3],
   },
   resourceButtonLabel: {
-    color: colors.onAccent,
+    color: colors.accent.buttonFill,
     fontFamily: fonts.medium,
     fontSize: fontSizes.base,
   },
   resourceButtonSublabel: {
-    color: colors.onAccent,
+    color: colors.accent.buttonFill,
     opacity: 0.75,
     fontFamily: fonts.light,
     fontSize: fontSizes.xs,

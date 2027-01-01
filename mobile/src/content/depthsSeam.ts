@@ -17,6 +17,8 @@ import { getRelativeTimeBucket } from '../utils/relativeTime';
 //                 (done once a message is actually sent about it)
 // use           — level page read → Use it: what this state is good for
 //                 (2026-10-18: one step per screen)
+// act           — Use it walked → what the state asks for, done: something
+//                 different for each state (stateActs.ts, 2026-12-30)
 // shift         — no longer part of the chain (2026-11-29: nobody has to
 //                 move to any state — the walk ends on what the state is
 //                 good for). Shift toward love stays in Explore; its lines
@@ -24,11 +26,11 @@ import { getRelativeTimeBucket } from '../utils/relativeTime';
 // measureAgain  — the latest reading is from an earlier day, or today's
 //                 walk is complete → Measure again. The day never ends:
 //                 there is always a next step to come back to.
-export type SeamState = 'firstMeasure' | 'learn' | 'talk' | 'use' | 'shift' | 'measureAgain';
+export type SeamState = 'firstMeasure' | 'learn' | 'talk' | 'use' | 'act' | 'shift' | 'measureAgain';
 
 export function getSeamState(
   currentResult: MeasureResult | null,
-  seen: { levelPageSeenFor: string | null; usedFor: boolean }
+  seen: { levelPageSeenFor: string | null; usedFor: boolean; actedFor: string | null }
 ): SeamState {
   if (!currentResult) return 'firstMeasure';
   const at = currentResult.savedAt;
@@ -39,6 +41,7 @@ export function getSeamState(
   // "talk" with no way on). The conversation stays a full place on the
   // map; 'talk' remains a state for when it should lead again.
   if (!seen.usedFor) return 'use';
+  if (seen.actedFor !== at) return 'act';
   return 'measureAgain';
 }
 
@@ -65,6 +68,11 @@ const SEAM_LINES: Record<string, Record<SeamState, Line>> = {
       en: 'You know what it is for. Shall we see what it can do?',
       fr: 'Vous savez à quoi il sert. Voyons ce qu’il peut faire ?',
       ru: 'Вы знаете, для чего оно. Посмотрим, на что оно способно?',
+    },
+    act: {
+      en: 'You know what it asks for. What if you gave it that?',
+      fr: 'Vous savez ce qu’il demande. Et si vous le lui donniez ?',
+      ru: 'Вы знаете, о чём оно просит. А если дать ему это?',
     },
     shift: {
       en: 'And now — would you like to walk toward love?',
@@ -98,6 +106,11 @@ const SEAM_LINES: Record<string, Record<SeamState, Line>> = {
       fr: 'Ce qui est en votre pouvoir, maintenant, c’est ce que vous en faites. Commencez.',
       ru: 'В вашей власти теперь — что вы с этим сделаете. Начните.',
     },
+    act: {
+      en: 'You know what it asks. Do that one thing, simply.',
+      fr: 'Vous savez ce qu’il demande. Faites cette seule chose, simplement.',
+      ru: 'Вы знаете, о чём оно просит. Сделайте это одно — просто.',
+    },
     shift: {
       en: 'If you wish, turn now toward love.',
       fr: 'Si vous le souhaitez, tournez-vous maintenant vers l’amour.',
@@ -129,6 +142,11 @@ const SEAM_LINES: Record<string, Record<SeamState, Line>> = {
       en: 'Knowing is not yet doing. Take it up.',
       fr: 'Savoir n’est pas encore faire. Prenez-le en main.',
       ru: 'Знать — ещё не значит делать. Возьмите это в руки.',
+    },
+    act: {
+      en: 'Knowing what it asks is not yet answering it. Answer it.',
+      fr: 'Savoir ce qu’il demande n’est pas encore y répondre. Répondez-y.',
+      ru: 'Знать, о чём оно просит, — ещё не ответ. Ответьте.',
     },
     shift: {
       en: 'There is another step, if you choose it: toward love.',
@@ -162,6 +180,11 @@ const SEAM_LINES: Record<string, Record<SeamState, Line>> = {
       fr: 'Voilà donc à quoi il sert. Maintenant, mettez-le au travail.',
       ru: 'Вот для чего оно. Теперь пустите его в дело.',
     },
+    act: {
+      en: 'Enough thinking. Use your hands.',
+      fr: 'Assez réfléchi. Servez-vous de vos mains.',
+      ru: 'Хватит думать. Займите руки.',
+    },
     shift: {
       en: "If there's time, there's another walk — toward love.",
       fr: 'S’il reste du temps, il y a une autre marche — vers l’amour.',
@@ -193,6 +216,11 @@ const SEAM_LINES: Record<string, Record<SeamState, Line>> = {
       en: 'A state is for something. Put this one to its use.',
       fr: 'Un état sert à quelque chose. Mettez celui-ci à son usage.',
       ru: 'Всякое состояние для чего-то нужно. Пустите это в дело.',
+    },
+    act: {
+      en: 'What we know, we learn by doing. Do what it asks.',
+      fr: 'Ce que nous savons, nous l’apprenons en le faisant. Faites ce qu’il demande.',
+      ru: 'Чему мы учимся, тому учимся делая. Сделайте то, о чём оно просит.',
     },
     shift: {
       en: 'Having used it, you may now practise love.',

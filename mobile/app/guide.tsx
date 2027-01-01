@@ -186,10 +186,10 @@ export default function GuideScreen() {
         {t('guide.measureExplainer', { name: philosopher.name })}
       </Text>
       <Pressable
-        style={[styles.measureCta, { backgroundColor: accentButtonColor }]}
+        style={[styles.measureCta, { borderWidth: 1, borderColor: accentButtonColor }]}
         onPress={() => router.push('/(tabs)/depths/measure')}
       >
-        <Text style={styles.measureCtaText}>{t('guide.takeMeasure')}</Text>
+        <Text style={[styles.measureCtaText, { color: accentButtonColor }]}>{t('guide.takeMeasure')}</Text>
       </Pressable>
     </View>
   ) : null;
@@ -312,11 +312,11 @@ export default function GuideScreen() {
             editable={!isLoading}
           />
           <Pressable
-            style={[styles.sendButton, { backgroundColor: accentButtonColor, opacity: input.trim() && !isLoading ? 1 : 0.4 }]}
+            style={[styles.sendButton, { borderWidth: 1, borderColor: accentButtonColor, opacity: input.trim() && !isLoading ? 1 : 0.4 }]}
             onPress={handleSend}
             disabled={!input.trim() || isLoading}
           >
-            <Text style={styles.sendButtonText}>↑</Text>
+            <Text style={[styles.sendButtonText, { color: accentButtonColor }]}>↑</Text>
           </Pressable>
         </View>
       </View>

@@ -1,4 +1,54 @@
-# Measure experience — concept draft (not yet built)
+# Measure experience
+
+## Tap-first (built 2026-12-30 — the current design)
+
+Measure asks people to recognise, not to compose. It replaces the four
+typed answers, and the decision further down that "words stays the single
+default for everyone" (the founder's call).
+
+1. **The philosopher asks**, in the same hand-written questions as before,
+   and that part of the figure lights up: body, mind, heart, spirit.
+2. **How it feels:** heavy, charged, steady or open, placed around the
+   figure so it never reads as a ladder.
+3. **The closest sentence:** one per state, four to six at a time, in a
+   new order each time, the state's name never shown. Pride appears under
+   both charged and steady, because it feels good from the inside.
+4. **The whole (2027-01-01):** the whole figure lights up: "Now step back.
+   From where you're standing, how does everything look?" The same two
+   taps, with a sentence for each of the seventeen states. That is the
+   state of the whole reading: the one someone is looking from, while the
+   four are what they see from there. It can be a fifth state. Hawkins
+   describes each level by how the world looks from it. It replaced "which
+   is loudest", and it is never an average: grief, fear, love and
+   acceptance average out near neutrality, which nobody there feels.
+
+**None of these** offers another feeling, then the person's own words. The
+AI picks the closest of the seventeen by name (`POST /measure/closest`),
+and the words are checked for danger at the same time.
+
+**Why the tap is the reading.** The old scoring pulled every score toward
+the middle: with even answers ten of the seventeen states came out as a
+neighbour, and shame could never be read. Now the sentence carries the
+state, and `shared/measureReading.mjs` builds the reading on the phone, at
+once. The server adds the reflection and keeps the reading
+(`POST /measure/reading`). Without the AI, or offline, the reading still
+works, just without the reflection.
+
+**The sentences** (`mobile/src/content/measureSentences.ts`) follow how
+Hawkins describes each state, in our own words. His ranking, his numbers
+and his muscle testing are left out. Guilt and enlightenment in the body
+lean most on interpretation: he says little about them.
+
+**Later:** a second set of sentences against repetition, once there are
+daily users; the four feelings and the last question may change after testing.
+`/measure/interview` and `/measure/exchange` stay for older app versions.
+
+---
+
+# Earlier concept draft
+
+Kept for its reasoning. Where it disagrees with the section above, the
+section above is right.
 
 Status: concept/thinking draft only. Nothing in this file is implemented.
 Captured here so the direction from a long design conversation isn't

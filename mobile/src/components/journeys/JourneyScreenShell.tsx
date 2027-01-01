@@ -156,10 +156,11 @@ function makeStyles(colors: Colors) {
       paddingVertical: spacing[3],
       paddingHorizontal: spacing[5],
       borderRadius: radius.full,
-      backgroundColor: colors.accent.buttonFill,
+      borderWidth: 1,
+    borderColor: colors.accent.buttonFill,
     },
     signInButton: { alignSelf: 'center', marginTop: spacing[4] },
-    doItAgainButtonText: { color: colors.onAccent, fontFamily: fonts.medium, fontSize: fontSizes.sm },
+    doItAgainButtonText: { color: colors.accent.buttonFill, fontFamily: fonts.medium, fontSize: fontSizes.sm },
     savedInYourArcNote: {
       color: colors.text.faint,
       fontFamily: fonts.light,

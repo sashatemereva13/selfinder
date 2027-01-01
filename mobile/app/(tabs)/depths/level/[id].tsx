@@ -1,4 +1,4 @@
-import { ReactNode, useEffect, useMemo, useState } from 'react';
+import { ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View, Text, Pressable, LayoutAnimation, StyleSheet, useWindowDimensions } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -20,6 +20,8 @@ import { getSeamLine } from '../../../../src/content/depthsSeam';
 import { useReadingColumnWidth } from '../../../../src/theme/responsive';
 import { track } from '../../../../src/utils/analytics';
 import { usePhilosopherStep } from '../../../../src/utils/usePhilosopherStep';
+import { NextStep } from '../../../../src/components/shared/NextStep';
+import { useTurnStore } from '../../../../src/store/turnStore';
 import { useEngagementStore } from '../../../../src/store/engagementStore';
 import { useMeasureStore } from '../../../../src/store/measureStore';
 import { useLocaleStore } from '../../../../src/store/localeStore';
@@ -142,6 +144,11 @@ export default function LevelScreen() {
   const markLevelPageSeen = useEngagementStore((s) => s.markLevelPageSeen);
   const currentResult = useMeasureStore((s) => s.currentResult);
   const step = usePhilosopherStep();
+  // Turn 4 is your own reading's page (2026-12-28): the first time it's
+  // read, its ending closes the turn.
+  const closesTurn4 = useRef(
+    useTurnStore.getState().walked === 3 && !!currentResult && currentResult.vibrationLevel.slug === id,
+  ).current;
   const scrollY = useSharedValue(0);
   const onScroll = useAnimatedScrollHandler((e) => {
     scrollY.value = e.contentOffset.y;
@@ -299,34 +306,48 @@ export default function LevelScreen() {
                 moment). Since 2026-10-18 it leads straight into Use it —
                 one step per screen, no two-door choice. Any other
                 state's page keeps the conversation. */}
-            {philosopher && isOwnReading ? (
-              <View style={styles.handOff}>
-                <View style={styles.philosopherRow}>
-                  <PhilosopherObject id={philosopher.id} rgb={accentRgb} size={16} />
-                  <Text style={[styles.philosopherName, { color: accentTextColor }]}>{philosopher.name}</Text>
-                </View>
-                <Text style={styles.philosopherLine}>{getSeamLine(philosopher.id, 'use', locale)}</Text>
-                <Pressable
-                  style={[styles.talkButton, { backgroundColor: accentColor }]}
-                  onPress={() => router.push({ pathname: '/(tabs)/depths/session', params: { door: 'use' } })}
-                  accessibilityRole="button"
-                >
-                  <Text style={styles.talkButtonText}>
-                    {t(HEAVY_STATES.includes(level.slug) ? 'shift.useActionHeavy' : 'shift.useAction', {
-                      level: level.name.toLowerCase(),
-                    })}{' '}
-                    →
-                  </Text>
-                </Pressable>
-              </View>
+            {/* All three endings use the shared next step (NextStep.tsx,
+                2026-12-28). Inside turn 4 — your own reading's page, the
+                first time — the page ends the turn: back to Today, where
+                turn 5 waits. */}
+            {closesTurn4 ? (
+              <NextStep
+                style={styles.handOff}
+                label={`${t('turns.label', { n: 4 })} · ${t('turns.4.title')}`}
+                action={t('turns.backToday')}
+                rgb={accentTextRgb}
+                onPress={() => {
+                  useTurnStore.getState().walk(4);
+                  track('turn_walked', { turn: 4 });
+                  router.dismissTo('/(tabs)/depths');
+                }}
+              />
+            ) : philosopher && isOwnReading ? (
+              // Use it is turn 5 (2026-12-28): the label names the turn, and
+              // until it's walked the button opens the turn's opening screen
+              // (the spiral, its name, why it comes now) before the practice.
+              <NextStep
+                style={styles.handOff}
+                label={`${t('turns.label', { n: 5 })} · ${t('turns.5.title')}`}
+                line={getSeamLine(philosopher.id, 'use', locale)}
+                action={`${t(HEAVY_STATES.includes(level.slug) ? 'shift.useActionHeavy' : 'shift.useAction', {
+                  level: level.name.toLowerCase(),
+                })} →`}
+                rgb={accentTextRgb}
+                onPress={() =>
+                  useTurnStore.getState().walked < 5
+                    ? router.push({ pathname: '/(tabs)/depths/turn', params: { n: '5' } })
+                    : router.push({ pathname: '/(tabs)/depths/session', params: { door: 'use' } })
+                }
+              />
             ) : philosopher ? (
-              <Pressable
-                style={[styles.talkButton, { backgroundColor: accentColor }]}
+              <NextStep
+                style={styles.handOff}
+                label={philosopher.name}
+                action={`${talkLabel} →`}
+                rgb={accentTextRgb}
                 onPress={step.openConversation}
-                accessibilityRole="button"
-              >
-                <Text style={styles.talkButtonText}>{talkLabel} →</Text>
-              </Pressable>
+              />
             ) : null}
           </Moment>
         )}

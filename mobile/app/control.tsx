@@ -1,38 +1,12 @@
-import { JourneyScreenShell } from '../src/components/journeys/JourneyScreenShell';
-import { AgencySortPrimitive } from '../src/components/journeys/AgencySortPrimitive';
-import { CONTROL_STAGES } from '../src/content/journeys/control';
+import { FeelingJourneyFlow } from '../src/components/journeys/FeelingJourneyFlow';
+import { CONTROL_FEELING } from '../src/content/journeys/feeling/control';
 
-// Control — "what am I really trying to control?" The reference
-// implementation for the Journey architecture (see
-// docs/journeys-concept.md for the full worked example this screen
-// implements). The one Journey so far with a non-text stage (the
-// agency/influence/authorship sort) and its own authored reflection
-// copy (a "shift" line drawn from the separate stage's reveal text,
-// between the began/arrived quotes every other Journey's reflection
-// uses unchanged) — everything else runs through the same
-// JourneyScreenShell as the other Journeys.
+// Control — "what am I really trying to control?" — in the feeling-first
+// shape (2026-12-28): two cards, the philosopher reading them, a few
+// breaths, one word to keep (FeelingJourneyFlow.tsx). The written
+// six-stage path it replaces (CONTROL_STAGES with JourneyScreenShell and
+// the agency sort, docs/journeys-concept.md) stays in the code, unlinked,
+// while this shape is tried on Control first.
 export default function ControlScreen() {
-  return (
-    <JourneyScreenShell
-      journeyKey="control"
-      stages={CONTROL_STAGES}
-      titleKey="products.controlLabel"
-      reflection={{
-        beganLabelKey: 'control.reflectionBegan',
-        beganAnswer: (session) =>
-          session.stages.find((s) => s.stageId === 'wish')?.finalAnswer ??
-          session.stages[0]?.finalAnswer ??
-          '',
-        shiftLabelKey: 'control.reflectionShift',
-        shiftText: (session) =>
-          session.stages.find((s) => s.stageId === 'separate')?.revealText ?? undefined,
-        arrivedLabelKey: 'control.reflectionArrived',
-        arrivedAnswer: (session) => session.stages[session.stages.length - 1]?.finalAnswer ?? '',
-      }}
-      renderStageInput={(stage, onSubmit, priorFinalAnswers, extractedPropositions) => {
-        if (stage.primitive !== 'agency-sort') return null;
-        return <AgencySortPrimitive items={extractedPropositions ?? priorFinalAnswers} onSubmit={onSubmit} />;
-      }}
-    />
-  );
+  return <FeelingJourneyFlow journey={CONTROL_FEELING} journeyKey="control" />;
 }

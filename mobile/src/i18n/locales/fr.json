@@ -1,6 +1,6 @@
 {
   "aiDisclosure": {
-    "body": "Quand vous écrivez à votre philosophe — en conversation, dans « Où j’en suis » ou dans un Parcours — ce que vous écrivez est envoyé à un fournisseur d’IA tiers, actuellement Groq, pour générer la réponse ou la lecture. Cela se produit à chaque fois, que vous ayez un compte ou non.",
+    "body": "Quand vous écrivez à votre philosophe, en conversation ou dans un Parcours, ou que vous choisissez ou écrivez vos réponses dans « Où j’en suis », cela est envoyé à un fournisseur d’IA tiers, actuellement Groq, pour générer la réponse ou la lecture. Cela se produit à chaque fois, que vous ayez un compte ou non.",
     "continue": "Continuer",
     "notNow": "Pas maintenant"
   },
@@ -14,6 +14,7 @@
     "sphereMind": "Mental",
     "sphereHeart": "Cœur",
     "sphereSpirit": "Esprit",
+    "sphereOverall": "Ensemble",
     "axisCalm": "calme",
     "axisClarity": "clarté",
     "axisIntensity": "intensité",
@@ -30,8 +31,8 @@
     "groupPreferences": "Préférences",
     "howToUseLink": "Comment utiliser SELFiNDER →",
     "walkingWith": "En chemin avec",
-    "changeWhoWalksBesideYou": "Changer de compagnon de route →",
-    "chooseWhoWalksBesideYou": "Choisissez qui vous accompagne",
+    "changeWhoWalksBesideYou": "Changer avec qui vous marchez →",
+    "chooseWhoWalksBesideYou": "Avec qui voulez-vous marcher ?",
     "tapSomeoneToBegin": "Touchez quelqu’un pour commencer",
     "walkWith": "Marcher avec {{name}}",
     "changeThisAnytime": "Vous pourrez changer à tout moment",
@@ -131,11 +132,12 @@
     "messageStarLabel": "Un message pour maintenant",
     "whenToday": "aujourd’hui",
     "whenYesterday": "hier",
-    "backToWholeReading": "Touchez la silhouette pour revoir toute la lecture",
+    "backToWholeReading": "Touchez à nouveau la sphère pour revoir toute la lecture",
     "askPhilosopher": "Demander à {{name}}",
     "todayShifted": "Aujourd’hui, vous avez cheminé vers l’amour.",
     "todayUsed": "Aujourd’hui, vous avez mis l’état « {{level}} » au travail.",
-    "keepReading": "Créez un compte pour garder cette lecture"
+    "keepReading": "Créez un compte pour garder cette lecture",
+    "tapSphereHint": "touchez une sphère pour revoir ce que vous avez dit"
   },
   "cards": {
     "backLabel": "Tirer à nouveau",
@@ -193,7 +195,7 @@
     "mapBody": "La barre du bas est une petite carte de SELFiNDER. Touchez un lieu pour vous y rendre ; l’étape que suggère votre philosophe est indiquée au-dessus."
   },
   "guide": {
-    "chooseSomeone": "Choisissez d’abord qui vous accompagne.",
+    "chooseSomeone": "Choisissez d’abord avec qui vous voulez marcher.",
     "clear": "Effacer",
     "measureExplainer": "Une courte conversation sur votre corps, votre mental, votre cœur et votre esprit. À la fin, {{name}} vous renvoie l’état qui se dégage de vos réponses.",
     "takeMeasure": "Faire le point →",
@@ -337,7 +339,13 @@
     "momentAct": "Un geste bienveillant",
     "momentWhere": "Où cela pourrait mener",
     "coneIntroEmpty": "Chaque fois que vous faites le point, un point se dépose ici — en bas, là où vous êtes passé ; en haut, ce vers quoi vous tendez.",
-    "pastEmpty": "Chaque fois que vous faites le point, le moment est gardé ici — ce que vous avez dit, et ce que vous en avez fait."
+    "pastEmpty": "Chaque fois que vous faites le point, le moment est gardé ici — ce que vous avez dit, et ce que vous en avez fait.",
+    "recordKicker": "Jusqu’ici",
+    "firstMessage": "Le premier message",
+    "walkingWith": "En chemin avec {{name}}",
+    "beginBody": "Ce qui se passe sur votre chemin intérieur est gardé ici, dans l’ordre où cela s’est passé.",
+    "pointsAhead": "Chaque fois que vous voyez où vous en êtes, un point s’ajoute ici.",
+    "keepWithAccount": "Un compte garde ce récit"
   },
   "saveMessage": {
     "saveImageLabel": "Enregistrer l’image",
@@ -471,14 +479,28 @@
     "directionPrompt": "Quelle direction vous donne-t-il maintenant ? Où vous attire-t-il ?"
   },
   "measure": {
-    "previousSphere": "← Sphère précédente",
-    "somethingWentWrong": "Une erreur est survenue en lisant ce que vous avez dit.",
-    "yourPhilosopher": "Votre philosophe",
-    "readingYourField": "{{name}} lit ce que vous avez dit…",
-    "tryAgain": "Réessayer",
-    "inputPlaceholder": "Écrivez votre réponse, ou demandez pourquoi…",
-    "startOver": "Recommencer",
-    "tapToContinue": "Touchez n’importe où pour continuer",
+    "rightNow": {
+      "body": "En ce moment, dans votre corps, c’est…",
+      "mind": "En ce moment, dans votre tête, c’est…",
+      "heart": "En ce moment, dans votre cœur, c’est…",
+      "spirit": "En ce moment, dans votre esprit, c’est…",
+      "overall": "Dans l’ensemble, tout paraît…"
+    },
+    "feeling": {
+      "heavy": "Lourd",
+      "charged": "Agité",
+      "steady": "Stable",
+      "open": "Ouvert"
+    },
+    "closest": "Laquelle est la plus proche ?",
+    "none": "Aucune",
+    "noneTitle": "Aucune ne convient. Ce n’est pas grave.",
+    "anotherFeeling": "Essayer une autre sensation",
+    "ownWords": "Le dire avec mes mots",
+    "ownPlaceholder": "Quelques mots suffisent…",
+    "send": "C’est ça",
+    "ownFailed": "Impossible de le lire pour l’instant. Réessayez, ou revenez aux phrases.",
+    "stepBack": "Maintenant, prenez du recul. De là où vous êtes, à quoi tout ressemble-t-il ?",
     "wishQuestion": "Si cela pouvait avoir le goût de ce que vous voulez, quel serait-il ?",
     "wishGroundRule": "Un ressenti qui n’appartient qu’à vous.",
     "wishPlaceholder": "Dites ce que vous voudriez, si vous l’aviez…",
@@ -486,8 +508,8 @@
     "wishRetryNote": "Cela ne ressemble pas à un souhait pour vous-même — voulez-vous réessayer ?"
   },
   "measureIntro": {
-    "beginConversation": "Commencer la conversation",
-    "caption": "Répondez avec ce qui est vrai en ce moment."
+    "beginConversation": "Commencer",
+    "caption": "Touchez ce qui est le plus proche en ce moment. Rien à écrire."
   },
   "spill": {
     "kicker": "Déverser",
@@ -505,7 +527,8 @@
     "keeping": "Enregistrement…",
     "kept": "Gardé — vous le retrouverez plus tard depuis votre compte.",
     "measureNow": "Maintenant, voyez où vous en êtes",
-    "keepNeedsConsent": "Activez l’enregistrement de vos données dans les réglages du compte pour garder ce type de texte"
+    "keepNeedsConsent": "Activez l’enregistrement de vos données dans les réglages du compte pour garder ce type de texte",
+    "nothing": "Rien n’est venu cette fois — c’est permis aussi."
   },
   "levels": {
     "kicker": "Les états",
@@ -518,15 +541,24 @@
     "howToExplore": "Parcourez le cercle du doigt pour trouver un état. Touchez son nom pour le découvrir."
   },
   "turnOn": {
-    "lead": "Clarté intérieure",
-    "plain": "un voyage intérieur",
-    "button": "allumer",
-    "continue": "continuer"
+    "deeper": "un tour plus profond",
+    "hint": "touchez la spirale pour entrer",
+    "lead": "Revenez à vous-même.\nTrouvez la clarté intérieure.",
+    "plain": "Un voyage dans votre monde intérieur.",
+    "button": "commencer",
+    "continue": "continuer",
+    "verbs": "Observez. Comprenez. Intégrez.",
+    "inside": "entrer"
+  },
+  "today": {
+    "turnPhilosopher": "quelqu’un avec qui marcher",
+    "next": "suivant"
   },
   "sealed": {
     "label": "un message pour vous",
+    "intro": "Pensez à une question\net touchez l’enveloppe\npour voir une réponse.",
     "tap": "touchez pour l’ouvrir",
-    "yours": "c’est à vous de dire ce qu’il signifie"
+    "yours": "Le sens ne viendra pas de la logique. Remarquez ce que vous ressentez."
   },
   "deciding": {
     "placeholder": "avec vos mots",
@@ -600,7 +632,8 @@
     "walkButton": "marcher",
     "lookAroundFirst": "D’abord jeter un œil",
     "chooseSomeoneElse": "← Choisir quelqu’un d’autre",
-    "measureCaption": "Quatre courtes questions — corps, mental, cœur, esprit."
+    "measureCaption": "Quelques touches — corps, mental, cœur, esprit.",
+    "meetEnter": "Entrez"
   },
   "map": {
     "handleFirst": "Trouver votre point de départ"
@@ -620,6 +653,8 @@
     "useActionHeavy": "Être avec l’état « {{level}} »"
   },
   "explore": {
+    "measureLabel": "Où j’en suis",
+    "measureDescription": "Voir où vous en êtes en ce moment",
     "decidingLabel": "Une décision à prendre ?",
     "decidingDescription": "Quatre questions, vos propres réponses. Sans compte",
     "title": "Explorer",
@@ -639,11 +674,12 @@
     "moonDescription": "Où elle en est de son cycle ce soir",
     "talkLabel": "Parler avec {{name}}",
     "talkDescription": "Dites ce que vous avez en tête",
-    "youDescription": "Philosophe, langue, rappels, vie privée",
+    "youDescription": "Langue, rappels, vie privée",
     "signIn": "Se connecter",
-    "signInDescription": "Gardez votre chemin, et choisissez philosophe, langue et rappels",
+    "signInDescription": "Gardez votre chemin, et choisissez langue et rappels",
     "group_settle": "Se poser",
     "group_say": "Le dire",
+    "group_act": "Ce qu’un état a demandé",
     "group_understand": "Comprendre",
     "group_receive": "Recevoir",
     "journeysLabel": "Questions profondes",
@@ -652,7 +688,11 @@
     "deeperIntro": "Chacune est un chemin plus long — une suite de questions vers ce qu’une seule question n’atteindrait pas.",
     "patternLabel": "Un motif",
     "shiftLabel": "Cheminer vers l’amour",
-    "shiftDescription": "À partir de la lecture du jour"
+    "shiftDescription": "À partir de la lecture du jour",
+    "patternDescription": "Un nouveau motif tiré de votre histoire",
+    "moreAhead": "D’autres choses s’ouvrent ici à chaque tour.",
+    "useitLabel": "Mettre votre état à profit",
+    "useitDescription": "Souffle et son, guidés par votre philosophe"
   },
   "factory": {
     "title": "La fabrique",
@@ -668,5 +708,80 @@
     "inTheFactory": "Dans la fabrique",
     "markCameTrue": "C’est arrivé",
     "cameTrue": "Arrivé ✓"
+  },
+  "turns": {
+    "label": "tour {{n}}",
+    "opens": "Nouveau",
+    "begin": "touchez pour commencer",
+    "1": {
+      "title": "Un message"
+    },
+    "2": {
+      "title": "Quelqu'un à vos côtés",
+      "why": "Seul, on tourne vite autour des mêmes pensées. Un compagnon pose les questions que vous ne vous poseriez pas.",
+      "opens": "Un philosophe à qui parler, à tout moment."
+    },
+    "3": {
+      "title": "Votre état",
+      "why": "Quelques touches, pour voir où vous en êtes en ce moment."
+    },
+    "nextWaits": "Le tour suivant vous attend, quand vous voudrez.",
+    "later": "touchez pour fermer",
+    "4": {
+      "title": "Connaître votre état",
+      "why": "Un nom n’est qu’un début. Qu’est-ce que cet état, et à quoi sert-il ?",
+      "opens": "La page de votre état.",
+      "invite": "Vous connaissez son nom. Faites maintenant sa connaissance."
+    },
+    "deeperTo": "Un tour plus profond : {{name}}",
+    "5": {
+      "title": "Le mettre à profit",
+      "why": "Chaque état demande quelque chose. Quelques minutes de souffle et de son, avec votre philosophe, pour le lui donner.",
+      "receive": "Mettez vos écouteurs et prenez 3 minutes rien que pour vous, pour éveiller un savoir profond.",
+      "opens": "Une pratique guidée : souffle et son.",
+      "invite": "Vous savez ce que votre état demande. Donnez-lui quelques minutes."
+    },
+    "deeperButton": "Un tour plus profond →",
+    "6": {
+      "title": "Ce qu’il demande",
+      "why": "Vous savez ce que votre état demande. Voici maintenant quelque chose à en faire.",
+      "opens": "Quelque chose à faire de votre état.",
+      "invite": "Vous savez ce que votre état demande. Donnez-le-lui.",
+      "close": "fermer ce tour",
+      "action": "Lui donner ce qu’il demande"
+    },
+    "7": {
+      "title": "Votre question",
+      "why": "Certaines questions ne se règlent pas d’un coup. Un Parcours en suit une avec vous, pas à pas.",
+      "question": "« {{question}} »",
+      "walk": "Un Parcours suit cette question avec vous, pas à pas — la réponse reste la vôtre.",
+      "opens": "Les Parcours : les questions avec lesquelles vous êtes venu.",
+      "invite": "Votre état tourne autour d’une question. Il existe un chemin plus long pour elle."
+    },
+    "backToday": "Retour à Aujourd’hui →"
+  },
+  "journeyFlow": {
+    "haveIt": "C’est fait",
+    "where": "Où le ressentez-vous ?",
+    "head": "La tête",
+    "throat": "La gorge",
+    "chest": "La poitrine",
+    "stomach": "Le ventre",
+    "everywhere": "Partout",
+    "nowhere": "Je ne sais pas",
+    "feelsTrue": "Est-ce que cela sonne juste ?",
+    "yes": "Oui",
+    "little": "Un peu",
+    "no": "Non",
+    "sayPlaceholder": "Quelques mots, si vous voulez",
+    "say": "Le dire",
+    "skip": "Passer",
+    "continue": "Continuer",
+    "tapToGoOn": "touchez pour continuer",
+    "ownWord": "ou votre propre mot",
+    "keepIt": "Le garder",
+    "kept": "Gardé.",
+    "backToday": "Retour à Aujourd’hui",
+    "readingFailed": "Les mots ne sont pas arrivés. Vous pouvez continuer quand même."
   }
 }

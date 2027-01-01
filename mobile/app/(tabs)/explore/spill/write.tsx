@@ -16,6 +16,8 @@ import { spacing } from '../../../../src/theme/spacing';
 import { useSpillStore } from '../../../../src/store/spillStore';
 import { useAppAccentRgb, useAppAccentTextRgb } from '../../../../src/utils/appAccent';
 import { track } from '../../../../src/utils/analytics';
+import { AmbientGlow } from '../../../../src/components/shared/AmbientGlow';
+import { useThemeStore } from '../../../../src/store/themeStore';
 
 const DURATION_MS = 60_000;
 // Once time is up, don't cut a word off mid-typing — wait for the next
@@ -25,6 +27,7 @@ const GRACE_MS = 4_000;
 
 export default function SpillWriteScreen() {
   const colors = useThemeColors();
+  const theme = useThemeStore((s) => s.theme);
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const router = useRouter();
   const { then } = useLocalSearchParams<{ then?: string }>();
@@ -81,6 +84,7 @@ export default function SpillWriteScreen() {
 
   return (
     <View style={styles.root}>
+      {theme === 'dark' && <AmbientGlow />}
       <View style={styles.progressTrack}>
         <Animated.View style={[styles.progressFill, progressStyle, { backgroundColor: accentColor }]} />
       </View>

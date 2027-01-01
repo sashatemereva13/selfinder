@@ -58,8 +58,8 @@ export default function SpillScreen() {
       </View>
 
       <View style={[styles.footer, { width: columnWidth, alignSelf: 'center' }]}>
-        <Pressable style={[styles.button, { backgroundColor: accentColor }]} onPress={handleBegin}>
-          <Text style={styles.buttonText}>{t('common.begin')}</Text>
+        <Pressable style={[styles.button, { borderWidth: 1, borderColor: accentColor }]} onPress={handleBegin}>
+          <Text style={[styles.buttonText, { color: accentColor }]}>{t('common.begin')}</Text>
         </Pressable>
       </View>
     </View>

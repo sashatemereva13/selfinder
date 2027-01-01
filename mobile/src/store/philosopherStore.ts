@@ -6,6 +6,9 @@ import { useLocaleStore } from './localeStore';
 
 const STORAGE_KEY = 'selfinder_philosopher_id';
 const MET_STORAGE_KEY = 'selfinder_met_philosophers';
+// When the current philosopher was chosen — Your Arc's record says "walking
+// with Socrates since…" (2026-12-27).
+const SINCE_STORAGE_KEY = 'selfinder_philosopher_since';
 
 // Resolves a stored id to the localized Philosopher object for whatever
 // locale is active right now — read directly from useLocaleStore's own
@@ -23,6 +26,7 @@ interface PhilosopherStore {
   // the same philosopher into its Russian voice without needing another
   // SecureStore round-trip (see localeStore.subscribe below).
   philosopherId: string | null;
+  chosenAt: number | null;
   metPhilosopherIds: string[];
   hydrated: boolean;
   select: (id: string) => Promise<void>;
@@ -45,16 +49,19 @@ function readMetIds(raw: string | null): string[] {
 export const usePhilosopherStore = create<PhilosopherStore>((set, get) => ({
   philosopher: null,
   philosopherId: null,
+  chosenAt: null,
   metPhilosopherIds: [],
   hydrated: false,
 
   hydrate: async () => {
     let id: string | null = null;
     let metRaw: string | null = null;
+    let sinceRaw: string | null = null;
     try {
-      [id, metRaw] = await Promise.all([
+      [id, metRaw, sinceRaw] = await Promise.all([
         SecureStore.getItemAsync(STORAGE_KEY),
         SecureStore.getItemAsync(MET_STORAGE_KEY),
+        SecureStore.getItemAsync(SINCE_STORAGE_KEY),
       ]);
     } catch {
       // SecureStore is unavailable (e.g. web has no implementation) — boot as if unset.
@@ -62,19 +69,23 @@ export const usePhilosopherStore = create<PhilosopherStore>((set, get) => ({
     set({
       philosopher: resolvePhilosopher(id),
       philosopherId: id,
+      chosenAt: id && sinceRaw ? Number(sinceRaw) || null : null,
       metPhilosopherIds: readMetIds(metRaw),
       hydrated: true,
     });
   },
 
   select: async (id: string) => {
+    if (get().philosopherId === id) return;
+    const chosenAt = Date.now();
     try {
       await SecureStore.setItemAsync(STORAGE_KEY, id);
+      await SecureStore.setItemAsync(SINCE_STORAGE_KEY, String(chosenAt));
     } catch {
       // SecureStore is unavailable (e.g. web has no implementation) — keep the
       // selection in memory for this session even though it won't persist.
     }
-    set({ philosopher: resolvePhilosopher(id), philosopherId: id });
+    set({ philosopher: resolvePhilosopher(id), philosopherId: id, chosenAt });
   },
 
   // Tracks which philosophers have ever produced a real first-meeting moment
@@ -107,9 +118,10 @@ export const usePhilosopherStore = create<PhilosopherStore>((set, get) => ({
   // the root layout's redirect (app/_layout.tsx) sends you back to the real
   // onboarding intro, as if the app had just been installed.
   resetSelection: async () => {
-    set({ philosopher: null, philosopherId: null });
+    set({ philosopher: null, philosopherId: null, chosenAt: null });
     try {
       await SecureStore.deleteItemAsync(STORAGE_KEY);
+      await SecureStore.deleteItemAsync(SINCE_STORAGE_KEY);
     } catch {
       // SecureStore is unavailable — in-memory reset above already applied.
     }

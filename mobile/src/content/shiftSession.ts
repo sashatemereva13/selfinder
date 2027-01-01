@@ -1,3 +1,4 @@
+import { STATE_FAMILY, type StateFamily } from '@selfinder/shared';
 import type { Locale } from '../store/localeStore';
 import type { ShiftDoor } from './shiftContent';
 
@@ -29,13 +30,9 @@ export type SessionStep =
   | { kind: 'closing'; text: string };
 
 // How a state is met in the body — not a ranking (shift-concept.md, §5).
-type Family = 'heavy' | 'charged' | 'steady' | 'open';
-const FAMILY: Record<string, Family> = {
-  shame: 'heavy', guilt: 'heavy', apathy: 'heavy', grief: 'heavy',
-  fear: 'charged', desire: 'charged', anger: 'charged', pride: 'charged',
-  courage: 'steady', neutrality: 'steady', willingness: 'steady', acceptance: 'steady', reason: 'steady',
-  love: 'open', unconditionallove: 'open', peace: 'open', enlightenment: 'open',
-};
+// Shared with Measure's first tap.
+type Family = StateFamily;
+const FAMILY = STATE_FAMILY;
 
 const c = (seconds: number, en: string, ru: string, fr: string): Cue => ({ seconds, en, fr, ru });
 
@@ -119,13 +116,42 @@ const WHAT_FOR: Record<string, Line> = {
   peace: { en: 'Peace is a steadiness others can lean on. Who might?', fr: 'La paix est une stabilité sur laquelle d’autres peuvent s’appuyer. Qui pourrait le faire ?', ru: 'Покой — это устойчивость, на которую могут опереться другие. Кто мог бы?' },
   enlightenment: { en: 'Nothing here needs defending. What does that leave you free to do?', fr: 'Rien ici n’a besoin d’être défendu. Qu’est-ce que cela vous laisse libre de faire ?', ru: 'Здесь нечего защищать. Что это оставляет вам свободным сделать?' },
 };
+// What each state is asking for, said on turn 5's opening screen
+// (2026-12-28) before Use it begins: concrete, about the state, never
+// about the person, never "higher" or "better". The session then turns it
+// into a question (WHAT_FOR) and one place in the day (WHERE_HINTS).
+const ASKS: Record<string, Line> = {
+  shame: { en: 'Shame is asking you to look at the standard behind it — and whose it is.', fr: 'La honte vous demande de regarder l’exigence qui se tient derrière elle — et à qui elle appartient.', ru: 'Стыд просит взглянуть на мерку, которая стоит за ним, — и понять, чья она.' },
+  guilt: { en: 'Guilt is asking for a repair — a way back to what you value.', fr: 'La culpabilité demande réparation — un chemin de retour vers ce qui compte pour vous.', ru: 'Вина просит исправления — пути обратно к тому, что для вас ценно.' },
+  apathy: { en: 'Apathy is asking for rest — and for what the body is refusing to be heard.', fr: 'L’apathie demande du repos — et que ce que le corps refuse soit entendu.', ru: 'Апатия просит отдыха — и чтобы услышали, от чего отказывается тело.' },
+  grief: { en: 'Grief is asking to let go of what is ready to go, and to honour what you loved.', fr: 'Le chagrin demande à laisser partir ce qui est prêt à partir, et à honorer ce que vous avez aimé.', ru: 'Горе просит отпустить то, что готово уйти, и почтить то, что вы любили.' },
+  fear: { en: 'Fear is asking for a clear look at what it is watching for.', fr: 'La peur demande un regard clair sur ce qu’elle guette.', ru: 'Страх просит ясно взглянуть на то, за чем он следит.' },
+  desire: { en: 'Desire is asking to be named: what you are reaching for.', fr: 'Le désir demande à être nommé : ce vers quoi vous tendez.', ru: 'Желание просит, чтобы его назвали: к чему вы тянетесь.' },
+  anger: { en: 'Anger is asking to move — into a workout, a hard conversation or a boundary said out loud.', fr: 'La colère demande à bouger — dans une séance de sport, une conversation difficile ou une limite dite à voix haute.', ru: 'Гнев просит движения — в тренировку, трудный разговор или границу, сказанную вслух.' },
+  pride: { en: 'Pride is asking for the standard it holds to go into real work.', fr: 'La fierté demande que l’exigence qu’elle porte passe dans un vrai travail.', ru: 'Гордость просит, чтобы мерка, которую она держит, воплотилась в настоящем деле.' },
+  courage: { en: 'Courage is asking for a direction — something to walk toward.', fr: 'Le courage demande une direction — quelque chose vers quoi avancer.', ru: 'Мужество просит направления — того, к чему идти.' },
+  neutrality: { en: 'Neutrality is asking for something simple and steady to do.', fr: 'La neutralité demande quelque chose de simple et de régulier à faire.', ru: 'Нейтральность просит простого, спокойного дела.' },
+  willingness: { en: 'Willingness is asking for something to open to — a first try.', fr: 'La bonne volonté demande quelque chose à quoi s’ouvrir — un premier essai.', ru: 'Готовность просит чего-то, чему можно открыться, — первой попытки.' },
+  acceptance: { en: 'Acceptance is asking where the strength that resisting used should go now.', fr: 'L’acceptation demande où doit aller maintenant la force que la résistance consommait.', ru: 'Принятие спрашивает, куда теперь направить силу, которая уходила на сопротивление.' },
+  reason: { en: 'Reason is asking for a problem to think through.', fr: 'La raison demande un problème à démêler.', ru: 'Разум просит задачу, которую можно продумать.' },
+  love: { en: 'Love is asking to go toward someone.', fr: 'L’amour demande à aller vers quelqu’un.', ru: 'Любовь просит идти к кому-то.' },
+  unconditionallove: { en: 'Unconditional love is asking to be shared, with nothing expected back.', fr: 'L’amour inconditionnel demande à être partagé, sans rien attendre en retour.', ru: 'Безусловная любовь просит, чтобы ею поделились, ничего не ожидая взамен.' },
+  peace: { en: 'Peace is asking to be a steadiness someone else can lean on.', fr: 'La paix demande à être une stabilité sur laquelle quelqu’un d’autre peut s’appuyer.', ru: 'Покой просит стать опорой, на которую может опереться кто-то другой.' },
+  enlightenment: { en: 'Enlightenment is asking for whatever is in front of you, done fully.', fr: 'L’éveil demande que ce qui est devant vous soit fait pleinement.', ru: 'Просветление просит, чтобы то, что перед вами, было сделано полностью.' },
+};
+
+export function stateAsk(slug: string | undefined, locale: Locale): string | null {
+  const line = slug ? ASKS[slug] : undefined;
+  return line ? line[locale] ?? line.en : null;
+}
+
 const WHAT_FOR_AFTER: Cue[] = [
   c(18, 'Let the answer come in its own time.', 'Пусть ответ придёт в своё время.', 'Laissez la réponse venir en son temps.'),
   c(12, 'You do not have to say it aloud.', 'Не нужно произносить его вслух.', 'Vous n’avez pas à le dire à voix haute.'),
 ];
 
 
-const PROMPTS = {
+export const PROMPTS = {
   gratitude: { en: 'One word for each, if you like.', fr: 'Un mot pour chacune, si vous voulez.', ru: 'По одному слову на каждую, если хотите.' },
   act: { en: 'Is there one small kind thing you could do today?', fr: 'Y a-t-il un petit geste bienveillant que vous pourriez faire aujourd’hui ?', ru: 'Есть ли одно маленькое доброе дело, которое вы могли бы сделать сегодня?' },
   where: { en: 'Where in your day could this go?', fr: 'Où, dans votre journée, cela pourrait-il aller ?', ru: 'Куда в вашем дне это могло бы пойти?' },
@@ -135,7 +161,7 @@ const PROMPTS = {
 // the person's own answer stays theirs (2026-10-09, from testing: one
 // shared line about workouts and hard conversations fitted anger, not
 // neutrality). "Or something else entirely" is added after each.
-const WHERE_HINTS: Record<string, Line> = {
+export const WHERE_HINTS: Record<string, Line> = {
   shame: { en: 'Telling one safe person, writing it down, or setting a standard of your own.', fr: 'Le dire à une personne de confiance, l’écrire, ou fixer votre propre exigence.', ru: 'Рассказать одному надёжному человеку, записать или задать свою собственную мерку.' },
   guilt: { en: 'An apology, a repair, or a different choice next time.', fr: 'Des excuses, une réparation, ou un autre choix la prochaine fois.', ru: 'Извинение, исправление или другой выбор в следующий раз.' },
   apathy: { en: 'Rest, one small task, or simply a walk.', fr: 'Du repos, une petite tâche, ou simplement une marche.', ru: 'Отдых, одно маленькое дело или просто прогулка.' },
@@ -154,7 +180,7 @@ const WHERE_HINTS: Record<string, Line> = {
   peace: { en: 'Being a calm presence for someone, unhurried work, or quiet.', fr: 'Être une présence calme pour quelqu’un, un travail sans hâte, ou le silence.', ru: 'Быть спокойным присутствием для кого-то, неспешная работа или тишина.' },
   enlightenment: { en: 'Whatever is in front of you, done fully.', fr: 'Ce qui est devant vous, fait pleinement.', ru: 'То, что перед вами, сделанное полностью.' },
 };
-const ELSE: Line = { en: 'Or something else entirely.', fr: 'Ou tout autre chose.', ru: 'Или что-то совсем другое.' };
+export const ELSE: Line = { en: 'Or something else entirely.', fr: 'Ou tout autre chose.', ru: 'Или что-то совсем другое.' };
 
 // Each philosopher's own words for the seven moments that carry a
 // philosophy (2026-10-14, reviewed in docs/drafts/shift-voices.md) — the
@@ -253,8 +279,10 @@ export function buildSession(
     ...cues('meet', MEET[family]),
     { kind: 'cue', stage: 'whatFor', text: say(WHAT_FOR[slug] ?? WHAT_FOR.neutrality), seconds: 20 },
     ...cues('whatFor', whatForAfter),
-    { kind: 'input', stage: 'where', id: 'where', prompt: say(PROMPTS.where), hint: `${say(WHERE_HINTS[slug] ?? WHERE_HINTS.neutrality)} ${say(ELSE)}` },
-    { kind: 'return' },
+    // "Where in your day could this go?" left Use it (2026-12-28): typing
+    // mid-practice pulled people out of it. It's kept (PROMPTS.where,
+    // WHERE_HINTS) for a turn of its own. Placing yourself on the ring
+    // left too (2026-12-28): at turn 5 the seventeen states are still new.
     { kind: 'closing', text: say(voice.closingUse) },
   ];
 }

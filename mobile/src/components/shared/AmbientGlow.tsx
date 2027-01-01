@@ -8,7 +8,8 @@ import Animated, {
   withTiming,
   Easing,
 } from 'react-native-reanimated';
-import { AURA_NEUTRAL_COLOR } from './AuraFigure';
+import { useThemeColors } from '../../theme/useThemeColors';
+import { useThemeStore } from '../../store/themeStore';
 
 // Was two cool-toned (purple/teal) blobs in the top corners — a common
 // "dark SaaS app" gradient signature that fought the warm ivory used
@@ -36,6 +37,14 @@ export function AmbientGlow({
   // in and out of phase with each other.
   pulseDurationMs?: number;
 }) {
+  // Light, never shade (2026-12-27): ivory on the dark theme, a warm
+  // near-white on the light theme — the light theme's "ivory" is gold, and a
+  // gold glow on the ivory page read as a shadow. Near-white needs more
+  // strength to register on a light page.
+  const colors = useThemeColors();
+  const theme = useThemeStore((s) => s.theme);
+  const glow = `rgb(${colors.accent.glowRgb})`;
+  const core = theme === 'light' ? 0.55 : 0.09;
   const pulse = useSharedValue(0);
 
   useEffect(() => {
@@ -61,8 +70,8 @@ export function AmbientGlow({
       <Svg width="100%" height="100%">
         <Defs>
           <RadialGradient id="glowIvory" cx="50%" cy="72%" r="60%">
-            <Stop offset="0" stopColor={AURA_NEUTRAL_COLOR} stopOpacity={0.09} />
-            <Stop offset="1" stopColor={AURA_NEUTRAL_COLOR} stopOpacity={0} />
+            <Stop offset="0" stopColor={glow} stopOpacity={core} />
+            <Stop offset="1" stopColor={glow} stopOpacity={0} />
           </RadialGradient>
         </Defs>
         <Rect width="100%" height="100%" fill="url(#glowIvory)" />

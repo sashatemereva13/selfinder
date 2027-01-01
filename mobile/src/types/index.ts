@@ -117,12 +117,6 @@ export interface MeasureResult {
   measureResultId?: string | null;
 }
 
-export interface ChatMessage {
-  role: 'user' | 'assistant';
-  content: string;
-  sphere?: Sphere;
-}
-
 export interface QAPair {
   sphere: Sphere;
   question: string;

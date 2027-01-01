@@ -16,14 +16,11 @@ import Animated, {
 import Svg, { Circle, Path } from 'react-native-svg';
 import { useThemeColors } from '../../theme/useThemeColors';
 import type { Colors } from '../../theme/colors';
-import { fonts } from '../../theme/typography';
-import { spacing } from '../../theme/spacing';
+import { fonts, fontSizes, lineHeights } from '../../theme/typography';
+import { spacing, radius } from '../../theme/spacing';
 import { usePhilosopherStep } from '../../utils/usePhilosopherStep';
-import { useMeasureStore } from '../../store/measureStore';
-import { useShiftStore } from '../../store/shiftStore';
-import { useLocaleStore } from '../../store/localeStore';
-import { getLocalizedLevelName } from '../../content/measureConfig';
 import { useAppAccentRgb } from '../../utils/appAccent';
+import { NextStep } from '../shared/NextStep';
 import { track } from '../../utils/analytics';
 import { DepthsTabIcon, PracticeTabIcon, YourArcTabIcon } from '../shared/TabIcons';
 
@@ -50,7 +47,7 @@ export interface MapBarProps {
   state: { index: number; routes: TabRoute[] };
   navigation: {
     emit: (event: { type: 'tabPress'; target: string; canPreventDefault: true }) => { defaultPrevented: boolean };
-    navigate: (name: string) => void;
+    navigate: (name: string, params?: { screen: string }) => void;
   };
   insets: { bottom: number };
 }
@@ -70,23 +67,9 @@ export function MapBar({ state, navigation, insets }: MapBarProps) {
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const accentRgb = useAppAccentRgb();
   const step = usePhilosopherStep();
-  const handleLabel = step.state === 'firstMeasure' ? t('map.handleFirst') : step.actionLabel;
+  const handleLabel = step.state === 'firstMeasure' && !step.nextTurn ? t('map.handleFirst') : step.actionLabel;
   const [width, setWidth] = useState(0);
   const pathname = usePathname();
-  // What was walked from today's reading — a plain sentence that sits just
-  // above the next step on Today (moved here from under Today's headline,
-  // 2026-11-30: it's about what you did, so it belongs with what's next).
-  const currentResult = useMeasureStore((s) => s.currentResult);
-  const sessions = useShiftStore((s) => s.sessions);
-  const locale = useLocaleStore((s) => s.locale);
-  const walked = currentResult
-    ? [...sessions].reverse().find((x) => x.readingAt === currentResult.savedAt)
-    : undefined;
-  const walkedLine = walked
-    ? walked.door === 'love'
-      ? t('depths.todayShifted')
-      : t('depths.todayUsed', { level: getLocalizedLevelName(currentResult!.vibrationLevel, locale).toLowerCase() })
-    : null;
 
   const stations = state.routes
     .filter((r) => stationForRoute(r.name))
@@ -104,16 +87,20 @@ export function MapBar({ state, navigation, insets }: MapBarProps) {
   const ringY = 22;
 
   const onStationPress = (route: TabRoute) => {
-    const isFocused = route.name === focusedName;
     const event = navigation.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
-    if (!isFocused && !event.defaultPrevented) navigation.navigate(route.name);
+    // A tab always opens on its own first screen (2026-12-28): a screen
+    // left open inside it (Spill, started from Today's turn 6, lives in
+    // Explore) would otherwise come back instead of the list. Tapping the
+    // tab you're on goes back to its first screen too.
+    if (!event.defaultPrevented) navigation.navigate(route.name, { screen: 'index' });
   };
 
   // Measure and a Shift session are focused time with the philosopher
   // (they fill the screen there) — no menu pulling elsewhere mid-walk;
   // each one's own back link is the way out. Checked after every hook
   // above, so hook order never changes between renders.
-  if (pathname.startsWith('/depths/measure') || pathname.startsWith('/depths/session')) return null;
+  // The state's act too (2026-12-30): a finger drawing on the screen.
+  if (['/depths/measure', '/depths/session', '/depths/act'].some((p) => pathname.startsWith(p))) return null;
 
   return (
     // Fades rather than vanishing when Measure hides it (and back when
@@ -126,36 +113,45 @@ export function MapBar({ state, navigation, insets }: MapBarProps) {
     >
       {/* The philosopher's one step, done on tap. At rest it has nothing
           to do, so it's just words. */}
-      <View style={styles.handle}>
-        {walkedLine && stationForRoute(focusedName ?? '') === 'today' && (
-          <Text style={styles.walkedText} numberOfLines={2}>
-            {walkedLine}
-          </Text>
+      {/* Before a philosopher the next step sits on Today itself, under
+          the spiral (BeforePhilosopher.tsx), so the handle stays empty. */}
+      {/* The next step belongs to Today (2026-12-28): Explore and Your
+          Arc are places to look around, not to be sent on from. A turn's
+          opening screen is itself the way in, so it carries none either. */}
+      {step.philosopher && stationForRoute(focusedName ?? '') === 'today' && !pathname.startsWith('/depths/turn') ? <View style={styles.handle}>
+        {/* The shared next step (NextStep.tsx), on Today: a next turn
+            names the turn above "One turn deeper"; any other step names
+            the philosopher handing it over. */}
+        {step.nextTurn ? (
+          <NextStep
+            label={`${t('turns.label', { n: step.nextTurn })} · ${t(`turns.${step.nextTurn}.title`)}`}
+            action={t('turns.deeperButton')}
+            accessibilityLabel={step.actionLabel}
+            onPress={() => {
+              track('map_step_taken', { from: focusedName, state: `turn${step.nextTurn}` });
+              step.run();
+            }}
+          />
+        ) : (
+          <NextStep
+            // Use it is turn 5 and the act is turn 6, so their steps name
+            // the turn (2026-12-28, 2026-12-30);
+            // any other step names the philosopher handing it over.
+            label={
+              step.state === 'use'
+                ? `${t('turns.label', { n: 5 })} · ${t('turns.5.title')}`
+                : step.state === 'act'
+                  ? `${t('turns.label', { n: 6 })} · ${t('turns.6.title')}`
+                  : step.philosopher.name
+            }
+            action={`${handleLabel} →`}
+            onPress={() => {
+              track('map_step_taken', { from: focusedName, state: step.state });
+              step.run();
+            }}
+          />
         )}
-        <Pressable
-          disabled={!step.hasAction}
-          onPress={() => {
-            track('map_step_taken', { from: focusedName, state: step.state });
-            step.run();
-          }}
-          accessibilityRole={step.hasAction ? 'button' : 'text'}
-          accessibilityLabel={handleLabel}
-          hitSlop={{ top: 8, bottom: 8, left: 12, right: 12 }}
-        >
-          {step.hasAction ? (
-            <Text style={[styles.handleText, { color: `rgb(${accentRgb})` }]} numberOfLines={2}>
-              {handleLabel} →
-            </Text>
-          ) : (
-            // At rest, the philosopher's own closing line for the day
-            // (2026-10-14) — quieter, in their voice, nothing to press —
-            // instead of a system-sounding "That's today's walk".
-            <Text style={styles.restText} numberOfLines={2}>
-              {step.line || handleLabel}
-            </Text>
-          )}
-        </Pressable>
-      </View>
+      </View> : null}
 
       <View style={styles.stations}>
         {width > 0 && (
@@ -258,32 +254,9 @@ function makeStyles(colors: Colors) {
       maxWidth: '90%',
       paddingHorizontal: spacing[4],
       minHeight: 34,
-      paddingVertical: spacing[1],
+      paddingVertical: spacing[3],
       alignItems: 'center',
       justifyContent: 'center',
-    },
-    handleText: {
-      fontFamily: fonts.medium,
-      fontSize: 11,
-      letterSpacing: 0.3,
-      // French and Russian step names can run past one line ("Mettre
-      // l’état « amour inconditionnel » au travail") — two centred lines
-      // instead of a cut-off "…".
-      textAlign: 'center',
-    },
-    walkedText: {
-      color: colors.text.muted,
-      fontFamily: fonts.medium,
-      fontSize: 11,
-      textAlign: 'center',
-      marginBottom: 2,
-    },
-    restText: {
-      color: colors.text.muted,
-      fontFamily: fonts.voice,
-      fontSize: 12,
-      lineHeight: 12 * 1.35,
-      textAlign: 'center',
     },
     stations: { height: 66 },
     station: {

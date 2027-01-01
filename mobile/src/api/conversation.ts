@@ -1,5 +1,4 @@
 import request from './client';
-import { useAuthStore } from '../store/authStore';
 import { ChatCompletionMessage } from './chat';
 
 // Best-effort, mirrors the backend's saveMeasureResultIfConsented pattern —
@@ -12,6 +11,9 @@ export async function saveConversationIfConsented(
   messages: ChatCompletionMessage[],
   measureResultId?: string | null
 ): Promise<void> {
+  // Dynamic import avoids a require cycle (authStore -> guideChatStore ->
+  // this file -> authStore), the same way client.ts reaches authStore.
+  const { useAuthStore } = await import('../store/authStore');
   const session = useAuthStore.getState().session;
   if (!session || messages.length === 0) return;
 
