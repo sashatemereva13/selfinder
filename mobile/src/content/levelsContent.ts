@@ -3000,7 +3000,7 @@ export const LEVELS: LevelContent[] = [
         heading: "What it's for",
         paragraphs: [
           `Kathleen Norris revived an old monastic word for this exact state: acedia, "the inability to care, even to the extent that you can't care that you don't care anymore." Her precise distinction: despair believes relief is possible but out of reach. Acedia has stopped believing relief is even worth wanting.`,
-          `Eckhart Tolle's own account of the year before his awakening reads like a documented case of this — a "deep loathing of the world" so total it emptied out into something closer to nothing at all. What matters about his story isn't that it was pleasant. It's that it wasn't permanent, and naming it accurately was the first thing that moved.`,
+          `From the inside it can look permanent. It's a state, and states pass. Naming it accurately is often the first thing that moves.`,
         ],
       },
       {
@@ -3076,7 +3076,7 @@ export const LEVELS: LevelContent[] = [
             "heading": "À quoi elle sert",
             "paragraphs": [
               "Kathleen Norris a ravivé un vieux mot monastique pour cet état précis : l’acédie, « l’incapacité de s’en soucier, au point de ne même plus se soucier de ne plus s’en soucier ». Sa distinction est précise : le désespoir croit que le soulagement est possible mais hors d’atteinte. L’acédie a cessé de croire que le soulagement vaille même d’être désiré.",
-              "Le récit qu’Eckhart Tolle fait de l’année précédant son éveil ressemble à un cas documenté de cet état — une « profonde aversion pour le monde » si totale qu’elle s’est vidée en quelque chose de plus proche du néant. Ce qui compte dans son histoire, ce n’est pas que c’était agréable. C’est que ce n’était pas permanent, et que le nommer avec justesse a été la première chose qui a bougé."
+              "De l’intérieur, cela peut sembler définitif. C’est un état, et les états passent. Le nommer avec justesse est souvent la première chose qui bouge."
             ]
           },
           {
@@ -3140,7 +3140,7 @@ export const LEVELS: LevelContent[] = [
             heading: "Для чего это",
             paragraphs: [
               "Кэтлин Норрис вернула в обиход старое монашеское слово для этого состояния — «акедия»: когда настолько всё равно, что уже не важно и то, что всё равно. Она точно отличает его от отчаяния. Отчаяние верит, что облегчение есть, но до него не дотянуться. Акедия перестала верить, что его вообще стоит хотеть.",
-              "Экхарт Толле так описывал год перед своим пробуждением: глубокое отвращение к миру, настолько полное, что от него осталась почти одна пустота. В его истории важно не то, что это было приятно. Важно, что это не навсегда. И первым сдвинулось именно то, что он смог точно это назвать.",
+              "Изнутри может казаться, что это навсегда. Но это состояние, а состояния проходят. Часто первым сдвигается именно то, что его удаётся точно назвать.",
             ],
           },
           {

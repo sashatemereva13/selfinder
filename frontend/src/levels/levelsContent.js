@@ -686,7 +686,7 @@ export const LEVELS = [
         heading: "What it's for",
         paragraphs: [
           `Kathleen Norris revived an old monastic word for this exact state: acedia, "the inability to care, even to the extent that you can't care that you don't care anymore." Her precise distinction: despair believes relief is possible but out of reach. Acedia has stopped believing relief is even worth wanting.`,
-          `Eckhart Tolle's own account of the year before his awakening reads like a documented case of this — a "deep loathing of the world" so total it emptied out into something closer to nothing at all. What matters about his story isn't that it was pleasant. It's that it wasn't permanent, and naming it accurately was the first thing that moved.`,
+          `From the inside it can look permanent. It's a state, and states pass. Naming it accurately is often the first thing that moves.`,
         ],
       },
       {
