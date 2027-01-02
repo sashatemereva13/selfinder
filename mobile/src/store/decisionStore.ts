@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { File, Paths } from 'expo-file-system';
 import * as Notifications from 'expo-notifications';
+import { useLocaleStore } from './localeStore';
 
 // "Deciding something?" — the short walk anyone can take, with no account and
 // no AI: a person writes what they already sense, then what they want, and may
@@ -95,7 +96,7 @@ export const useDecisionStore = create<DecisionStore>((set, get) => ({
       date.setHours(LOOK_BACK_HOUR, 0, 0, 0);
       await Notifications.scheduleNotificationAsync({
         identifier: `${NOTIFICATION_PREFIX}${id}`,
-        content: { title: 'SELFiNDER', body, data: { decisionId: id } },
+        content: { title: useLocaleStore.getState().locale === 'ru' ? 'НАЙТИСЬ' : 'SELFiNDER', body, data: { decisionId: id } },
         trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date },
       });
       get().update(id, { askedBack: true });

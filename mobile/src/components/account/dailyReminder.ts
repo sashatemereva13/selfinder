@@ -107,7 +107,7 @@ async function scheduleWindow(
         // The message arrives from no one (2026-12-19) — not in a
         // philosopher's name: it's the founder's own writing, and what it
         // means is the reader's to find.
-        title: 'SELFiNDER',
+        title: useLocaleStore.getState().locale === 'ru' ? 'НАЙТИСЬ' : 'SELFiNDER',
         body: message.body,
         data: { messageId: message.id, date: key },
       },

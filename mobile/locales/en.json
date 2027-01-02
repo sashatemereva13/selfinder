@@ -1,0 +1,7 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "SELFiNDER",
+    "NSPhotoLibraryUsageDescription": "Selfinder uses your photo library to save messages you choose to keep as images.",
+    "NSPhotoLibraryAddUsageDescription": "Selfinder saves messages here only when you tap Save."
+  }
+}

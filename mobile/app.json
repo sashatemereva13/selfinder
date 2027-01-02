@@ -34,6 +34,11 @@
       "favicon": "./assets/favicon.png"
     },
     "scheme": "selfinder",
+    "locales": {
+      "en": "./locales/en.json",
+      "fr": "./locales/fr.json",
+      "ru": "./locales/ru.json"
+    },
     "plugins": [
       "expo-router",
       [

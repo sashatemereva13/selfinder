@@ -1,0 +1,6 @@
+{
+  "ios": {
+    "NSPhotoLibraryUsageDescription": "Selfinder accède à vos photos pour enregistrer en images les messages que vous choisissez de garder.",
+    "NSPhotoLibraryAddUsageDescription": "Selfinder n’enregistre des messages ici que lorsque vous touchez « Enregistrer »."
+  }
+}

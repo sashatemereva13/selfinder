@@ -1087,8 +1087,9 @@ Selfinder is or why it costs money.
   stay in English. **In Russian text the app is called НАЙТИСЬ
   (2026-08-04, confirmed 2027-01-02)**, because Russian consumer law (168-FZ,
   in force since 2026-03-01) asks for Russian and exempts only registered
-  trademarks; the one exception is the line that sends someone to the
-  phone's settings, where the app is listed as "Selfinder". In French a
+  trademarks. On a phone set to Russian the icon says "Найтись" too
+  (`mobile/locales/ru.json`); the line that sends someone to the phone's
+  settings uses whichever name that phone shows. In French a
   reading is « un état », never « une lecture » (2027-01-02). No line in
   French or Russian assumes the reader's gender. The daily message list stays English for French users
   for now (2026-12-19 — French translations are paused; when they

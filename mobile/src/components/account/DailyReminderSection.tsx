@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { getLocales } from 'expo-localization';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
 import { useThemeColors } from '../../theme/useThemeColors';
 import type { Colors } from '../../theme/colors';
@@ -32,6 +33,12 @@ function formatTime(hour: number, minute: number, locale: Locale): string {
   const period = hour >= 12 ? 'PM' : 'AM';
   const displayHour = hour % 12 === 0 ? 12 : hour % 12;
   return `${displayHour}:${displayMinute} ${period}`;
+}
+
+// The phone lists the app under the name its own language gives it
+// (mobile/locales), whatever language the app itself is set to.
+function nameInPhoneSettings(): string {
+  return getLocales()[0]?.languageCode === 'ru' ? 'Найтись' : 'Selfinder';
 }
 
 export function DailyReminderSection() {
@@ -88,7 +95,7 @@ export function DailyReminderSection() {
 
       {deniedNotice && (
         <Text style={styles.deniedText}>
-          {t('dailyReminder.notificationsOff', { appName: 'Selfinder' })}
+          {t('dailyReminder.notificationsOff', { appName: nameInPhoneSettings() })}
         </Text>
       )}
     </View>

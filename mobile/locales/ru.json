@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Найтись",
+    "NSPhotoLibraryUsageDescription": "Найтись обращается к вашим фото, чтобы сохранять картинками послания, которые вы решили оставить.",
+    "NSPhotoLibraryAddUsageDescription": "Найтись сохраняет сюда послания, только когда вы нажимаете «Сохранить»."
+  },
+  "android": { "app_name": "Найтись" }
+}
