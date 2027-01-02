@@ -27,7 +27,7 @@ export const LEVELS = [
       {
         heading: "What it's for",
         paragraphs: [
-          `Eckhart Tolle's account of his own collapse at 29 is the most exact record we have of this: not a slow accumulation of enough goodness, but a night when the thought "I cannot live with myself any longer" made him realise there were two of him — the self doing the living, and the self that couldn't live with it. When that self stopped being defended, what remained wasn't emptiness. It was this.`,
+          `Eckhart Tolle writes about it as something that came all at once, not as a slow accumulation of enough goodness: he stopped defending the idea he had of himself. What remained wasn't emptiness. It was this.`,
           `Nisargadatta Maharaj put the same thing more plainly: "You need not get at it, for you are it. It will get at you, if you give it a chance." Which means the actual work at this level isn't more effort. It's fewer walls.`,
         ],
       },
@@ -450,7 +450,7 @@ export const LEVELS = [
       {
         heading: "What it's for",
         paragraphs: [
-          `Psychologist Jessica Tracy's research (UBC Emotion & Self Lab) found something the word itself hides: there are two distinct forms of pride, not one. Authentic pride — earned, effort-based, tied to something you actually did — measurably boosts creativity and motivates people to keep showing up. Hubristic pride — grandiose, defensive, about dominance rather than achievement — does the opposite.`,
+          `Psychologist Jessica Tracy's research (UBC Emotion & Self Lab) found something the word itself hides: there are two distinct forms of pride, not one. Authentic pride is earned, effort-based, tied to something you actually did. Hubristic pride is grandiose, defensive, about dominance rather than achievement.`,
           `Which means the question worth asking when pride shows up isn't whether to feel it. It's which of the two you're actually standing in.`,
         ],
       },
