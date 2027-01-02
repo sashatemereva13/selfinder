@@ -178,7 +178,9 @@
     "sectionHeading": "Sources citées dans l’application",
     "openLink": "Ouvrir la source ↗",
     "influencesHeading": "Ce qui a façonné la vision de SELFiNDER",
-    "influencesIntro": "Ces ouvrages ne sont pas cités pour une affirmation précise, comme les sources ci-dessus : ce sont les lectures et réflexions plus larges qui ont façonné le ton et la posture de SELFiNDER pendant sa création. Les cinq philosophes qui vous accompagnent dans l’application (Socrate, Marc Aurèle, Kierkegaard, Camus, Aristote) en font aussi partie, en esprit — ils ne sont pas répétés ci-dessous puisqu’ils sont déjà présents partout dans l’application."
+    "influencesIntro": "Ces ouvrages ne sont pas cités pour une affirmation précise, comme les sources ci-dessus : ce sont les lectures et réflexions plus larges qui ont façonné le ton et la posture de SELFiNDER pendant sa création. Les cinq philosophes qui vous accompagnent dans l’application (Socrate, Marc Aurèle, Kierkegaard, Camus, Aristote) en font aussi partie, en esprit — ils ne sont pas répétés ci-dessous puisqu’ils sont déjà présents partout dans l’application.",
+    "typefaceHeading": "Police de caractères",
+    "typefaceCredit": "Etude Noire © Blue Curve Designstudio (Dimitri Antonov), 2024, www.bluecurve.ru. Utilisée sous licence CC BY 4.0. Nous avons corrigé certaines lettres accentuées et ajouté le œ."
   },
   "howToUse": {
     "title": "Comment utiliser SELFiNDER",
