@@ -153,15 +153,13 @@ even though Shift has a direction. Concretely: copy says "shift toward,"
 never "raise," "up," "higher," or "get out of"; the current reading is
 the starting point of a shift, never the problem the shift solves; and no
 screen should imply someone who didn't shift, or chose a different
-destination, did it wrong. **One deliberate exception (2026-10-07):** a
-level page's "Go deeper" read follows David R. Hawkins' own account
-closely, ranking language and level numbers included ("the lower
-levels," "level 400"), and is kept that way on purpose — it sits behind
-a tap, opens with "About this section" labelling it as his framework and
-his language rather than Selfinder's, and rewording a source to agree
-with us would misrepresent it. Everything Selfinder says in its own
-voice — the rest of the level page, its neighbours on the ring, every
-other screen — stays free of ranking.
+destination, did it wrong. **No exception for "Go deeper"
+(2027-01-02 — replaces the one made on 2026-10-07):** it used to follow
+David R. Hawkins' books closely, and his publisher gives no permission to
+use his text. Every level page is now Selfinder's own words all the way
+down: no passages from a book, no level numbers, no ranking. He is
+credited on the sources page, and his map's name (a trademark) is never
+used in the app.
 
 **The answers are already inside the person — Selfinder never supplies
 them, even in the paid tier.** Like Socrates questioning rather than
@@ -1033,6 +1031,11 @@ Selfinder is or why it costs money.
   fixing a clash is fine (2026-12-19: two messages shared 281; the
   second became 387). It's presented as a message received, not as
   Selfinder's own voice; leave its words exactly as written.
+- **Other people's words (2027-01-02).** Nothing is copied or closely
+  paraphrased from a book, article or song, in any language; naming the
+  author doesn't make it allowed. A short quotation with its author is
+  fine when it's exact and the original has been checked; a quote that
+  can't be traced is left out.
 - **Never diagnose, never judge, never say "you should."** Consistent
   with the anti-judgment visual rules (no bare score, no gradient bar) —
   the copy register carries the same rule. A line like "a moment, not a

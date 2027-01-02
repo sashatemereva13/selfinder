@@ -29,7 +29,6 @@ const FrontPage = lazy(() => import("./frontpage/FrontPage"));
 const Depths = lazy(() => import("./depths/Depths"));
 const PersonalSpace = lazy(() => import("./space/PersonalSpace"));
 const LevelsFullPage = lazy(() => import("./levels/LevelsFullPage"));
-const FrequencyUpgrade = lazy(() => import("./levels/FrequencyUpgrade"));
 const LevelDetail = lazy(() => import("./levels/LevelDetail"));
 const LunarCalendar = lazy(() => import("./lunarCalendar/LunarCalendar"));
 const TuneIn = lazy(() => import("./tunein/TuneIn"));
@@ -74,20 +73,11 @@ function AnimatedRoutes() {
             />
             <Route path="/threshold" element={<PageWrapper><FrontPage /></PageWrapper>} />
             <Route path="/space" element={<PageWrapper><PersonalSpace /></PageWrapper>} />
-            <Route path="/frequencyupgrade" element={<FrequencyUpgrade />} />
             <Route
               path="/levels"
               element={
                 <PageWrapper>
                   <LevelsFullPage />
-                </PageWrapper>
-              }
-            />
-            <Route
-              path="/levels/frequencyupgrade"
-              element={
-                <PageWrapper>
-                  <FrequencyUpgrade />
                 </PageWrapper>
               }
             />

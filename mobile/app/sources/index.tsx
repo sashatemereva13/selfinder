@@ -26,14 +26,14 @@ interface Influence {
 // level content (src/content/levelsContent.ts) — added in response to
 // Apple App Review Guideline 1.4.1, which flagged referenced psychological/
 // wellness concepts with no citation. Kept as a flat list rather than
-// grouped by level, since several sources (Hawkins especially) span many
+// grouped by level, since some sources (Hawkins especially) span many
 // levels and a per-level breakdown would just repeat the same handful of
 // entries seventeen times.
 const SOURCES: Source[] = [
   {
     name: 'David R. Hawkins, M.D., Ph.D.',
     work: 'Power vs. Force: The Hidden Determinants of Human Behavior (1995)',
-    note: "The seventeen-level map of consciousness — shame through enlightenment — is Hawkins' own framework, adapted for SELFiNDER's Levels screen and each level's longer \"Going deeper\" section. This is his stated methodology and worldview, not independently peer-reviewed science; his core measurement method (applied kinesiology / \"muscle testing\") in particular has not been validated in controlled studies and is not accepted by mainstream psychology or medicine. It's included here as an attributed source, not as a verified clinical claim.",
+    note: "The seventeen states SELFiNDER works with, from shame to enlightenment, come from Hawkins' writing. What the app says about each of them is in SELFiNDER's own words. His view of the states is a personal philosophy, not peer-reviewed science, and his method of measuring them (muscle testing) is not accepted by mainstream psychology or medicine; SELFiNDER doesn't use it. SELFiNDER isn't affiliated with him or his publisher.",
     url: 'https://www.google.com/search?q=%22Power+vs.+Force%22+David+R.+Hawkins',
   },
   {
@@ -105,6 +105,8 @@ const INFLUENCES: Influence[] = [
   },
 ];
 
+const TYPEFACE_LICENCE_URL = 'https://creativecommons.org/licenses/by/4.0/';
+
 export default function SourcesScreen() {
   const { t } = useTranslation();
   const colors = useThemeColors();
@@ -163,6 +165,14 @@ export default function SourcesScreen() {
           <Text style={styles.sourceNote}>{influence.note}</Text>
         </View>
       ))}
+
+      <View style={styles.influencesDivider} />
+      <Text style={styles.sectionHeading}>{t('sources.typefaceHeading')}</Text>
+      {/* CC BY 4.0 asks for this credit, the licence and a note of our changes. */}
+      <Text style={styles.sourceNote}>{t('sources.typefaceCredit')}</Text>
+      <Pressable onPress={() => Linking.openURL(TYPEFACE_LICENCE_URL)}>
+        <Text style={styles.sourceLink}>{TYPEFACE_LICENCE_URL}</Text>
+      </Pressable>
     </ScrollView>
   );
 }
