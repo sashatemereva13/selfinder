@@ -42,31 +42,31 @@ const SOURCES: Source[] = [
   {
     name: 'Marsha M. Linehan, Ph.D.',
     work: 'Cognitive-Behavioral Treatment of Borderline Personality Disorder (1993); the development of Dialectical Behavior Therapy (DBT)',
-    note: 'Referenced on the page for Acceptance for the distinction between pain and suffering, and acceptance as a precondition for change rather than a replacement for it.',
+    note: 'Referenced on the Acceptance page for the distinction between pain and suffering, and acceptance as a precondition for change rather than a replacement for it.',
     url: 'https://behavioraltech.org/',
   },
   {
     name: 'Jessica L. Tracy, Ph.D. — UBC Emotion & Self Lab',
     work: 'Take Pride: Why the Deadliest Sin Holds the Secret to Human Success (2016), and her published research on authentic vs. hubristic pride',
-    note: 'Referenced on the page for Pride for the distinction between earned/authentic pride and defensive/hubristic pride.',
+    note: 'Referenced on the Pride page for the distinction between earned/authentic pride and defensive/hubristic pride.',
     url: 'https://ubc-emotionlab.ca/',
   },
   {
     name: 'Brené Brown, Ph.D., LMSW',
     work: 'I Thought It Was Just Me (But It Isn’t) (2007); Daring Greatly (2012); her published shame-resilience research',
-    note: 'Referenced on the page for Shame and Guilt for the distinction between guilt ("I did something bad") and shame ("I am bad"), and for the finding that shame loses power when spoken aloud to someone who responds with empathy.',
+    note: 'Referenced on the Shame and Guilt pages for the distinction between guilt ("I did something bad") and shame ("I am bad"), and for the finding that shame loses power when spoken aloud to someone who responds with empathy.',
     url: 'https://brenebrown.com/research/',
   },
   {
     name: 'Elisabeth Kübler-Ross, M.D.',
     work: 'On Death and Dying (1969) — the origin of the "five stages of grief"',
-    note: 'Referenced on the page for Grief. The stages are a widely-known framework for naming what grief can involve, not a fixed sequence everyone moves through in order.',
+    note: 'Referenced on the Grief page. The stages are a widely-known framework for naming what grief can involve, not a fixed sequence everyone moves through in order.',
     url: 'https://www.ekrfoundation.org/',
   },
   {
     name: 'Sigmund Freud',
     work: 'The Ego and the Id (1923) — the concept of the superego',
-    note: "Referenced on the page for Guilt for the idea that guilt originates from internalized judgment (the superego), a foundational but historical psychoanalytic concept, not a settled finding of modern clinical psychology.",
+    note: "Referenced on the Guilt page for the idea that guilt originates from internalized judgment (the superego), a foundational but historical psychoanalytic concept, not a settled finding of modern clinical psychology.",
     url: 'https://www.google.com/search?q=Freud+%22The+Ego+and+the+Id%22+superego',
   },
 ];
