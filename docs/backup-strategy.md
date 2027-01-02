@@ -106,11 +106,12 @@ UTC by default:**
    expire (90-day default retention) without anyone noticing; releases
    don't expire on their own. Publishing from the VPS requires a GitHub
    PAT (`GH_TOKEN` in the secrets file), since `GITHUB_TOKEN` only exists
-   inside an Actions run. **The repo is public, so these releases are
-   public too** — anyone can download the archives. They're AES-256
-   encrypted, so their safety rests entirely on
-   `MONGODB_BACKUP_PASSPHRASE`; a separate private repo for backups
-   would remove that exposure.
+   inside an Actions run. **They go to a private repo of their own,
+   `sashatemereva13/selfinder-backups` (2027-01-02).** Until then they sat
+   in this repo, which is public: 11 encrypted archives, each downloaded at
+   least once by someone unknown. They held test data only; they were
+   deleted and the passphrase replaced. Archives from before that day need
+   the old passphrase.
 5. Prunes releases older than the most recent `RETAIN_BACKUPS` (default
    14, i.e. ~2 weeks of daily history) so storage doesn't grow forever.
 
@@ -140,13 +141,14 @@ box):
   backup becomes permanently unreadable** — store it somewhere durable
   outside the VPS too (a password manager), since there's no way to read
   it back from the file once written except by having it already.
-- `GH_TOKEN` — a **fine-grained GitHub PAT scoped to this repo only**,
+- `GH_TOKEN` — a **fine-grained GitHub PAT scoped to `selfinder-backups` only**,
   with Contents: Read and write permission (needed for
   `gh release create`/`delete`). Scoping it to this one repo, not a
   classic all-repos token, limits the blast radius if this VPS is ever
   compromised — the same reasoning already applied to `SERVER_SSH_KEY`
   and the other deploy secrets.
-- `GITHUB_REPOSITORY` — `<owner>/<repo>`, e.g. what
+- `GITHUB_REPOSITORY` — `sashatemereva13/selfinder-backups`, never this
+  public repo. Written as `<owner>/<repo>`, the shape
   `${{ github.repository }}` resolves to in Actions; the script isn't
   running inside Actions, so this can't be inferred automatically and
   has to be set explicitly.
@@ -184,14 +186,21 @@ required beyond what `deploy-backend.yml` already uses
   the first time a restore drill is actually run (see "What's not done
   yet" below) — an untested RTO is a guess, not a guarantee.
 
+## Restore drill
+
+`scripts/restore-drill.sh`, on a Mac with Docker open: downloads the newest
+backup, asks for the passphrase, restores into a throwaway MongoDB and
+counts what came back. It never touches the real database. Run it after any
+change to the backups, and every few months.
+
 ## Restore procedure
 
 ```bash
 # 1. Find the release to restore from
-gh release list --repo <owner>/<repo> | grep backup-
+gh release list --repo sashatemereva13/selfinder-backups | grep backup-
 
 # 2. Download the encrypted archive
-gh release download backup-2026-09-10T04-00-00Z --repo <owner>/<repo> \
+gh release download backup-2026-09-10T04-00-00Z --repo sashatemereva13/selfinder-backups \
   --pattern '*.enc'
 
 # 3. Decrypt (same passphrase as MONGODB_BACKUP_PASSPHRASE)
@@ -212,7 +221,8 @@ re-discovering it mid-restore during a real disaster.
 
 ## What's not done yet
 
-- **No restore drill has actually been run.** The procedure above is
+- **No restore drill has been run on a real backup yet** (the script above
+  was tried on a made-up one, 2027-01-02). The procedure above is
   correct by construction (standard `mongodump`/`mongorestore` usage)
   but has not been executed end-to-end against a real throwaway cluster
   to confirm it actually works and to replace the RTO estimate above
