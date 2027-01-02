@@ -5,7 +5,7 @@ import type { FeelingJourney } from './control';
 export const THE_ROAD_NOT_TAKEN_FEELING: FeelingJourney = {
   question: {
     en: 'Why can’t I stop thinking about what could have been?',
-    fr: 'Pourquoi n’arrêté-je pas de penser à ce qui aurait pu être ?',
+    fr: 'Pourquoi est-ce que je n’arrête pas de penser à ce qui aurait pu être ?',
     ru: 'Почему я не могу перестать думать о том, что могло бы быть?',
   },
   bring: {

@@ -37,7 +37,7 @@ const FAMILY = STATE_FAMILY;
 const c = (seconds: number, en: string, ru: string, fr: string): Cue => ({ seconds, en, fr, ru });
 
 const ARRIVE: Cue[] = [
-  c(8, 'Sit as you are. Nothing here needs to be done well.', 'Сядьте как есть. Здесь ничего не нужно делать хорошо.', 'Asseyez-vous tel que vous êtes. Rien ici n’a besoin d’être bien fait.'),
+  c(8, 'Sit as you are. Nothing here needs to be done well.', 'Сядьте как есть. Здесь ничего не нужно делать хорошо.', 'Asseyez-vous comme vous êtes. Rien ici n’a besoin d’être bien fait.'),
   c(12, 'Follow the light. Breathe in as it grows, out as it fades.', 'Следите за светом. Вдох — когда он растёт, выдох — когда гаснет.', 'Suivez la lumière. Inspirez quand elle grandit, expirez quand elle s’éteint.'),
   c(15, 'Slower than you think you need.', 'Медленнее, чем кажется нужным.', 'Plus lentement que vous ne le pensez nécessaire.'),
   c(15, 'Each breath is the only one there is.', 'Каждый вдох — единственный, что есть.', 'Chaque respiration est la seule qui existe.'),
@@ -98,23 +98,23 @@ const WIDEN: Cue[] = [
 // Use it — what each state is known to be for, as a fact about the state
 // followed by a question; never what the person feels (§4b).
 const WHAT_FOR: Record<string, Line> = {
-  shame: { en: 'Shame points at a standard you hold. Whose standard is it?', fr: 'La honte désigne une exigence que vous portez. À qui appartient-elle ?', ru: 'Стыд указывает на мерку, которой вы себя меряете. Чья это мерка?' },
-  guilt: { en: 'Guilt marks where an action parted from your own values. Which value?', fr: 'La culpabilité marque l’endroit où un acte s’est écarté de vos propres valeurs. Laquelle ?', ru: 'Вина отмечает, где поступок разошёлся с вашими ценностями. С какой?' },
-  apathy: { en: 'Apathy is a pause — the body refusing more, for now. What is it refusing?', fr: 'L’apathie est une pause — le corps qui refuse davantage, pour l’instant. Que refuse-t-il ?', ru: 'Апатия — это пауза: тело пока отказывается от большего. От чего оно отказывается?' },
-  grief: { en: 'Grief is love with nowhere to go. What did you love here?', fr: 'Le chagrin, c’est de l’amour qui ne sait plus où aller. Qu’avez-vous aimé ici ?', ru: 'Горе — это любовь, которой некуда идти. Что вы здесь любили?' },
-  fear: { en: 'Fear sharpens attention to what could go wrong. What is it watching for?', fr: 'La peur aiguise l’attention à ce qui pourrait mal tourner. Que guette-t-elle ?', ru: 'Страх обостряет внимание к тому, что может пойти не так. За чем он следит?' },
-  desire: { en: 'Desire shows what you are reaching for. What is it?', fr: 'Le désir montre ce vers quoi vous tendez. Qu’est-ce que c’est ?', ru: 'Желание показывает, к чему вы тянетесь. К чему?' },
-  anger: { en: 'Anger rises when something that matters is crossed. What matters here?', fr: 'La colère monte quand quelque chose d’important est franchi. Qu’est-ce qui compte ici ?', ru: 'Гнев поднимается, когда задето что-то важное. Что здесь важно?' },
-  pride: { en: 'Pride holds a standard up high. What standard are you holding?', fr: 'La fierté tient une exigence très haut. Laquelle tenez-vous ?', ru: 'Гордость высоко держит мерку. Какую мерку держите вы?' },
-  courage: { en: 'Courage is fear walking forward anyway. Toward what?', fr: 'Le courage, c’est la peur qui avance quand même. Vers quoi ?', ru: 'Мужество — это страх, который всё равно идёт вперёд. Куда?' },
-  neutrality: { en: 'Neutrality is room to see clearly. What do you see from here?', fr: 'La neutralité laisse de la place pour voir clair. Que voyez-vous d’ici ?', ru: 'Нейтральность — это простор, чтобы видеть ясно. Что вам отсюда видно?' },
-  willingness: { en: 'Willingness is a door already open. What is it open to?', fr: 'La bonne volonté est une porte déjà ouverte. Ouverte sur quoi ?', ru: 'Готовность — это уже открытая дверь. Куда она открыта?' },
-  acceptance: { en: 'Acceptance frees the strength that resisting used. Where could it go?', fr: 'L’acceptation libère la force que la résistance consommait. Où pourrait-elle aller ?', ru: 'Принятие освобождает силу, которая уходила на сопротивление. Куда её направить?' },
-  reason: { en: 'Reason sees how things fit together. What do you see?', fr: 'La raison voit comment les choses s’assemblent. Que voyez-vous ?', ru: 'Разум видит, как всё связано. Что вы видите?' },
-  love: { en: 'Love is warmth that goes toward someone. Toward whom, today?', fr: 'L’amour est une chaleur qui va vers quelqu’un. Vers qui, aujourd’hui ?', ru: 'Любовь — это тепло, которое идёт к кому-то. К кому — сегодня?' },
-  unconditionallove: { en: 'This warmth asks nothing back. Who could use some of it?', fr: 'Cette chaleur ne demande rien en retour. À qui pourrait-elle servir ?', ru: 'Это тепло ничего не просит взамен. Кому оно пригодилось бы?' },
-  peace: { en: 'Peace is a steadiness others can lean on. Who might?', fr: 'La paix est une stabilité sur laquelle d’autres peuvent s’appuyer. Qui pourrait le faire ?', ru: 'Покой — это устойчивость, на которую могут опереться другие. Кто мог бы?' },
-  enlightenment: { en: 'Nothing here needs defending. What does that leave you free to do?', fr: 'Rien ici n’a besoin d’être défendu. Qu’est-ce que cela vous laisse libre de faire ?', ru: 'Здесь нечего защищать. Что это оставляет вам свободным сделать?' },
+  shame: { en: 'Shame points at a standard you hold. Whose standard is it?', fr: 'La honte désigne une exigence que vous portez. À qui appartient-elle ?', ru: 'Стыд указывает на мерку, которой вы себя меряете. Чья это мерка?' },
+  guilt: { en: 'Guilt marks where an action parted from your own values. Which value?', fr: 'La culpabilité marque l’endroit où un acte s’est écarté de vos propres valeurs. Laquelle ?', ru: 'Вина отмечает, где поступок разошёлся с вашими ценностями. С какой?' },
+  apathy: { en: 'Apathy is a pause — the body refusing more, for now. What is it refusing?', fr: 'L’apathie est une pause — le corps qui refuse davantage, pour l’instant. Que refuse-t-il ?', ru: 'Апатия — это пауза: тело пока отказывается от большего. От чего оно отказывается?' },
+  grief: { en: 'Grief is love with nowhere to go. What did you love here?', fr: 'Le chagrin, c’est de l’amour qui ne sait plus où aller. Qu’avez-vous aimé ici ?', ru: 'Горе — это любовь, которой некуда идти. Что вы здесь любили?' },
+  fear: { en: 'Fear sharpens attention to what could go wrong. What is it watching for?', fr: 'La peur aiguise l’attention à ce qui pourrait mal tourner. Que guette-t-elle ?', ru: 'Страх обостряет внимание к тому, что может пойти не так. За чем он следит?' },
+  desire: { en: 'Desire shows what you are reaching for. What is it?', fr: 'Le désir montre ce vers quoi vous tendez. Qu’est-ce que c’est ?', ru: 'Желание показывает, к чему вы тянетесь. К чему?' },
+  anger: { en: 'Anger rises when something that matters is crossed. What matters here?', fr: 'La colère monte quand quelque chose d’important est franchi. Qu’est-ce qui compte ici ?', ru: 'Гнев поднимается, когда задето что-то важное. Что здесь важно?' },
+  pride: { en: 'Pride holds a standard up high. What standard are you holding?', fr: 'La fierté tient une exigence très haut. Laquelle tenez-vous ?', ru: 'Гордость высоко держит мерку. Какую мерку держите вы?' },
+  courage: { en: 'Courage is fear walking forward anyway. Toward what?', fr: 'Le courage, c’est la peur qui avance quand même. Vers quoi ?', ru: 'Смелость — это страх, который всё равно идёт вперёд. Куда?' },
+  neutrality: { en: 'Neutrality is room to see clearly. What do you see from here?', fr: 'La neutralité laisse de la place pour voir clair. Que voyez-vous d’ici ?', ru: 'Нейтральность — это простор, чтобы видеть ясно. Что вам отсюда видно?' },
+  willingness: { en: 'Willingness is a door already open. What is it open to?', fr: 'La bonne volonté est une porte déjà ouverte. Ouverte sur quoi ?', ru: 'Готовность — это уже открытая дверь. Куда она открыта?' },
+  acceptance: { en: 'Acceptance frees the strength that resisting used. Where could it go?', fr: 'L’acceptation libère la force que la résistance consommait. Où pourrait-elle aller ?', ru: 'Принятие освобождает силу, которая уходила на сопротивление. Куда её направить?' },
+  reason: { en: 'Reason sees how things fit together. What do you see?', fr: 'La raison voit comment les choses s’assemblent. Que voyez-vous ?', ru: 'Разум видит, как всё связано. Что вы видите?' },
+  love: { en: 'Love is warmth that goes toward someone. Toward whom, today?', fr: 'L’amour est une chaleur qui va vers quelqu’un. Vers qui, aujourd’hui ?', ru: 'Любовь — это тепло, которое идёт к кому-то. К кому — сегодня?' },
+  unconditionallove: { en: 'This warmth asks nothing back. Who could use some of it?', fr: 'Cette chaleur ne demande rien en retour. À qui pourrait-elle servir ?', ru: 'Это тепло ничего не просит взамен. Кому оно пригодилось бы?' },
+  peace: { en: 'Peace is a steadiness others can lean on. Who might?', fr: 'La paix est une stabilité sur laquelle d’autres peuvent s’appuyer. Qui pourrait le faire ?', ru: 'Покой — это устойчивость, на которую могут опереться другие. Кто мог бы?' },
+  enlightenment: { en: 'Nothing here needs defending. What does that leave you free to do?', fr: 'Rien ici n’a besoin d’être défendu. Qu’est-ce que cela vous laisse libre de faire ?', ru: 'Здесь нечего защищать. Что это оставляет вам свободным сделать?' },
 };
 // What each state is asking for, said on turn 5's opening screen
 // (2026-12-28) before Use it begins: concrete, about the state, never
@@ -126,10 +126,10 @@ const ASKS: Record<string, Line> = {
   apathy: { en: 'Apathy is asking for rest — and for what the body is refusing to be heard.', fr: 'L’apathie demande du repos — et que ce que le corps refuse soit entendu.', ru: 'Апатия просит отдыха — и чтобы услышали, от чего отказывается тело.' },
   grief: { en: 'Grief is asking to let go of what is ready to go, and to honour what you loved.', fr: 'Le chagrin demande à laisser partir ce qui est prêt à partir, et à honorer ce que vous avez aimé.', ru: 'Горе просит отпустить то, что готово уйти, и почтить то, что вы любили.' },
   fear: { en: 'Fear is asking for a clear look at what it is watching for.', fr: 'La peur demande un regard clair sur ce qu’elle guette.', ru: 'Страх просит ясно взглянуть на то, за чем он следит.' },
-  desire: { en: 'Desire is asking to be named: what you are reaching for.', fr: 'Le désir demande à être nommé : ce vers quoi vous tendez.', ru: 'Желание просит, чтобы его назвали: к чему вы тянетесь.' },
+  desire: { en: 'Desire is asking to be named: what you are reaching for.', fr: 'Le désir demande à être nommé : ce vers quoi vous tendez.', ru: 'Желание просит, чтобы его назвали: к чему вы тянетесь.' },
   anger: { en: 'Anger is asking to move — into a workout, a hard conversation or a boundary said out loud.', fr: 'La colère demande à bouger — dans une séance de sport, une conversation difficile ou une limite dite à voix haute.', ru: 'Гнев просит движения — в тренировку, трудный разговор или границу, сказанную вслух.' },
   pride: { en: 'Pride is asking for the standard it holds to go into real work.', fr: 'La fierté demande que l’exigence qu’elle porte passe dans un vrai travail.', ru: 'Гордость просит, чтобы мерка, которую она держит, воплотилась в настоящем деле.' },
-  courage: { en: 'Courage is asking for a direction — something to walk toward.', fr: 'Le courage demande une direction — quelque chose vers quoi avancer.', ru: 'Мужество просит направления — того, к чему идти.' },
+  courage: { en: 'Courage is asking for a direction — something to walk toward.', fr: 'Le courage demande une direction — quelque chose vers quoi avancer.', ru: 'Смелость просит направления — того, к чему идти.' },
   neutrality: { en: 'Neutrality is asking for something simple and steady to do.', fr: 'La neutralité demande quelque chose de simple et de régulier à faire.', ru: 'Нейтральность просит простого, спокойного дела.' },
   willingness: { en: 'Willingness is asking for something to open to — a first try.', fr: 'La bonne volonté demande quelque chose à quoi s’ouvrir — un premier essai.', ru: 'Готовность просит чего-то, чему можно открыться, — первой попытки.' },
   acceptance: { en: 'Acceptance is asking where the strength that resisting used should go now.', fr: 'L’acceptation demande où doit aller maintenant la force que la résistance consommait.', ru: 'Принятие спрашивает, куда теперь направить силу, которая уходила на сопротивление.' },
@@ -137,7 +137,7 @@ const ASKS: Record<string, Line> = {
   love: { en: 'Love is asking to go toward someone.', fr: 'L’amour demande à aller vers quelqu’un.', ru: 'Любовь просит идти к кому-то.' },
   unconditionallove: { en: 'Unconditional love is asking to be shared, with nothing expected back.', fr: 'L’amour inconditionnel demande à être partagé, sans rien attendre en retour.', ru: 'Безусловная любовь просит, чтобы ею поделились, ничего не ожидая взамен.' },
   peace: { en: 'Peace is asking to be a steadiness someone else can lean on.', fr: 'La paix demande à être une stabilité sur laquelle quelqu’un d’autre peut s’appuyer.', ru: 'Покой просит стать опорой, на которую может опереться кто-то другой.' },
-  enlightenment: { en: 'Enlightenment is asking for whatever is in front of you, done fully.', fr: 'L’éveil demande que ce qui est devant vous soit fait pleinement.', ru: 'Просветление просит, чтобы то, что перед вами, было сделано полностью.' },
+  enlightenment: { en: 'Enlightenment is asking for whatever is in front of you, done fully.', fr: 'L’illumination demande que ce qui est devant vous soit fait pleinement.', ru: 'Просветление просит, чтобы то, что перед вами, было сделано полностью.' },
 };
 
 export function stateAsk(slug: string | undefined, locale: Locale): string | null {
@@ -153,8 +153,8 @@ const WHAT_FOR_AFTER: Cue[] = [
 
 export const PROMPTS = {
   gratitude: { en: 'One word for each, if you like.', fr: 'Un mot pour chacune, si vous voulez.', ru: 'По одному слову на каждую, если хотите.' },
-  act: { en: 'Is there one small kind thing you could do today?', fr: 'Y a-t-il un petit geste bienveillant que vous pourriez faire aujourd’hui ?', ru: 'Есть ли одно маленькое доброе дело, которое вы могли бы сделать сегодня?' },
-  where: { en: 'Where in your day could this go?', fr: 'Où, dans votre journée, cela pourrait-il aller ?', ru: 'Куда в вашем дне это могло бы пойти?' },
+  act: { en: 'Is there one small kind thing you could do today?', fr: 'Y a-t-il un petit geste bienveillant que vous pourriez faire aujourd’hui ?', ru: 'Есть ли одно маленькое доброе дело, которое вы могли бы сделать сегодня?' },
+  where: { en: 'Where in your day could this go?', fr: 'Où, dans votre journée, cela pourrait-il aller ?', ru: 'Куда в вашем дне это могло бы пойти?' },
 };
 
 // Possibilities for "where could this go", per state — only examples, so
@@ -190,7 +190,7 @@ export const ELSE: Line = { en: 'Or something else entirely.', fr: 'Ou tout autr
 type VoiceKey = 'opening' | 'warmth' | 'gratitude' | 'widen' | 'whatFor' | 'closingLove' | 'closingUse';
 const VOICES: Record<string, Record<VoiceKey, Line>> = {
   stoics: {
-    opening: { en: 'Sit as you are. Nothing here needs to be done well.', fr: 'Asseyez-vous tel que vous êtes. Rien ici n’a besoin d’être bien fait.', ru: 'Сядьте как есть. Здесь ничего не нужно делать хорошо.' },
+    opening: { en: 'Sit as you are. Nothing here needs to be done well.', fr: 'Asseyez-vous comme vous êtes. Rien ici n’a besoin d’être bien fait.', ru: 'Сядьте как есть. Здесь ничего не нужно делать хорошо.' },
     warmth: { en: 'This is yours. It was already here.', fr: 'Ceci est à vous. C’était déjà là.', ru: 'Это ваше. Оно уже было здесь.' },
     gratitude: { en: 'I began my notebook by thanking each person for what they taught me.', fr: 'J’ai commencé mes carnets en remerciant chacun pour ce qu’il m’avait appris.', ru: 'Свою тетрадь я начал с благодарности — каждому, за то, чему он меня научил.' },
     widen: { en: 'We are made for one another, like hands, like feet.', fr: 'Nous sommes nés pour coopérer, comme les pieds, comme les mains.', ru: 'Мы созданы друг для друга, как руки, как ноги.' },
@@ -200,9 +200,9 @@ const VOICES: Record<string, Record<VoiceKey, Line>> = {
   },
   socrates: {
     opening: { en: 'Sit with me a moment. We are not here to be clever.', fr: 'Asseyez-vous un moment avec moi. Nous ne sommes pas ici pour être brillants.', ru: 'Посидите со мной немного. Мы здесь не затем, чтобы быть умными.' },
-    warmth: { en: 'Was this warmth taught to you — or was it already there?', fr: 'Cette chaleur, l’a-t-on apprise — ou était-elle déjà là ?', ru: 'Этому теплу вас научили — или оно уже было?' },
-    gratitude: { en: 'Tell me — what did today give you that you did not ask for?', fr: 'Dites-moi — qu’est-ce que la journée vous a donné que vous n’aviez pas demandé ?', ru: 'Скажите — что дал вам сегодняшний день, о чём вы не просили?' },
-    widen: { en: 'Is it so strange that warmth, once found, wants to travel?', fr: 'Est-ce si étrange qu’une chaleur, une fois trouvée, veuille voyager ?', ru: 'Так ли странно, что тепло, однажды найденное, хочет идти дальше?' },
+    warmth: { en: 'Was this warmth taught to you — or was it already there?', fr: 'Cette chaleur, l’a-t-on apprise — ou était-elle déjà là ?', ru: 'Этому теплу вас научили — или оно уже было?' },
+    gratitude: { en: 'Tell me — what did today give you that you did not ask for?', fr: 'Dites-moi — qu’est-ce que la journée vous a donné que vous n’aviez pas demandé ?', ru: 'Скажите — что дал вам сегодняшний день, о чём вы не просили?' },
+    widen: { en: 'Is it so strange that warmth, once found, wants to travel?', fr: 'Est-ce si étrange qu’une chaleur, une fois trouvée, veuille voyager ?', ru: 'Так ли странно, что тепло, однажды найденное, хочет идти дальше?' },
     whatFor: { en: 'I will not answer it for you. I only ask.', fr: 'Je n’y répondrai pas à votre place. Je ne fais que demander.', ru: 'Я не отвечу за вас. Я лишь спрашиваю.' },
     closingLove: { en: 'Enough for today. We can go on asking tomorrow.', fr: 'Assez pour aujourd’hui. Nous pourrons continuer à questionner demain.', ru: 'На сегодня довольно. Завтра можно спрашивать дальше.' },
     closingUse: { en: 'Now you know a little more of what it is for. Go and see.', fr: 'Vous savez maintenant un peu mieux à quoi il sert. Allez voir.', ru: 'Теперь вы чуть больше знаете, для чего оно. Идите и посмотрите.' },
@@ -212,7 +212,7 @@ const VOICES: Record<string, Record<VoiceKey, Line>> = {
     warmth: { en: 'Love is not a feeling you wait for. It is a deed — and you have just begun it.', fr: 'L’amour n’est pas un sentiment que l’on attend. C’est un acte — et vous venez de le commencer.', ru: 'Любовь — не чувство, которого ждут. Это поступок — и вы его только что начали.' },
     gratitude: { en: 'Gratitude is a way of standing before your own life. Stand there for a moment.', fr: 'La gratitude est une façon de se tenir devant sa propre vie. Tenez-vous là un instant.', ru: 'Благодарность — это способ стоять перед собственной жизнью. Постойте так немного.' },
     widen: { en: 'The neighbour is the one you pass without noticing. Notice them now.', fr: 'Le prochain, c’est celui que vous croisez sans le remarquer. Remarquez-le maintenant.', ru: 'Ближний — это тот, мимо кого проходишь не замечая. Заметьте его сейчас.' },
-    whatFor: { en: 'Only you can answer this. No one else can stand in your place.', fr: 'Vous seul pouvez répondre à cela. Personne ne peut se tenir à votre place.', ru: 'Ответить можете только вы. Никто не встанет на ваше место.' },
+    whatFor: { en: 'Only you can answer this. No one else can stand in your place.', fr: 'Cette réponse ne peut venir que de vous. Personne ne peut se tenir à votre place.', ru: 'Ответить можете только вы. Никто не встанет на ваше место.' },
     closingLove: { en: 'Life is lived forwards. Take this with you.', fr: 'La vie doit être vécue en avant. Emportez ceci avec vous.', ru: 'Жизнь проживается вперёд. Возьмите это с собой.' },
     closingUse: { en: 'Now it is yours to choose what it becomes.', fr: 'C’est à vous, maintenant, de choisir ce que cela devient.', ru: 'Теперь выбирать вам, чем оно станет.' },
   },
@@ -228,7 +228,7 @@ const VOICES: Record<string, Record<VoiceKey, Line>> = {
   aristotle: {
     opening: { en: 'We become what we repeatedly do. Begin, then, with a breath.', fr: 'Nous devenons ce que nous faisons de manière répétée. Commencez donc par une respiration.', ru: 'Мы становимся тем, что делаем снова и снова. Начнём же с вдоха.' },
     warmth: { en: 'Warmth, like every virtue, grows with practice. You have just practised it.', fr: 'La chaleur, comme toute vertu, grandit avec la pratique. Vous venez de la pratiquer.', ru: 'Тепло, как всякая добродетель, растёт от упражнения. Вы только что упражнялись.' },
-    gratitude: { en: 'Gratitude is a habit like any other — practised, it grows. Practise it now: three things.', fr: 'La gratitude est une habitude comme une autre — pratiquée, elle grandit. Pratiquez-la maintenant : trois choses.', ru: 'Благодарность — привычка, как любая другая: упражняясь, она растёт. Упражняйтесь сейчас: три вещи.' },
+    gratitude: { en: 'Gratitude is a habit like any other — practised, it grows. Practise it now: three things.', fr: 'La gratitude est une habitude comme une autre — pratiquée, elle grandit. Pratiquez-la maintenant : trois choses.', ru: 'Благодарность — привычка, как любая другая: упражняясь, она растёт. Упражняйтесь сейчас: три вещи.' },
     widen: { en: 'A friend is another self. So, in a smaller way, is a stranger.', fr: 'Un ami est un autre soi-même. Un inconnu l’est aussi, en plus petit.', ru: 'Друг — это второе я. В меньшей мере — и незнакомец.' },
     whatFor: { en: 'Take your time — a good answer is a considered one.', fr: 'Prenez votre temps — une bonne réponse est une réponse réfléchie.', ru: 'Не спешите: хороший ответ — обдуманный.' },
     closingLove: { en: 'One day\'s practice is done. The rest is done by returning.', fr: 'La pratique d’un jour est faite. Le reste se fait en revenant.', ru: 'Упражнение этого дня окончено. Остальное делается возвращением.' },

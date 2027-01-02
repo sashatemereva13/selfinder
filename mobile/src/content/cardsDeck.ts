@@ -50,7 +50,7 @@ export const CARDS_DECK: CardEntry[] = [
   },
   {
     id: 'whatYoureCarrying',
-    name: { en: "What You're Carrying", fr: 'Ce que vous portez', ru: 'То, что ты несёшь' },
+    name: { en: "What You're Carrying", fr: 'Ce que vous portez', ru: 'То, что вы несёте' },
     kind: 'instruction',
     line: {
       en: "Notice what you're carrying. Not why — just its weight, right now.",

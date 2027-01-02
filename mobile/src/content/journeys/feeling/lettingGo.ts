@@ -58,6 +58,6 @@ export const LETTING_GO_FEELING: FeelingJourney = {
     { en: 'Differently', fr: 'Autrement', ru: 'Иначе' },
     { en: 'Only a part', fr: 'Une partie', ru: 'Только часть' },
     { en: 'As it is', fr: 'Tel quel', ru: 'Как есть' },
-    { en: 'Not yet', fr: 'Pas encore', ru: 'Ещё нет' },
+    { en: 'Not yet', fr: 'Pas encore', ru: 'Пока нет' },
   ],
 };

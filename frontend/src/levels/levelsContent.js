@@ -151,7 +151,7 @@ export const LEVELS = [
     title: "Love",
     score: 500,
     frame: `Warmth that goes nowhere in particular.`,
-    personalFrame: `This isn't earned and it isn't owed — it's energy in you that's stopped needing somewhere to go.`,
+    personalFrame: `This isn't earned and it isn't owed — it's warmth in you that's stopped needing somewhere to go.`,
     signals: [
       { label: "Feels like", value: "warm and expansive, less interested in being right than in staying connected." },
       { label: "Personality", value: "forgiving, generous with benefit of the doubt, quicker to include than to defend." },
@@ -732,7 +732,7 @@ export const LEVELS = [
       {
         heading: "What it's for",
         paragraphs: [
-          `Tolstoy, at the height of his wealth and fame, was stopped cold by his own guilt — he catalogued it without softening: lying, cruelty, wasted years, harm done and excused. He hid a rope from himself for a while, afraid of what he might do with it. And then that same guilt became the engine of the entire second half of his life and work.`,
+          `Tolstoy, at the height of his wealth and fame, was stopped cold by his own guilt — he catalogued it without softening: lying, cruelty, wasted years, harm done and excused. And then that same guilt became the engine of the entire second half of his life and work.`,
           `The distinction that matters: guilt says "I did something that didn't match what I actually value" — information you can act on. It's different from shame, which says something is wrong with you as a person. Guilt, taken seriously instead of run from, is usually just the beginning of a correction.`,
         ],
       },

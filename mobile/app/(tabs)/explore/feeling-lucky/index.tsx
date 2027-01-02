@@ -84,7 +84,7 @@ export default function FeelingLuckyScreen() {
           onPress={handleTalkAboutIt}
           accessibilityRole="button"
         >
-          <Text style={styles.talkText}>{t('feelingLucky.talkAboutIt', { name: philosopher.name })}</Text>
+          <Text style={styles.talkText}>{t('feelingLucky.talkAboutIt', { name: philosopher.nameInstrumental ?? philosopher.name })}</Text>
         </Pressable>
       )}
     </View>

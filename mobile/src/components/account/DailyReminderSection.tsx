@@ -88,7 +88,7 @@ export function DailyReminderSection() {
 
       {deniedNotice && (
         <Text style={styles.deniedText}>
-          {t('dailyReminder.notificationsOff', { appName: t('common.wordmark') })}
+          {t('dailyReminder.notificationsOff', { appName: 'Selfinder' })}
         </Text>
       )}
     </View>

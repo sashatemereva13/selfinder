@@ -112,7 +112,7 @@ export const POLICY = {
     sections: [
       ["En bref", [[
         "Vous pouvez utiliser Selfinder sans compte. Ce que vous y faites reste alors sur votre téléphone, sauf ce qui doit être envoyé pour obtenir une réponse (voir « Ce qui est envoyé à l’IA »).",
-        "Avec un compte, vos lectures et vos mots ne sont gardés sur notre serveur que si vous activez « Enregistrer mes lectures sur mon compte ». Vous pouvez à tout moment désactiver ce réglage, tout exporter ou tout supprimer.",
+        "Avec un compte, vos états et vos mots ne sont gardés sur notre serveur que si vous activez « Enregistrer mes états sur mon compte ». Vous pouvez à tout moment désactiver ce réglage, tout exporter ou tout supprimer.",
         "Pas de publicité, pas de traceurs publicitaires, pas d’outil d’analyse tiers. Nous ne vendons jamais vos données.",
       ]]],
       ["Qui est responsable de vos données", [
@@ -122,10 +122,10 @@ export const POLICY = {
         "Le compte est facultatif. Il contient votre nom d’utilisateur et une copie protégée (hachée avec bcrypt) de votre mot de passe, jamais le mot de passe lui-même. Vous pouvez ajouter une adresse e-mail ; elle sert uniquement à vous envoyer un code si vous oubliez votre mot de passe. Nous gardons aussi la date à laquelle vous avez accepté cette politique, l’état du réglage d’enregistrement et la liste des Parcours que vous avez ouverts.",
       ]],
       ["Ce que nous gardons si vous activez l’enregistrement", [
-        "Ce que vous dites dans Selfinder peut être sensible : il peut s’agir de ce que vous ressentez ou de votre santé. Nous ne le gardons donc que si vous êtes connecté·e et avez donné votre consentement explicite, avec le réglage « Enregistrer mes lectures sur mon compte ». Il est désactivé tant que vous ne l’activez pas. Une fois activé, votre compte garde :",
+        "Ce que vous dites dans Selfinder peut être sensible : il peut s’agir de ce que vous ressentez ou de votre santé. Nous ne le gardons donc que si vous êtes connecté·e et avez donné votre consentement explicite, avec le réglage « Enregistrer mes états sur mon compte ». Il est désactivé tant que vous ne l’activez pas. Une fois activé, votre compte garde :",
         [
-          "vos lectures : les réponses choisies ou écrites, l’état obtenu et la réflexion du philosophe ;",
-          "les conversations avec votre philosophe, et la lecture qu’elles ont suivie ;",
+          "vos états : les réponses choisies ou écrites, le nom de l’état et la réflexion du philosophe ;",
+          "les conversations avec votre philosophe, et l’état qu’elles ont suivi ;",
           "les Parcours : où vous l’avez ressenti, les cartes et si elles sonnaient juste, ce que le philosophe a dit, ce que vous avez répondu et le mot que vous avez gardé. Les Parcours écrits des versions précédentes gardent vos réponses ;",
           "les souhaits envoyés à la fabrique, et si vous avez indiqué qu’ils se sont réalisés. Les versions précédentes pouvaient aussi garder un plan pour un souhait, et la question d’un philosophe à son sujet avec votre réponse ;",
           "ce que chaque jour a contenu : le message ouvert, et le fait d’avoir terminé une pratique ou fait ce que votre état demande. Ce que vous y avez dessiné ou choisi ne nous est pas envoyé ;",
@@ -135,7 +135,7 @@ export const POLICY = {
         "Si vous désactivez le réglage, tout cela est supprimé de notre base de données.",
       ]],
       ["Ce qui reste sur votre téléphone", [
-        "Vos dernières lectures, votre philosophe, vos réglages, le message du jour et ce que vos journées ont contenu sont stockés sur votre téléphone pour que l’application fonctionne. C’est aussi le cas de tout ce que vous écrivez dans « Une décision à prendre ? » et des mots écrits pendant une pratique. Se déconnecter ou supprimer son compte efface du téléphone vos lectures et vos mots. Désinstaller l’application retire le reste ; sur iPhone, c’est l’installation suivante qui l’efface à sa première ouverture.",
+        "Vos derniers états, votre philosophe, vos réglages, le message du jour et ce que vos journées ont contenu sont stockés sur votre téléphone pour que l’application fonctionne. C’est aussi le cas de tout ce que vous écrivez dans « Une décision à prendre ? » et des mots écrits pendant une pratique. Se déconnecter ou supprimer son compte efface du téléphone vos états et vos mots. Désinstaller l’application retire le reste ; sur iPhone, c’est l’installation suivante qui l’efface à sa première ouverture.",
       ]],
       ["Ce qui est envoyé à l’IA", [
         "Les réponses des philosophes de Selfinder sont écrites par un modèle d’IA hébergé par une autre entreprise, Groq, aux États-Unis. L’application vous demande votre accord avant le tout premier envoi. Ensuite, à chaque utilisation de ces fonctions, que vous ayez un compte ou non et que l’enregistrement soit activé ou non, notre serveur envoie à Groq :",
@@ -153,7 +153,7 @@ export const POLICY = {
         "À la fin de « Une décision à prendre ? », vous pouvez choisir de nous envoyer une ligne, de 500 caractères au maximum. Elle est enregistrée sans votre nom, votre compte ni aucun identifiant, même si vous êtes connecté·e, et la personne qui gère Selfinder la lit. Comme elle n’est pas liée à vous, nous ne pouvons ni la retrouver, ni l’exporter, ni la supprimer sur demande. N’y mettez ni noms ni détails privés.",
       ]],
       ["L’utilisation de l’application et du site", [
-        "Nous comptons, sur notre propre serveur, les fonctions utilisées (par exemple, qu’une lecture a été terminée, quel philosophe a été choisi ou l’heure d’un rappel). Dans l’application, chaque installation a un identifiant aléatoire, qui permet de distinguer une installation déjà connue d’une nouvelle. Il n’est pas lié à votre compte.",
+        "Nous comptons, sur notre propre serveur, les fonctions utilisées (par exemple, qu’un point a été fait, quel philosophe a été choisi ou l’heure d’un rappel). Dans l’application, chaque installation a un identifiant aléatoire, qui permet de distinguer une installation déjà connue d’une nouvelle. Il n’est pas lié à votre compte.",
         "Le site selfinder.online n’a pas de compte et rien à y écrire. Nous comptons les visites, les messages ouverts, les ressentis ouverts (jamais lequel) et les clics vers les boutiques d’applications, avec un identifiant qui ne dure que le temps de la visite. Votre navigateur retient quel est le message du jour. Nous n’utilisons pas de cookies.",
       ]],
       ["Les journaux techniques", [
@@ -172,12 +172,12 @@ export const POLICY = {
       ]],
       ["Ce qui nous y autorise", [[
         "Votre compte : il est nécessaire pour vous fournir le service demandé.",
-        "Garder vos lectures et vos mots, et les envoyer à l’IA : votre consentement explicite, que vous pouvez retirer à tout moment. Ce qui a été fait avant reste licite.",
+        "Garder vos états et vos mots, et les envoyer à l’IA : votre consentement explicite, que vous pouvez retirer à tout moment. Ce qui a été fait avant reste licite.",
         "Le comptage de l’utilisation, les journaux techniques et les sauvegardes : notre intérêt légitime à ce que Selfinder fonctionne, soit sûr et utile. Vous pouvez vous y opposer en nous écrivant.",
       ]]],
       ["Combien de temps nous les gardons", [[
         "Votre compte : jusqu’à ce que vous le supprimiez.",
-        "Vos lectures et vos mots : jusqu’à ce que vous désactiviez l’enregistrement ou supprimiez votre compte.",
+        "Vos états et vos mots : jusqu’à ce que vous désactiviez l’enregistrement ou supprimiez votre compte.",
         "Le comptage de l’utilisation : 12 mois au maximum, puis suppression automatique.",
         "Les journaux techniques : 30 jours au maximum.",
         "Les sauvegardes : une par jour, les 14 dernières sont gardées. Ce que vous supprimez peut donc rester environ deux semaines dans une sauvegarde chiffrée.",

@@ -57,7 +57,7 @@ export const WHOSE_VOICE_FEELING: FeelingJourney = {
     { en: 'I want', fr: 'Je veux', ru: 'Я хочу' },
     { en: 'Still mine', fr: 'Toujours à moi', ru: 'По-прежнему моё' },
     { en: 'No longer mine', fr: 'Plus à moi', ru: 'Больше не моё' },
-    { en: 'Not yet', fr: 'Pas encore', ru: 'Ещё нет' },
+    { en: 'Not yet', fr: 'Pas encore', ru: 'Пока нет' },
     { en: 'Quiet', fr: 'Silence', ru: 'Тишина' },
   ],
 };

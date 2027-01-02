@@ -25,7 +25,7 @@ export const POSSIBLE_SELVES_FEELING: FeelingJourney = {
     {
       prompt: {
         en: 'Now choose a card for what of it is already here.',
-        fr: 'Maintenant, choisissez une carte pour ce qui en est déjà là.',
+        fr: 'Maintenant, choisissez une carte pour ce qui, de cette vie, est déjà là.',
         ru: 'Теперь выберите карту того, что из этого уже здесь.',
       },
       meaning: 'what of that imagined life is already present in them today',
