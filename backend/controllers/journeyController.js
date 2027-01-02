@@ -1054,19 +1054,10 @@ export async function getJourneySession(req, res) {
 }
 
 // GET /api/journeys/sessions — every COMPLETED session for the signed-in
-// user, across all Journeys, newest first (2026-08-30, see RULES.md's
-// "history is the product" framing — every finished Journey becomes a
-// real entry in the person's own record). No consent check here — unlike
-// MeasureResult (never created at all without consent, see
-// chatController.js's saveMeasureResultIfConsented), a JourneySession must
-// persist regardless of consent since the engine itself depends on it
-// (resuming mid-stage, the completion reflection) for every user, not
-// just consenting ones. Consent for Journey-history VISIBILITY is instead
-// enforced client-side in Your Arc (mobile/app/your-arc.tsx applies this
-// fetch's result only inside the same profile.consent.psychologicalData
-// .given guard every other record type there already uses) — a product/
-// UI decision, not a data-access one; the session always belongs to and
-// is readable by its own owner via this endpoint.
+// user, across all Journeys, newest first (2026-08-30): every finished
+// Journey is an entry in the person's own record. No consent check here:
+// nothing is stored without it (routes/journeys.js, postJourneyKeep), and
+// withdrawing it deletes what was.
 export async function getJourneySessions(req, res) {
   const sessions = await JourneySession.find({
     userId: req.user.id,

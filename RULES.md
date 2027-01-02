@@ -782,6 +782,16 @@ Selfinder is or why it costs money.
     category.
   - The Journey's safety net applies unchanged (the SAFETY rule and the
     classifier check on every answer).
+- **Who may use how much of the AI (2027-01-02;
+  `backend/utils/aiBudget.js`).** An account: 60 calls an hour, 150 a day.
+  An internet address: 120 an hour, because one network is many people.
+  Everyone signed out, together: 60% of the hour's total, so part of it is
+  always kept for accounts. A day's seven turns take about 3 calls and a
+  message takes one, so almost nobody meets these. At the limit: "Your
+  philosopher needs a pause. Come back in a little while" — never a warning,
+  a count, or an offer — and everything that isn't the AI goes on working.
+  Safety checks are never counted. Selfinder+ may later allow more
+  conversation, once payments exist.
 - **Free core, and now free depth too — never free features, paid
   access, until there's a legal entity to actually sell to.** Measure,
   Guide, Spill, Tune In, Breathing are free for everyone, unconditionally,

@@ -50,7 +50,9 @@ app.use(cors({
       return;
     }
 
-    callback(new Error(`Origin ${origin} not allowed by CORS`));
+    // not allowed by CORS: without the header, the browser keeps the answer
+    // from that site. (An error here would be a 500 in the logs each time.)
+    callback(null, false);
   },
 }));
 // Bound parsing cost before any route/controller runs. The app sends short
@@ -93,6 +95,6 @@ connectDB()
     app.listen(port, () => logger.info({ port }, "Backend running"));
   })
   .catch((err) => {
-    logger.fatal({ err }, "Failed to connect to MongoDB");
+    logger.fatal({ err, reason: err.message }, "Failed to connect to MongoDB");
     process.exit(1);
   });

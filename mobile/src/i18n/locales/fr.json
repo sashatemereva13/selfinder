@@ -1,6 +1,6 @@
 {
   "aiDisclosure": {
-    "body": "Quand vous écrivez à votre philosophe, en conversation ou dans un Parcours, ou que vous choisissez ou écrivez vos réponses dans « Où j’en suis », cela est envoyé à un fournisseur d’IA tiers, actuellement Groq, pour générer la réponse ou la lecture. Cela se produit à chaque fois, que vous ayez un compte ou non.",
+    "body": "Quand vous écrivez à votre philosophe, en conversation ou dans un Parcours, que vous tirez des cartes dans un Parcours, que vous choisissez ou écrivez vos réponses dans « Où j’en suis », ou que vous envoyez un souhait à la fabrique, cela est envoyé à un fournisseur d’IA tiers, actuellement Groq, pour écrire la réponse ou la lecture, ou pour vérifier si quelqu’un est peut-être en danger. Cela se produit à chaque fois, que vous ayez un compte ou non.",
     "continue": "Continuer",
     "notNow": "Pas maintenant"
   },
@@ -74,7 +74,7 @@
     "forgotPassword": "Mot de passe oublié ?",
     "signedInAs": "Connecté·e en tant que {{username}}",
     "saveReadingsToAccount": "Enregistrer mes lectures sur mon compte",
-    "saveDataDescription": "Cela couvre aussi les conversations que vous poursuivez avec le Guide et les textes de « Déverser » que vous choisissez de garder — le tout sous ce seul réglage.",
+    "saveDataDescription": "Ce seul réglage couvre tout ce qui est gardé dans Votre chemin : vos lectures et vos réponses, vos conversations, vos Parcours terminés, vos souhaits, ce que chaque jour a contenu et les textes que vous choisissez de garder.",
     "consentOn": "Désactiver",
     "consentOff": "Activer",
     "consentStatusOn": "Actuellement activé",
@@ -195,6 +195,7 @@
     "mapBody": "La barre du bas est une petite carte de SELFiNDER. Touchez un lieu pour vous y rendre ; l’étape que suggère votre philosophe est indiquée au-dessus."
   },
   "guide": {
+    "noAnswer": "La réponse n’est pas arrivée. Réessayez dans un moment.",
     "chooseSomeone": "Choisissez d’abord avec qui vous voulez marcher.",
     "clear": "Effacer",
     "measureExplainer": "Une courte conversation sur votre corps, votre mental, votre cœur et votre esprit. À la fin, {{name}} vous renvoie l’état qui se dégage de vos réponses.",
@@ -503,6 +504,7 @@
     "ownWords": "Le dire avec mes mots",
     "ownPlaceholder": "Quelques mots suffisent…",
     "send": "C’est ça",
+    "ownPaused": "Il faut une petite pause. Revenez dans un moment, ou revenez aux phrases.",
     "ownFailed": "Impossible de le lire pour l’instant. Réessayez, ou revenez aux phrases.",
     "stepBack": "Maintenant, prenez du recul. De là où vous êtes, à quoi tout ressemble-t-il ?",
     "wishQuestion": "Si cela pouvait avoir le goût de ce que vous voulez, quel serait-il ?",
@@ -790,6 +792,7 @@
     "youSaid": "Vous avez dit",
     "youKept": "Vous avez gardé",
     "backToday": "Retour à Aujourd’hui",
+    "paused": "Votre philosophe a besoin d’une pause. Vous pouvez continuer quand même.",
     "readingFailed": "Les mots ne sont pas arrivés. Vous pouvez continuer quand même."
   },
   "arc": {

@@ -11,7 +11,7 @@ import { getMe, grantConsent, withdrawConsent, exportMyData, deleteAccount, upda
 import { changePassword as changePasswordApi } from '../../api/auth';
 import { useAuthStore } from '../../store/authStore';
 import { AuthSession, UserProfile } from '../../types';
-import { PRIVACY_POLICY_URL } from '../../utils/privacyPolicy';
+import { privacyPolicyUrl } from '../../utils/privacyPolicy';
 import { PasswordInput } from './PasswordInput';
 import { makeStyles } from './accountStyles';
 import { errorText } from '../../api/client';
@@ -51,9 +51,12 @@ export function LoggedInAccount({
   const [deleting, setDeleting] = useState(false);
 
   const [emailInput, setEmailInput] = useState('');
+  const [emailPassword, setEmailPassword] = useState('');
   const [emailBusy, setEmailBusy] = useState(false);
   const [emailMsg, setEmailMsg] = useState<string | null>(null);
   const [emailError, setEmailError] = useState<string | null>(null);
+
+  const emailChanged = !!emailInput.trim() && emailInput.trim().toLowerCase() !== (profile?.email ?? '');
 
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
@@ -102,7 +105,8 @@ export function LoggedInAccount({
     setEmailMsg(null);
     setEmailError(null);
     try {
-      await updateEmail(session.token, emailInput.trim());
+      await updateEmail(session.token, emailInput.trim(), emailPassword);
+      setEmailPassword('');
       await refreshProfile();
       setEmailMsg(t('account.emailSaved'));
     } catch (err) {
@@ -230,7 +234,15 @@ export function LoggedInAccount({
             keyboardType="email-address"
             editable={!emailBusy}
           />
-          <Pressable style={styles.dataButton} onPress={handleUpdateEmail} disabled={emailBusy || !emailInput.trim()}>
+          {emailChanged && (
+            <PasswordInput
+              value={emailPassword}
+              onChangeText={setEmailPassword}
+              placeholder={t('account.currentPasswordPlaceholder')}
+              editable={!emailBusy}
+            />
+          )}
+          <Pressable style={styles.dataButton} onPress={handleUpdateEmail} disabled={emailBusy || !emailChanged || !emailPassword}>
             <Text style={styles.dataButtonText}>{emailBusy ? '…' : profile?.email ? t('account.update') : t('account.save')}</Text>
           </Pressable>
         </View>
@@ -269,7 +281,7 @@ export function LoggedInAccount({
         {/* The real policy, reachable from the one section someone would
             actually check when wondering what Selfinder does with their
             data — same URL as the registration checkbox's own link. */}
-        <Pressable onPress={() => Linking.openURL(PRIVACY_POLICY_URL)}>
+        <Pressable onPress={() => Linking.openURL(privacyPolicyUrl())}>
           <Text style={styles.dataRowText}>{t('account.readPrivacyPolicy')}</Text>
         </Pressable>
 

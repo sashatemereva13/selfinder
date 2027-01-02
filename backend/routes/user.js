@@ -8,6 +8,7 @@ import {
   withdrawConsent,
   updateEmail,
 } from "../controllers/userController.js";
+import { passwordCheckLimiter } from "../middleware/aiRequestLimits.js";
 
 const router = Router();
 router.use(requireAuth);
@@ -17,6 +18,6 @@ router.get("/me/data", exportMyData);
 router.delete("/me", deleteMe);
 router.post("/me/consent", grantConsent);
 router.delete("/me/consent", withdrawConsent);
-router.post("/me/email", updateEmail);
+router.post("/me/email", passwordCheckLimiter, updateEmail);
 
 export default router;

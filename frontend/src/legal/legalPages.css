@@ -11,3 +11,6 @@
 #legal .privacyModalBody { gap: 1.8rem; }
 #legal .sf-kicker { display: none; }
 #legal a { color: var(--gold); }
+#legal .privacyLanguages button { color: var(--gold); font-size: 17px; }
+/* "конфиденциальности" is wider than a phone at full size. */
+#legal [lang="ru"] h2.privacyModalTitle { font-size: clamp(17px, 6vw, 34px); }

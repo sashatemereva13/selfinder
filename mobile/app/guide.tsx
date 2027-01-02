@@ -46,6 +46,7 @@ export default function GuideScreen() {
   const markMet = usePhilosopherStore((s) => s.markMet);
   const conversations = useGuideChatStore((s) => s.conversations);
   const isLoading = useGuideChatStore((s) => s.isLoading);
+  const failed = useGuideChatStore((s) => s.failed);
   const send = useGuideChatStore((s) => s.send);
   const clearConversation = useGuideChatStore((s) => s.clearConversation);
   const flushPendingSave = useGuideChatStore((s) => s.flushPendingSave);
@@ -293,6 +294,9 @@ export default function GuideScreen() {
             <TypingDots />
           </View>
         )}
+        {failed?.philosopherId === philosopher.id && (
+          <Text style={styles.failed} accessibilityLiveRegion="polite">{failed.text}</Text>
+        )}
       </ScrollView>
 
       <View style={[styles.compose, { width: columnWidth, alignSelf: 'center' }]}>
@@ -382,6 +386,7 @@ function makeStyles(colors: Colors) {
   // always-there help link onto two lines.
   headerMain: { flexShrink: 1, marginRight: spacing[4] },
   headerSide: { alignItems: 'flex-end', gap: spacing[2], flexShrink: 0 },
+  failed: { color: colors.text.secondary, fontFamily: fonts.medium, fontSize: fontSizes.sm, lineHeight: fontSizes.sm * 1.5, marginBottom: spacing[3] },
   crisisLine: { marginTop: spacing[2], marginBottom: spacing[2] },
   clearLink: { color: colors.text.muted, fontFamily: fonts.light, fontSize: fontSizes.sm, marginTop: spacing[2] },
   scroll: { flex: 1 },

@@ -26,6 +26,7 @@ import { useAIDisclosureStore } from '../src/store/aiDisclosureStore';
 import { AIConsentSheet } from '../src/components/shared/AIConsentSheet';
 import { TuneInAudioController } from '../src/components/depths/TuneInAudioController';
 import { track } from '../src/utils/analytics';
+import { clearPreviousInstall } from '../src/utils/freshInstall';
 import '../src/i18n';
 import { setI18nLocale } from '../src/i18n';
 
@@ -86,18 +87,20 @@ export default function RootLayout() {
   }, [localeHydrated, locale]);
 
   useEffect(() => {
-    hydratePhilo();
-    hydrateMeasure();
-    hydrateAuth();
-    hydrateReminder();
-    hydrateEngagement();
-    hydrateLocale();
-    hydrateTheme();
-    hydrateAIDisclosure();
-    hydrateDailyMessage();
-    hydrateFirstOpen();
-    hydrateDecisions();
-    hydrateTurns();
+    clearPreviousInstall().then(() => {
+      hydratePhilo();
+      hydrateMeasure();
+      hydrateAuth();
+      hydrateReminder();
+      hydrateEngagement();
+      hydrateLocale();
+      hydrateTheme();
+      hydrateAIDisclosure();
+      hydrateDailyMessage();
+      hydrateFirstOpen();
+      hydrateDecisions();
+      hydrateTurns();
+    });
   }, []);
 
   const ready =

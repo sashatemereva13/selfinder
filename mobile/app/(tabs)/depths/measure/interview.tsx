@@ -23,6 +23,7 @@ import { fonts, fontSizes, lineHeights, letterSpacings } from '../../../../src/t
 import { spacing, radius } from '../../../../src/theme/spacing';
 import { useReadingColumnWidth } from '../../../../src/theme/responsive';
 import { useAppAccentButtonRgb, useAppAccentTextRgb } from '../../../../src/utils/appAccent';
+import { isAiPause } from '../../../../src/api/client';
 import { mentionsCrisisOnDevice } from '../../../../src/utils/safety';
 import { track } from '../../../../src/utils/analytics';
 import { buildReadingContext } from '../../../../src/utils/readingContext';
@@ -166,7 +167,7 @@ export default function InterviewScreen() {
   const [found, setFound] = useState<string | null>(null);
   const [draft, setDraft] = useState('');
   const [reading, setReading] = useState(false);
-  const [ownFailed, setOwnFailed] = useState(false);
+  const [ownFailed, setOwnFailed] = useState<'ownFailed' | 'ownPaused' | null>(null);
   const lastTap = useRef(0);
   const finishing = useRef(false);
   const mounted = useRef(true);
@@ -214,7 +215,7 @@ export default function InterviewScreen() {
     next[index] = { sphere, question: question ?? t(`measure.rightNow.${sphere}`), answer: text, state };
     setAnswers(next);
     setDraft('');
-    setOwnFailed(false);
+    setOwnFailed(null);
     setStage('feeling');
     setIndex(index + 1);
   };
@@ -223,12 +224,14 @@ export default function InterviewScreen() {
     const text = draft.trim();
     if (!text || reading) return;
     setReading(true);
-    setOwnFailed(false);
+    setOwnFailed(null);
     let state: string | null = null;
     let crisis = false;
+    let paused = false;
     try {
       ({ state, crisis } = await findClosestState(sphere, question ?? t(`measure.rightNow.${sphere}`), text));
-    } catch {
+    } catch (err) {
+      paused = isAiPause(err);
       // Offline, busy, or "Not now" to the AI: the phone's own phrase list
       // still checks the words.
       crisis = mentionsCrisisOnDevice(text);
@@ -239,7 +242,7 @@ export default function InterviewScreen() {
     // would close the crisis screen on them: wait until they've closed it.
     if (state && crisis && sphere === 'overall') held.current = () => finish(answers, state, text);
     else if (state) answer(state, text);
-    else setOwnFailed(true);
+    else setOwnFailed(paused ? 'ownPaused' : 'ownFailed');
     // Straight away, not after the last question (crisis safety net). What
     // was answered is still here underneath.
     if (crisis) router.push('/crisis-support');
@@ -316,7 +319,7 @@ export default function InterviewScreen() {
   // One step back at a time; from the first question, out.
   const goBack = () => {
     if (finishing.current || reading) return;
-    setOwnFailed(false);
+    setOwnFailed(null);
     if (stage === 'own') setStage('none');
     else if (stage === 'none') setStage('sentence');
     else if (stage === 'sentence') setStage('feeling');
@@ -508,7 +511,7 @@ export default function InterviewScreen() {
                 <Text style={[styles.pillText, buttonText]}>{t('measure.send')}</Text>
               </Pressable>
             )}
-            {ownFailed && <Text style={[styles.plain, styles.fromLeft]}>{t('measure.ownFailed')}</Text>}
+            {ownFailed && <Text style={[styles.plain, styles.fromLeft]}>{t(`measure.${ownFailed}`)}</Text>}
           </Animated.View>
         )}
       </ScrollView>

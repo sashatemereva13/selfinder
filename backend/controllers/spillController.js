@@ -1,9 +1,10 @@
 import SpillEntry from "../models/SpillEntry.js";
+import { textWithin } from "../middleware/aiRequestLimits.js";
 
 export async function saveSpillEntry(req, res) {
-  const { text } = req.body;
+  const { text } = req.body ?? {};
 
-  if (typeof text !== "string" || !text.trim()) {
+  if (!textWithin(text, 20000)) {
     return res.status(400).json({ error: "text is required" });
   }
 

@@ -108,3 +108,50 @@
     padding: 1.8rem 1.3rem 1.5rem;
   }
 }
+
+.privacyLanguages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.2rem;
+  margin: 0 0 1rem;
+}
+
+.privacyLanguages button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.privacyLanguages button[aria-pressed="true"] {
+  text-decoration: none;
+  opacity: 0.6;
+}
+
+.privacyModalBody p + p,
+.privacyModalBody ul + p,
+.privacyModalBody p + ul {
+  margin-top: 0.7rem;
+}
+
+.privacyModalBody ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.privacyModalBody li {
+  font-family: var(--sf-font);
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: rgba(224, 206, 247, 0.78);
+}
+
+.privacyModalBody li + li {
+  margin-top: 0.35rem;
+}

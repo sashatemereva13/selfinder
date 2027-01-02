@@ -37,6 +37,7 @@ import { useLocaleStore } from '../../store/localeStore';
 import { usePhilosopherStore } from '../../store/philosopherStore';
 import { useTurnStore } from '../../store/turnStore';
 import { useAppAccentButtonRgb, useAppAccentTextRgb } from '../../utils/appAccent';
+import { isAiPause } from '../../api/client';
 import { sendMessage, type ChatCompletionMessage } from '../../api/chat';
 import { checkTextForCrisis } from '../../utils/safety';
 import { keepJourney } from '../../api/journeys';
@@ -117,7 +118,7 @@ export function FeelingJourneyFlow({ journey, journeyKey }: { journey: FeelingJo
   const [draft, setDraft] = useState('');
   const [reply, setReply] = useState<string | null>(null);
   const [crisis, setCrisis] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<'readingFailed' | 'paused' | null>(null);
   const [word, setWord] = useState<string | null>(null);
   const [ownWord, setOwnWord] = useState('');
   const session = useAuthStore((s) => s.session);
@@ -139,7 +140,7 @@ export function FeelingJourneyFlow({ journey, journeyKey }: { journey: FeelingJo
 
   // The philosopher reads a drawn card for this Journey's question.
   const readCard = async (index: 0 | 1, card: CardEntry) => {
-    setFailed(false);
+    setFailed(null);
     if (!philosopher) {
       // No one to read it: the card stands on its own ('' — nothing said,
       // not a failure).
@@ -169,8 +170,8 @@ export function FeelingJourneyFlow({ journey, journeyKey }: { journey: FeelingJo
         next[index] = text;
         return next;
       });
-    } catch {
-      setFailed(true);
+    } catch (err) {
+      setFailed(isAiPause(err) ? 'paused' : 'readingFailed');
       setReadings((r) => {
         const next = [...r];
         next[index] = null;
@@ -214,9 +215,9 @@ export function FeelingJourneyFlow({ journey, journeyKey }: { journey: FeelingJo
       const answer = short((await sendMessage([...history.current, msg], philosopher)).reply);
       history.current = [...history.current, { role: 'user', content: text }, { role: 'assistant', content: answer }];
       setReply(answer);
-    } catch {
+    } catch (err) {
       setReply('');
-      setFailed(true);
+      setFailed(isAiPause(err) ? 'paused' : 'readingFailed');
     }
   };
 
@@ -304,7 +305,7 @@ export function FeelingJourneyFlow({ journey, journeyKey }: { journey: FeelingJo
             {reading}
           </Animated.Text>
         ) : reading === null ? (
-          <Text style={styles.quiet}>{t('journeyFlow.readingFailed')}</Text>
+          <Text style={styles.quiet}>{t(`journeyFlow.${failed ?? 'readingFailed'}`)}</Text>
         ) : null}
         {reading !== undefined && (
           <Animated.View entering={FadeIn.duration(600).delay(400)} style={styles.feltBlock}>
@@ -411,7 +412,7 @@ export function FeelingJourneyFlow({ journey, journeyKey }: { journey: FeelingJo
                 {reply}
               </Animated.Text>
             ) : (
-              <Text style={styles.quiet}>{t('journeyFlow.readingFailed')}</Text>
+              <Text style={styles.quiet}>{t(`journeyFlow.${failed ?? 'readingFailed'}`)}</Text>
             )}
             {reply !== null && (
               <Pressable onPress={toSecondCard} style={outline(true)} accessibilityRole="button">

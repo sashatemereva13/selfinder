@@ -1,4 +1,4 @@
-import request from './client';
+import request, { sessionToken } from './client';
 import { Philosopher, Sphere } from '../types';
 import { useLocaleStore } from '../store/localeStore';
 import { requireAIConsent } from '../store/aiDisclosureStore';
@@ -26,6 +26,23 @@ interface SendMessageResponse {
   suggestSpill?: boolean;
 }
 
+// The server reads at most 40 messages and 24,000 characters, and refuses
+// more, so a long conversation used to stop answering after twenty
+// exchanges (2027-01-02). The philosopher hears the latest part of it.
+const MAX_MESSAGES = 40;
+const MAX_CHARACTERS = 24000;
+
+function recent<T extends { content: string }>(messages: T[]): T[] {
+  const kept: T[] = [];
+  let characters = 0;
+  for (const message of messages.slice(-MAX_MESSAGES).reverse()) {
+    characters += message.content.length;
+    if (characters > MAX_CHARACTERS) break;
+    kept.unshift(message);
+  }
+  return kept;
+}
+
 // Matches backend's postChat contract: { philosopherId, messages, reading?,
 // focus? }. The philosopher's prompt is never sent — the server holds its
 // own copy and is the only one that writes a system prompt (2026-11-07).
@@ -43,7 +60,7 @@ export async function sendMessage(
   // in it, every following turn failed with a 400 ('property suggestSpill
   // is unsupported') — the whole conversation broke after exactly one
   // reply, silently, until the backend logs were checked.
-  const wireMessages = messages.map(({ role, content }) => ({ role, content }));
+  const wireMessages = recent(messages.map(({ role, content }) => ({ role, content })));
 
   // Read directly from the store rather than threading a `locale` param
   // through every caller (guideChatStore, the interview screen, etc.) —
@@ -55,6 +72,6 @@ export async function sendMessage(
     ...(context?.reading ? { reading: context.reading } : {}),
     ...(context?.focus?.length ? { focus: context.focus } : {}),
     locale: useLocaleStore.getState().locale,
-  }, { aiConsent: true });
+  }, { aiConsent: true, token: await sessionToken() });
   return { reply, suggestSpill: suggestSpill === true };
 }

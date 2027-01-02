@@ -1,6 +1,8 @@
 import { create } from 'zustand';
 import { sendMessage, ChatCompletionMessage } from '../api/chat';
 import { saveConversationIfConsented } from '../api/conversation';
+import i18n from '../i18n';
+import { errorText } from '../api/client';
 import { Philosopher } from '../types';
 import { track } from '../utils/analytics';
 import { ensureAIConsent } from './aiDisclosureStore';
@@ -15,6 +17,9 @@ import type { FocusFacts, GuideContext, ReadingFacts } from '../utils/readingCon
 interface GuideChatStore {
   conversations: Record<string, ChatCompletionMessage[]>;
   isLoading: boolean;
+  // Why the last message got no answer, in words for the screen, and in
+  // whose conversation. Gone with the next message.
+  failed: { philosopherId: string; text: string } | null;
   // The MeasureResult a philosopher's *next* saved conversation should link
   // to, if any — set when a reading joins the conversation, cleared
   // once consumed by the first save. Per-philosopher because "Talk about
@@ -65,6 +70,7 @@ interface GuideChatStore {
 export const useGuideChatStore = create<GuideChatStore>((set, get) => ({
   conversations: {},
   isLoading: false,
+  failed: null,
   pendingMeasureResultId: {},
   lastSavedMessageCount: {},
   readingContext: {},
@@ -83,17 +89,17 @@ export const useGuideChatStore = create<GuideChatStore>((set, get) => ({
     set((state) => ({
       conversations: { ...state.conversations, [philosopher.id]: withUserMessage },
       isLoading: true,
+      failed: null,
     }));
     track('guide_message_sent');
 
+    // The crisis check runs alongside the reply, not before it — no extra
+    // wait (crisis safety net, 2026-10-10). It never throws.
+    const crisisCheck = checkTextForCrisis(trimmed);
     try {
       const context = get().readingContext[philosopher.id] ?? null;
-      // The crisis check runs alongside the reply, not before it — no
-      // extra wait (crisis safety net, 2026-10-10).
-      const [{ reply, suggestSpill }, crisis] = await Promise.all([
-        sendMessage(withUserMessage, philosopher, context),
-        checkTextForCrisis(trimmed),
-      ]);
+      const { reply, suggestSpill } = await sendMessage(withUserMessage, philosopher, context);
+      const crisis = await crisisCheck;
       set((state) => ({
         conversations: {
           ...state.conversations,
@@ -106,7 +112,18 @@ export const useGuideChatStore = create<GuideChatStore>((set, get) => ({
       }));
     } catch (err) {
       console.error('Guide chat message failed:', err);
-      set({ isLoading: false });
+      set({ isLoading: false, failed: { philosopherId: philosopher.id, text: errorText(err, i18n.t('guide.noAnswer')) } });
+      // No reply to carry the line to help, so it goes under their own words.
+      if (await crisisCheck) {
+        set((state) => ({
+          conversations: {
+            ...state.conversations,
+            [philosopher.id]: (state.conversations[philosopher.id] ?? []).map((m) =>
+              m === withUserMessage[withUserMessage.length - 1] ? { ...m, crisis: true } : m
+            ),
+          },
+        }));
+      }
     }
   },
 
@@ -151,12 +168,13 @@ export const useGuideChatStore = create<GuideChatStore>((set, get) => ({
       conversations: { ...state.conversations, [philosopherId]: [] },
       lastSavedMessageCount: { ...state.lastSavedMessageCount, [philosopherId]: 0 },
       readingContext: { ...state.readingContext, [philosopherId]: null },
+      failed: null,
     }));
   },
 
   // Used on sign-out/account-switch (see authStore.ts) so the next
   // session never sees the previous account's conversations.
-  resetAll: () => set({ conversations: {}, pendingMeasureResultId: {}, lastSavedMessageCount: {}, readingContext: {} }),
+  resetAll: () => set({ conversations: {}, failed: null, pendingMeasureResultId: {}, lastSavedMessageCount: {}, readingContext: {} }),
 
   setPendingMeasureResultId: (philosopherId, measureResultId) => {
     set((state) => ({

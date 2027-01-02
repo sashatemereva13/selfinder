@@ -1,4 +1,4 @@
-import request from './client';
+import request, { sessionToken } from './client';
 import { MeasureResult, QAPair } from '../types';
 import type { MeasurePart } from '../content/measureSentences';
 import { useLocaleStore } from '../store/localeStore';
@@ -37,7 +37,7 @@ export async function findClosestState(sphere: MeasurePart, question: string, an
   return request<{ state: string | null; crisis: boolean }>(
     '/measure/closest',
     { sphere, question, answer, locale: useLocaleStore.getState().locale },
-    { aiConsent: true, timeoutMs: 20000 }
+    { aiConsent: true, timeoutMs: 20000, token: await sessionToken() }
   );
 }
 

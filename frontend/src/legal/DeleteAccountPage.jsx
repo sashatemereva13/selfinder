@@ -19,17 +19,19 @@ export default function DeleteAccountPage() {
 
         <h2>In the app</h2>
         <ol>
-          <li>Open Selfinder and go to the <strong>You</strong> tab</li>
-          <li>Under <strong>Account</strong>, scroll to <strong>Your data &amp; privacy</strong></li>
+          <li>Open Selfinder and go to <strong>Explore</strong></li>
+          <li>Tap your name at the top, then scroll to <strong>Your data &amp; privacy</strong></li>
           <li>Tap <strong>Delete</strong></li>
           <li>Type your username to confirm, then tap <strong>Confirm delete</strong></li>
         </ol>
 
         <h2>What gets deleted</h2>
         <p>
-          Deleting your account permanently removes your account record,
-          saved conversations, saved Measure readings, and any feedback you
-          submitted. This cannot be undone.
+          Deleting your account permanently removes your account record
+          and everything kept in it: readings, conversations, Journeys,
+          wishes, writing you chose to keep, and what your days held. This
+          cannot be undone. Encrypted backups made before then are replaced
+          within about two weeks.
         </p>
 
         <h2>No account, or can't open the app?</h2>
