@@ -14,6 +14,7 @@ import {
   loginIpLimiter,
   loginAccountLimiter,
   registerLimiter,
+  passwordCheckLimiter,
 } from "../middleware/aiRequestLimits.js";
 
 const router = Router();
@@ -21,7 +22,7 @@ const router = Router();
 router.post("/register", registerLimiter, register);
 router.post("/login", loginIpLimiter, loginAccountLimiter, login);
 router.post("/refresh", requireAuth, refresh);
-router.post("/change-password", requireAuth, changePassword);
+router.post("/change-password", requireAuth, passwordCheckLimiter, changePassword);
 router.post("/forgot-password", passwordResetRequestLimiter, requestPasswordReset);
 router.post("/reset-password", passwordResetSubmitLimiter, resetPassword);
 

@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { requireAuth } from "../middleware/auth.js";
+import { requireConsent } from "../middleware/requireConsent.js";
 import {
   postJourneyExchange,
   getJourneySession,
@@ -12,7 +13,10 @@ import { requireAiProcessingConsent } from "../middleware/requireAiProcessingCon
 
 const router = Router();
 router.use(requireAuth);
-router.post("/exchange", requireAiProcessingConsent, accountExpensiveAiLimiter, aiBudgetMiddleware, postJourneyExchange);
+// The written Journeys, for app versions from before 2027-01-01. Every answer
+// is stored as it goes, so they need "save my readings" like anything else
+// that keeps someone's words (2027-01-02; before, they were stored without).
+router.post("/exchange", requireConsent, requireAiProcessingConsent, accountExpensiveAiLimiter, aiBudgetMiddleware, postJourneyExchange);
 router.get("/session", getJourneySession);
 router.get("/sessions", getJourneySessions);
 router.post("/purchase", postJourneyPurchase);

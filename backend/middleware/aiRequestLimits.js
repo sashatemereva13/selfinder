@@ -71,6 +71,30 @@ export const passwordResetSubmitLimiter = createAiRateLimiter({
   message: "Too many reset attempts. Please try again later.",
 });
 
+// Feedback needs no account, so without a limit of its own anyone could fill
+// the database with it (2027-01-02).
+export const feedbackLimiter = createAiRateLimiter({
+  limit: 10,
+  windowMs: 60 * 60 * 1000,
+  keyByAccount: false,
+  message: "Too many notes just now. Please try again later.",
+});
+
+// Keeping a conversation or a Spill: far more than anyone writes in an hour.
+export const keepLimiter = createAiRateLimiter({
+  limit: 60,
+  windowMs: 60 * 60 * 1000,
+  message: "Too many requests. Please wait and try again.",
+});
+
+// Where a signed-in person proves who they are again (a new password, a new
+// email): guesses are few.
+export const passwordCheckLimiter = createAiRateLimiter({
+  limit: 10,
+  windowMs: 15 * 60 * 1000,
+  message: "Too many attempts. Please wait a few minutes.",
+});
+
 // Login and sign-up (2026-11-07). Two login limits, because the two attacks
 // look different: one IP trying many accounts (credential stuffing) hits the
 // per-IP limit; many IPs trying one account (guessing a password) hit the

@@ -32,8 +32,12 @@ export function deleteAccount(token: string): Promise<{ success: boolean }> {
   return request('/user/me', undefined, { method: 'DELETE', token });
 }
 
-export function updateEmail(token: string, email: string): Promise<{ success: boolean; email: string }> {
-  return request('/user/me/email', { email }, { token });
+export function updateEmail(
+  token: string,
+  email: string,
+  currentPassword: string
+): Promise<{ success: boolean; email: string }> {
+  return request('/user/me/email', { email, currentPassword }, { token });
 }
 
 export function grantConsent(token: string): Promise<{ success: boolean }> {

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { View, Text, TextInput, Pressable, ActivityIndicator, Linking } from 'react-native';
 import { useThemeColors } from '../../theme/useThemeColors';
 import { requestPasswordReset, resetPassword } from '../../api/auth';
-import { PRIVACY_POLICY_URL } from '../../utils/privacyPolicy';
+import { privacyPolicyUrl } from '../../utils/privacyPolicy';
 import { PasswordInput } from './PasswordInput';
 import { makeStyles } from './accountStyles';
 import { errorText } from '../../api/client';
@@ -226,7 +226,7 @@ export function AuthForm({
               with no way to reach it from the app. Its own Pressable, not
               nested inside the checkbox's, so tapping the link doesn't
               also toggle acceptance. */}
-          <Pressable onPress={() => Linking.openURL(PRIVACY_POLICY_URL)}>
+          <Pressable onPress={() => Linking.openURL(privacyPolicyUrl())}>
             <Text style={styles.consentLinkText}>{t('account.readPrivacyPolicy')}</Text>
           </Pressable>
           <Pressable style={styles.consentRow} onPress={() => setKeepReadings((k) => !k)}>

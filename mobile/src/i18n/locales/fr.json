@@ -1,6 +1,6 @@
 {
   "aiDisclosure": {
-    "body": "Quand vous écrivez à votre philosophe, en conversation ou dans un Parcours, ou que vous choisissez ou écrivez vos réponses dans « Où j’en suis », cela est envoyé à un fournisseur d’IA tiers, actuellement Groq, pour générer la réponse ou la lecture. Cela se produit à chaque fois, que vous ayez un compte ou non.",
+    "body": "Quand vous écrivez à votre philosophe, en conversation ou dans un Parcours, que vous tirez des cartes dans un Parcours, que vous choisissez ou écrivez vos réponses dans « Où j’en suis », ou que vous envoyez un souhait à la fabrique, cela est envoyé à un fournisseur d’IA tiers, actuellement Groq, pour écrire la réponse ou la lecture, ou pour vérifier si quelqu’un est peut-être en danger. Cela se produit à chaque fois, que vous ayez un compte ou non.",
     "continue": "Continuer",
     "notNow": "Pas maintenant"
   },
@@ -74,7 +74,7 @@
     "forgotPassword": "Mot de passe oublié ?",
     "signedInAs": "Connecté·e en tant que {{username}}",
     "saveReadingsToAccount": "Enregistrer mes lectures sur mon compte",
-    "saveDataDescription": "Cela couvre aussi les conversations que vous poursuivez avec le Guide et les textes de « Déverser » que vous choisissez de garder — le tout sous ce seul réglage.",
+    "saveDataDescription": "Ce seul réglage couvre tout ce qui est gardé dans Votre chemin : vos lectures et vos réponses, vos conversations, vos Parcours terminés, vos souhaits, ce que chaque jour a contenu et les textes que vous choisissez de garder.",
     "consentOn": "Désactiver",
     "consentOff": "Activer",
     "consentStatusOn": "Actuellement activé",

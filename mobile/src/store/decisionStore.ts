@@ -34,6 +34,7 @@ interface DecisionStore {
   update: (id: string, patch: Partial<Decision>) => boolean;
   remove: (id: string) => void;
   askBack: (id: string, body: string) => Promise<boolean>;
+  resetAll: () => Promise<void>;
 }
 
 function write(decisions: Decision[]): boolean {
@@ -101,6 +102,27 @@ export const useDecisionStore = create<DecisionStore>((set, get) => ({
       return true;
     } catch {
       return false;
+    }
+  },
+
+  // Signing out or deleting the account: the words and their reminders go too.
+  resetAll: async () => {
+    set({ decisions: [] });
+    try {
+      const file = new File(Paths.document, FILE_NAME);
+      if (file.exists) file.delete();
+    } catch {
+      write([]);
+    }
+    try {
+      const scheduled = await Notifications.getAllScheduledNotificationsAsync();
+      await Promise.all(
+        scheduled
+          .filter((n) => n.identifier.startsWith(NOTIFICATION_PREFIX))
+          .map((n) => Notifications.cancelScheduledNotificationAsync(n.identifier))
+      );
+    } catch {
+      // No notifications here (web).
     }
   },
 }));

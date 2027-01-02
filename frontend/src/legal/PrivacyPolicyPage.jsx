@@ -14,7 +14,7 @@ export default function PrivacyPolicyPage() {
   return (
     <div className="privacyPage">
       <div className="privacyPageCard">
-        <PrivacyPolicyContent titleId={titleId} />
+        <PrivacyPolicyContent titleId={titleId} isPage />
       </div>
     </div>
   );

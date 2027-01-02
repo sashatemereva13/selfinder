@@ -75,7 +75,7 @@ export async function moderateWish(text) {
     const jsonStart = raw.indexOf("{");
     const jsonEnd = raw.lastIndexOf("}");
     if (jsonStart === -1 || jsonEnd === -1) {
-      throw new Error(`No JSON object found in moderation response: ${raw}`);
+      throw new Error("No JSON object found in moderation response");
     }
     const parsed = JSON.parse(raw.slice(jsonStart, jsonEnd + 1));
     if (!["ok", "concerning", "self-harm"].includes(parsed.category)) {

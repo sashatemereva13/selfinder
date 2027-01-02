@@ -1,6 +1,6 @@
 {
   "aiDisclosure": {
-    "body": "When you write to your philosopher in a conversation or a Journey, or choose or write your answers in Measure, that is sent to a third-party AI provider, currently Groq, to generate the reply or the reading. This happens every time, whether or not you have an account.",
+    "body": "When you write to your philosopher in a conversation or a Journey, draw cards in a Journey, choose or write your answers in Measure, or send a wish to the factory, that is sent to a third-party AI provider, currently Groq, to write the reply or the reading, or to check whether someone may be in danger. This happens every time, whether or not you have an account.",
     "continue": "Continue",
     "notNow": "Not now"
   },
@@ -74,7 +74,7 @@
     "forgotPassword": "Forgot password?",
     "signedInAs": "Signed in as {{username}}",
     "saveReadingsToAccount": "Save my readings to my account",
-    "saveDataDescription": "This also covers Guide conversations you continue and any Spill entries you choose to keep — all under this one setting.",
+    "saveDataDescription": "This one setting covers everything kept in Your Arc: your readings and your answers, conversations, finished Journeys, wishes, what each day held, and anything you wrote and chose to keep.",
     "consentOn": "Turn off",
     "consentOff": "Turn on",
     "consentStatusOn": "Currently on",

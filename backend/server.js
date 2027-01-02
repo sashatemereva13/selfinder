@@ -93,6 +93,6 @@ connectDB()
     app.listen(port, () => logger.info({ port }, "Backend running"));
   })
   .catch((err) => {
-    logger.fatal({ err }, "Failed to connect to MongoDB");
+    logger.fatal({ err, reason: err.message }, "Failed to connect to MongoDB");
     process.exit(1);
   });

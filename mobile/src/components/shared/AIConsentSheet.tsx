@@ -10,7 +10,7 @@ import { fonts, fontSizes, lineHeights } from '../../theme/typography';
 import { spacing, radius } from '../../theme/spacing';
 import { useReadingColumnWidth } from '../../theme/responsive';
 import { useAIDisclosureStore } from '../../store/aiDisclosureStore';
-import { PRIVACY_POLICY_URL } from '../../utils/privacyPolicy';
+import { privacyPolicyUrl } from '../../utils/privacyPolicy';
 
 // Raised by ensureAIConsent() the first time someone's own words are about
 // to leave the device for the AI provider — a message to their
@@ -54,7 +54,7 @@ export function AIConsentSheet() {
         >
           <View style={[styles.content, { width: columnWidth }]}>
             <Text style={styles.body}>{t('aiDisclosure.body')}</Text>
-            <Pressable onPress={() => Linking.openURL(PRIVACY_POLICY_URL)} accessibilityRole="link">
+            <Pressable onPress={() => Linking.openURL(privacyPolicyUrl())} accessibilityRole="link">
               <Text style={styles.linkText}>{t('account.readPrivacyPolicy')}</Text>
             </Pressable>
             <View style={styles.actions}>

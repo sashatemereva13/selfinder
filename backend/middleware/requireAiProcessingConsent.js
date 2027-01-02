@@ -1,4 +1,4 @@
-import { AI_DISCLOSURE_VERSION } from "../controllers/aiConsentController.js";
+import { ACCEPTED_DISCLOSURE_VERSIONS } from "../controllers/aiConsentController.js";
 import { verifyConsentToken } from "../utils/tokens.js";
 
 export function requireAiProcessingConsent(req, res, next) {
@@ -9,7 +9,7 @@ export function requireAiProcessingConsent(req, res, next) {
 
   try {
     const grant = verifyConsentToken(token);
-    if (grant.purpose !== "ai_processing_consent" || grant.version !== AI_DISCLOSURE_VERSION) throw new Error("Invalid consent grant");
+    if (grant.purpose !== "ai_processing_consent" || !ACCEPTED_DISCLOSURE_VERSIONS.includes(grant.version)) throw new Error("Invalid consent grant");
     req.aiConsent = { version: grant.version };
     next();
   } catch {

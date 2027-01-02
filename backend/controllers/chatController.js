@@ -676,7 +676,7 @@ async function requestRawInterviewScores(scoringPrompt) {
   const jsonStart = text.indexOf("{");
   const jsonEnd = text.lastIndexOf("}");
   if (jsonStart === -1 || jsonEnd === -1) {
-    throw new Error(`No JSON object found in scoring response: ${text}`);
+    throw new Error("No JSON object found in scoring response");
   }
   return JSON.parse(text.slice(jsonStart, jsonEnd + 1));
 }

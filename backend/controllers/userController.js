@@ -1,3 +1,4 @@
+import bcrypt from "bcrypt";
 import User from "../models/User.js";
 import Conversation from "../models/Conversation.js";
 import MeasureResult from "../models/MeasureResult.js";
@@ -14,7 +15,7 @@ import { isValidEmail } from "../validators.js";
 // Every collection that holds something personal, by its name in the
 // export. One list, so a new one can't be exported but not deleted, or the
 // other way round.
-const PERSONAL_DATA = {
+export const PERSONAL_DATA = {
   conversations: Conversation,
   measureResults: MeasureResult,
   spillEntries: SpillEntry,
@@ -26,7 +27,7 @@ const PERSONAL_DATA = {
   arcLines: ArcLine,
 };
 
-const deletePersonalData = (userId) =>
+export const deletePersonalData = (userId) =>
   Promise.all(Object.values(PERSONAL_DATA).map((model) => model.deleteMany({ userId })));
 
 export async function getMe(req, res) {
@@ -79,14 +80,20 @@ export async function getMe(req, res) {
 
 // Lets an existing account add/update the email on file — required for the
 // forgot-password flow to work, since accounts don't collect one at signup.
+// Asks for the password (2027-01-02): the reset code goes to this address, so
+// without it anyone holding an unlocked phone could take the account over.
 export async function updateEmail(req, res) {
-  const { email } = req.body;
+  const { email, currentPassword } = req.body;
   if (!isValidEmail(email)) {
     return res.status(400).json({ error: "A valid email is required" });
   }
 
   const user = await User.findOne({ id: req.user.id });
   if (!user) return res.status(404).json({ error: "User not found" });
+
+  const known = typeof currentPassword === "string" && currentPassword.length <= 1024 &&
+    await bcrypt.compare(currentPassword, user.passwordHash);
+  if (!known) return res.status(403).json({ error: "Current password is incorrect" });
 
   user.email = email.toLowerCase().trim();
   try {

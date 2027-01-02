@@ -1,5 +1,7 @@
 import Feedback from "../models/Feedback.js";
 import User from "../models/User.js";
+import { textWithin } from "../middleware/aiRequestLimits.js";
+import { isPhilosopherId } from "../utils/philosopherPrompt.js";
 
 // Anonymous feedback (req.user unset, via optionalAuth) carries no identity,
 // so there's nothing for a psychological-data consent gate to protect — the
@@ -9,7 +11,7 @@ import User from "../models/User.js";
 // than via the shared requireConsent middleware (which assumes requireAuth
 // already ran and would throw on an anonymous request).
 export async function postFeedback(req, res) {
-  const { conversationId, philosopherId, rating, note, kind } = req.body;
+  const { conversationId, philosopherId, rating, note, kind } = req.body ?? {};
 
   // The optional line at the end of "Deciding something?" (mobile): never
   // linked to an account, even if a token happens to be present.
@@ -21,12 +23,17 @@ export async function postFeedback(req, res) {
     return res.json({ success: true, id: saved.id });
   }
 
-  if (!philosopherId || rating === undefined) {
+  if (!isPhilosopherId(philosopherId) || rating === undefined) {
     return res.status(400).json({ error: "philosopherId and rating are required" });
   }
 
   if (typeof rating !== "number" || rating < 1 || rating > 5) {
     return res.status(400).json({ error: "rating must be a number between 1 and 5" });
+  }
+
+  if ((note != null && note !== "" && !textWithin(note, 1000)) ||
+      (conversationId != null && !textWithin(conversationId, 100))) {
+    return res.status(400).json({ error: "note must be 1000 characters or fewer" });
   }
 
   if (req.user?.id) {
@@ -44,7 +51,7 @@ export async function postFeedback(req, res) {
     conversationId: conversationId ?? null,
     philosopherId,
     rating,
-    note: note ?? null,
+    note: note || null,
     submittedAt: new Date().toISOString(),
   });
 

@@ -1,16 +1,20 @@
 import Conversation from "../models/Conversation.js";
+import { textWithin } from "../middleware/aiRequestLimits.js";
+import { isPhilosopherId } from "../utils/philosopherPrompt.js";
 
 export async function saveConversation(req, res) {
-  const { philosopherId, messages, measureResultId } = req.body;
+  const { philosopherId, messages, measureResultId } = req.body ?? {};
 
-  if (!philosopherId || !Array.isArray(messages) || messages.length === 0) {
+  if (!isPhilosopherId(philosopherId) || !Array.isArray(messages) || messages.length === 0 || messages.length > 400 ||
+      !messages.every((m) => ["user", "assistant"].includes(m?.role) && textWithin(m.content, 8000)) ||
+      (measureResultId != null && !textWithin(measureResultId, 100))) {
     return res.status(400).json({ error: "philosopherId and a non-empty messages array are required" });
   }
 
   const conversation = await Conversation.create({
     userId: req.user.id,
     philosopherId,
-    messages,
+    messages: messages.map(({ role, content }) => ({ role, content })),
     measureResultId: measureResultId || null,
     savedAt: new Date().toISOString(),
   });
