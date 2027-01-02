@@ -1127,14 +1127,16 @@ function optionalWords(value, max) {
 // on, the same consent gate as a reading. Each walk gets its own free
 // journeyPurchases[] entry, as the written Journeys did.
 export async function postJourneyKeep(req, res) {
-  const { journey, completedAt, place, cards, said, reply, word } = req.body ?? {};
+  const { completedAt, place, cards, said, reply, word } = req.body ?? {};
+  // Our own copy of the key, so nothing from the request reaches a query.
+  const journey = JOURNEY_KEYS.find((key) => key === req.body?.journey);
   const at = typeof completedAt === "string" ? Date.parse(completedAt) : NaN;
   const now = Date.now();
   const words = optionalWords(said, 400);
   const answer = optionalWords(reply, 4000);
   const readings = Array.isArray(cards) ? cards.map((c) => optionalWords(c?.reading, 4000)) : [];
 
-  if (!JOURNEY_KEYS.includes(journey) || journey === "center" ||
+  if (!journey || journey === "center" ||
       !Number.isFinite(at) || at > now + 5 * 60 * 1000 || now - at > KEEP_MAX_AGE_MS ||
       (place != null && !PLACES.includes(place)) ||
       readings.length !== 2 || readings.includes(undefined) ||

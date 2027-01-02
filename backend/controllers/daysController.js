@@ -20,7 +20,7 @@ export function cleanMoment(m, now = Date.now()) {
 
   const base = { kind: m.kind, at: new Date(at).toISOString(), day: m.day };
   if (m.kind === "message") {
-    return Number.isInteger(m.messageId) && m.messageId > 0 && m.messageId < 1e6 ? { ...base, messageId: m.messageId } : null;
+    return Number.isInteger(m.messageId) && m.messageId >= 0 && m.messageId < 1e6 ? { ...base, messageId: m.messageId } : null;
   }
   if (m.kind === "act") return STATES.has(m.state) ? { ...base, state: m.state } : null;
   if (m.kind === "practice") {

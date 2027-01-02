@@ -15,6 +15,8 @@ const day = "2027-01-01";
 
 test("each kind is kept with only its own fields", () => {
   assert.deepEqual(cleanMoment({ kind: "message", at, day, messageId: 121, text: "x" }, now), { kind: "message", at, day, messageId: 121 });
+  // The first message in the list is number 0.
+  assert.equal(cleanMoment({ kind: "message", at, day, messageId: 0 }, now)?.messageId, 0);
   assert.deepEqual(cleanMoment({ kind: "act", at, day, state: "anger", drawn: "x" }, now), { kind: "act", at, day, state: "anger" });
   assert.deepEqual(
     cleanMoment({ kind: "practice", at, day, door: "love", fromState: "grief", toState: "love", words: { act: "private" } }, now),
