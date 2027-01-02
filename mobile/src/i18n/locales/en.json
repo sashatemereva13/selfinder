@@ -356,6 +356,12 @@
     "wallpaperHint": "Set it as your wallpaper from Settings → Wallpaper.",
     "somethingWentWrong": "Something went wrong."
   },
+  "dailyOffer": {
+    "lead": "One like this, each morning?",
+    "plain": "At 8. You can change the time or turn it off in settings.",
+    "yes": "Yes, each morning",
+    "no": "Not now"
+  },
   "dailyReminder": {
     "kicker": "Daily reminder",
     "on": "On, {{time}}",

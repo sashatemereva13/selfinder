@@ -50,8 +50,6 @@ export function DailyReminderSection() {
   const accentRgb = useAppAccentTextRgb();
   const accentColor = `rgb(${accentRgb})`;
 
-  if (!philosopher) return null;
-
   const handlePress = async (presetHour: number, presetMinute: number) => {
     const isActivePreset = enabled && hour === presetHour && minute === presetMinute;
     if (isActivePreset) {

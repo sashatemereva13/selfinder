@@ -508,9 +508,10 @@ wrong regardless of how clean it looks in isolation.
   — never on launch, never repeatedly. Declining is final until someone
   turns it on in settings. Tapping the offer is what asks the phone for
   notification permission, so the system prompt only ever follows a yes,
-  and passing it by is the answer. **Taken off the message screen
-  (2026-12-27)** — it sat under the first message's reading note; where it
-  goes next is open, and until then it's only in settings.
+  and passing it by is the answer. **Where it is (2027-01-02):** a screen of its own
+  between turn 1 and Today: the message has been read, "step inside" has
+  been tapped, and the offer comes once, with "Not now" beside it. Either
+  answer leads to Today.
 - **What-is and what-next don't share a shelf.** A *reference* (the
   reading's reflection, what was actually said) belongs right against the
   reading it explains; a *next step* belongs with the philosopher's

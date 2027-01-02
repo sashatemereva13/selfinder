@@ -186,10 +186,12 @@ export default function PrivacyPolicyContent({ titleId }) {
             comes first. Anonymous usage analytics (see "Cookies and
             tracking" above) are never tied to your account or identity,
             so there's no way to look them up or delete them on request —
-            we keep them indefinitely to understand which parts of
-            Selfinder are actually useful over time.
+            we keep them for up to 12 months, to understand which parts
+            of Selfinder are actually useful, and then they are deleted
+            automatically.
             Lines sent from "Deciding something?" are anonymous in the
-            same way and are kept indefinitely for the same reason.
+            same way and are kept indefinitely, to understand how the
+            feature is used.
           </p>
         </section>
 

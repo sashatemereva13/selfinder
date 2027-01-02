@@ -271,13 +271,9 @@ export function FeelingJourneyFlow({ journey, journeyKey }: { journey: FeelingJo
     const own = ownWord.trim();
     if (own) checkTextForCrisis(own).then((c) => c && setCrisis(true));
     save(own || word || '');
-    track('journey_completed', {
-      journey: journeyKey,
-      shape: 'feeling',
-      place: place ?? 'none',
-      felt: felt.join(','),
-      ownWord: ownWord.trim() ? 'yes' : 'no',
-    });
+    // Only that it was finished: where it was felt and what rang true stay out
+    // of the usage log.
+    track('journey_completed', { journey: journeyKey, shape: 'feeling' });
     // Finishing a Journey once Spill is walked closes turn 7.
     if (useTurnStore.getState().walked === 6) useTurnStore.getState().walk(7);
     setStep('kept');

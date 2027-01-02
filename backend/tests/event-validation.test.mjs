@@ -87,3 +87,32 @@ test("optional details stay bounded and never carry written words", () => {
   assert.equal(validateEventProperties("message_page_viewed", { from: "somewhere else" }), false);
   assert.equal(validateEventProperties("first_message_opened", { messageId: "12" }), false);
 });
+
+test("every event the app sends is one the server accepts", async () => {
+  const { readdir, readFile } = await import("node:fs/promises");
+  const { ALLOWED_EVENT_NAMES } = await import("../utils/eventValidation.js");
+  const sent = new Set();
+  for (const dir of ["app", "src"]) {
+    const root = new URL(`../../mobile/${dir}/`, import.meta.url);
+    for (const file of await readdir(root, { recursive: true })) {
+      if (!/\.tsx?$/.test(file)) continue;
+      const source = await readFile(new URL(file.split("/").map(encodeURIComponent).join("/"), root), "utf8");
+      for (const [, name] of source.matchAll(/\btrack\(\s*["']([a-z_]+)["']/g)) sent.add(name);
+    }
+  }
+  assert.ok(sent.size > 20);
+  assert.deepEqual([...sent].filter((name) => !ALLOWED_EVENT_NAMES.has(name)), []);
+});
+
+test("usage events expire after a year", async () => {
+  const { default: Event } = await import("../models/Event.js");
+  const ttl = Event.schema.indexes().find(([keys]) => keys.receivedAt);
+  assert.equal(ttl[1].expireAfterSeconds, 365 * 24 * 60 * 60);
+});
+
+test("everything kept for one person is indexed by person", async () => {
+  for (const name of ["MeasureResult", "Conversation", "SpillEntry", "Wish", "Crossing", "JourneySession", "Feedback", "DayMoment", "ArcLine"]) {
+    const { default: model } = await import(`../models/${name}.js`);
+    assert.ok(model.schema.indexes().some(([keys]) => Object.keys(keys)[0] === "userId"), name);
+  }
+});

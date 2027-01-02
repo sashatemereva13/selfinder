@@ -356,6 +356,12 @@
     "wallpaperHint": "Définissez-la comme fond d’écran depuis Réglages → Fond d’écran.",
     "somethingWentWrong": "Une erreur est survenue."
   },
+  "dailyOffer": {
+    "lead": "Un message, chaque matin ?",
+    "plain": "À 8 h. Vous pouvez changer l’heure ou l’arrêter dans les réglages.",
+    "yes": "Oui, chaque matin",
+    "no": "Pas maintenant"
+  },
   "dailyReminder": {
     "kicker": "Rappel quotidien",
     "on": "Activé, {{time}}",

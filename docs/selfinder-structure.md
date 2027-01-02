@@ -52,8 +52,8 @@ These override anything below that says otherwise.
    is in Explore, not kept on Today). Each turn after that also ends back on Today,
    and each leaves a visible change there: turn 2 the philosopher's place,
    turn 3 the state's colour, turn 5 the figure breathing. The daily-message
-   offer was taken off the message screen (2026-12-27); where it goes next
-   is open, and until then it's only in settings.
+   offer comes once, on a screen of its own between turn 1 and Today
+   (2027-01-02).
 9. **Each turn opens like a game's next level.** Before a turn begins, a
    short threshold: the spiral map with this turn lit, its number and name,
    one sentence on why it comes now, and what it opens ("New: …"). A few
@@ -68,7 +68,7 @@ Every piece of content is written. What's missing is the order.
 
 | Area | What exists |
 |---|---|
-| Daily | The message (351, en + ru), the daily notification |
+| Daily | The message (405, en + ru), the daily notification |
 | First open | The spiral screen, the gather, the sealed message, the next turn, Today with the figure |
 | Your state | Measure (4 questions, answered by tapping), the reading on Today, 17 state pages with "Go deeper", Use it (what the state is asking for) |
 | Companions | 5 philosophers, each with a hand-written voice; Guide (open conversation) |

@@ -124,4 +124,7 @@ const journeySessionSchema = new mongoose.Schema({
   completedAt: { type: String, default: null },
 });
 
+// Every list is one person's, by date: without this each read scans everyone's.
+journeySessionSchema.index({ userId: 1, completedAt: -1 });
+
 export default mongoose.model("JourneySession", journeySessionSchema);

@@ -12,4 +12,7 @@ const spillEntrySchema = new mongoose.Schema({
   savedAt: { type: String, required: true },
 });
 
+// Every list is one person's, by date: without this each read scans everyone's.
+spillEntrySchema.index({ userId: 1, savedAt: -1 });
+
 export default mongoose.model("SpillEntry", spillEntrySchema);
