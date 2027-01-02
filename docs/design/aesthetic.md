@@ -221,6 +221,10 @@ not a border (decided 2026-10-21): it separates without enclosing. (Depths used 
 cards — sphere rows, tool rows, the lucky row — and was the one screen
 that didn't match; it was rebuilt around this rule.)
 
+**Buttons are the one outline (2026-12-27):** a 1px border with the label
+in the same colour, the readable accent (`useAppAccentButtonRgb`), never a
+fill — see RULES.md.
+
 **Position and size carry differentiation, not boxes or color.** The
 philosopher-picker distinguishes five philosophers by ring position and
 label placement, not by five different background colors or five
