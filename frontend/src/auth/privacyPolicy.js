@@ -66,7 +66,7 @@ export const POLICY = {
         "These companies work for us, and only to run Selfinder:",
         [
           "Hetzner (Germany): the server;",
-          "MongoDB Atlas: the database;",
+          "MongoDB Atlas: the database, kept in Paris, France;",
           "Groq (United States): the AI, as described above;",
           "Resend (United States): the email with a password reset code;",
           "GitHub (United States): backups of the database, encrypted before they leave our server.",
@@ -163,7 +163,7 @@ export const POLICY = {
         "Ces entreprises travaillent pour nous, uniquement pour faire fonctionner Selfinder :",
         [
           "Hetzner (Allemagne) : le serveur ;",
-          "MongoDB Atlas : la base de données ;",
+          "MongoDB Atlas : la base de données, conservée à Paris, en France ;",
           "Groq (États-Unis) : l’IA, comme décrit plus haut ;",
           "Resend (États-Unis) : l’e-mail contenant le code de réinitialisation du mot de passe ;",
           "GitHub (États-Unis) : les sauvegardes de la base de données, chiffrées avant de quitter notre serveur.",
@@ -260,7 +260,7 @@ export const POLICY = {
         "Эти компании работают на нас и только ради работы Selfinder:",
         [
           "Hetzner (Германия): сервер;",
-          "MongoDB Atlas: база данных;",
+          "MongoDB Atlas: база данных, которая хранится в Париже, во Франции;",
           "Groq (США): ИИ, как описано выше;",
           "Resend (США): письмо с кодом для сброса пароля;",
           "GitHub (США): резервные копии базы данных, зашифрованные ещё на нашем сервере.",
