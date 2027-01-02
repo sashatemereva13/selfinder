@@ -53,7 +53,7 @@ export const THE_THRESHOLD_FEELING: FeelingJourney = {
     ru: 'Одно слово о том, каково стоять здесь?',
   },
   words: [
-    { en: 'Not yet', fr: 'Pas encore', ru: 'Ещё нет' },
+    { en: 'Not yet', fr: 'Pas encore', ru: 'Пока нет' },
     { en: 'Now', fr: 'Maintenant', ru: 'Сейчас' },
     { en: 'Fear', fr: 'Peur', ru: 'Страх' },
     { en: 'Curiosity', fr: 'Curiosité', ru: 'Любопытство' },

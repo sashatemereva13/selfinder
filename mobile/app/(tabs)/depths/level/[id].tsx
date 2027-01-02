@@ -15,7 +15,7 @@ import type { Colors } from '../../../../src/theme/colors';
 import { fonts, fontSizes, letterSpacings, lineHeights } from '../../../../src/theme/typography';
 import { spacing, radius } from '../../../../src/theme/spacing';
 import { getLevelBySlug, getLocalizedLevel } from '../../../../src/content/levelsContent';
-import { useLevelColors, useLevelTextColors } from '../../../../src/content/measureConfig';
+import { getLocalizedLevelName, useLevelColors, useLevelTextColors } from '../../../../src/content/measureConfig';
 import { getSeamLine } from '../../../../src/content/depthsSeam';
 import { useReadingColumnWidth } from '../../../../src/theme/responsive';
 import { track } from '../../../../src/utils/analytics';
@@ -331,7 +331,7 @@ export default function LevelScreen() {
                 label={`${t('turns.label', { n: 5 })} · ${t('turns.5.title')}`}
                 line={getSeamLine(philosopher.id, 'use', locale)}
                 action={`${t(HEAVY_STATES.includes(level.slug) ? 'shift.useActionHeavy' : 'shift.useAction', {
-                  level: level.name.toLowerCase(),
+                  level: getLocalizedLevelName(level, locale).toLowerCase(),
                 })} →`}
                 rgb={accentTextRgb}
                 onPress={() =>

@@ -219,7 +219,7 @@ const LEVEL_NAMES_RU: Record<string, string> = {
   enlightenment: 'Просветление',
 };
 
-export function getLocalizedLevelName(level: VibrationLevel, locale: Locale): string {
+export function getLocalizedLevelName(level: Pick<VibrationLevel, 'slug' | 'name'>, locale: Locale): string {
   if (locale === 'ru') return LEVEL_NAMES_RU[level.slug] ?? level.name;
   if (locale === 'fr') return LEVEL_NAMES_FR[level.slug] ?? level.name;
   return level.name;

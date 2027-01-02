@@ -135,9 +135,9 @@ look afterwards, no promise of where the person will land — they are left
 with what their state is asking for. Copy says "asking for", never
 "higher", "better", "fix" or "get out of"; Selfinder never claims that
 love (or any state) is where a person should end up, even though it is
-often where they find themselves. Shift toward love is still there for
-anyone who wants it, from Explore, and the paragraph below still governs
-it.
+often where they find themselves. Shift toward love is parked for now
+(2027-01-02: nothing in the app leads to it); the paragraph below governs
+it if it comes back.
 
 **Shift has destinations, not a summit (2026-09-26).** Shift moves someone
 toward a state *they choose* — and the only reason to shift is that they
@@ -414,8 +414,8 @@ wrong regardless of how clean it looks in isolation.
     footnote"), the Journeys, **your state** — the walk that used to be
     Today (Measure → your state → its page → Use it, which ends on what
     the state is asking for; the `depths/` screens), and the practices
-    (Breathe, Tune In, the moon, Shift toward love — Spill left Explore on
-    2027-01-01, see "What a state asks for is done"; the cards
+    (Use it, which holds what Breathe and Tune In did; the moon is reached
+    from enlightenment's act, and Shift toward love is parked, 2027-01-02 — Spill left Explore on 2027-01-01, see "What a state asks for is done"; the cards
     moved into the Journeys, 2026-12-28).
     Grouped by what someone needs, each group a verb, nothing pushed.
     Inside the state walk, each screen's one action is still the next
@@ -630,8 +630,8 @@ Selfinder is or why it costs money.
   2026-11-29 **Shift toward love is no longer offered after Use it**: the
   walk ends on where the person already is, because nobody has to move
   to any state. Stopping at any point is a complete walk, and nothing
-  says otherwise. Shift toward love stays reachable on its own from
-  Explore. **"Master your energy state" (decided 2026-11-30)** replaced
+  says otherwise. Shift toward love is parked: nothing in the app leads
+  to it (2027-01-02). **"Master your energy state" (decided 2026-11-30)** replaced
   "shift toward love" as the acquisition promise, and is now the state
   walk's promise under the lead "Inner clarity" (2026-12-25,
   `docs/pitch.md`, "The lead"); Shift toward love is one
@@ -1075,7 +1075,13 @@ Selfinder is or why it costs money.
   interface lives in `mobile/src/i18n/locales/`. French is written in
   « vous », and the philosophers answer in French through a reply-language
   instruction (`backend/utils/replyLanguage.js`) — the prompts themselves
-  stay in English. The daily message list stays English for French users
+  stay in English. **In Russian text the app is called НАЙТИСЬ
+  (2026-08-04, confirmed 2027-01-02)**, because Russian consumer law (168-FZ,
+  in force since 2026-03-01) asks for Russian and exempts only registered
+  trademarks; the one exception is the line that sends someone to the
+  phone's settings, where the app is listed as "Selfinder". In French a
+  reading is « un état », never « une lecture » (2027-01-02). No line in
+  French or Russian assumes the reader's gender. The daily message list stays English for French users
   for now (2026-12-19 — French translations are paused; when they
   resume, Claude translates from the founder's English, see the message
   list exception above). The crisis

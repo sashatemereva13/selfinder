@@ -162,7 +162,7 @@
     "tonight": "Tonight the moon is a {{phase}}."
   },
   "level": {
-    "notFound": "This level couldn't be found.",
+    "notFound": "This state couldn't be found.",
     "hideDeeperRead": "Hide the deeper read ↑",
     "goDeeper": "Go deeper ↓",
     "sourcesLink": "Where this comes from →",
@@ -174,7 +174,7 @@
   },
   "sources": {
     "title": "Where this comes from",
-    "disclaimer": "SELFiNDER is a self-reflection practice, not medical advice, diagnosis, or treatment. The ideas here — including the map of seventeen states and the psychological concepts referenced on each level's page — are drawn from the named sources below. If you're struggling with your mental health, please talk to a doctor or a licensed mental health professional.",
+    "disclaimer": "SELFiNDER is a self-reflection practice, not medical advice, diagnosis, or treatment. The ideas here — including the map of seventeen states and the psychological concepts referenced on each state's page — are drawn from the named sources below. If you're struggling with your mental health, please talk to a doctor or a licensed mental health professional.",
     "sectionHeading": "Sources referenced in this app",
     "openLink": "Open source ↗",
     "influencesHeading": "What shaped SELFiNDER's worldview",
@@ -186,19 +186,19 @@
     "title": "How to use SELFiNDER",
     "intro": "A few ways of touching the app that aren't always obvious at a glance.",
     "saveHeading": "Keep any image",
-    "saveBody": "Wherever you see a glowing image or figure — the aura on Depths, a Card, Feeling Lucky's message, the kaleidoscope on Your Arc — press and hold to save it to your own photo gallery.",
+    "saveBody": "Wherever you see a glowing figure, a message or a symbol, press and hold (or tap twice) to save it to your photo gallery.",
     "ringHeading": "Explore the ring by dragging",
-    "ringBody": "On the Levels map, and wherever a reading's own wheel appears, drag your finger around the ring to feel your way through the states — it names whatever you're pointing at and settles on release.",
+    "ringBody": "On the map of states, drag your finger around the ring: it names the state you're pointing at, and settles there when you let go.",
     "guideHeading": "Your philosopher is always nearby",
-    "guideBody": "They speak from the middle of Depths and at the bottom of the map, always pointing to one next step. Tap their line to open a conversation, reading or no reading required.",
+    "guideBody": "Once you've chosen who to walk with, they hand you one next step on Today. To talk with them, open Explore, any time, with or without a reading.",
     "profileHeading": "Find settings and your account",
-    "profileBody": "Language, theme, reminders, and your account now live behind the small figure icon in the top corner of Depths, Journeys, and Your Arc.",
+    "profileBody": "Language, appearance, reminders and your account are at the top of Explore.",
     "mapHeading": "Find your way on the map",
-    "mapBody": "The bar at the bottom is a small map of SELFiNDER. Tap a place to go there, or tap “the map” to open all of it — every place you can go, and the one your philosopher suggests glowing."
+    "mapBody": "The bar at the bottom is a small map of SELFiNDER. Tap a place to go there."
   },
   "guide": {
     "noAnswer": "The answer didn’t come through. Try again in a moment.",
-    "chooseSomeone": "Choose who you want to walk with in the You tab to begin.",
+    "chooseSomeone": "Choose who you want to walk with first.",
     "clear": "Clear",
     "measureExplainer": "A short conversation about your body, mind, heart, and spirit. At the end, {{name}} reflects the state emerging from your answers.",
     "takeMeasure": "Take Measure →",
@@ -250,7 +250,7 @@
     "timeOfDay_evening": "evening",
     "timeOfDay_night": "night",
     "notEnoughReadings": "Not enough readings yet to draw a line — take Measure a second time to start one.",
-    "turnOnSavingNote": "Turn on \"Save my readings to my account\" to keep the full story behind each point, not just the date and level.",
+    "turnOnSavingNote": "Turn on \"Save my readings to my account\" to keep the full story behind each point, not just the date and the state.",
     "signInToSaveNote": "Sign in and save your readings to keep the full story behind each point — what you said, what your philosopher reflected back.",
     "whatYouSaid": "What you said",
     "whatYouTalkedAbout": "What you talked about",
@@ -544,7 +544,7 @@
     "copy": "Seventeen states, none of them better or worse than another — drag around the wheel to see where each one sits.",
     "note": "These connections describe what's true between neighboring states, not a route everyone has to walk — you can move from Anger to Love and back to Reason without passing through everything between, and that's not doing it wrong.",
     "wheelLabel": "Wheel of the seventeen states",
-    "wheelHint": "Swipe up or down to move between the seventeen levels",
+    "wheelHint": "Swipe up or down to move between the seventeen states",
     "readAbout": "Read about {{name}} →",
     "howToExplore": "Drag around the ring to find a state. Tap its name to read about it."
   },

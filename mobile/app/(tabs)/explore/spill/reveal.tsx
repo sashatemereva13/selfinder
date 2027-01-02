@@ -135,7 +135,7 @@ export default function SpillRevealScreen() {
             onPress={handleTalkToPhilosopher}
           >
             <Text style={thenMeasure ? styles.secondaryButtonText : [styles.buttonText, { color: accentColor }]}>
-              {t('spillReveal.talkToAboutThis', { name: philosopher.name })}
+              {t('spillReveal.talkToAboutThis', { name: philosopher.nameInstrumental ?? philosopher.name })}
             </Text>
           </Pressable>
         )}

@@ -44,7 +44,7 @@ export const BECOMING_FEELING: FeelingJourney = {
   },
   letGo: {
     en: 'Breathe out who you’re expected to be.',
-    fr: 'Expirez la personne que l’on attend que vous soyez.',
+    fr: 'Expirez ce que l’on attend de vous.',
     ru: 'Выдохните чужие ожидания о том, кто вы.',
   },
   keep: {

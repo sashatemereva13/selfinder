@@ -938,7 +938,16 @@ function DepthsContent() {
                     was tried and removed the same day; the four rings and
                     the rising curve stay in the code, unused here). */}
                 <View style={styles.auraCoreWrap} onLayout={(e) => setCoreTop(e.nativeEvent.layout.y)}>
-                  <View style={[styles.groundWrap, { transform: [{ translateY: READING_DROP }] }]} pointerEvents="none">
+                  {/* Unfolded, the reflection can reach down over the figure, so
+                      the figure dims until it is folded again. */}
+                  <View
+                    style={[
+                      styles.groundWrap,
+                      { transform: [{ translateY: READING_DROP }] },
+                      reflectionOpen && { opacity: 0.2 },
+                    ]}
+                    pointerEvents="none"
+                  >
                     <AuraWithDots
                       slug={isArriving ? null : figureSlug}
                       drawKey={arrivalKey}
@@ -1107,7 +1116,7 @@ function DepthsContent() {
                           light stays the one thing the eye lands on; a tap
                           opens the rest, and folds it again. */}
                       <Text
-                        numberOfLines={reflectionOpen ? 6 : 3}
+                        numberOfLines={reflectionOpen ? undefined : 3}
                         style={[styles.title, styles.centred, { color: levelColor }]}
                       >
                         {headlineMessage}

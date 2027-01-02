@@ -5,7 +5,7 @@ import type { FeelingJourney } from './control';
 export const THE_LOOP_FEELING: FeelingJourney = {
   question: {
     en: 'Why does this keep happening to me?',
-    fr: 'Pourquoi cela m’arrive-t-il encore ?',
+    fr: 'Pourquoi est-ce que cela m’arrive toujours ?',
     ru: 'Почему это продолжает происходить со мной?',
   },
   bring: {

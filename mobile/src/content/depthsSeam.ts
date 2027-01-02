@@ -51,38 +51,38 @@ const SEAM_LINES: Record<string, Record<SeamState, Line>> = {
   socrates: {
     firstMeasure: {
       en: "Before anything else: where do you stand? Let's find out.",
-      fr: 'Avant toute chose : où en êtes-vous ? Découvrons-le.',
+      fr: 'Avant toute chose : où en êtes-vous ? Découvrons-le.',
       ru: 'Прежде всего: где вы сейчас? Давайте узнаем.',
     },
     learn: {
       en: "It has a name now. Do you know what it's for?",
-      fr: 'Cela a un nom maintenant. Savez-vous à quoi cela sert ?',
+      fr: 'Cela a un nom maintenant. Savez-vous à quoi cela sert ?',
       ru: 'Теперь у этого есть имя. А вы знаете, для чего это состояние?',
     },
     talk: {
       en: "You've read about it. Does it sound like you?",
-      fr: 'Vous avez lu ce qu’il en est. Cela vous ressemble-t-il ?',
+      fr: 'Vous avez lu ce qu’il en est. Cela vous ressemble-t-il ?',
       ru: 'Вы прочли о нём. Это похоже на вас?',
     },
     use: {
       en: 'You know what it is for. Shall we see what it can do?',
-      fr: 'Vous savez à quoi il sert. Voyons ce qu’il peut faire ?',
+      fr: 'Vous savez à quoi il sert. Voyons ce qu’il peut faire ?',
       ru: 'Вы знаете, для чего оно. Посмотрим, на что оно способно?',
     },
     act: {
       en: 'You know what it asks for. What if you gave it that?',
-      fr: 'Vous savez ce qu’il demande. Et si vous le lui donniez ?',
+      fr: 'Vous savez ce qu’il demande. Et si vous le lui donniez ?',
       ru: 'Вы знаете, о чём оно просит. А если дать ему это?',
     },
     shift: {
       en: 'And now — would you like to walk toward love?',
-      fr: 'Et maintenant — voulez-vous cheminer vers l’amour ?',
+      fr: 'Et maintenant — voulez-vous cheminer vers l’amour ?',
       ru: 'А теперь — хотите пойти к любви?',
     },
     measureAgain: {
       en: 'That was then. Where do you stand now?',
-      fr: 'C’était alors. Où en êtes-vous maintenant ?',
-      ru: 'Это было тогда. Где вы стоите теперь?',
+      fr: 'C’était alors. Où en êtes-vous maintenant ?',
+      ru: 'Это было тогда. А где вы теперь?',
     },
   },
   stoics: {
@@ -131,7 +131,7 @@ const SEAM_LINES: Record<string, Record<SeamState, Line>> = {
     learn: {
       en: 'A name is only the beginning. Go and see what yours means.',
       fr: 'Un nom n’est qu’un début. Allez voir ce que le vôtre signifie.',
-      ru: 'Имя — только начало. Посмотрите, что значит ваше.',
+      ru: 'Название — только начало. Посмотрите, что значит ваше.',
     },
     talk: {
       en: 'Knowing about it is one thing. Tell me what it is like from inside.',
@@ -150,12 +150,12 @@ const SEAM_LINES: Record<string, Record<SeamState, Line>> = {
     },
     shift: {
       en: 'There is another step, if you choose it: toward love.',
-      fr: 'Il y a un autre pas, si vous le choisissez : vers l’amour.',
+      fr: 'Il y a un autre pas, si vous le choisissez : vers l’amour.',
       ru: 'Есть ещё шаг, если вы его выберете: к любви.',
     },
     measureAgain: {
       en: 'Whoever looked last time has had time to change. Look again.',
-      fr: 'Celui qui a regardé la dernière fois a eu le temps de changer. Regardez de nouveau.',
+      fr: 'La personne qui a regardé la dernière fois a eu le temps de changer. Regardez de nouveau.',
       ru: 'Тот, кто смотрел в прошлый раз, успел измениться. Взгляните снова.',
     },
   },
@@ -177,7 +177,7 @@ const SEAM_LINES: Record<string, Record<SeamState, Line>> = {
     },
     use: {
       en: "So that's what it's for. Now put it to work.",
-      fr: 'Voilà donc à quoi il sert. Maintenant, mettez-le au travail.',
+      fr: 'Voilà donc à quoi il sert. Maintenant, mettez-le à profit.',
       ru: 'Вот для чего оно. Теперь пустите его в дело.',
     },
     act: {
@@ -199,7 +199,7 @@ const SEAM_LINES: Record<string, Record<SeamState, Line>> = {
   aristotle: {
     firstMeasure: {
       en: 'Start with a reading. Everything else here builds on it.',
-      fr: 'Commencez par une lecture. Tout le reste ici s’appuie dessus.',
+      fr: 'Commencez par voir où vous en êtes. Tout le reste ici s’appuie dessus.',
       ru: 'Начните с «Где я». Всё остальное здесь строится на этом.',
     },
     learn: {
@@ -229,7 +229,7 @@ const SEAM_LINES: Record<string, Record<SeamState, Line>> = {
     },
     measureAgain: {
       en: "A new day, a new reading. Let's see where you are today.",
-      fr: 'Un nouveau jour, une nouvelle lecture. Voyons où vous en êtes aujourd’hui.',
+      fr: 'Un nouveau jour, un nouveau regard. Voyons où vous en êtes aujourd’hui.',
       ru: 'Новый день — новый взгляд. Посмотрим, где вы сегодня.',
     },
   },
@@ -245,13 +245,13 @@ const SEAM_LINES: Record<string, Record<SeamState, Line>> = {
 type Gap = 'yesterday' | 'thisWeek' | 'longerAgo';
 const MEASURE_AGAIN_LINES: Record<string, Record<Gap, Line>> = {
   socrates: {
-    yesterday: { en: 'Has anything shifted since yesterday?', fr: 'Quelque chose a-t-il bougé depuis hier ?', ru: 'Изменилось ли что-нибудь со вчерашнего дня?' },
+    yesterday: { en: 'Has anything shifted since yesterday?', fr: 'Quelque chose a-t-il bougé depuis hier ?', ru: 'Изменилось ли что-нибудь со вчерашнего дня?' },
     thisWeek: {
       en: 'Still the same answer as a few days ago — or has the question changed?',
-      fr: 'Toujours la même réponse qu’il y a quelques jours — ou bien la question a-t-elle changé ?',
+      fr: 'Toujours la même réponse qu’il y a quelques jours — ou bien la question a-t-elle changé ?',
       ru: 'Всё тот же ответ, что несколько дней назад, — или изменился сам вопрос?',
     },
-    longerAgo: { en: "It's been a while since you asked. What would the answer be now?", fr: 'Cela fait un moment que vous ne vous êtes pas posé la question. Quelle serait la réponse maintenant ?', ru: 'Вы давно не спрашивали. Каким был бы ответ сейчас?' },
+    longerAgo: { en: "It's been a while since you asked. What would the answer be now?", fr: 'Cela fait un moment que vous ne vous êtes pas posé la question. Quelle serait la réponse maintenant ?', ru: 'Вы давно не спрашивали. Каким был бы ответ сейчас?' },
   },
   stoics: {
     yesterday: { en: 'The ground may have shifted since yesterday.', fr: 'Le sol a pu bouger depuis hier.', ru: 'Со вчерашнего дня почва могла сдвинуться.' },
@@ -267,13 +267,13 @@ const MEASURE_AGAIN_LINES: Record<string, Record<Gap, Line>> = {
     },
   },
   kierkegaard: {
-    yesterday: { en: 'Whoever you were yesterday may not be who you are now.', fr: 'Celui que vous étiez hier n’est peut-être plus celui que vous êtes maintenant.', ru: 'Тот, кем вы были вчера, может уже не быть тем, кто вы сейчас.' },
+    yesterday: { en: 'Whoever you were yesterday may not be who you are now.', fr: 'La personne que vous étiez hier n’est peut-être plus celle que vous êtes maintenant.', ru: 'Возможно, вчера вы были кем-то другим.' },
     thisWeek: {
       en: 'Whoever you were a few days ago has already had days to become someone else.',
-      fr: 'Celui que vous étiez il y a quelques jours a déjà eu des jours pour devenir quelqu’un d’autre.',
+      fr: 'La personne que vous étiez il y a quelques jours a déjà eu des jours pour devenir quelqu’un d’autre.',
       ru: 'У того, кем вы были несколько дней назад, уже было время стать кем-то другим.',
     },
-    longerAgo: { en: 'Whoever you were weeks ago is nearly a stranger by now.', fr: 'Celui que vous étiez il y a des semaines est presque un inconnu désormais.', ru: 'Тот, кем вы были несколько недель назад, теперь почти незнакомец.' },
+    longerAgo: { en: 'Whoever you were weeks ago is nearly a stranger by now.', fr: 'La personne que vous étiez il y a des semaines vous est presque inconnue désormais.', ru: 'Тот, кем вы были несколько недель назад, теперь почти незнакомец.' },
   },
   camus: {
     yesterday: { en: "The ground didn't stay still overnight. Worth a second look.", fr: 'Le sol n’est pas resté immobile cette nuit. Cela vaut un second regard.', ru: 'За ночь земля не стояла на месте. Стоит взглянуть ещё раз.' },
@@ -281,11 +281,11 @@ const MEASURE_AGAIN_LINES: Record<string, Record<Gap, Line>> = {
     longerAgo: {
       en: "Weeks since you looked. You've been standing somewhere new this whole time.",
       fr: 'Des semaines que vous n’avez pas regardé. Vous vous teniez ailleurs tout ce temps.',
-      ru: 'Недели с тех пор, как вы смотрели. Всё это время вы стояли где-то в новом месте.',
+      ru: 'Вы не смотрели уже несколько недель. Всё это время вы были где-то в новом месте.',
     },
   },
   aristotle: {
-    yesterday: { en: "A new day, a new reading. Let's see where you are today.", fr: 'Un nouveau jour, une nouvelle lecture. Voyons où vous en êtes aujourd’hui.', ru: 'Новый день — новый взгляд. Посмотрим, где вы сегодня.' },
+    yesterday: { en: "A new day, a new reading. Let's see where you are today.", fr: 'Un nouveau jour, un nouveau regard. Voyons où vous en êtes aujourd’hui.', ru: 'Новый день — новый взгляд. Посмотрим, где вы сегодня.' },
     thisWeek: { en: "A few days have passed. Let's see where you stand now.", fr: 'Quelques jours ont passé. Voyons où vous en êtes maintenant.', ru: 'Прошло несколько дней. Посмотрим, где вы теперь.' },
     longerAgo: {
       en: 'It has been weeks. Start again where every practice starts — with a look.',
