@@ -195,6 +195,7 @@
     "mapBody": "The bar at the bottom is a small map of SELFiNDER. Tap a place to go there, or tap “the map” to open all of it — every place you can go, and the one your philosopher suggests glowing."
   },
   "guide": {
+    "noAnswer": "The answer didn’t come through. Try again in a moment.",
     "chooseSomeone": "Choose who you want to walk with in the You tab to begin.",
     "clear": "Clear",
     "measureExplainer": "A short conversation about your body, mind, heart, and spirit. At the end, {{name}} reflects the state emerging from your answers.",
@@ -503,6 +504,7 @@
     "ownWords": "Say it in my own words",
     "ownPlaceholder": "A few words are enough…",
     "send": "That’s it",
+    "ownPaused": "This needs a pause. Come back in a little while, or go back to the sentences.",
     "ownFailed": "That couldn’t be read just now. Try again, or go back to the sentences.",
     "stepBack": "Now step back. From where you’re standing, how does everything look?",
     "wishQuestion": "If this could feel like anything you wanted, what would that be?",
@@ -790,6 +792,7 @@
     "youSaid": "You said",
     "youKept": "You kept",
     "backToday": "Back to Today",
+    "paused": "Your philosopher needs a pause. You can go on anyway.",
     "readingFailed": "The words didn’t come through. You can go on anyway."
   },
   "arc": {

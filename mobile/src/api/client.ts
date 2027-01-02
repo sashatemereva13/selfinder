@@ -20,11 +20,16 @@ export function errorText(err: unknown, fallback: string): string {
 // failure without matching on text.
 export class ApiError extends SafeError {
   status: number;
-  constructor(message: string, status: number) {
+  code: string | null;
+  constructor(message: string, status: number, code: string | null = null) {
     super(message);
     this.status = status;
+    this.code = code;
   }
 }
+
+// The AI's allowance is used up, rather than anything having gone wrong.
+export const isAiPause = (err: unknown) => err instanceof ApiError && err.code === 'AI_PAUSE';
 
 type Localized = { en: string; fr: string; ru: string };
 
@@ -94,17 +99,24 @@ const TOO_MANY: Localized = {
   fr: 'Trop d’essais à l’instant. Patientez un moment puis réessayez.',
   ru: 'Слишком много попыток. Подождите немного и попробуйте снова.',
 };
+// The AI's hourly or daily allowance is used up (backend utils/aiBudget.js).
+const AI_PAUSE: Localized = {
+  en: 'Your philosopher needs a pause. Come back in a little while.',
+  fr: 'Votre philosophe a besoin d’une pause. Revenez dans un petit moment.',
+  ru: 'Вашему философу нужна пауза. Возвращайтесь чуть позже.',
+};
 const GENERIC: Localized = {
   en: 'Something went wrong. Try again.',
   fr: 'Une erreur est survenue. Réessayez.',
   ru: 'Что-то пошло не так. Попробуйте ещё раз.',
 };
 
-function safeMessage(status: number, serverMessage: string | null, sentToken: boolean): string {
+function safeMessage(status: number, serverMessage: string | null, sentToken: boolean, code: string | null): string {
   const locale = useLocaleStore.getState().locale;
   const pick = (m: Localized) => m[locale] ?? m.en;
   if (status === 401 && sentToken) return pick(SESSION_ENDED);
   if (serverMessage && KNOWN_ERRORS[serverMessage]) return pick(KNOWN_ERRORS[serverMessage]);
+  if (code === 'AI_PAUSE') return pick(AI_PAUSE);
   if (status === 429) return pick(TOO_MANY);
   return pick(GENERIC);
 }
@@ -154,6 +166,13 @@ interface RequestOptions {
   token?: string | null;
   timeoutMs?: number;
   aiConsent?: boolean;
+}
+
+// Whose AI allowance a request counts against. Imported here, when it's
+// needed, because authStore's own imports lead back to this file.
+export async function sessionToken(): Promise<string | null> {
+  const { useAuthStore } = await import('../store/authStore');
+  return useAuthStore.getState().session?.token ?? null;
 }
 
 async function request<T>(path: string, body?: unknown, options: RequestOptions = {}): Promise<T> {
@@ -212,7 +231,7 @@ async function request<T>(path: string, body?: unknown, options: RequestOptions 
     if (res.status === 403 && serverCode === 'AI_CONSENT_REQUIRED') {
       import('../store/aiDisclosureStore').then(({ resetAIConsent }) => resetAIConsent());
     }
-    const err = new ApiError(safeMessage(res.status, serverMessage, !!options.token), res.status);
+    const err = new ApiError(safeMessage(res.status, serverMessage, !!options.token, serverCode), res.status, serverCode);
     // A 401 on a request that SENT a token means that sign-in has ended
     // (expired, or the account is gone). It only clears the sign-in —
     // nothing on the phone is wiped, the app stays where it is

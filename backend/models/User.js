@@ -108,6 +108,9 @@ const userSchema = new mongoose.Schema({
     expiresAt: { type: String, default: null },
     attempts: { type: Number, default: 0 },
     requestedAt: { type: String, default: null },
+    // Codes sent today (YYYY-MM-DD, UTC): see RESET_CODES_PER_DAY.
+    day: { type: String, default: null },
+    sentToday: { type: Number, default: 0 },
   },
 });
 

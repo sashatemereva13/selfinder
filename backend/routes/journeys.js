@@ -8,7 +8,7 @@ import {
   postJourneyPurchase,
   postJourneyKeep,
 } from "../controllers/journeyController.js";
-import { accountExpensiveAiLimiter, aiBudgetMiddleware } from "../middleware/aiRequestLimits.js";
+import { accountExpensiveAiLimiter, aiBudgetMiddleware, keepLimiter } from "../middleware/aiRequestLimits.js";
 import { requireAiProcessingConsent } from "../middleware/requireAiProcessingConsent.js";
 
 const router = Router();
@@ -19,6 +19,6 @@ router.use(requireAuth);
 router.post("/exchange", requireConsent, requireAiProcessingConsent, accountExpensiveAiLimiter, aiBudgetMiddleware, postJourneyExchange);
 router.get("/session", getJourneySession);
 router.get("/sessions", getJourneySessions);
-router.post("/purchase", postJourneyPurchase);
-router.post("/keep", postJourneyKeep);
+router.post("/purchase", keepLimiter, postJourneyPurchase);
+router.post("/keep", keepLimiter, postJourneyKeep);
 export default router;

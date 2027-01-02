@@ -1,4 +1,6 @@
 import bcrypt from "bcrypt";
+import mongoose from "mongoose";
+import { randomUUID } from "node:crypto";
 import { signSessionToken } from "../utils/tokens.js";
 import User from "../models/User.js";
 import { CONSENT_VERSION } from "../stores.js";
@@ -9,6 +11,13 @@ import { generateResetCode } from "../utils/resetCode.js";
 const RESET_CODE_TTL_MS = 15 * 60 * 1000;
 const RESET_REQUEST_COOLDOWN_MS = 60 * 1000;
 const RESET_MAX_ATTEMPTS = 5;
+// With five tries a code, this keeps guessing hopeless however many addresses
+// someone guesses from, and stops anyone filling a person's inbox.
+const RESET_CODES_PER_DAY = 10;
+
+// Checked when the username doesn't exist, so the answer takes as long as a
+// wrong password does and the time doesn't tell which names are real.
+const NO_ONES_HASH = bcrypt.hashSync(randomUUID(), 10);
 
 // Every credential field must be a plain string. JSON lets a client send
 // `{"username": {"$ne": null}}`, and an object handed to a Mongo filter is
@@ -111,12 +120,8 @@ export async function login(req, res) {
   }
 
   const user = await User.findOne({ username });
-  if (!user) {
-    return res.status(401).json({ error: "Invalid credentials" });
-  }
-
-  const valid = await bcrypt.compare(password, user.passwordHash);
-  if (!valid) {
+  const valid = await bcrypt.compare(password, user?.passwordHash ?? NO_ONES_HASH);
+  if (!user || !valid) {
     return res.status(401).json({ error: "Invalid credentials" });
   }
 
@@ -176,32 +181,31 @@ export async function requestPasswordReset(req, res) {
   const genericResponse = { success: true };
 
   const user = await User.findOne({ username });
-  if (!user?.email) {
-    return res.json(genericResponse);
-  }
+  // Answered before the work, so its time doesn't tell either.
+  res.json(genericResponse);
+  if (!user?.email) return;
 
   const now = Date.now();
+  const today = new Date(now).toISOString().slice(0, 10);
+  const sentToday = user.passwordReset?.day === today ? user.passwordReset.sentToday : 0;
   const requestedAt = user.passwordReset?.requestedAt ? new Date(user.passwordReset.requestedAt).getTime() : 0;
-  if (now - requestedAt < RESET_REQUEST_COOLDOWN_MS) {
-    return res.json(genericResponse);
-  }
-
-  const code = generateResetCode();
-  user.passwordReset = {
-    codeHash: await bcrypt.hash(code, 10),
-    expiresAt: new Date(now + RESET_CODE_TTL_MS).toISOString(),
-    attempts: 0,
-    requestedAt: new Date(now).toISOString(),
-  };
-  await user.save();
+  if (now - requestedAt < RESET_REQUEST_COOLDOWN_MS || sentToday >= RESET_CODES_PER_DAY) return;
 
   try {
+    const code = generateResetCode();
+    user.passwordReset = {
+      codeHash: await bcrypt.hash(code, 10),
+      expiresAt: new Date(now + RESET_CODE_TTL_MS).toISOString(),
+      attempts: 0,
+      requestedAt: new Date(now).toISOString(),
+      day: today,
+      sentToday: sentToday + 1,
+    };
+    await user.save();
     await sendPasswordResetEmail(user.email, code);
   } catch (err) {
     req.log.error({ err }, "Failed to send password reset email");
   }
-
-  res.json(genericResponse);
 }
 
 export async function resetPassword(req, res) {
@@ -226,15 +230,31 @@ export async function resetPassword(req, res) {
     return res.status(400).json({ error: "Too many attempts — request a new code" });
   }
 
+  // The try is taken before the code is checked, in one step in the database:
+  // counted afterwards, two hundred guesses sent at once were all checked
+  // against the same "no tries yet" (2027-01-02).
+  const taken = await User.updateOne(
+    {
+      id: user.id,
+      "passwordReset.codeHash": reset.codeHash,
+      "passwordReset.attempts": mongoose.trusted({ $lt: RESET_MAX_ATTEMPTS }),
+    },
+    { $inc: { "passwordReset.attempts": 1 } },
+  );
+  if (taken.modifiedCount !== 1) {
+    return res.status(400).json({ error: "Too many attempts — request a new code" });
+  }
+
   const valid = await bcrypt.compare(code, reset.codeHash);
   if (!valid) {
-    user.passwordReset.attempts += 1;
-    await user.save();
     return res.status(400).json({ error: "Invalid or expired code" });
   }
 
   user.passwordHash = await bcrypt.hash(newPassword, 10);
-  user.passwordReset = { codeHash: null, expiresAt: null, attempts: 0, requestedAt: null };
+  user.passwordReset = {
+    codeHash: null, expiresAt: null, attempts: 0, requestedAt: null,
+    day: reset.day, sentToday: reset.sentToday,
+  };
   // A reset usually means the password may be known to someone else —
   // every existing sign-in ends.
   user.tokenVersion = (user.tokenVersion ?? 0) + 1;

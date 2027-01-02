@@ -1,5 +1,5 @@
 import { rateLimit, ipKeyGenerator } from "express-rate-limit";
-import { aiBudgetMiddleware } from "../utils/aiBudget.js";
+import { refuseAiCall, tryAcquireAiCall } from "../utils/aiBudget.js";
 
 const WINDOW_MS = 60 * 1000;
 
@@ -7,8 +7,9 @@ function getAccountKey(req) {
   return req.user?.id ? `account:${req.user.id}` : null;
 }
 
-export function createAiRateLimiter({ limit, message, windowMs = WINDOW_MS, keyByAccount = true }) {
+export function createAiRateLimiter({ limit, message, windowMs = WINDOW_MS, keyByAccount = true, skip = () => false }) {
   return rateLimit({
+    skip,
     windowMs,
     limit,
     standardHeaders: "draft-8",
@@ -29,7 +30,26 @@ export const publicAiLimiter = createAiRateLimiter({
 
 export const globalAiLimiter = createAiRateLimiter({
   limit: 60,
+  // The safety check has a limit of its own (safetyCheckLimiter).
+  skip: (req) => req.path === "/safety-check",
   message: "Too many AI requests. Please wait and try again.",
+});
+
+// A conversation with a philosopher. It was 3 a minute for a whole address,
+// which two people on one Wi-Fi, or one quick writer, ran into; the hourly
+// allowance (utils/aiBudget.js) is what protects the AI now.
+export const chatLimiter = createAiRateLimiter({
+  limit: 10,
+  message: "Too many AI requests. Please wait and try again.",
+});
+
+// Apart from every other AI limit, so that talking a lot never turns off the
+// check for someone in danger. Past it, the app uses its own phrase list.
+export const safetyCheckLimiter = createAiRateLimiter({
+  limit: 200,
+  windowMs: 60 * 60 * 1000,
+  keyByAccount: false,
+  message: "Too many requests. Please wait and try again.",
 });
 
 export const accountAiLimiter = createAiRateLimiter({
@@ -80,9 +100,25 @@ export const feedbackLimiter = createAiRateLimiter({
   message: "Too many notes just now. Please try again later.",
 });
 
-// Keeping a conversation or a Spill: far more than anyone writes in an hour.
-export const keepLimiter = createAiRateLimiter({
+// Keeping anything on an account: far more than anyone does in an hour.
+// Without it one account could fill the whole database (2027-01-02). The
+// address limit is there because accounts are free to make.
+const keepByAccount = createAiRateLimiter({
   limit: 60,
+  windowMs: 60 * 60 * 1000,
+  message: "Too many requests. Please wait and try again.",
+});
+const keepByAddress = createAiRateLimiter({
+  limit: 300,
+  windowMs: 60 * 60 * 1000,
+  keyByAccount: false,
+  message: "Too many requests. Please wait and try again.",
+});
+export const keepLimiter = [keepByAddress, keepByAccount];
+
+// A day's small moments are sent as they happen, so there are more of them.
+export const momentsLimiter = createAiRateLimiter({
+  limit: 120,
   windowMs: 60 * 60 * 1000,
   message: "Too many requests. Please wait and try again.",
 });
@@ -149,7 +185,15 @@ export const apiBaselineLimiter = rateLimit({
   handler: (_req, res) => res.status(429).json({ error: "Too many requests. Please wait a moment." }),
 });
 
-export { aiBudgetMiddleware };
+// In front of every route that calls the AI, after the sign-in is known.
+export function aiBudgetMiddleware(req, res, next) {
+  const refused = tryAcquireAiCall({
+    accountId: req.user?.id ?? null,
+    address: req.ip ? ipKeyGenerator(req.ip) : null,
+  });
+  if (refused) return refuseAiCall(res, refused === "everyone" ? 503 : 429);
+  next();
+}
 
 export function hasValidAiPayload(req, res, next) {
   if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
