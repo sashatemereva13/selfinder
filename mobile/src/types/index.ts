@@ -107,6 +107,8 @@ export interface MeasureResult {
    * null if generation failed or no philosopher context was sent. */
   combinationMessage?: string | null;
   lines: MeasureLine[];
+  // What was said about the whole (2027-01-01); qaPairs holds the four parts.
+  overallAnswer?: string | null;
   /** Added client-side on save — not part of the API response. */
   savedAt: string;
   /** Added client-side on save — the actual conversation this reading came from. */
@@ -230,6 +232,26 @@ export interface JourneyStageRecord {
   answeredAt: string | null;
 }
 
+// What a feeling-first Journey leaves behind (2027-01-01): the two cards,
+// what was said about them, and the word kept.
+export interface FeelingJourneyRecord {
+  place: string | null;
+  cards: { id: string; name: string; reading: string | null; felt: 'yes' | 'little' | 'no' }[];
+  said: string | null;
+  reply: string | null;
+  word: string;
+}
+
+// One thing that happened on a day, besides its reading (2027-01-01).
+// Mirrors backend/models/DayMoment.js: only that it happened, never what
+// was drawn, chosen or written in it. `day` is the person's own calendar
+// day (localDateKey).
+export type DayMoment = { at: string; day: string } & (
+  | { kind: 'message'; messageId: number }
+  | { kind: 'act'; state: string }
+  | { kind: 'practice'; door: 'use' | 'love'; fromState: string; toState: string }
+);
+
 // Mirrors backend/models/JourneySession.js — one Journey attempt's worth
 // of stage-by-stage Q&A, linked to one journeyPurchases[] entry via
 // purchaseId. Resumable while in progress; immutable once completedAt is
@@ -241,6 +263,8 @@ export interface JourneySessionDTO {
   purchaseId: string;
   currentStageIndex: number;
   stages: JourneyStageRecord[];
+  // Set instead of stages for a feeling-first Journey.
+  feeling?: FeelingJourneyRecord | null;
   startedAt: string;
   completedAt: string | null;
 }
@@ -293,5 +317,7 @@ export interface SavedMeasureResult {
   combinationMessage: string | null;
   recommendedPhilosopher: string | null;
   qaPairs: QAPair[];
+  // Absent on readings from before 2027-01-01.
+  overallAnswer?: string | null;
   savedAt: string;
 }

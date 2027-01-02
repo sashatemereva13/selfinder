@@ -49,6 +49,8 @@ import { TurnIntro } from "../../src/components/onboarding/TurnIntro";
 import { useTurnStore } from "../../src/store/turnStore";
 import { TurnOn } from '../../src/components/onboarding/TurnOn';
 import { Invitation } from '../../src/components/onboarding/Invitation';
+import { DailyOffer } from '../../src/components/onboarding/DailyOffer';
+import { useReminderStore } from '../../src/store/reminderStore';
 import { AmbientGlow } from "../../src/components/shared/AmbientGlow";
 import {
   getAuraFigureMetrics,
@@ -678,7 +680,7 @@ export default function OnboardingScreen() {
   // `?step=choose` (2026-12-26): Today's "next", once someone has entered
   // the app, opens straight on choosing a philosopher.
   const { step: startStep } = useLocalSearchParams<{ step?: string }>();
-  const [step, setStep] = useState<"door" | "turn2" | "invite" | "greet" | "intro" | "choose" | "meet">(
+  const [step, setStep] = useState<"door" | "daily" | "turn2" | "invite" | "greet" | "intro" | "choose" | "meet">(
     startStep === "choose" ? "choose" : startStep === "turn2" ? "turn2" : "door",
   );
   // A tap anywhere during the intro jumps the whole timeline to its settled
@@ -1296,10 +1298,16 @@ export default function OnboardingScreen() {
         onDone={() => {
           useFirstOpenStore.getState().mark("entered");
           useTurnStore.getState().walk(1);
-          router.replace("/(tabs)/depths");
+          // The daily message, offered once, on the way to Today (2027-01-02).
+          const offer =
+            !useFirstOpenStore.getState().dailyOffered && !useReminderStore.getState().enabled;
+          if (offer) setStep("daily");
+          else router.replace("/(tabs)/depths");
         }}
       />
     );
+  } else if (step === "daily") {
+    content = <DailyOffer onDone={() => router.replace("/(tabs)/depths")} />;
   } else if (step === "turn2") {
     // The threshold of turn 2 (2026-12-26): like a game's next level, a few
     // seconds on why a philosopher comes now and what that opens, so the

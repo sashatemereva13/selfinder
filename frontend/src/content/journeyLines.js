@@ -9,7 +9,8 @@ const JOURNEY_LINE_DELAY_MS = 480;
 // own under-ball typewriter has been folded into it) and anything else that
 // touches the threshold scene resolve to the same cache entry.
 export const THRESHOLD_INTRO_SCENE_ID = "threshold-intro";
-export const THRESHOLD_INTRO_LINE = "Welcome traveller.\nTouch the sphere to cross the threshold.";
+export const THRESHOLD_INTRO_LINE =
+  "Welcome traveller.\nTouch the sphere to cross the threshold.";
 
 // The threshold's post-unlock confirmation — also rendered by GuideAnchor,
 // right after the intro line, once the player has touched the sphere and the
@@ -21,16 +22,23 @@ export const THRESHOLD_UNLOCK_LINE = "You are ready to enter the house.";
 // mid-flight) and the Measure arrival caption (which renders it) resolve to
 // the same cache entry — the line is already settled by the time it's shown.
 export const MEASURE_ARRIVAL_SCENE_ID = "measure-arrival";
-export const MEASURE_ARRIVAL_LINE = "Signal lock acquired. Entering measurement protocol.";
+export const MEASURE_ARRIVAL_LINE =
+  "Signal lock acquired. Entering measurement protocol.";
 
 // Same pattern, for the portal jump that lands on the Depths hub.
 export const DEPTHS_ARRIVAL_SCENE_ID = "depths-arrival";
-export const DEPTHS_ARRIVAL_LINE = "Descending. Several parts of you are about to come into view.";
+export const DEPTHS_ARRIVAL_LINE =
+  "Descending. Several parts of you are about to come into view.";
 
 const journeyLineCache = new Map();
 let journeyLineEndpointMissing = false;
 
-async function fetchJourneyLine({ philosopher, sceneId, referenceLine, signal }) {
+async function fetchJourneyLine({
+  philosopher,
+  sceneId,
+  referenceLine,
+  signal,
+}) {
   if (journeyLineEndpointMissing) return null;
 
   const res = await fetch(JOURNEY_LINE_API, {

@@ -1,15 +1,9 @@
-import { JourneyScreenShell } from '../src/components/journeys/JourneyScreenShell';
-import { LETTING_GO_STAGES } from '../src/content/journeys/lettingGo';
+import { FeelingJourneyFlow } from '../src/components/journeys/FeelingJourneyFlow';
+import { LETTING_GO_FEELING } from '../src/content/journeys/feeling/lettingGo';
 
-// Letting Go — built on the engine (see docs/journeys-concept.md).
-// Structurally identical to the other conversational-only Journeys — no
-// custom renderStageInput.
+// "What am I actually holding onto?" in the feeling-first shape (2027-01-01). The written
+// path it replaces (src/content/journeys/lettingGo.ts) stays in the code,
+// unlinked.
 export default function LettingGoScreen() {
-  return (
-    <JourneyScreenShell
-      journeyKey="letting-go"
-      stages={LETTING_GO_STAGES}
-      titleKey="products.lettingGoLabel"
-    />
-  );
+  return <FeelingJourneyFlow journey={LETTING_GO_FEELING} journeyKey="letting-go" />;
 }

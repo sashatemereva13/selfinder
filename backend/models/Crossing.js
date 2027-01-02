@@ -29,4 +29,7 @@ const crossingSchema = new mongoose.Schema({
   answeredAt: { type: String, default: null },
 });
 
+// Every list is one person's, by date: without this each read scans everyone's.
+crossingSchema.index({ userId: 1, createdAt: -1 });
+
 export default mongoose.model("Crossing", crossingSchema);

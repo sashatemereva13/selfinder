@@ -12,4 +12,7 @@ const conversationSchema = new mongoose.Schema({
   savedAt: { type: String, required: true },
 });
 
+// One person's conversations, found by the reading they followed.
+conversationSchema.index({ userId: 1, measureResultId: 1, savedAt: -1 });
+
 export default mongoose.model("Conversation", conversationSchema);

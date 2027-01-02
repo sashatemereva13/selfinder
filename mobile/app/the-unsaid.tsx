@@ -1,15 +1,9 @@
-import { JourneyScreenShell } from '../src/components/journeys/JourneyScreenShell';
-import { THE_UNSAID_STAGES } from '../src/content/journeys/theUnsaid';
+import { FeelingJourneyFlow } from '../src/components/journeys/FeelingJourneyFlow';
+import { THE_UNSAID_FEELING } from '../src/content/journeys/feeling/theUnsaid';
 
-// The Unsaid — built on the engine (see docs/journeys-concept.md).
-// Structurally identical to the other conversational-only Journeys — no
-// custom renderStageInput.
+// "What do I actually want to say?" in the feeling-first shape (2027-01-01). The written
+// path it replaces (src/content/journeys/theUnsaid.ts) stays in the code,
+// unlinked.
 export default function TheUnsaidScreen() {
-  return (
-    <JourneyScreenShell
-      journeyKey="the-unsaid"
-      stages={THE_UNSAID_STAGES}
-      titleKey="products.theUnsaidLabel"
-    />
-  );
+  return <FeelingJourneyFlow journey={THE_UNSAID_FEELING} journeyKey="the-unsaid" />;
 }

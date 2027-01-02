@@ -80,11 +80,32 @@ export function JourneyMoment({ session }: { session: JourneySessionDTO }) {
   const began = session.stages[0];
   const arrived = session.stages[session.stages.length - 1];
   const found = session.stages.find((s) => s.revealText);
+  const felt = session.feeling;
 
   return (
     <ScrollView contentContainerStyle={styles.content}>
       <Text style={styles.when}>{formatDate(session.completedAt ?? session.startedAt, locale)}</Text>
       <Text style={styles.level}>{t(JOURNEY_LABEL_KEYS[session.journey] ?? session.journey)}</Text>
+      {felt?.cards.map((card) => (
+        <View key={card.id} style={styles.section}>
+          <Text style={styles.sectionLabel}>{card.name}</Text>
+          {card.reading && <Text style={styles.sectionText}>{card.reading}</Text>}
+          <Text style={styles.when}>{`${t('journeyFlow.feelsTrue')} ${t(`journeyFlow.${card.felt}`)}`}</Text>
+        </View>
+      ))}
+      {felt?.said && (
+        <View style={styles.section}>
+          <Text style={styles.sectionLabel}>{t('journeyFlow.youSaid')}</Text>
+          <Text style={styles.sectionText}>{`"${felt.said}"`}</Text>
+          {felt.reply && <Text style={styles.sectionText}>{felt.reply}</Text>}
+        </View>
+      )}
+      {felt && (
+        <View style={styles.section}>
+          <Text style={styles.sectionLabel}>{t('journeyFlow.youKept')}</Text>
+          <Text style={styles.level}>{felt.word}</Text>
+        </View>
+      )}
       {began?.finalAnswer && (
         <View style={styles.section}>
           <Text style={styles.sectionLabel}>{t('journey.reflectionBegan')}</Text>

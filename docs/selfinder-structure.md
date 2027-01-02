@@ -52,8 +52,8 @@ These override anything below that says otherwise.
    is in Explore, not kept on Today). Each turn after that also ends back on Today,
    and each leaves a visible change there: turn 2 the philosopher's place,
    turn 3 the state's colour, turn 5 the figure breathing. The daily-message
-   offer was taken off the message screen (2026-12-27); where it goes next
-   is open, and until then it's only in settings.
+   offer comes once, on a screen of its own between turn 1 and Today
+   (2027-01-02).
 9. **Each turn opens like a game's next level.** Before a turn begins, a
    short threshold: the spiral map with this turn lit, its number and name,
    one sentence on why it comes now, and what it opens ("New: …"). A few
@@ -68,7 +68,7 @@ Every piece of content is written. What's missing is the order.
 
 | Area | What exists |
 |---|---|
-| Daily | The message (351, en + ru), the daily notification |
+| Daily | The message (405, en + ru), the daily notification |
 | First open | The spiral screen, the gather, the sealed message, the next turn, Today with the figure |
 | Your state | Measure (4 questions, answered by tapping), the reading on Today, 17 state pages with "Go deeper", Use it (what the state is asking for) |
 | Companions | 5 philosophers, each with a hand-written voice; Guide (open conversation) |
@@ -147,7 +147,7 @@ exist; nothing new needs writing except the short integrate lines.
 | **3. Your state** | Measure: a few taps, and the figure takes your state's colour | Your state's page: what it is and what it's asking for | Use it: the state at work in your day | Free |
 | **4. Knowing your state** (2026-12-28) | Your state's page: what it is, what it's for | | Back to Today | Free |
 | **5. Putting it to use** (2026-12-28) | Use it: a guided practice of breath and sound with the philosopher, in the state's colour (it stands in for Breathe and Tune In) | | Today, where the figure now breathes | Free |
-| **6. What it asks for** (2026-12-30 — was Spill) | The state's own act (`stateActs.ts`): tapped or drawn, never typed | The other acts, as other states come | | Free |
+| **6. What it asks for** (2026-12-30 — was Spill) | The state's own act (`stateActs.ts`): tapped or drawn, never typed, except guilt's minute of writing | The other acts, as other states come | | Free |
 | **6. The map** | The 17 states, explored by dragging | The symbols, one drawn | Where you've been on the map (your readings as points). The moon goes here or is parked | Free |
 | **7. Your question** (2026-12-28 — built) | The Journey that fits the state (`journeyForState.ts`), named on the turn's screen as its question; all of them where none fits. Journeys are open in Explore from turn 3; turn 7 is where they're offered. Finishing any Journey after turn 6 walks it | Its result | What it showed you, kept in Your Arc | First Journey free, then paid (payments not built — free for now) |
 | **8 onward. Deeper questions** | One Journey per turn, as many as there are | Its result | What it showed you, kept in Your Arc | Paid |
@@ -237,8 +237,8 @@ its name, one sentence on why it comes now, and what's new.
   together." New: the seventeen states, and where you've been on them.
 
 **Turn 7 onward · Deeper questions**
-- **Does:** walks one Journey, a sequence of questions around one life
-  question.
+- **Does:** walks one Journey: one life question, two cards, what the
+  philosopher sees in them, three breaths, one word to keep (2027-01-01).
 - **Comes away with:** somewhere they wouldn't have reached by asking
   themselves directly.
 - **Wants next:** the next question, and to keep what this one showed.
@@ -482,7 +482,8 @@ in Explore from turn 3 on, for measuring again on the same day.
 
 After turn 6, the act is the step that follows Use it for each new reading.
 Explore lists the acts someone has done, under "What a state asked for".
-Spill still opens in Explore at turn 6, but belongs to no turn.
+Spill left Explore on 2027-01-01: an act appears there once it has been
+opened, and Spill is no longer a feature of its own.
 
 Turn 4 (2026-12-27, shortened the same day): once turn 3 is walked, the
 philosopher's step (the minimap handle) becomes "One turn deeper:

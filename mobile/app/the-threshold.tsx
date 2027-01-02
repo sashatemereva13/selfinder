@@ -1,15 +1,9 @@
-import { JourneyScreenShell } from '../src/components/journeys/JourneyScreenShell';
-import { THE_THRESHOLD_STAGES } from '../src/content/journeys/theThreshold';
+import { FeelingJourneyFlow } from '../src/components/journeys/FeelingJourneyFlow';
+import { THE_THRESHOLD_FEELING } from '../src/content/journeys/feeling/theThreshold';
 
-// The Threshold — built on the engine (see docs/journeys-concept.md).
-// Structurally identical to the other conversational-only Journeys — no
-// custom renderStageInput.
+// "What is stopping me from moving forward?" in the feeling-first shape (2027-01-01). The written
+// path it replaces (src/content/journeys/theThreshold.ts) stays in the code,
+// unlinked.
 export default function TheThresholdScreen() {
-  return (
-    <JourneyScreenShell
-      journeyKey="the-threshold"
-      stages={THE_THRESHOLD_STAGES}
-      titleKey="products.theThresholdLabel"
-    />
-  );
+  return <FeelingJourneyFlow journey={THE_THRESHOLD_FEELING} journeyKey="the-threshold" />;
 }

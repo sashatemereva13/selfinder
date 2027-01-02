@@ -61,6 +61,7 @@ import { useShiftStore } from "../../../src/store/shiftStore";
 import { CrisisLine } from "../../../src/components/shared/CrisisLine";
 import { useEngagementStore } from "../../../src/store/engagementStore";
 import { getRelativeTimeBucket, formatDate } from "../../../src/utils/relativeTime";
+import { localDateKey } from "../../../src/content/dailyMessages";
 import { TypingDots } from "../../../src/components/shared/TypingDots";
 import { PhilosopherObject } from "../../../src/components/shared/PhilosopherObject";
 import { PhilosopherEnergy } from "../../../src/components/depths/PhilosopherEnergy";
@@ -238,6 +239,12 @@ function DepthsContent() {
     if (!c || c.measureResultId) return true;
     const ts = Date.parse(c.savedAt);
     return s.readingLog.some((e) => e.ts === ts);
+  });
+  const beenHere = useMeasureStore((s) => {
+    const c = s.currentResult;
+    if (!session || !c || HEAVY_STATES.includes(c.vibrationLevel.slug)) return false;
+    const day = localDateKey(new Date(c.savedAt));
+    return s.readingLog.some((e) => e.levelSlug === c.vibrationLevel.slug && localDateKey(new Date(e.ts)) < day);
   });
   const accentRgb = useAppAccentRgb();
   // Text-safe variant — this screen's sphere/point labels and the
@@ -1127,6 +1134,20 @@ function DepthsContent() {
                     getRelativeTimeBucket(currentResult.savedAt) === "today" && (
                       <CrisisLine kind="heavy" style={{ marginTop: spacing[3] }} />
                     )}
+                  {/* Been here before (2027-01-01): one quiet way to what
+                      was said the other times. Never for a heavy state: old
+                      words from there only come to someone who goes looking
+                      for them, in Your Arc. */}
+                  {beenHere && currentResult && (
+                    <Pressable
+                      onPress={() => router.push({ pathname: "/your-arc-state", params: { slug: currentResult.vibrationLevel.slug } })}
+                      accessibilityRole="link"
+                      hitSlop={spacing[3]}
+                      style={{ marginTop: spacing[3] }}
+                    >
+                      <Text style={styles.beenHere}>{t("arc.beenHere")} →</Text>
+                    </Pressable>
+                  )}
                   {/* The four spheres (2026-12-28 — moved up from the
                       floor spiral): a quiet row under the reflection. The
                       tapped one takes its colour and its state appears
@@ -1808,27 +1829,28 @@ function AuraWithDots({
       pointerEvents="none"
     >
       {/* Drawn at AURA_FIGURE_SIZE within the box the composition was laid
-          out for — scaled from its feet, so it stays standing on the same
-          ground at the centre of its rings. */}
-      <View
-        style={{
-          width: AURA_METRICS.width,
-          height: AURA_METRICS.height,
-          transform: [
-            { translateY: (AURA_METRICS.height * (0.76 - FIGURE_SCALE)) / 2 },
-            { scale: FIGURE_SCALE },
-          ],
-        }}
-      >
-        <BreathingFigure>
-          <EnergyBody
-            key={drawKey}
-            slug={slug}
-            width={AURA_METRICS.width}
-            height={AURA_METRICS.height}
-            instant={instant}
-          />
-        </BreathingFigure>
+          out for, its feet on the same ground at the centre of its rings.
+          At its real size, never enlarged by a transform (2027-01-01): iOS
+          stretches the finished picture, and the figure came out blurry. */}
+      <View style={{ width: AURA_METRICS.width, height: AURA_METRICS.height }}>
+        <View
+          style={{
+            position: "absolute",
+            left: (AURA_METRICS.width * (1 - FIGURE_SCALE)) / 2,
+            top: (AURA_METRICS.height * (1.76 - 2 * FIGURE_SCALE)) / 2,
+          }}
+        >
+          <BreathingFigure>
+            <EnergyBody
+              key={drawKey}
+              slug={slug}
+              width={AURA_METRICS.width * FIGURE_SCALE}
+              height={AURA_METRICS.height * FIGURE_SCALE}
+              weight={FIGURE_SCALE}
+              instant={instant}
+            />
+          </BreathingFigure>
+        </View>
       </View>
     </View>
   );
@@ -1862,7 +1884,8 @@ function BreathingFigure({ children }: { children: ReactNode }) {
   }, [breathes, reduceMotion]);
   const style = useAnimatedStyle(() => ({
     opacity: 0.86 + 0.14 * breath.value,
-    transform: [{ scale: 1 + 0.012 * breath.value }],
+    // Up to its drawn size, never past it, so it stays sharp.
+    transform: [{ scale: 0.988 + 0.012 * breath.value }],
   }));
   return <Animated.View style={style}>{children}</Animated.View>;
 }

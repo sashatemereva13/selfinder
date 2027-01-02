@@ -115,7 +115,7 @@ async function finishInBackground(
   const store = useMeasureStore.getState();
   if (philosopherId && hasAIConsent()) {
     try {
-      const added = await requestReflection({ answers, overall, savedAt }, philosopherId, token);
+      const added = await requestReflection({ answers, overall, overallAnswer: reading.overallAnswer, savedAt }, philosopherId, token);
       // Signed out, or measured again, while this was on its way.
       if (useMeasureStore.getState().currentResult?.savedAt !== savedAt) return;
       await store.finishReading(savedAt, added);
@@ -209,7 +209,7 @@ export default function InterviewScreen() {
   };
 
   const answer = (state: string, text: string) => {
-    if (sphere === 'overall') return finish(answers, state);
+    if (sphere === 'overall') return finish(answers, state, text);
     const next = [...answers];
     next[index] = { sphere, question: question ?? t(`measure.rightNow.${sphere}`), answer: text, state };
     setAnswers(next);
@@ -237,7 +237,7 @@ export default function InterviewScreen() {
     setReading(false);
     // The whole is the last answer, and finishing goes back to Today, which
     // would close the crisis screen on them: wait until they've closed it.
-    if (state && crisis && sphere === 'overall') held.current = () => finish(answers, state);
+    if (state && crisis && sphere === 'overall') held.current = () => finish(answers, state, text);
     else if (state) answer(state, text);
     else setOwnFailed(true);
     // Straight away, not after the last question (crisis safety net). What
@@ -278,7 +278,7 @@ export default function InterviewScreen() {
   const exitFade = useSharedValue(0);
   const exitFadeStyle = useAnimatedStyle(() => ({ opacity: exitFade.value }));
 
-  async function finish(all: MeasureAnswer[], overall: string) {
+  async function finish(all: MeasureAnswer[], overall: string, said: string) {
     if (finishing.current) return;
     finishing.current = true;
     const states = Object.fromEntries(all.map((a) => [a.sphere, a.state])) as Record<Sphere, string>;
@@ -286,6 +286,7 @@ export default function InterviewScreen() {
       ...buildTappedReading(states, overall),
       combinationMessage: null,
       qaPairs: all.map(({ sphere: key, question: asked, answer: said }) => ({ sphere: key, question: asked, answer: said })),
+      overallAnswer: said,
       savedAt: new Date().toISOString(),
     };
     setFound(overall);

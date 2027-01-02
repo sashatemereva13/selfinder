@@ -5,7 +5,7 @@ import type { Locale } from '../store/localeStore';
 // (2026-10-09): Journeys meet people when they're relevant to how they
 // feel, instead of waiting in a catalogue. One quiet line in the
 // philosopher's voice, never a button competing with "Done", never a gate.
-// Enlightenment has none: nothing there is asking for a longer walk.
+// Enlightenment has none: nothing there is asking for a walk.
 type JourneyRef = { route: string; labelKey: string; questionKey: string };
 const J = (route: string, name: string): JourneyRef => ({
   route,
@@ -43,29 +43,29 @@ export const JOURNEY_OFFER_GAP_DAYS = 7;
 // The offer's lead-in, in each philosopher's voice (2026-10-14).
 const OFFER: Record<string, Record<Locale, string>> = {
   stoics: {
-    en: 'If you want to go further with this one day, there is a longer walk:',
-    fr: 'Si un jour vous voulez aller plus loin avec cela, il existe un chemin plus long :',
-    ru: 'Если однажды захотите пойти с этим дальше, есть путь подлиннее:',
+    en: 'If you want to go further with this one day, there is a walk for it:',
+    fr: 'Si un jour vous voulez aller plus loin avec cela, il existe un parcours pour cela :',
+    ru: 'Если однажды захотите пойти с этим дальше, для этого есть путешествие:',
   },
   socrates: {
-    en: 'If you want to keep asking one day, there is a longer conversation:',
-    fr: 'Si un jour vous voulez continuer à questionner, il existe une conversation plus longue :',
-    ru: 'Если однажды захотите спрашивать дальше, есть разговор подлиннее:',
+    en: 'If you want to keep asking one day, there is another question waiting:',
+    fr: 'Si un jour vous voulez continuer à questionner, une autre question attend :',
+    ru: 'Если однажды захотите спрашивать дальше, вас ждёт ещё один вопрос:',
   },
   kierkegaard: {
-    en: 'If one day you want to go further, there is a longer path — walked alone, as every real one is:',
-    fr: 'Si un jour vous voulez aller plus loin, il existe un chemin plus long — que l’on parcourt seul, comme tout vrai chemin :',
-    ru: 'Если однажды захотите пойти дальше, есть путь подлиннее — его проходят в одиночку, как и всякий настоящий:',
+    en: 'If one day you want to go further, there is a path — walked alone, as every real one is:',
+    fr: 'Si un jour vous voulez aller plus loin, il existe un chemin — que l’on parcourt seul, comme tout vrai chemin :',
+    ru: 'Если однажды захотите пойти дальше, есть путь — его проходят в одиночку, как и всякий настоящий:',
   },
   camus: {
-    en: "If you ever want to stay with this longer, there's a longer walk:",
-    fr: 'Si un jour vous voulez rester plus longtemps avec cela, il existe un chemin plus long :',
-    ru: 'Если когда-нибудь захотите побыть с этим подольше, есть путь подлиннее:',
+    en: "If you ever want to stay with this longer, there's a walk for it:",
+    fr: 'Si un jour vous voulez rester plus longtemps avec cela, il existe un parcours pour cela :',
+    ru: 'Если когда-нибудь захотите побыть с этим подольше, для этого есть путешествие:',
   },
   aristotle: {
-    en: 'If you want to go further, there is a longer inquiry:',
-    fr: 'Si vous voulez aller plus loin, il existe une recherche plus longue :',
-    ru: 'Если захотите пойти дальше, есть исследование подлиннее:',
+    en: 'If you want to go further, there is an inquiry for it:',
+    fr: 'Si vous voulez aller plus loin, il existe une recherche pour cela :',
+    ru: 'Если захотите пойти дальше, для этого есть исследование:',
   },
 };
 export function getJourneyOfferLine(philosopherId: string, locale: Locale): string {

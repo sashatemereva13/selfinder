@@ -74,6 +74,32 @@ const stageRecordSchema = new mongoose.Schema(
   { _id: false }
 );
 
+// A Journey walked in the feeling-first shape (2027-01-01): two cards, what
+// the philosopher said about each and whether it felt true, the few words
+// someone may have added, and the word they kept. Saved once, whole, when
+// it ends (journeyController.js's postJourneyKeep); `stages` stays empty.
+const feelingSchema = new mongoose.Schema(
+  {
+    place: { type: String, default: null },
+    cards: {
+      type: [new mongoose.Schema(
+        {
+          id: { type: String, required: true },
+          name: { type: String, required: true },
+          reading: { type: String, default: null },
+          felt: { type: String, required: true },
+        },
+        { _id: false }
+      )],
+      default: [],
+    },
+    said: { type: String, default: null },
+    reply: { type: String, default: null },
+    word: { type: String, required: true },
+  },
+  { _id: false }
+);
+
 // One Journey attempt's worth of stage-by-stage Q&A — a separate
 // collection rather than living on User.journeyPurchases[], for the same
 // reason MeasureResult is its own collection rather than living on User:
@@ -93,8 +119,12 @@ const journeySessionSchema = new mongoose.Schema({
   purchaseId: { type: String, required: true, unique: true },
   currentStageIndex: { type: Number, default: 0 },
   stages: { type: [stageRecordSchema], default: [] },
+  feeling: { type: feelingSchema, default: null },
   startedAt: { type: String, required: true },
   completedAt: { type: String, default: null },
 });
+
+// Every list is one person's, by date: without this each read scans everyone's.
+journeySessionSchema.index({ userId: 1, completedAt: -1 });
 
 export default mongoose.model("JourneySession", journeySessionSchema);

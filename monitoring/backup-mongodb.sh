@@ -10,9 +10,10 @@
 # Reads its secrets from /opt/selfinder/backup/backup.env (created once,
 # by hand, same convention as backend/.env — never committed, never
 # passed through GitHub Actions). Required keys: MONGODB_URI,
-# MONGODB_BACKUP_PASSPHRASE, GH_TOKEN (a fine-grained PAT scoped to this
-# repo only, with Contents: Read and write — GITHUB_TOKEN doesn't exist
-# outside of an Actions run, so a real PAT is required here).
+# MONGODB_BACKUP_PASSPHRASE, GH_TOKEN (a fine-grained PAT scoped to the
+# private selfinder-backups repo only, with Contents: Read and write — GITHUB_TOKEN doesn't exist
+# outside of an Actions run, so a real PAT is required here),
+# GITHUB_REPOSITORY (sashatemereva13/selfinder-backups, never the public repo).
 set -euo pipefail
 
 SECRETS_FILE="${BACKUP_SECRETS_FILE:-/opt/selfinder/backup/backup.env}"

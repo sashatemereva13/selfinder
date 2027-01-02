@@ -12,4 +12,7 @@ const feedbackSchema = new mongoose.Schema({
   submittedAt: { type: String, required: true },
 });
 
+// For exporting and deleting one person's data.
+feedbackSchema.index({ userId: 1 });
+
 export default mongoose.model("Feedback", feedbackSchema);

@@ -1,14 +1,9 @@
-import { JourneyScreenShell } from '../src/components/journeys/JourneyScreenShell';
-import { THE_CHOICE_STAGES } from '../src/content/journeys/theChoice';
+import { FeelingJourneyFlow } from '../src/components/journeys/FeelingJourneyFlow';
+import { THE_CHOICE_FEELING } from '../src/content/journeys/feeling/theChoice';
 
-// The Choice — built on the engine (see docs/journeys-concept.md). No
-// custom renderStageInput here: The Choice has no non-text stage.
+// "What do I actually want?" in the feeling-first shape (2027-01-01). The written
+// path it replaces (src/content/journeys/theChoice.ts) stays in the code,
+// unlinked.
 export default function TheChoiceScreen() {
-  return (
-    <JourneyScreenShell
-      journeyKey="the-choice"
-      stages={THE_CHOICE_STAGES}
-      titleKey="products.theChoiceLabel"
-    />
-  );
+  return <FeelingJourneyFlow journey={THE_CHOICE_FEELING} journeyKey="the-choice" />;
 }

@@ -415,6 +415,12 @@ export function makeStyles(colors: Colors, geometry: DepthsGeometry) {
       fontFamily: fonts.medium,
       fontSize: fontSizes.xs,
     },
+    beenHere: {
+      fontFamily: fonts.medium,
+      fontSize: fontSizes.sm,
+      color: colors.text.secondary,
+      textAlign: 'center',
+    },
     sphereStateName: {
       fontFamily: fonts.medium,
       fontSize: fontSizes.lg,

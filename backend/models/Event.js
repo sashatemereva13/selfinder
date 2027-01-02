@@ -25,6 +25,9 @@ const eventSchema = new mongoose.Schema({
     required: true,
     validate: { validator: validOccurredAt, message: "Invalid event timestamp" },
   },
+  // When the server received it. MongoDB deletes each event a year after this
+  // (2027-01-02); it needs a real date, which occurredAt isn't.
+  receivedAt: { type: Date, default: Date.now, expires: 365 * 24 * 60 * 60 },
 });
 
 export default mongoose.model("Event", eventSchema);

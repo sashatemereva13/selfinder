@@ -17,6 +17,7 @@ import { useLevelColors, useLevelTextColors } from '../../../src/content/measure
 import { getAct, type ActKind } from '../../../src/content/stateActs';
 import { HEAVY_STATES } from '../../../src/utils/safety';
 import { track } from '../../../src/utils/analytics';
+import { noteMoment } from '../../../src/utils/noteMoment';
 import { AmbientGlow } from '../../../src/components/shared/AmbientGlow';
 import { BackLink } from '../../../src/components/shared/BackLink';
 import { CrisisLine } from '../../../src/components/shared/CrisisLine';
@@ -24,12 +25,14 @@ import { ActButton, SOFT_EASE, type ActProps } from '../../../src/components/act
 import { BurnAct } from '../../../src/components/acts/BurnAct';
 import { CandleAct } from '../../../src/components/acts/CandleAct';
 import { FactoryAct, FriendAct, SmallAct, SortAct } from '../../../src/components/acts/ChoiceActs';
+import { SpillAct } from '../../../src/components/acts/SpillAct';
 import { DreamAct, LeanAct, LightsAct, MoonAct } from '../../../src/components/acts/LightActs';
 
 const SCREENS: Record<ActKind, ComponentType<ActProps>> = {
   burn: BurnAct,
   small: SmallAct,
   sort: SortAct,
+  spill: SpillAct,
   friend: FriendAct,
   candle: CandleAct,
   factory: FactoryAct,
@@ -65,7 +68,8 @@ export default function ActScreen() {
   const [room, setRoom] = useState(0);
 
   useEffect(() => {
-    useActStore.getState().hydrate();
+    // Opened once, it's in Explore from then on.
+    useActStore.getState().hydrate().then(() => useActStore.getState().meet(slug));
     track('state_act_opened', { level: slug, act: act.kind });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -75,6 +79,7 @@ export default function ActScreen() {
     setDone(true);
     const sameState = currentResult?.vibrationLevel.slug === slug;
     useActStore.getState().finish(slug, sameState ? currentResult.savedAt : null);
+    noteMoment({ kind: 'act', state: slug });
     track('state_act_finished', { level: slug, act: act.kind });
     if (closesTurn) {
       useTurnStore.getState().walk(6);

@@ -80,6 +80,7 @@ function EnergyBodyRoot({
   width,
   height,
   instant = false,
+  weight = 1,
 }: {
   // A level slug, or null before any reading.
   slug: string | null;
@@ -89,10 +90,12 @@ function EnergyBodyRoot({
   // pose switched by a tap (a sphere on Today), where a slow draw-in left
   // the legs missing for a moment and the figure looked like it floated.
   instant?: boolean;
+  // How heavy its lines and stars are, in screen pixels.
+  weight?: number;
 }) {
   // A new state is a new figure — remount so it draws itself in again
   // rather than morphing one pose into another.
-  return <EnergyBodyFigure key={slug ?? 'none'} slug={slug} width={width} height={height} instant={instant} />;
+  return <EnergyBodyFigure key={slug ?? 'none'} slug={slug} width={width} height={height} instant={instant} weight={weight} />;
 }
 
 function EnergyBodyFigure({
@@ -100,11 +103,13 @@ function EnergyBodyFigure({
   width,
   height,
   instant,
+  weight,
 }: {
   slug: string | null;
   width: number;
   height: number;
   instant: boolean;
+  weight: number;
 }) {
   const colors = useThemeColors();
   // The floor glow is light on the ground: near-white and stronger on the
@@ -124,7 +129,7 @@ function EnergyBodyFigure({
 
   // Line widths are chosen in screen pixels and converted into the pose's
   // 240-unit space, so the lines stay crisp at any size the figure is drawn.
-  const px = ENERGY_BODY_VIEWBOX.width / width;
+  const px = (ENERGY_BODY_VIEWBOX.width / width) * weight;
 
   // Stands the pose on the floor (2026-11-30) — its lowest point on the
   // floor line, its light centred; Today moves its spiral to meet the
@@ -438,7 +443,7 @@ function Star({
 // chair between Kierkegaard's doors. Drawn in the place's faint lines, in
 // the pose's own coordinates, so it is always exactly under the hips: seat
 // top at SEAT_Y, feet on the floor, back edge at backX, front at frontX.
-function Seat({
+export function Seat({
   place,
   backX,
   frontX,

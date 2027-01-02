@@ -103,6 +103,13 @@ const OPTIONAL_FIELDS = {
   state_act_finished: { level: id, act: id },
   turn_opened: { turn: turnNumber },
   turn_walked: { turn: turnNumber },
+  first_turn_entered: { messageId },
+  today_before_philosopher_viewed: {},
+  today_next_turn: { to: label, from: label },
+  // Journeys: which one and which card, never what someone felt or said.
+  journey_started: { journey: label, shape: label },
+  journey_card_drawn: { journey: label, card: id, position: (value) => value === 0 || value === 1 },
+  journey_completed: { journey: label, shape: label },
   map_step_taken: { from: label, state: id },
   philosopher_step_taken: { state: id },
   crisis_support_viewed: {},

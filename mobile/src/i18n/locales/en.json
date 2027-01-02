@@ -199,7 +199,6 @@
     "clear": "Clear",
     "measureExplainer": "A short conversation about your body, mind, heart, and spirit. At the end, {{name}} reflects the state emerging from your answers.",
     "takeMeasure": "Take Measure →",
-    "writeItOutInstead": "Write it out instead →",
     "inputPlaceholder": "Say what's true right now…",
     "afterYourReading": "After your reading · {{date}}"
   },
@@ -340,12 +339,11 @@
     "momentWhere": "Where it could go",
     "coneIntroEmpty": "Each time you measure, a point gathers here — below, where you have been; above, what you are reaching toward.",
     "pastEmpty": "Each time you measure, the moment is kept here — what you said, and what you did with it.",
-    "recordKicker": "So far",
     "firstMessage": "The first message",
     "walkingWith": "Walking with {{name}}",
     "beginBody": "What happens on your journey inward is kept here, in the order it happened.",
     "pointsAhead": "Each time you see where you are, it adds a point here.",
-    "keepWithAccount": "An account keeps this record"
+    "keepWithAccount": "An account keeps this record."
   },
   "saveMessage": {
     "saveImageLabel": "Save image",
@@ -357,6 +355,12 @@
     "shareIt": "Share it",
     "wallpaperHint": "Set it as your wallpaper from Settings → Wallpaper.",
     "somethingWentWrong": "Something went wrong."
+  },
+  "dailyOffer": {
+    "lead": "One like this, each morning?",
+    "plain": "At 8. You can change the time or turn it off in settings.",
+    "yes": "Yes, each morning",
+    "no": "Not now"
   },
   "dailyReminder": {
     "kicker": "Daily reminder",
@@ -662,8 +666,6 @@
     "breatheDescription": "A few minutes of slow breathing",
     "tuneinLabel": "Tune In",
     "tuneinDescription": "Sound to settle into",
-    "spillLabel": "Spill",
-    "spillDescription": "A minute of writing, never judged",
     "levelsLabel": "The seventeen states",
     "levelsDescription": "What each one is, and what it is for",
     "messageLabel": "A message",
@@ -683,9 +685,9 @@
     "group_understand": "Understand",
     "group_receive": "Receive",
     "journeysLabel": "Deeper questions",
-    "journeysDescription": "Twelve longer walks, with your philosopher",
+    "journeysDescription": "Twelve short walks, with your philosopher",
     "deeperTitle": "Deeper questions",
-    "deeperIntro": "Each one is a longer walk — a path of questions toward something one question alone would not reach.",
+    "deeperIntro": "A few minutes each: two cards, what your philosopher sees in them, and one word to keep.",
     "patternLabel": "A pattern",
     "shiftLabel": "Shift toward love",
     "shiftDescription": "Starts from today’s reading",
@@ -756,7 +758,7 @@
       "question": "“{{question}}”",
       "walk": "A Journey walks this question with you, one step at a time — the answer stays yours.",
       "opens": "Journeys: the questions you came with.",
-      "invite": "Your state keeps circling one question. There's a longer walk for it."
+      "invite": "Your state keeps circling one question. There’s a walk for it."
     },
     "backToday": "Back to Today →"
   },
@@ -780,8 +782,41 @@
     "tapToGoOn": "tap to go on",
     "ownWord": "or your own word",
     "keepIt": "Keep it",
-    "kept": "Kept.",
+    "kept": "Kept in Your Arc.",
+    "signedOut": "With an account, your Journeys stay in Your Arc.",
+    "noConsent": "To keep your Journeys, turn on “Save my readings to my account”.",
+    "failed": "It wasn’t saved this time.",
+    "tryAgain": "Try again",
+    "youSaid": "You said",
+    "youKept": "You kept",
     "backToday": "Back to Today",
     "readingFailed": "The words didn’t come through. You can go on anyway."
+  },
+  "arc": {
+    "days": "Days",
+    "states": "States",
+    "questions": "Questions",
+    "today": "Today",
+    "beenHere": "You’ve been here before",
+    "eachTime": "What you said, each time.",
+    "message": "The message that day",
+    "did": "What you did",
+    "wish": "What you sent to the factory",
+    "didItComeTrue": "It came true",
+    "cameTrue": "It came true ✓",
+    "word": "The word you kept",
+    "youKept": "You kept: {{word}}",
+    "earlier": "Earlier that day",
+    "openConversation": "Open the conversation",
+    "practiceUse": "You stayed with it for a while, breath by breath.",
+    "practiceLove": "You shifted toward love.",
+    "daysAhead": "Each day you see where you are is kept here, as the body it was.",
+    "onlyToday": "Only today is here. An account keeps every day.",
+    "turnOnSaving": "Turn on “Save my readings to my account” to keep what you said, too.",
+    "questionsEmpty": "Each Journey you finish leaves its word here, next to the question you asked.",
+    "since": "Since {{date}}",
+    "change": "Change",
+    "keepMine": "Keep my days",
+    "openSettings": "Open settings"
   }
 }

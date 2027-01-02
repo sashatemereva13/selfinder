@@ -29,7 +29,13 @@ const measureResultSchema = new mongoose.Schema({
   // no separate opt-in. Lets a user reread what they said, not just the
   // resulting score.
   qaPairs: { type: [qaPairSchema], default: [] },
+  // What was said about the whole, which qaPairs (the four spheres) leaves
+  // out (2027-01-01). Your Arc's page for a state is made of these.
+  overallAnswer: { type: String, default: null },
   savedAt: { type: String, required: true },
 });
+
+// Every list is one person's, by date: without this each read scans everyone's.
+measureResultSchema.index({ userId: 1, savedAt: -1 });
 
 export default mongoose.model("MeasureResult", measureResultSchema);

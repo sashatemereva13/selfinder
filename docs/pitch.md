@@ -242,7 +242,9 @@ believe it, and nobody should meet a paywall between them and relief.
 Selfinder+ is everything that grows over time: your whole Arc (the free
 tier keeps your last 14 readings), all twelve Journeys (the
 first is free), unlimited conversation with your philosopher, and a
-pattern from your history. One subscription, no separate purchases. Full
+pattern from your history. **A single Journey can also be bought on its
+own for €0.99 (2026-12-28)** — short, sweet, nothing recurring; the
+subscription is the better deal for anyone who walks them often. Full
 detail: `RULES.md`, "The free/paid line".
 
 ---

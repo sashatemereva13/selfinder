@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import * as SecureStore from 'expo-secure-store';
 
 // Which states' acts someone has done (2026-12-30), kept on the phone:
-// Explore shows only the ones they've met, and Today's step moves on once
+// Explore shows only the ones they've met (opened once), and Today's step moves on once
 // the current reading has had its act. Only the state's name and which
 // reading; never what was drawn, tapped or chosen.
 const STORAGE_KEY = 'selfinder_acts';
@@ -14,6 +14,7 @@ interface ActStore {
   actedFor: string | null;
   hydrated: boolean;
   hydrate: () => Promise<void>;
+  meet: (slug: string) => void;
   finish: (slug: string, readingAt: string | null) => void;
   resetAll: () => Promise<void>;
 }
@@ -40,11 +41,16 @@ export const useActStore = create<ActStore>((set, get) => ({
     set({ hydrated: true });
   },
 
-  finish: (slug, readingAt) => {
+  meet: (slug) => {
+    const { actedFor } = get();
     const met = [...get().met.filter((s) => s !== slug), slug];
-    const actedFor = readingAt ?? get().actedFor;
-    set({ met, actedFor });
+    set({ met });
     SecureStore.setItemAsync(STORAGE_KEY, JSON.stringify({ met, actedFor })).catch(() => {});
+  },
+
+  finish: (slug, readingAt) => {
+    if (readingAt) set({ actedFor: readingAt });
+    get().meet(slug);
   },
 
   resetAll: async () => {

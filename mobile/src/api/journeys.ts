@@ -1,5 +1,5 @@
 import request from './client';
-import { JourneyKey, JourneySessionDTO, AgencySortResult, JourneyPurchase } from '../types';
+import { FeelingJourneyRecord, JourneyKey, JourneySessionDTO, AgencySortResult, JourneyPurchase } from '../types';
 import { useLocaleStore } from '../store/localeStore';
 import { requireAIConsent } from '../store/aiDisclosureStore';
 
@@ -92,4 +92,18 @@ export async function getJourneySession(
 // fetch there already uses), not by this function.
 export function listMyJourneySessions(token: string): Promise<JourneySessionDTO[]> {
   return request<JourneySessionDTO[]>('/journeys/sessions', undefined, { method: 'GET', token });
+}
+
+// A finished feeling-first Journey joins the person's record (2027-01-01).
+// The server keeps it only with "save my readings" on.
+export async function keepJourney(
+  walked: { journey: JourneyKey; completedAt: string } & FeelingJourneyRecord,
+  token: string,
+): Promise<'kept' | 'noConsent' | 'failed'> {
+  try {
+    await request('/journeys/keep', walked, { token });
+    return 'kept';
+  } catch (err) {
+    return (err as { status?: number })?.status === 403 ? 'noConsent' : 'failed';
+  }
 }

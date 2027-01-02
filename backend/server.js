@@ -21,6 +21,7 @@ import authRouter         from "./routes/auth.js";
 import userRouter         from "./routes/user.js";
 import eventsRouter       from "./routes/events.js";
 import journeysRouter     from "./routes/journeys.js";
+import daysRouter from "./routes/days.js";
 import aiConsentRouter    from "./routes/aiConsent.js";
 import cspReportRouter    from "./routes/cspReport.js";
 
@@ -80,6 +81,7 @@ app.use("/api/arc-line",      globalAiLimiter, arcLineRouter);
 app.use("/api/feedback",      feedbackRouter);
 app.use("/api/events",        eventsRouter);
 app.use("/api/journeys",      globalAiLimiter, journeysRouter);
+app.use("/api/days",          daysRouter);
 app.use("/api/csp-report",    cspReportRouter);
 
 // Keep this last so parser, middleware, and uncaught route errors use a

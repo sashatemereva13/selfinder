@@ -1,5 +1,12 @@
 # Journeys — architecture and the Control journey (concept draft)
 
+**Since 2027-01-01 all twelve Journeys use the short feeling-first shape**
+(RULES.md, "Symbol cards live in Journeys"; content in
+`mobile/src/content/journeys/feeling/`, one screen in
+`FeelingJourneyFlow.tsx`). The long written paths below are no longer
+opened from the app; their guardrails still hold and are carried in each
+Journey's `care` line.
+
 Status: concept/design draft. Nothing in this file is implemented yet,
 except Center, which predates this document and is treated here as the
 existing worked example the architecture below is generalized from.

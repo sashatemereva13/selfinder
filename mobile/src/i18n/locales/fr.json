@@ -199,7 +199,6 @@
     "clear": "Effacer",
     "measureExplainer": "Une courte conversation sur votre corps, votre mental, votre cœur et votre esprit. À la fin, {{name}} vous renvoie l’état qui se dégage de vos réponses.",
     "takeMeasure": "Faire le point →",
-    "writeItOutInstead": "Plutôt l’écrire →",
     "inputPlaceholder": "Dites ce qui est vrai en ce moment…",
     "afterYourReading": "Après votre lecture · {{date}}"
   },
@@ -340,12 +339,11 @@
     "momentWhere": "Où cela pourrait mener",
     "coneIntroEmpty": "Chaque fois que vous faites le point, un point se dépose ici — en bas, là où vous êtes passé ; en haut, ce vers quoi vous tendez.",
     "pastEmpty": "Chaque fois que vous faites le point, le moment est gardé ici — ce que vous avez dit, et ce que vous en avez fait.",
-    "recordKicker": "Jusqu’ici",
     "firstMessage": "Le premier message",
     "walkingWith": "En chemin avec {{name}}",
     "beginBody": "Ce qui se passe sur votre chemin intérieur est gardé ici, dans l’ordre où cela s’est passé.",
     "pointsAhead": "Chaque fois que vous voyez où vous en êtes, un point s’ajoute ici.",
-    "keepWithAccount": "Un compte garde ce récit"
+    "keepWithAccount": "Un compte garde ce récit."
   },
   "saveMessage": {
     "saveImageLabel": "Enregistrer l’image",
@@ -357,6 +355,12 @@
     "shareIt": "Partager",
     "wallpaperHint": "Définissez-la comme fond d’écran depuis Réglages → Fond d’écran.",
     "somethingWentWrong": "Une erreur est survenue."
+  },
+  "dailyOffer": {
+    "lead": "Un message, chaque matin ?",
+    "plain": "À 8 h. Vous pouvez changer l’heure ou l’arrêter dans les réglages.",
+    "yes": "Oui, chaque matin",
+    "no": "Pas maintenant"
   },
   "dailyReminder": {
     "kicker": "Rappel quotidien",
@@ -662,8 +666,6 @@
     "breatheDescription": "Quelques minutes de respiration lente",
     "tuneinLabel": "S’accorder",
     "tuneinDescription": "Un son pour se poser",
-    "spillLabel": "Déverser",
-    "spillDescription": "Une minute d’écriture, jamais jugée",
     "levelsLabel": "Les dix-sept états",
     "levelsDescription": "Ce qu’est chacun, et à quoi il sert",
     "messageLabel": "Un message",
@@ -683,9 +685,9 @@
     "group_understand": "Comprendre",
     "group_receive": "Recevoir",
     "journeysLabel": "Questions profondes",
-    "journeysDescription": "Douze chemins plus longs, avec votre philosophe",
+    "journeysDescription": "Douze parcours courts, avec votre philosophe",
     "deeperTitle": "Questions profondes",
-    "deeperIntro": "Chacune est un chemin plus long — une suite de questions vers ce qu’une seule question n’atteindrait pas.",
+    "deeperIntro": "Quelques minutes chacun : deux cartes, ce que votre philosophe y voit, et un mot à garder.",
     "patternLabel": "Un motif",
     "shiftLabel": "Cheminer vers l’amour",
     "shiftDescription": "À partir de la lecture du jour",
@@ -756,7 +758,7 @@
       "question": "« {{question}} »",
       "walk": "Un Parcours suit cette question avec vous, pas à pas — la réponse reste la vôtre.",
       "opens": "Les Parcours : les questions avec lesquelles vous êtes venu.",
-      "invite": "Votre état tourne autour d’une question. Il existe un chemin plus long pour elle."
+      "invite": "Votre état tourne autour d’une question. Il existe un parcours pour elle."
     },
     "backToday": "Retour à Aujourd’hui →"
   },
@@ -780,8 +782,41 @@
     "tapToGoOn": "touchez pour continuer",
     "ownWord": "ou votre propre mot",
     "keepIt": "Le garder",
-    "kept": "Gardé.",
+    "kept": "Gardé dans Votre chemin.",
+    "signedOut": "Avec un compte, vos parcours restent dans Votre chemin.",
+    "noConsent": "Pour garder vos parcours, activez « Enregistrer mes lectures sur mon compte ».",
+    "failed": "L’enregistrement n’a pas abouti.",
+    "tryAgain": "Réessayer",
+    "youSaid": "Vous avez dit",
+    "youKept": "Vous avez gardé",
     "backToday": "Retour à Aujourd’hui",
     "readingFailed": "Les mots ne sont pas arrivés. Vous pouvez continuer quand même."
+  },
+  "arc": {
+    "days": "Jours",
+    "states": "États",
+    "questions": "Questions",
+    "today": "Aujourd’hui",
+    "beenHere": "Vous connaissez cet endroit",
+    "eachTime": "Ce que vous avez dit, chaque fois.",
+    "message": "Le message de ce jour-là",
+    "did": "Ce que vous avez fait",
+    "wish": "Ce que vous avez envoyé à la fabrique",
+    "didItComeTrue": "C’est arrivé",
+    "cameTrue": "C’est arrivé ✓",
+    "word": "Le mot que vous avez gardé",
+    "youKept": "Vous avez gardé : {{word}}",
+    "earlier": "Plus tôt ce jour-là",
+    "openConversation": "Ouvrir la conversation",
+    "practiceUse": "Un moment avec cet état, souffle après souffle.",
+    "practiceLove": "Un pas vers l’amour.",
+    "daysAhead": "Chaque jour où vous voyez où vous en êtes est gardé ici, avec le corps qu’il avait.",
+    "onlyToday": "Il n’y a qu’aujourd’hui ici. Un compte garde tous les jours.",
+    "turnOnSaving": "Activez « Enregistrer mes lectures sur mon compte » pour garder aussi ce que vous avez dit.",
+    "questionsEmpty": "Chaque parcours terminé laisse son mot ici, à côté de la question posée.",
+    "since": "Depuis le {{date}}",
+    "change": "Changer",
+    "keepMine": "Garder mes jours",
+    "openSettings": "Ouvrir les réglages"
   }
 }

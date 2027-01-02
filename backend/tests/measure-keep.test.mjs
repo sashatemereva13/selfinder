@@ -68,6 +68,7 @@ test("malformed parts are refused", async () => {
     { lines: [] },
     { combinationMessage: { $ne: null } },
     { qaPairs: [{ sphere: "body", question: "q", answer: { $gt: "" } }] },
+    { overallAnswer: { $gt: "" } },
     { qaPairs: Array.from({ length: 13 }, () => ({ sphere: "body", question: "q", answer: "a" })) },
   ];
   for (const overrides of bad) {

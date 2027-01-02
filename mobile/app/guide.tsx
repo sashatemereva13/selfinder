@@ -282,11 +282,6 @@ export default function GuideScreen() {
               {/* Under the latest reply to words that said someone may be
                   in danger — once, not under every such reply. */}
               {message.crisis && i === lastCrisisIndex && <CrisisLine kind="crisis" style={styles.crisisLine} />}
-              {message.suggestSpill && i === messages.length - 1 && !isLoading && (
-                <Pressable style={styles.spillCta} onPress={() => router.push('/(tabs)/explore/spill')}>
-                  <Text style={styles.spillCtaText}>{t('guide.writeItOutInstead')}</Text>
-                </Pressable>
-              )}
             </View>
           ))}
           {measureIntro}
@@ -433,16 +428,6 @@ function makeStyles(colors: Colors) {
   },
   measureCtaText: {
     color: colors.onAccent,
-    fontFamily: fonts.medium,
-    fontSize: fontSizes.sm,
-  },
-  spillCta: {
-    alignSelf: 'flex-start',
-    marginTop: spacing[1],
-    marginBottom: spacing[2],
-  },
-  spillCtaText: {
-    color: colors.text.muted,
     fontFamily: fonts.medium,
     fontSize: fontSizes.sm,
   },

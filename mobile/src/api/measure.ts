@@ -19,7 +19,7 @@ export interface MeasureAnswer extends QAPair {
 // account and "save my readings" on, keeping it. Never raises the consent
 // sheet; the caller checks hasAIConsent first.
 export async function requestReflection(
-  reading: { answers: MeasureAnswer[]; overall: string; savedAt: string },
+  reading: { answers: MeasureAnswer[]; overall: string; overallAnswer?: string | null; savedAt: string },
   philosopherId: string,
   token?: string | null
 ) {

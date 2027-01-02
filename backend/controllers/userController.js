@@ -3,8 +3,31 @@ import Conversation from "../models/Conversation.js";
 import MeasureResult from "../models/MeasureResult.js";
 import SpillEntry from "../models/SpillEntry.js";
 import Feedback from "../models/Feedback.js";
+import JourneySession from "../models/JourneySession.js";
+import DayMoment from "../models/DayMoment.js";
+import Wish from "../models/Wish.js";
+import Crossing from "../models/Crossing.js";
+import ArcLine from "../models/ArcLine.js";
 import { CONSENT_VERSION } from "../stores.js";
 import { isValidEmail } from "../validators.js";
+
+// Every collection that holds something personal, by its name in the
+// export. One list, so a new one can't be exported but not deleted, or the
+// other way round.
+const PERSONAL_DATA = {
+  conversations: Conversation,
+  measureResults: MeasureResult,
+  spillEntries: SpillEntry,
+  feedback: Feedback,
+  journeys: JourneySession,
+  dayMoments: DayMoment,
+  wishes: Wish,
+  crossings: Crossing,
+  arcLines: ArcLine,
+};
+
+const deletePersonalData = (userId) =>
+  Promise.all(Object.values(PERSONAL_DATA).map((model) => model.deleteMany({ userId })));
 
 export async function getMe(req, res) {
   const user = await User.findOne({ id: req.user.id });
@@ -83,12 +106,9 @@ export async function exportMyData(req, res) {
   const user = await User.findOne({ id: req.user.id });
   if (!user) return res.status(404).json({ error: "User not found" });
 
-  const [userConversations, userMeasures, userSpillEntries, userFeedback] = await Promise.all([
-    Conversation.find({ userId: req.user.id }),
-    MeasureResult.find({ userId: req.user.id }),
-    SpillEntry.find({ userId: req.user.id }),
-    Feedback.find({ userId: req.user.id }),
-  ]);
+  const personal = Object.fromEntries(await Promise.all(
+    Object.entries(PERSONAL_DATA).map(async ([name, model]) => [name, await model.find({ userId: req.user.id })]),
+  ));
 
   res.json({
     exportedAt: new Date().toISOString(),
@@ -101,10 +121,7 @@ export async function exportMyData(req, res) {
     },
     privacyPolicy: user.privacyPolicy,
     consent: user.consent,
-    conversations: userConversations,
-    measureResults: userMeasures,
-    spillEntries: userSpillEntries,
-    feedback: userFeedback,
+    ...personal,
   });
 }
 
@@ -118,12 +135,7 @@ export async function deleteMe(req, res) {
   const user = await User.findOne({ id: req.user.id });
   if (!user) return res.status(404).json({ error: "User not found" });
 
-  await Promise.all([
-    Conversation.deleteMany({ userId: req.user.id }),
-    MeasureResult.deleteMany({ userId: req.user.id }),
-    SpillEntry.deleteMany({ userId: req.user.id }),
-    Feedback.deleteMany({ userId: req.user.id }),
-  ]);
+  await deletePersonalData(req.user.id);
 
   await User.deleteOne({ id: req.user.id });
 
@@ -148,21 +160,15 @@ export async function grantConsent(req, res) {
   });
 }
 
-// Withdraw consent — Art. 7(3); also deletes stored conversations, measure
-// results, kept Spill entries, and feedback notes (the same collections
-// deleteMe clears — withdrawing consent stops psychological-data storage
+// Withdraw consent — Art. 7(3); also deletes everything in PERSONAL_DATA
+// (the same collections deleteMe clears — withdrawing consent stops psychological-data storage
 // without deleting the account itself, so it should remove exactly the same
 // special-category data a full account deletion would).
 export async function withdrawConsent(req, res) {
   const user = await User.findOne({ id: req.user.id });
   if (!user) return res.status(404).json({ error: "User not found" });
 
-  await Promise.all([
-    Conversation.deleteMany({ userId: req.user.id }),
-    MeasureResult.deleteMany({ userId: req.user.id }),
-    SpillEntry.deleteMany({ userId: req.user.id }),
-    Feedback.deleteMany({ userId: req.user.id }),
-  ]);
+  await deletePersonalData(req.user.id);
 
   const now = new Date().toISOString();
   user.consent.psychologicalData.given = false;

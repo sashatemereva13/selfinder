@@ -18,7 +18,8 @@ import { Choices, Kept, SOFT_EASE, Words, WORDS_H, type ActProps } from './parts
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
-// Guilt, apathy, pride, courage, neutrality, willingness.
+// Apathy, pride, courage, neutrality, willingness; guilt
+// after its minute of writing.
 export function SmallAct({ slug, locale, rgb, textRgb, width, height, onDone }: ActProps) {
   const things = SMALL_THINGS[slug] ?? SMALL_THINGS.neutrality;
   const [picked, setPicked] = useState<number | null>(null);

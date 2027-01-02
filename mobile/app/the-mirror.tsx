@@ -1,15 +1,9 @@
-import { JourneyScreenShell } from '../src/components/journeys/JourneyScreenShell';
-import { THE_MIRROR_STAGES } from '../src/content/journeys/theMirror';
+import { FeelingJourneyFlow } from '../src/components/journeys/FeelingJourneyFlow';
+import { THE_MIRROR_FEELING } from '../src/content/journeys/feeling/theMirror';
 
-// The Mirror — built on the engine (see docs/journeys-concept.md).
-// Structurally identical to the other conversational-only Journeys — no
-// custom renderStageInput.
+// "Why does this person affect me so strongly?" in the feeling-first shape (2027-01-01). The written
+// path it replaces (src/content/journeys/theMirror.ts) stays in the code,
+// unlinked.
 export default function TheMirrorScreen() {
-  return (
-    <JourneyScreenShell
-      journeyKey="the-mirror"
-      stages={THE_MIRROR_STAGES}
-      titleKey="products.theMirrorLabel"
-    />
-  );
+  return <FeelingJourneyFlow journey={THE_MIRROR_FEELING} journeyKey="the-mirror" />;
 }
