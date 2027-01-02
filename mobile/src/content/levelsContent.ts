@@ -73,7 +73,7 @@ export const LEVELS: LevelContent[] = [
       {
         heading: "What it's for",
         paragraphs: [
-          `Eckhart Tolle's account of his own collapse at 29 is the most exact record we have of this: not a slow accumulation of enough goodness, but a night when the thought "I cannot live with myself any longer" made him realise there were two of him — the self doing the living, and the self that couldn't live with it. When that self stopped being defended, what remained wasn't emptiness. It was this.`,
+          `Eckhart Tolle writes about it as something that came all at once, not as a slow accumulation of enough goodness: he stopped defending the idea he had of himself. What remained wasn't emptiness. It was this.`,
           `Nisargadatta Maharaj put the same thing more plainly: "You need not get at it, for you are it. It will get at you, if you give it a chance." Which means the actual work at this level isn't more effort. It's fewer walls.`,
         ],
       },
@@ -149,7 +149,7 @@ export const LEVELS: LevelContent[] = [
           {
             "heading": "À quoi elle sert",
             "paragraphs": [
-              "Le récit qu’Eckhart Tolle fait de son effondrement à 29 ans est le témoignage le plus précis que nous ayons de cet état : non pas une lente accumulation de bonté, mais une nuit où la pensée « je ne peux plus vivre avec moi-même » lui fit comprendre qu’il y avait deux lui — celui qui vivait, et celui qui ne pouvait plus vivre avec lui. Quand ce soi a cessé d’être défendu, ce qui est resté n’était pas le vide. C’était ceci.",
+              "Eckhart Tolle en parle comme de quelque chose qui est venu d’un coup, et non comme d’une lente accumulation de bonté : il a cessé de défendre l’idée qu’il avait de lui-même. Ce qui est resté n’était pas le vide. C’était ceci.",
               "Nisargadatta Maharaj l’a dit plus simplement : « Vous n’avez pas à l’atteindre, car vous l’êtes. C’est cela qui vous atteindra, si vous lui en laissez la chance. » Ce qui veut dire que le vrai travail, ici, n’est pas plus d’effort. C’est moins de murs."
             ]
           },
@@ -213,7 +213,7 @@ export const LEVELS: LevelContent[] = [
           {
             heading: "Для чего это",
             paragraphs: [
-              "Самый точный рассказ об этом состоянии оставил Экхарт Толле: в 29 лет, в тяжёлую ночь, он поймал себя на мысли «я больше не могу жить с собой» и вдруг понял, что в ней их двое — тот, кто живёт, и тот, с кем невозможно жить. Когда он перестал защищать второго, осталась не пустота. Осталось вот это.",
+              "Экхарт Толле пишет, что это пришло к нему сразу, а не накопилось понемногу: он перестал защищать своё представление о себе. Осталась не пустота. Осталось вот это.",
               "Нисаргадатта Махарадж сказал проще: «Вам не нужно этого достигать, потому что вы и есть это. Оно само настигнет вас, если вы дадите ему возможность». Значит, здесь нужно не больше усилий, а меньше стен.",
             ],
           },
@@ -1954,7 +1954,7 @@ export const LEVELS: LevelContent[] = [
       {
         heading: "What it's for",
         paragraphs: [
-          `Psychologist Jessica Tracy's research (UBC Emotion & Self Lab) found something the word itself hides: there are two distinct forms of pride, not one. Authentic pride — earned, effort-based, tied to something you actually did — measurably boosts creativity and motivates people to keep showing up. Hubristic pride — grandiose, defensive, about dominance rather than achievement — does the opposite. (See "Where this comes from" for more on her research.)`,
+          `Psychologist Jessica Tracy's research (UBC Emotion & Self Lab) found something the word itself hides: there are two distinct forms of pride, not one. Authentic pride is earned, effort-based, tied to something you actually did. Hubristic pride is grandiose, defensive, about dominance rather than achievement. (See "Where this comes from" for more on her research.)`,
           `Which means the question worth asking when pride shows up isn't whether to feel it. It's which of the two you're actually standing in.`,
         ],
       },
@@ -2030,7 +2030,7 @@ export const LEVELS: LevelContent[] = [
           {
             "heading": "À quoi elle sert",
             "paragraphs": [
-              "Les recherches de la psychologue Jessica Tracy (UBC Emotion & Self Lab) ont mis au jour ce que le mot lui-même cache : il existe deux formes distinctes de fierté, pas une seule. La fierté authentique — méritée, fondée sur l’effort, liée à quelque chose que vous avez vraiment fait — stimule de façon mesurable la créativité et pousse à continuer. La fierté hubristique — grandiose, défensive, tournée vers la domination plutôt que la réussite — fait l’inverse. (Voir « D’où cela vient » pour en savoir plus sur ses recherches.)",
+              "Les recherches de la psychologue Jessica Tracy (UBC Emotion & Self Lab) ont mis au jour ce que le mot lui-même cache : il existe deux formes distinctes de fierté, pas une seule. La fierté authentique est méritée, fondée sur l’effort, liée à quelque chose que vous avez vraiment fait. La fierté hubristique est grandiose, défensive, tournée vers la domination plutôt que la réussite. (Voir « D’où cela vient » pour en savoir plus sur ses recherches.)",
               "Ce qui veut dire que la question à se poser quand la fierté se présente n’est pas de savoir s’il faut la ressentir. C’est de savoir dans laquelle des deux vous vous tenez vraiment."
             ]
           },
@@ -2094,7 +2094,7 @@ export const LEVELS: LevelContent[] = [
           {
             heading: "Для чего это",
             paragraphs: [
-              "Психолог Джессика Трейси (UBC Emotion & Self Lab) показала то, что скрывает само слово: гордостей две. Подлинная заслужена трудом и связана с тем, что вы действительно сделали. Она заметно помогает творчеству и побуждает продолжать. Высокомерная — громкая, обидчивая, она о превосходстве, а не о деле, и действует наоборот. (О её исследованиях — в разделе «Откуда это взято».)",
+              "Психолог Джессика Трейси (UBC Emotion & Self Lab) показала то, что скрывает само слово: гордостей две. Подлинная заслужена трудом и связана с тем, что вы действительно сделали. Высокомерная — громкая, обидчивая, она о превосходстве, а не о деле. (О её исследованиях — в разделе «Откуда это взято».)",
               "Поэтому, когда приходит гордость, вопрос не в том, можно ли её чувствовать. Вопрос в том, какая из двух перед вами.",
             ],
           },
@@ -3000,7 +3000,7 @@ export const LEVELS: LevelContent[] = [
         heading: "What it's for",
         paragraphs: [
           `Kathleen Norris revived an old monastic word for this exact state: acedia, "the inability to care, even to the extent that you can't care that you don't care anymore." Her precise distinction: despair believes relief is possible but out of reach. Acedia has stopped believing relief is even worth wanting.`,
-          `Eckhart Tolle's own account of the year before his awakening reads like a documented case of this — a "deep loathing of the world" so total it emptied out into something closer to nothing at all. What matters about his story isn't that it was pleasant. It's that it wasn't permanent, and naming it accurately was the first thing that moved.`,
+          `From the inside it can look permanent. It's a state, and states pass. Naming it accurately is often the first thing that moves.`,
         ],
       },
       {
@@ -3076,7 +3076,7 @@ export const LEVELS: LevelContent[] = [
             "heading": "À quoi elle sert",
             "paragraphs": [
               "Kathleen Norris a ravivé un vieux mot monastique pour cet état précis : l’acédie, « l’incapacité de s’en soucier, au point de ne même plus se soucier de ne plus s’en soucier ». Sa distinction est précise : le désespoir croit que le soulagement est possible mais hors d’atteinte. L’acédie a cessé de croire que le soulagement vaille même d’être désiré.",
-              "Le récit qu’Eckhart Tolle fait de l’année précédant son éveil ressemble à un cas documenté de cet état — une « profonde aversion pour le monde » si totale qu’elle s’est vidée en quelque chose de plus proche du néant. Ce qui compte dans son histoire, ce n’est pas que c’était agréable. C’est que ce n’était pas permanent, et que le nommer avec justesse a été la première chose qui a bougé."
+              "De l’intérieur, cela peut sembler définitif. C’est un état, et les états passent. Le nommer avec justesse est souvent la première chose qui bouge."
             ]
           },
           {
@@ -3140,7 +3140,7 @@ export const LEVELS: LevelContent[] = [
             heading: "Для чего это",
             paragraphs: [
               "Кэтлин Норрис вернула в обиход старое монашеское слово для этого состояния — «акедия»: когда настолько всё равно, что уже не важно и то, что всё равно. Она точно отличает его от отчаяния. Отчаяние верит, что облегчение есть, но до него не дотянуться. Акедия перестала верить, что его вообще стоит хотеть.",
-              "Экхарт Толле так описывал год перед своим пробуждением: глубокое отвращение к миру, настолько полное, что от него осталась почти одна пустота. В его истории важно не то, что это было приятно. Важно, что это не навсегда. И первым сдвинулось именно то, что он смог точно это назвать.",
+              "Изнутри может казаться, что это навсегда. Но это состояние, а состояния проходят. Часто первым сдвигается именно то, что его удаётся точно назвать.",
             ],
           },
           {

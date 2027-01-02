@@ -1036,6 +1036,15 @@ Selfinder is or why it costs money.
   author doesn't make it allowed. A short quotation with its author is
   fine when it's exact and the original has been checked; a quote that
   can't be traced is left out.
+- **More than one voice on the states (2027-01-02).** The seventeen states
+  come from Hawkins; each state's page also says, in a sentence or two, what
+  other researchers found about that feeling, and names them
+  (`mobile/src/content/stateResearch.ts`; the papers are listed by state on
+  the sources page). A text goes in only after the paper has been read as
+  far as it's open, says no more than the paper does, and keeps its doubts.
+  Nothing claims that research confirms the map or its order.
+- **Nothing that could be a person in danger's own thought (2027-01-02).**
+  No quote or story on a page carries such a line, however well it ends.
 - **Never diagnose, never judge, never say "you should."** Consistent
   with the anti-judgment visual rules (no bare score, no gradient bar) —
   the copy register carries the same rule. A line like "a moment, not a

@@ -16,6 +16,7 @@ import { fonts, fontSizes, letterSpacings, lineHeights } from '../../../../src/t
 import { spacing, radius } from '../../../../src/theme/spacing';
 import { getLevelBySlug, getLocalizedLevel } from '../../../../src/content/levelsContent';
 import { getLocalizedLevelName, useLevelColors, useLevelTextColors } from '../../../../src/content/measureConfig';
+import { STATE_RESEARCH } from '../../../../src/content/stateResearch';
 import { getSeamLine } from '../../../../src/content/depthsSeam';
 import { useReadingColumnWidth } from '../../../../src/theme/responsive';
 import { track } from '../../../../src/utils/analytics';
@@ -195,6 +196,7 @@ export default function LevelScreen() {
   const tripsOn = signals.length > 3 ? signals[signals.length - 1] : undefined;
   const extraSignals = signals.slice(3, -1);
   const [feelsSection, forSection, trySection, wrongSection, whySection] = sections;
+  const research = STATE_RESEARCH[level.slug];
   const talkLabel = t('depths.understandItDescription', {
     name: philosopher?.nameInstrumental ?? philosopher?.name ?? '',
   });
@@ -273,6 +275,16 @@ export default function LevelScreen() {
             <Text style={[styles.momentLabel, { color: accentTextColor }]}>{t('level.seenIn').toUpperCase()}</Text>
             <Text style={styles.momentLine}>{asSentence(seenIn.value)}</Text>
             {paragraphs(forSection?.paragraphs)}
+            {/* Other people's studies of this feeling (stateResearch.ts):
+                the text, then whose work it is. The papers themselves are
+                on the sources page. */}
+            {research && (
+              <View style={styles.aside}>
+                <Text style={styles.asideLabel}>{t('level.research').toUpperCase()}</Text>
+                <Text style={styles.asideValue}>{research.text[locale]}</Text>
+                <Text style={styles.sourcesLink}>{research.papers.map((p) => p.cite).join(' · ')}</Text>
+              </View>
+            )}
           </Moment>
         )}
 

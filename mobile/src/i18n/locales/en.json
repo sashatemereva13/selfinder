@@ -170,7 +170,8 @@
     "tripsOn": "Where it trips",
     "neighbours": "Its neighbours on the ring ↓",
     "hideNeighbours": "Hide its neighbours ↑",
-    "seeOnTheRing": "See where it sits among all the states"
+    "seeOnTheRing": "See where it sits among all the states",
+    "research": "What research found"
   },
   "sources": {
     "title": "Where this comes from",
@@ -180,7 +181,9 @@
     "influencesHeading": "What shaped SELFiNDER's worldview",
     "influencesIntro": "These aren't cited for any specific claim in the app the way the sources above are — they're the broader reading and thinking that shaped SELFiNDER's own tone and stance while it was being built. The five philosophers you walk with in the app (Socrates, Marcus Aurelius, Kierkegaard, Camus, Aristotle) belong here too, in spirit — they're not repeated below since they already have their own presence throughout the app.",
     "typefaceHeading": "Typeface",
-    "typefaceCredit": "Etude Noire © Blue Curve Designstudio (Dimitri Antonov), 2024, www.bluecurve.ru. Used under CC BY 4.0. We corrected some accented letters and added œ."
+    "typefaceCredit": "Etude Noire © Blue Curve Designstudio (Dimitri Antonov), 2024, www.bluecurve.ru. Used under CC BY 4.0. We corrected some accented letters and added œ.",
+    "researchHeading": "Research, state by state",
+    "researchIntro": "Scientists don’t agree on how many emotional states there are. One large study found 27, with no sharp line between them. The seventeen here come from the writing of David R. Hawkins, and they are one way to look. The studies below look at the feelings themselves; none of them confirms this map."
   },
   "howToUse": {
     "title": "How to use SELFiNDER",

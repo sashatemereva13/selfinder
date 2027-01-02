@@ -170,7 +170,8 @@
     "tripsOn": "Là où il trébuche",
     "neighbours": "Ses voisins sur le cercle ↓",
     "hideNeighbours": "Masquer ses voisins ↑",
-    "seeOnTheRing": "Voir sa place parmi tous les états"
+    "seeOnTheRing": "Voir sa place parmi tous les états",
+    "research": "Ce que dit la recherche"
   },
   "sources": {
     "title": "D’où cela vient",
@@ -180,7 +181,9 @@
     "influencesHeading": "Ce qui a façonné la vision de SELFiNDER",
     "influencesIntro": "Ces ouvrages ne sont pas cités pour une affirmation précise, comme les sources ci-dessus : ce sont les lectures et réflexions plus larges qui ont façonné le ton et la posture de SELFiNDER pendant sa création. Les cinq philosophes qui vous accompagnent dans l’application (Socrate, Marc Aurèle, Kierkegaard, Camus, Aristote) en font aussi partie, en esprit — ils ne sont pas répétés ci-dessous puisqu’ils sont déjà présents partout dans l’application.",
     "typefaceHeading": "Police de caractères",
-    "typefaceCredit": "Etude Noire © Blue Curve Designstudio (Dimitri Antonov), 2024, www.bluecurve.ru. Utilisée sous licence CC BY 4.0. Nous avons corrigé certaines lettres accentuées et ajouté le œ."
+    "typefaceCredit": "Etude Noire © Blue Curve Designstudio (Dimitri Antonov), 2024, www.bluecurve.ru. Utilisée sous licence CC BY 4.0. Nous avons corrigé certaines lettres accentuées et ajouté le œ.",
+    "researchHeading": "La recherche, état par état",
+    "researchIntro": "Les scientifiques ne sont pas d’accord sur le nombre d’états émotionnels. Une grande étude en a trouvé 27, sans frontière nette entre eux. Les dix-sept d’ici viennent des écrits de David R. Hawkins, et c’est une façon de regarder parmi d’autres. Les études ci-dessous portent sur les émotions elles-mêmes ; aucune ne confirme cette carte."
   },
   "howToUse": {
     "title": "Comment utiliser SELFiNDER",
